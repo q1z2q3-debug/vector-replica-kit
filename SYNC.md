@@ -5,7 +5,9 @@
 新建私有仓库 **`q1z2q3-debug/vector-replica-kit`**，推入
 **331 个文件 / 16.83 MB** 的可复现主干：
 
-- `src/` 全部源码（v39、build_3d_page_v39、verify_v39、vault 同步链等）
+- `src/` 全部源码（v39、build_3d_page_v39、verify_v39、`wire3d` 等）
+- `tools/` 保险库同步链：`vault.py`（PBKDF2 60 万次 + Fernet）、
+  `sync_github.py`（Contents API 写入 + git blob API 回读）、配套说明
 - `tests/` 全量单测、`docs/` 灵魂/元认知/技能/工作流/迭代记录/决策汇报
 - `plugins/` 插件契约与已注册插件
 - `third_party/` 复用内核与 three.min.js r128（MIT 口径见 `SOURCE.md`）
