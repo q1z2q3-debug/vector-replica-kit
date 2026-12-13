@@ -30,15 +30,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 sys.path.insert(0, os.path.join(ROOT, "third_party"))
 import v40                             # noqa: E402
+import v43a_anchors as a43             # noqa: E402  B45：下游读最新锚点台账
 import wire3d                          # noqa: E402
 import build_3d_page_v39 as b39        # noqa: E402
 import build_3d_page_ab as ab          # noqa: E402
 from zhiqi_core import page as zpage   # noqa: E402
 
 PAGE39 = os.path.join(ROOT, "out/v39/继续_全谱三视图_拓扑线框可旋转3D.html")
-LEDGER = os.path.join(ROOT, "examples/v40/geometry_ledger.json")
+LEDGER = os.path.join(ROOT, "examples/v43/anchors_ledger.json")
 THREE_PATH = os.path.join(ROOT, "third_party", "zhiqi_vendor", "three.min.js")
-OUT = os.path.join(ROOT, "out/v41")
+OUT = os.path.join(ROOT, "out/v43")
 MAIN_NAME = "继续_构件环上主3D页_拓扑线框可旋转.html"
 
 
@@ -61,9 +62,8 @@ def attach(data: dict) -> dict:
     models = v40.v39.load_models()          # v3.8 页面 cases（与 v3.9 同源）
     models_by = {c["key"]: c for c in models}
     cases = {c["key"]: c for c in data["cases"]}
+    geo = a43.geo_view()
     L = json.load(open(LEDGER, encoding="utf-8"))
-    geo = {x["key"]: x["geometry"] for x in L["items"]
-           if x["disposition"] == "geometric"}
     if len(geo) != 6:
         raise SystemExit("几何台账不是 6 件，口径分叉")
 
@@ -76,9 +76,7 @@ def attach(data: dict) -> dict:
     meta = {}
     for key, g in sorted(geo.items()):
         V = np.ascontiguousarray(v40.v39._V(models_by[key]), dtype="<f8")
-        rings = v40.ring_vertices(V, g["triview"] and
-                                  [x for x in L["items"]
-                                   if x["key"] == key][0]["action"])
+        rings = a43.rings_for(key)
         # 与台账 sha256 逐字节复核，防止「重算的和台账不是同一份」
         assert _sha(rings) == g["sha256"], ("构件环复算不一致", key)
         edges = []
@@ -299,11 +297,11 @@ def build() -> dict:
         raise SystemExit("v4.1 页面外壳 verts 与 v3.9 不一致")
     ringed = [c["key"] for c in chk["cases"] if c.get("ring_edges")]
     man = {
-        "version": "4.1", "track": "A",
+        "version": "4.3", "track": "A",
         "method": "thirteenth_template_derivation + geometric_ring_overlay",
-        "base": "v3.9 主 3D 页（31.95 MB 单文件零外链）",
+        "base": "v3.9 主 3D 页（31.95 MB 单文件零外链）+ v4.3 约束锚点台账",
         "done_this_round": [
-            "6 件构件环由 v40.ring_vertices 复算、sha256 与台账逐项复核",
+            "6 件构件环由 v43a_anchors.rings_for 复算、sha256 与新台账逐项复核",
             "ring_edges 作为 case 附加层写进 DATA；外壳 verts 逐点不变",
             "3D 场景 R 开关 + 三视/线稿同步叠加 + clear3d 完整回收",
             "⑲ 构件环档（6 件 × 正/侧/俯）与 ⑩ 快捷键 U",
@@ -313,13 +311,15 @@ def build() -> dict:
                       "bytes": len(html.encode()),
                       "offline": off, "models": len(chk["cases"])},
         "geometry": {"count": len(ringed), "keys": ringed,
+                     "anchor_ledger": os.path.relpath(LEDGER, ROOT),
                      "items": a["meta"],
                      "shell_fp_count": len(a["fp"]),
                      "shell_single_variable": same},
-        "declaration": ("构件环为推断结构的附加层，显式标注、不混入 1:1 复刻；"
+        "declaration": ("构件环锚点由该件 verts 逐行量反推、非实测（来源审计如实登记）；"
+                        "推断结构显式标注、不混入 1:1 复刻；"
                         "77 件外壳 verts 与 v3.9 逐点一致；不宣称审美提升"),
     }
-    with open(os.path.join(OUT, "v41.manifest.json"), "w",
+    with open(os.path.join(OUT, "v43_main3d.manifest.json"), "w",
               encoding="utf-8") as f:
         json.dump(man, f, ensure_ascii=False, indent=2)
     return man

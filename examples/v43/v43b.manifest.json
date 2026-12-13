@@ -1,0 +1,19 @@
+{
+  "version": "4.3",
+  "track": "B",
+  "method": "dimension_lines + arc_length_ticks + print_index",
+  "base": "v4.2 16 张独立 SVG 工程图",
+  "dims": "examples/v43/dims_ledger.json",
+  "dims_bytes": 77838,
+  "print_index": "docs/engineering_dims.html",
+  "print_index_bytes": 6022,
+  "count": 77,
+  "na_keys": [
+    "gourd",
+    "meiping"
+  ],
+  "ticks_total": 825,
+  "svg_count": 16,
+  "polylines": 815,
+  "declaration": "尺寸体系是从工程图标注深化，不改几何、不改 UV 口径；弧长刻度不等距、2 件不适用逐件标注、不伪造刻度；不宣称 UV 已统一，不宣称审美提升"
+}

@@ -1,5 +1,5 @@
 {
-  "version": "4.2",
+  "version": "4.3",
   "role": "自指导源：用户在本项目全程给出的业务指导，抽象为可复用原则与元认知算子",
   "note": "cue 为用户指导的语义摘要，非逐字转录；landed 指向本项目内已落地的资产。status=landed 表示已沉淀为代码/文档/硬约束，open 表示仍可作为下一轮自指导的候选方向。",
   "operators": [
@@ -691,6 +691,27 @@
       "decision_from": "用户「继续 A」",
       "chosen": "A 族谱册工程化导出（推荐）",
       "note": "16 张独立 SVG / 77 件 / 815 polyline；21 项闸门、7 项单测；B61 命名空间误判、B62 文案字面、B63 gitignore 放行链滞后"
+    },
+    {
+      "id": "G45",
+      "cue": "AB（同时选中 A 构件环实测化 + B 尺寸体系深化）",
+      "principle": "无实测源时先做来源审计并如实登记，不伪造实测、不升格；把全域常数换成由该件自身逐行量反推的可证约束锚点，公式/输入/sha 落盘；用户贴来的外部站点若只给方法范例，登记为范例而非实测源；下游三处产物必须读最新台账并同步 sha；新标注层用 line/text/rect 而非 polyline，保持既有精确预算断言不破；尺寸线按该件自身极值归一不跨件等比，弧长刻度不等距、不适用件不伪造；校核器边界要贴合构件语义（盘口外翻环本在口沿上方）",
+      "operator": "O6_口径统一",
+      "landed": [
+        "src/v43a_anchors.py",
+        "src/verify_v43a.py",
+        "src/v43b_dims.py",
+        "src/verify_v43b.py",
+        "tests/test_v43.py",
+        "examples/v43/",
+        "docs/engineering_dims.html",
+        "out/v43/",
+        "docs/ITERATIONS.md#第39轮"
+      ],
+      "status": "landed",
+      "decision_from": "用户「AB」",
+      "chosen": "A 构件环实测化（推荐）+ B 工程图尺寸体系深化",
+      "note": "A 16 项 / B 17 项闸门、9 项单测；来源审计 measured=false；825 弧长不等距刻度；B64-B67 四处自查；外壳 77 件 verts 不变"
     }
   ]
 }

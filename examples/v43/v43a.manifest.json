@@ -1,0 +1,12 @@
+{
+  "version": "4.3",
+  "track": "A",
+  "ledger": "examples/v43/anchors_ledger.json",
+  "ledger_bytes": 157045,
+  "count": 6,
+  "measured": false,
+  "source_status": "no_authoritative_measured_source",
+  "sha_changed": 6,
+  "shell_fp_count": 77,
+  "declaration": "环数/边数/结构不变，只把全域固定常数锚点升级为逐件可证约束锚点；77 件外壳 verts 逐点不变；无实测来源如实登记不伪造；不混入 1:1 复刻，不宣称审美提升"
+}

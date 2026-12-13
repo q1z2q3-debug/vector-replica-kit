@@ -33,7 +33,8 @@ FAMDIR = os.path.join(DOCS, "families")
 INDEX = os.path.join(DOCS, "families.html")
 UVJSON = os.path.join(ROOT, "examples/v40/uv_arc.json")
 MANIFEST = os.path.join(ROOT, "out/v40/v40_atlas.manifest.json")
-LEDGER = os.path.join(ROOT, "examples/v40/geometry_ledger.json")
+import v43a_anchors as a43    # noqa: E402  B45：下游读最新锚点台账
+LEDGER = os.path.join(ROOT, "examples/v43/anchors_ledger.json")
 
 SITE = "https://q1z2q3-debug.github.io/vector-replica-kit/"
 
@@ -249,9 +250,7 @@ def build() -> dict:
         reg = {c["key"]: c for c in json.load(f)["cases"]}
     uv = {r["key"]: uv_arc(reg.get(r["key"], {}).get("profile"))
           for r in rows}
-    L = json.load(open(LEDGER, encoding="utf-8"))
-    geo = {x["key"]: x["geometry"] for x in L["items"]
-           if x["disposition"] == "geometric"}
+    geo = a43.geo_view()
     groups = {}
     for r in rows:
         groups.setdefault(r["family"], []).append(r)

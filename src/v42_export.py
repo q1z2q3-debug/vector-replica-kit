@@ -32,16 +32,19 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 import v40_atlas as atlas          # noqa: E402  复用 _fit / uv_arc 口径
 
 TABLE = os.path.join(ROOT, "examples/v39/全谱三视图与尺寸全表.json")
-LEDGER = os.path.join(ROOT, "examples/v40/geometry_ledger.json")
+import v43a_anchors as a43    # noqa: E402  B45：下游读最新锚点台账
+LEDGER = os.path.join(ROOT, "examples/v43/anchors_ledger.json")
 UVJSON = os.path.join(ROOT, "examples/v40/uv_arc.json")
 EXDIR = os.path.join(ROOT, "docs", "engineering")
 INDEX = os.path.join(ROOT, "docs", "engineering.html")
 EXMAN = os.path.join(ROOT, "examples", "v42", "export_manifest.json")
 MANIFEST = os.path.join(ROOT, "out", "v42", "v42.manifest.json")
+DIMS = os.path.join(ROOT, "examples", "v43", "dims_ledger.json")
+PRINT_INDEX = os.path.join(ROOT, "docs", "engineering_dims.html")
 
 W = 1200                 # SVG 画布宽
 CARD_H = 168             # 每件一行
-HEAD_H = 116             # 族头部
+HEAD_H = 138             # 族头部（v4.3 增加尺寸体系口径行）
 PAD = 18
 
 
@@ -125,9 +128,78 @@ def tri_group(tv: dict, geo: dict | None, ox: float, oy: float,
     return "".join(out)
 
 
+def dim_band(r: dict, d: dict | None, x0: float, y0: float,
+             width: float = 810) -> str:
+    """v4.3 B 轨：可量尺寸带。全部用 line / text / rect，
+    **不新增 polyline**，以免破坏 v4.2 的 polyline 精确预算断言。
+
+    - 直径尺寸线：画长按该件自身极值归一，标 2·rmax 数值
+    - 器高标注：H 由 2π·rmax ÷ 展开比反推（与全表口径自洽）
+    - 剖面弧长刻度：按 v_arc 累计弧长画不等距刻度，非等行距
+    - 实测剖面轨无参数化 profile：标「不适用」，不伪造刻度（B55 口径延续）
+    """
+    if d is None:
+        return ""
+    out = ['<g class="dims" font-family="sans-serif">']
+    # 直径尺寸线（水平，双向箭头）
+    x1 = x0 + 260
+    yy = y0 + 18
+    out.append('<line x1="%s" y1="%s" x2="%s" y2="%s" '
+               'stroke="#42536b" stroke-width="1"/>' % (x0, yy, x1, yy))
+    for xx, sgn in ((x0, 1), (x1, -1)):
+        out.append('<line x1="%s" y1="%s" x2="%s" y2="%s" '
+                   'stroke="#42536b" stroke-width="1"/>'
+                   % (xx, yy, xx + 7 * sgn, yy - 3))
+        out.append('<line x1="%s" y1="%s" x2="%s" y2="%s" '
+                   'stroke="#42536b" stroke-width="1"/>'
+                   % (xx, yy, xx + 7 * sgn, yy + 3))
+    out.append('<text x="%s" y="%s" font-size="10" fill="#42536b">'
+               '⌀ 2·rmax = %.2f（模型单位）</text>' % (x0 + 6, yy - 7,
+                                                     d["diam"]))
+    # 器高标注（竖线示意 + 数值）
+    hx, hy0, hy1 = x0 + 280, y0 + 4, y0 + 46
+    out.append('<line x1="%s" y1="%s" x2="%s" y2="%s" '
+               'stroke="#42536b" stroke-width="1"/>' % (hx, hy0, hx, hy1))
+    for yv in (hy0, hy1):
+        out.append('<line x1="%s" y1="%s" x2="%s" y2="%s" '
+                   'stroke="#42536b" stroke-width="1"/>' % (hx - 3, yv,
+                                                           hx + 3, yv))
+    out.append('<text x="%s" y="%s" font-size="10" fill="#42536b">'
+               'H = %.2f · 画幅 %spx</text>'
+               % (hx + 9, y0 + 30, d["H_model"], d["h_px"]))
+    # 剖面弧长刻度（按 v_arc，不等距）
+    sx, sw = x0 + 470, 300
+    sy = y0 + 22
+    out.append('<line x1="%s" y1="%s" x2="%s" y2="%s" '
+               'stroke="#3b6ea8" stroke-width="1"/>' % (sx, sy, sx + sw, sy))
+    if d["na"] or not d["v_arc_full"]:
+        out.append('<rect x="%s" y="%s" width="%s" height="16" fill="none" '
+                   'stroke="#8a6d3b" stroke-dasharray="3,2"/>'
+                   % (sx, sy - 9, sw))
+        out.append('<text x="%s" y="%s" font-size="10" fill="#8a6d3b">'
+                   '弧长刻度不适用·实测剖面轨（无参数化 profile，不伪造刻度）</text>'
+                   % (sx, y0 + 46))
+    else:
+        for t in d["ticks"]:
+            xx = sx + sw * t
+            out.append('<line x1="%.2f" y1="%s" x2="%.2f" y2="%s" '
+                       'stroke="#3b6ea8" stroke-width="1"/>'
+                       % (xx, sy - 7, xx, sy + 7))
+        out.append('<text x="%s" y="%s" font-size="10" fill="#3b6ea8">'
+                   '剖面弧长刻度 v_arc（累计弧长，非等行距）· arc_len %.4f</text>'
+                   % (sx, y0 + 46, d["arc_len"]))
+    out.append('<text x="%s" y="%s" font-size="9" fill="#6b7280">'
+               '尺寸线按该件自身极值归一，不跨件等比；单位模型单位（非毫米）；'
+               'H 由 2π·rmax ÷ 展开比反推</text>' % (x0, y0 + 62))
+    out.append('</g>')
+    return "".join(out)
+
+
 def family_svg(fam: str, rows: list, uv: dict, geo: dict) -> str:
     """一族一张独立矢量工程图：逐件三联 + 工程标注行。"""
     H = HEAD_H + len(rows) * CARD_H + 40
+    dims = (json.load(open(DIMS, encoding="utf-8"))["rows"]
+            if os.path.exists(DIMS) else {})
     ds = [uv[r["key"]]["delta"] for r in rows
           if uv[r["key"]]["delta"] is not None]
     na = [r["key"] for r in rows if uv[r["key"]]["delta"] is None]
@@ -154,6 +226,9 @@ def family_svg(fam: str, rows: list, uv: dict, geo: dict) -> str:
         '<text x="%d" y="98" font-size="11" fill="#6b7280" '
         'font-family="sans-serif">口径：UV 等行距 v_eq 与弧长 v_arc 的差逐件并列，'
         '不缩回等分、不宣称 UV 已统一；剖面为生成推断，非逐件实测复原。</text>' % PAD,
+        '<text x="%d" y="120" font-size="10" fill="#42536b" '
+        'font-family="sans-serif">v4.3 尺寸体系：直径尺寸线 / 器高反推值 / '
+        '剖面弧长不等距刻度；尺寸线按该件自身极值归一，单位模型单位（非毫米）。</text>' % PAD,
         '<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#e3e6e0"/>'
         % (PAD, HEAD_H - 8, W - PAD, HEAD_H - 8),
     ]
@@ -183,6 +258,8 @@ def family_svg(fam: str, rows: list, uv: dict, geo: dict) -> str:
         out.append('<text x="%d" y="%d" font-size="10" fill="#8a6d3b" '
                    'font-family="sans-serif">口径：%s</text>'
                    % (PAD + 10, y + 70, esc(cav[:90])))
+        out.append(dim_band(r, dims.get(r["key"]),
+                            PAD + 10, y + 80, 810))
         out.append(tri_group(r["triview"], geo.get(r["key"]),
                              W - PAD - 320, y + 10, 300, 140))
         # 右侧注释列：说明三联位置
@@ -190,8 +267,9 @@ def family_svg(fam: str, rows: list, uv: dict, geo: dict) -> str:
                    'font-family="sans-serif">正 / 侧 / 俯</text>'
                    % (W - PAD - 320, y + 156))
     out.append('<text x="%d" y="%d" font-size="10" fill="#6b7280" '
-               'font-family="sans-serif">vector-replica-kit v4.2 · '
-               'v42_export.py 生成 · MIT · 独立矢量文件（非单文件 HTML）</text>'
+               'font-family="sans-serif">vector-replica-kit v4.3 · '
+               'v42_export.py + v43b_dims.py 生成 · MIT · 独立矢量文件（非单文件 HTML）· '
+               '打印 100%% 缩放 / 1 SVG = 1 族 / 单位模型单位</text>'
                % (PAD, H - 14))
     out.append('</svg>')
     return "\n".join(out) + "\n"
@@ -237,14 +315,19 @@ footer{font-size:10px;color:var(--sub);text-align:center;padding:14px}
 <header><div class="wrap"><h1>族谱工程图 · 16 族矢量导出</h1>
 <div class="sub">%d 族 · 77 件三联三视 + 工程标注 · 独立可分发的 SVG 文件链</div>
 <nav><a href="index.html">门户</a><a href="families.html">16 族矢量册</a>
-<a href="forms.html">77 器型谱</a><a href="decision_report.html">决策汇报</a></nav>
+<a href="engineering_dims.html">打印版索引</a><a href="forms.html">77 器型谱</a>
+<a href="decision_report.html">决策汇报</a></nav>
 </div></header><div class="wrap"><div class="grid">%s</div>
 <div class="note"><b>口径另立</b>：本链产物是<b>独立 .svg 矢量文件</b>，
 不是单文件零外链 HTML；点链接可在浏览器打开、可打印、可导入矢量软件。
 全谱 UV 弧长Δ <b>%.5f – %.5f</b>（%d 件适用；
 meiping / gourd 两件实测剖面轨<b>不适用</b>，逐件标注、不伪造 Δ）。
 三视由同一 verts 极值投影，俯视只取代表环；赭色为推断构件环，
-与外壳共用同一归一变换（B56）。<b>不宣称 UV 已统一，不宣称审美提升。</b></div>
+与外壳共用同一归一变换（B56）。<b>不宣称 UV 已统一，不宣称审美提升。</b><br>
+v4.3 尺寸体系深化：每件补直径尺寸线、器高反推值（2π·rmax ÷ 展开比）、
+剖面弧长<b>不等距</b>刻度与画幅数值；尺寸线按该件自身极值归一、不跨件等比；
+单位模型单位（非毫米）。<a href="engineering_dims.html">打印版索引</a>
+给出 100%% 缩放 / 1 SVG = 1 族的打印口径；实测剖面轨 2 件标「不适用」、不伪造刻度。</div>
 </div><footer>vector-replica-kit · v42_export.py 生成 · MIT</footer></body></html>
 """ % (len(pages), "".join(cards), min(deltas), max(deltas), len(deltas))
 
@@ -252,11 +335,9 @@ meiping / gourd 两件实测剖面轨<b>不适用</b>，逐件标注、不伪造
 def build() -> dict:
     table = json.load(open(TABLE, encoding="utf-8"))
     rows = table["rows"]
-    L = json.load(open(LEDGER, encoding="utf-8"))
     U = json.load(open(UVJSON, encoding="utf-8"))
     uv = U["rows"]
-    geo = {x["key"]: x["geometry"] for x in L["items"]
-           if x["disposition"] == "geometric"}
+    geo = a43.geo_view()
     groups = {}
     for r in rows:
         groups.setdefault(r["family"], []).append(r)

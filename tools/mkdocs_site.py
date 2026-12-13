@@ -118,6 +118,7 @@ def index_html(n: int, families: int) -> str:
 <a href="families.html">族谱矢量册 · 16 族</a>
 <a href="v41_main.html">v4.1 主 3D 页说明</a>
 <a href="engineering.html">族谱工程图 · 16 族 SVG</a>
+<a href="engineering_dims.html">打印版索引</a>
 <a href="decision_report.html">自指导决策汇报</a>
 <a href="{GITHUB}">GitHub 仓库</a>
 <a href="{RELEASE}">冷存 v-coldstore-v39</a>
@@ -134,6 +135,9 @@ def index_html(n: int, families: int) -> str:
 经三视图统一、傅里叶频域设计、红线描摹、审核闭环，到拓扑线框可旋转 3D、
 77 器型八组与全谱三视图尺寸体系。每一轮的盲点、判据、裁决与自我纠错
 都写成文件，<b>没沉淀成代码结构或硬约束的改进不算升级</b>。</p>
+<p style="font-size:13px;margin:6px 0">v4.3：AB 双轨独立落地 ——
+A 把 6 件构件环的全域常数锚点升级为逐件可证约束锚点（来源审计如实登记无实测源、不伪造），
+三处产物 sha 同步；B 在 16 张工程图上补直径尺寸线 / 器高反推 / 弧长不等距刻度与打印版索引。</p>
 <p style="font-size:13px;margin:6px 0">v4.2：族谱册工程化导出，
 16 张独立可分发的 SVG 矢量工程图（77 件三联三视 + 工程标注），
 UV 弧长Δ 与 2 件实测剖面轨例外逐件保留；导出物是独立矢量文件、口径另立。</p>

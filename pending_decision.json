@@ -1,10 +1,10 @@
 {
-  "version": "4.2",
+  "version": "4.3",
   "status": "awaiting_user_choice",
   "report": "docs/decision_report.html",
   "options": [
-    "A 构件环实测化（推荐）",
-    "B 工程图尺寸体系深化",
+    "A 尺寸体系回流主 3D 页（推荐）",
+    "B 实测源缺口清单化",
     "C 冷存与第三批卷目口径收口"
   ],
   "rule": "先出方案与成果 → HTML 汇报 → 用户选择 → 写回 guidance.json",
@@ -121,5 +121,5 @@
       "evidence": "out/v39/v39.manifest.json / examples/v39/v39_browser_report.json / docs/decision_report.html"
     }
   ],
-  "generated_at": "2026-12-13T19:12:36"
+  "generated_at": "2026-12-13T19:39:05"
 }

@@ -1,5 +1,5 @@
 {
-  "version": "4.2",
+  "version": "4.3",
   "role": "技能注册表：可被自指导引擎检索、组合、评分与扩展的能力单元",
   "contract": {
     "required_fields": [
@@ -676,6 +676,35 @@
         "gitignore 未放行致主干缺件"
       ],
       "verification": "21 项闸门 + 7 项单测 + chromium 16 链接/SVG 实开 0 错误",
+      "landed_asset": true
+    },
+    {
+      "id": "M18",
+      "name": "诚实实测化与可量标注",
+      "kind": "meta",
+      "trigger": "要求把推断升级为实测，或要求工程图可量、可打印",
+      "solves": "先来源审计，无源就登记不伪造并改做可证约束锚点；尺寸线/弧长刻度用独立元素层不破既有预算；打印口径另立",
+      "tools": [
+        "src/v43a_anchors.py",
+        "src/v43b_dims.py",
+        "src/verify_v43a.py",
+        "src/verify_v43b.py"
+      ],
+      "outputs": [
+        "anchors_ledger.json",
+        "dims_ledger.json",
+        "打印版索引",
+        "33 项闸门"
+      ],
+      "failure_modes": [
+        "把方法范例当实测源",
+        "全域常数冒充逐件反推",
+        "折沿锚点用底半径致几何失控",
+        "边界不贴合构件语义",
+        "尺寸带用 polyline 破坏预算",
+        "不适用件伪造刻度"
+      ],
+      "verification": "A 16 + B 17 项闸门、9 项单测、chromium 实开 0 错误",
       "landed_asset": true
     }
   ]
