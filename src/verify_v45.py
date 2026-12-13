@@ -73,10 +73,15 @@ def main() -> dict:
                                for h in dups))
 
     # ---- 5. 快照同步 ----
+    # B85：历史闸门把「当前版本」写死 4.5，版本一推进就假失败
+    #（B35/B60/B76 同族）。判据本身不放宽：仍要求状态文件与最新
+    # manifest 版本一致，只是不再硬编码轮次号。MAN 是 v4.5 历史产物，
+    # 保留其自身版本即可。
+    CUR = decision_html._kit_version(ROOT)
     checks["snapshot_decision_sync"] = (
         S["state"]["decision_history"] == len(P["history"]) and
-        S["state"]["kit_version"] == MAN["version"] and
-        S["state"]["guidance_version"] == MAN["version"])
+        S["state"]["kit_version"] == CUR and
+        S["state"]["guidance_version"] == CUR)
 
     # ---- 6. 第 11 维自指导（F03）----
     dims = self_direct.satisfaction(self_direct.load(ROOT))
@@ -101,10 +106,10 @@ def main() -> dict:
     # ---- 8. 版本一致 ----
     checks["version_consistency"] = (
         MAN["version"] == "4.5" and
-        G["version"] == "4.5" and
+        G["version"] == CUR and
         json.load(open(os.path.join(ROOT, "skills.json"),
-                       encoding="utf-8"))["version"] == "4.5" and
-        P["version"] == "4.5")
+                       encoding="utf-8"))["version"] == CUR and
+        P["version"] == CUR)
 
     # ---- 9. 升级不破坏历史产物 ----
     import subprocess
