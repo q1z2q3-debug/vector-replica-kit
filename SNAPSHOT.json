@@ -2,12 +2,12 @@
   "schema": 1,
   "kind": "self_bootstrapping_snapshot",
   "project": "vector-replica-kit",
-  "note": "永久保存的是项目状态，不是某个沙箱实例；清单覆盖完整工作区（含 out），主交付包为精简版，完整状态用 python3 src/snapshot.py make 生成",
-  "file_count": 1320,
-  "total_bytes": 906137739,
+  "note": "永久保存的是项目状态，不是某个沙箱实例；解压即复原",
+  "file_count": 1354,
+  "total_bytes": 906744940,
   "state": {
-    "guidance_version": "3.9",
-    "guidance_count": 41,
+    "guidance_version": "4.0",
+    "guidance_count": 42,
     "decision_history": 18,
     "pending_status": "awaiting_user_choice",
     "kit_version": "3.9",
@@ -20,17 +20,22 @@
     "docs_recheck_note": "22 条口径终校核在 v3.5 完成，v3.6 未改口径（零待做）",
     "declaration": "内部自评与机器校核分开记录；满意度是内部自评，Chamfer/接缝比/浏览器验收才是外部锚"
   },
-  "restore": "python3 src/snapshot.py restore --zip <完整快照包> --dest <目录>",
+  "restore": "python3 src/snapshot.py restore --zip <本包> --dest <目录>",
   "files": [
     {
       "path": ".gitignore",
-      "size": 139,
-      "sha256": "d24ee759def147654a6fd9b30f6713fc7974e97f19bbef6e89d8486b4fe0296b"
+      "size": 218,
+      "sha256": "f4381a563fe1a98050f8424959f71ec78c000aed67539706872b3dc9ce36433c"
+    },
+    {
+      "path": "BOOTSTRAP.md",
+      "size": 3971,
+      "sha256": "6c172d3c3eff0332e4dda4c43bf10b07f17848129c5a7a868cecb0f34b1f7fd3"
     },
     {
       "path": "CHANGELOG.md",
-      "size": 33092,
-      "sha256": "b367096bb55b9903579f2b9ff0e6c6332296833ad06228ed24c20c27f3af26b8"
+      "size": 33854,
+      "sha256": "9b0c04030b190c5c8e99d0977ebfe954b4c9b0de04d4c6e360babe59f4f919b3"
     },
     {
       "path": "LICENSE",
@@ -39,8 +44,8 @@
     },
     {
       "path": "Makefile",
-      "size": 6263,
-      "sha256": "08fb37d9d6914fd77d352cf4ac2953b3263bfe602ef6dd10545374c65b6aee20"
+      "size": 6565,
+      "sha256": "ece821cd46a89521106383a71247c10f58c3df1510dd59397e9e6149cbafae4e"
     },
     {
       "path": "README.md",
@@ -49,8 +54,18 @@
     },
     {
       "path": "RESTORE.md",
-      "size": 2535,
-      "sha256": "c05ba5ff69f854b39a44fa6901c034a4d04b06628a6cec3b5d126bab33b12a93"
+      "size": 2910,
+      "sha256": "86a9425206a6de31dc46285ed33d175679c4cf83f16d59f2f130e8f74feeea92"
+    },
+    {
+      "path": "SYNC.md",
+      "size": 4384,
+      "sha256": "e8c308e1c172dba19bf893c402bc8056ee49d56e84594d5b707506f67a90d2e2"
+    },
+    {
+      "path": "docs/.nojekyll",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "path": "docs/AGENT_MIND.md",
@@ -69,8 +84,8 @@
     },
     {
       "path": "docs/ITERATIONS.md",
-      "size": 122031,
-      "sha256": "017bde202bc9d3debbaf7581d489318f9dbabd45ceee5004c92f20c718bbcab1"
+      "size": 125016,
+      "sha256": "86c7bd0b056edd62d482a9c6ca9784d27d6a3c3b2da8d594e2dadefd586262b5"
     },
     {
       "path": "docs/METACOGNITION.md",
@@ -109,8 +124,103 @@
     },
     {
       "path": "docs/decision_report.html",
-      "size": 27127,
-      "sha256": "3e206e9717482a9de675d99167dde10e35e067232d06ed8d676e2040cf745fbb"
+      "size": 28524,
+      "sha256": "aafb6d8ac4d3f753734416e357cc8075c2a5f949968018528b6a968c4a79d6c5"
+    },
+    {
+      "path": "docs/families.html",
+      "size": 5900,
+      "sha256": "709eeb392aa40e36c00210afea9b2040836de73ac3ced3ec9f5fab3b75874ac6"
+    },
+    {
+      "path": "docs/families/AI 指导轨.html",
+      "size": 11065,
+      "sha256": "5940c3e42d15cd637adc1ec4b7e5ce4a30d3bfcb4d6bdc2277eb53bc69d2ad35"
+    },
+    {
+      "path": "docs/families/创新轨 · gen4.html",
+      "size": 19546,
+      "sha256": "55a4a4a26f48492f966fe84195f9e3d6b22a2e89ee87ec9e1c56855eb0680d2b"
+    },
+    {
+      "path": "docs/families/创新轨 · gen5.html",
+      "size": 15382,
+      "sha256": "282c37c16bbf9e75ac221dec4168eb0eda8275b8f3c2ca051cb8284888a1688a"
+    },
+    {
+      "path": "docs/families/原创轨.html",
+      "size": 36177,
+      "sha256": "2222f3ec519fe4b9eda6032e4544ac2ccde404779210343dc7c27bd2a769b067"
+    },
+    {
+      "path": "docs/families/双向提升轨.html",
+      "size": 6917,
+      "sha256": "11b8c06fa93904f7976cb6e634b761c325ef449c13bdfc3818868d132943ba80"
+    },
+    {
+      "path": "docs/families/器形轨.html",
+      "size": 14898,
+      "sha256": "8924813564b0c63a6b78afd69395945c9b597e809d7a8ee44adbdd6d7dab5887"
+    },
+    {
+      "path": "docs/families/壶类.html",
+      "size": 23979,
+      "sha256": "97b03eaddccd11680c77d203e75559fb252dcd3fe622b9f6418751eb7c8c4e19"
+    },
+    {
+      "path": "docs/families/尊觚类.html",
+      "size": 26358,
+      "sha256": "f454d977ff945aeee7e37d564a8be64e1974684924ce9722cd4a6dd7e5560da4"
+    },
+    {
+      "path": "docs/families/杂器类.html",
+      "size": 21335,
+      "sha256": "38d2b4993daa8d210433cb8af6fb4365e3384d77d3e3f5d5c25f0a54135d1eea"
+    },
+    {
+      "path": "docs/families/棱器类.html",
+      "size": 23728,
+      "sha256": "c885a516fad7ab628beb363283bb0d6e86a1662b7eaa67a2731780d27cd3e87c"
+    },
+    {
+      "path": "docs/families/瓶类 · 经典复核.html",
+      "size": 12153,
+      "sha256": "2277850dc00fba53152daa32d3d01db0909c56ed7105692f83054d065efe3d1d"
+    },
+    {
+      "path": "docs/families/瓶类.html",
+      "size": 88677,
+      "sha256": "9fe6e39fd28bd2b96dab2ae4015296e3a88e3e8ef2d867eabbc7f56406bf2362"
+    },
+    {
+      "path": "docs/families/生成轨.html",
+      "size": 6918,
+      "sha256": "ee54c2494b81c795221b934459818ff80849e67782b46f69bb52bc249181ae30"
+    },
+    {
+      "path": "docs/families/碗杯盘类.html",
+      "size": 35814,
+      "sha256": "b6200c14dfada87df5f4c1e6ff148e5549019a43920de88f5fbc90361b265e25"
+    },
+    {
+      "path": "docs/families/结构轨.html",
+      "size": 6574,
+      "sha256": "01cb587b04971c85231b150eb9c1f9aa6c822c499cd0a819bf2fda1c42547e55"
+    },
+    {
+      "path": "docs/families/缸罐类.html",
+      "size": 32446,
+      "sha256": "0568a2d163918ef2afec6211fa380ca0c270942ee0bbcf74182390619405c8db"
+    },
+    {
+      "path": "docs/forms.html",
+      "size": 30693,
+      "sha256": "f0ae07788401dba5ec985ec57bcfe056374daca94de02d38a468659330087619"
+    },
+    {
+      "path": "docs/index.html",
+      "size": 5772,
+      "sha256": "fc8f33fbd57c133f3f6a58a778578f8fdba5634395987177e759c97c90021d93"
     },
     {
       "path": "examples/ai_art/ai.manifest.json",
@@ -1863,6 +1973,26 @@
       "sha256": "bb65b449395b6688ea3f67566b418f7574966bb2990b1720be7b8a8726c5d2bc"
     },
     {
+      "path": "examples/v40/geometry_ledger.json",
+      "size": 76851,
+      "sha256": "2687ce593d584c9466f0e5ec0388d31d77f2254f7a5bc7fbeb02179ba9771f18"
+    },
+    {
+      "path": "examples/v40/uv_arc.json",
+      "size": 16307,
+      "sha256": "a69776ba993aa44e69527b6fe39a637618d5869f7d2a3409aa0c653d7d709088"
+    },
+    {
+      "path": "examples/v40/v40.manifest.json",
+      "size": 465,
+      "sha256": "01c14a4bf2ca809f51774d2f1cc70cf7aef8a3b6fd81ef7872d532186e6c72ef"
+    },
+    {
+      "path": "examples/v40/v40_atlas.manifest.json",
+      "size": 3807,
+      "sha256": "85fa1a12d9f1e9b632f29012ff97d04c8a6c0158d4147b3572b9669b5938336c"
+    },
+    {
       "path": "examples/washbasin/NOTES.md",
       "size": 1485,
       "sha256": "ec773d36e3dbb07d1c75ddd7b81a76ec6084481d39e28d5eae752d58eb034eaa"
@@ -1999,8 +2129,8 @@
     },
     {
       "path": "guidance.json",
-      "size": 29523,
-      "sha256": "c380b0221d38ed9aa880239fd140fce53e149f8ef93a1f82033ea56fcd5ca239"
+      "size": 30956,
+      "sha256": "f5b704093762fb60dd218263c59827dfa64d658932439cbc326a4d85271d0877"
     },
     {
       "path": "out/ai_art/AI_拓扑线框可旋转3D.html",
@@ -5658,6 +5788,16 @@
       "sha256": "5ba50ed03902d7199291d334a423277f8e10cc35fe3c0c20c2bc349db8354952"
     },
     {
+      "path": "out/v40/v40.manifest.json",
+      "size": 465,
+      "sha256": "01c14a4bf2ca809f51774d2f1cc70cf7aef8a3b6fd81ef7872d532186e6c72ef"
+    },
+    {
+      "path": "out/v40/v40_atlas.manifest.json",
+      "size": 3807,
+      "sha256": "85fa1a12d9f1e9b632f29012ff97d04c8a6c0158d4147b3572b9669b5938336c"
+    },
+    {
       "path": "out/wf_test_deg/f.fourier.json",
       "size": 30516,
       "sha256": "455ecec50860c9ea2f62806e4b9929cb732f1f7404419a1b9ef794980ff6b76c"
@@ -5670,7 +5810,7 @@
     {
       "path": "out/wf_test_deg/f.pdf",
       "size": 28362,
-      "sha256": "78d1da74f50a9eb219571654ca03e78b1554f53fda1bdbf5f0724f678aef75c2"
+      "sha256": "1502ac0ea9327fc97caadaac726468db4459207295e4ec5ee87faed67aca4b07"
     },
     {
       "path": "out/wf_test_deg/f.svg",
@@ -5690,7 +5830,7 @@
     {
       "path": "out/wf_test_deg/s.pdf",
       "size": 1398,
-      "sha256": "078f7db062071358e3b8c9c1e8218c8d30a160218c6a52e6e5cd97b5a2b6a456"
+      "sha256": "aa67bf267d50a77ed407b887640bb5169cf160bc08237ef4074782a786169ce2"
     },
     {
       "path": "out/wf_test_deg/s.svg",
@@ -5715,7 +5855,7 @@
     {
       "path": "out/wf_test_fourier/f.pdf",
       "size": 28362,
-      "sha256": "49a52f6c7e9c90d5482ae71cb3b2e5ecf41ad447bd128e089b06693dda16b4fe"
+      "sha256": "63fb93d13d11853b9f7ded5af369341d29b9cbf15e55af51accc56d762d397e9"
     },
     {
       "path": "out/wf_test_fourier/f.svg",
@@ -5735,7 +5875,7 @@
     {
       "path": "out/wf_test_structure.pdf",
       "size": 1398,
-      "sha256": "844ed8e422d4831fb9ade6c30aa475355bd9f09b0fdfcec06f5308b580c6c4da"
+      "sha256": "f867e305509c95ef4977389a5fce6e1b10410b77a83369a0b7bd9c15c151a242"
     },
     {
       "path": "out/wf_test_structure.svg",
@@ -5984,8 +6124,8 @@
     },
     {
       "path": "pending_decision.json",
-      "size": 5303,
-      "sha256": "01d076d49c9e505b43f75cc563d846b3fb783914fe824eae303b3529d46bbe55"
+      "size": 5284,
+      "sha256": "61e360c44cb5119c1df48ce905487124761ce505f3491ac30c7ba608d37eb2f2"
     },
     {
       "path": "plugins/README.md",
@@ -6034,8 +6174,8 @@
     },
     {
       "path": "skills.json",
-      "size": 16612,
-      "sha256": "5a97d70020af205feb98956e1ead8a09617dec417e191a6d46262456fad0baab"
+      "size": 17650,
+      "sha256": "20d88697101a1cad538a7d8475b915c6806ca9388abd70d6a4f070c5282c4880"
     },
     {
       "path": "src/ai_art.py",
@@ -6154,8 +6294,8 @@
     },
     {
       "path": "src/decision_html.py",
-      "size": 96923,
-      "sha256": "648a84594b9f47523bfc1f5590ba0376a3f0daee484378fed9f3c760582bf5d3"
+      "size": 102528,
+      "sha256": "0b62b2c65e2be372822143809ac1d358e7b198c0932f56b6568cb7912a864ad0"
     },
     {
       "path": "src/design_genome.py",
@@ -6383,6 +6523,16 @@
       "sha256": "feb459d4affe547b6ab4abb0807aba8e118f7058ca9c7baaac91facfa2127547"
     },
     {
+      "path": "src/v40.py",
+      "size": 9839,
+      "sha256": "73ce9c34eb04c9e5130d47c7c22c7e67364e519b9bb4f85ccb7f3e87c13d4db4"
+    },
+    {
+      "path": "src/v40_atlas.py",
+      "size": 15237,
+      "sha256": "c754a913dd6575d9a4546d2ab7932c270bd5a2a57d6e0fe44399818d5440d47b"
+    },
+    {
       "path": "src/verify.py",
       "size": 10258,
       "sha256": "d05a3bfb8d59e4fbbd6c2ee228ee6a0f550765df59389b0df7c3af58dc76e73d"
@@ -6461,6 +6611,11 @@
       "path": "src/verify_v39.py",
       "size": 13469,
       "sha256": "ee24cb0a14be6f0a3788a246c076694ae89e418deb9663f78e011bd8043a732e"
+    },
+    {
+      "path": "src/verify_v40.py",
+      "size": 6727,
+      "sha256": "09462d9ac0bc43240b9019e4558598f0fa17d6547439af46fa6e9a09b22b14e0"
     },
     {
       "path": "src/wire3d.py",
@@ -6573,6 +6728,11 @@
       "sha256": "499d8e9b8ab46194def2578d89e032e5c04b2e91618d4d65e7f8767a8a981e8b"
     },
     {
+      "path": "tests/test_v40.py",
+      "size": 5677,
+      "sha256": "38a56266117ed78efde49bd031fbbeb478a01e11a2377628d99349e1be1431b9"
+    },
+    {
       "path": "tests/test_wire3d.py",
       "size": 6681,
       "sha256": "84344c7ad0389c59b102ab448023e53605b022cbc4cf5c76d19227884c71f440"
@@ -6621,6 +6781,16 @@
       "path": "third_party/zhiqi_vendor/three.min.js",
       "size": 603445,
       "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+    },
+    {
+      "path": "tools/coldstore_release.py",
+      "size": 8503,
+      "sha256": "30256e4c4685d79ef411b61d2fd84aa6e7e741bf7e1301c45d38a1b9691fda8d"
+    },
+    {
+      "path": "tools/mkdocs_site.py",
+      "size": 12872,
+      "sha256": "9bfde1abc0430f0550d6a0df92e8c6780ca5465e7a21960961d9539c920e031c"
     }
   ],
   "skipped_io": [],

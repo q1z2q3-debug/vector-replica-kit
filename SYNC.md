@@ -103,3 +103,13 @@ License **MIT**（仓库内含 `LICENSE`）。匿名 GET 仓库首页返回 200�
 
 新一轮决策卡：**A 构件上主 3D 页（推荐）/ B 族谱册工程化导出 /
 C 冷存与第三批卷目口径收口**。
+
+
+## 当前冷存已升到 v4.0
+
+完整自举快照 `vector-replica-kit_v40.zip`（389.66 MB / 1354 文件 /
+sha256 `a06b4605…`）切成 5 片 ≤90 MB，挂在
+**Release `v-coldstore-v40`**；`SNAPSHOT.json` 已同步为 v4.0（42 条指导）。
+`v-coldstore-v39` 作为历史版本保留，不覆盖、不删除。
+取回仍受 B54/B52 环境域名策略限制：浏览器登录 GitHub 下载 5 片最稳，
+或换到放行 `release-assets.githubusercontent.com` 的环境跑 `fetch`。
