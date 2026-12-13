@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+mkdocs_site.py — 从仓库内真实数据生成 GitHub Pages 站点（docs/）
+
+沿用参考站「制器尚象」的做法：站点由脚本生成、谱系由 registry 生成，
+不手写卡片、不复制大页、零外部依赖（无 CDN / 无外链 CSS·JS）。
+
+产物：
+    docs/index.html      门户（状态数字 + 导航）
+    docs/forms.html      77 器型谱（数据来自 examples/v36/forms/registry_v36.json）
+    docs/.nojekyll       禁用 Jekyll，避免下划线文件与 md 被处理
+
+用法：python3 tools/mkdocs_site.py   （在仓库根目录运行）
+"""
+from __future__ import annotations
+
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOCS = os.path.join(ROOT, "docs")
+REG = os.path.join(ROOT, "examples/v36/forms/registry_v36.json")
+GITHUB = "https://github.com/q1z2q3-debug/vector-replica-kit"
+RELEASE = GITHUB + "/releases/tag/v-coldstore-v39"
+
+GROUP_LABEL = {
+    "classical": "经典轨一期", "classical2": "经典轨二期",
+    "gap": "补谱第一批", "gap2": "补谱第二批",
+    "legacy": "案例轨", "gen4": "创新轨 gen4",
+    "gen5": "创新轨 gen5", "intake": "受理队列",
+}
+GROUP_ORDER = ["classical", "classical2", "gap", "gap2",
+               "legacy", "gen4", "gen5", "intake"]
+
+CSS = """
+:root{--bg:#f5f6f3;--ink:#22262c;--sub:#6b7280;--line:#e3e6e0;
+ --red:#c0392b;--blue:#3b6ea8;--gold:#8a6d3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"WenQuanYi Micro Hei",sans-serif;
+ line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:18px}
+header{padding:22px 18px;background:#fff;border-bottom:1px solid var(--line)}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:16px;margin:22px 0 8px}
+.sub{font-size:13px;color:var(--sub)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:8px;
+ padding:9px 13px;min-width:104px}
+.stat b{display:block;font-size:21px;color:var(--red);line-height:1.2}
+.stat span{font-size:11px;color:var(--sub)}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;
+ padding:13px 15px;margin-bottom:10px}
+a{color:var(--blue)}a:hover{color:var(--red)}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+nav a{font-size:12px;padding:7px 11px;border:1px solid var(--line);
+ border-radius:6px;background:#fff;text-decoration:none}
+.note{font-size:12px;color:var(--gold);background:#fff;
+ border:1px solid var(--line);border-radius:8px;padding:10px 13px;margin:10px 0}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button,input,select{font:inherit;font-size:12px;padding:7px 10px;
+ border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+input{flex:1;min-width:160px}button{cursor:pointer}
+#grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.f{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.f h3{font-size:13px;margin:0 0 3px}
+.f .k{font-size:10px;color:var(--sub)}
+.f .d{font-size:11px;color:#42536b;margin-top:4px}
+.f .c{font-size:10px;color:var(--gold);margin-top:3px}
+.sec{font-size:13px;font-weight:600;color:var(--blue);
+ margin:16px 0 7px;border-bottom:1px solid var(--line);padding-bottom:4px}
+footer{font-size:11px;color:var(--sub);padding:16px 18px 30px;text-align:center}
+code{background:#eef0ec;padding:1px 5px;border-radius:4px;font-size:11px}
+@media(max-width:640px){#grid{grid-template-columns:1fr}.stat{min-width:88px}}
+"""
+
+
+def load_forms() -> list:
+    with open(REG, encoding="utf-8") as f:
+        cases = json.load(f)["cases"]
+    rows = []
+    for c in cases:
+        rows.append({
+            "key": c["key"], "title": c["title"],
+            "group": c["group"], "gl": GROUP_LABEL.get(c["group"], c["group"]),
+            "family": c.get("family") or c.get("class") or "—",
+            "cls": c.get("class", "—"),
+            "ratio": c.get("unroll_ratio"),
+            "h": c.get("zero_distortion_h_px"),
+            "facets": int(c.get("facets", 0)),
+            "meta": (c.get("meta") or "")[:70],
+            "caveat": (c.get("caveat") or "")[:70],
+            "source": (c.get("source_note") or "").split("｜")[0][:48],
+            "interp": c.get("interp", "—"),
+        })
+    return rows
+
+
+def index_html(n: int, families: int) -> str:
+    return f"""<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vector-replica-kit · 制器尚象工具链</title><style>{CSS}</style></head><body>
+<header><div class="wrap">
+<h1>vector-replica-kit</h1>
+<div class="sub">把一张参考图，变成一套可复用、可校核、可自指导的工具链 ·
+形 · 象 · 工 · 灵魂 · 元认知</div>
+<div class="stats">
+<div class="stat"><b>v3.9</b><span>当前版本</span></div>
+<div class="stat"><b>{n}</b><span>在册器型</span></div>
+<div class="stat"><b>{families}</b><span>族</span></div>
+<div class="stat"><b>317</b><span>全量单测</span></div>
+<div class="stat"><b>14</b><span>六期闸门</span></div>
+<div class="stat"><b>MIT</b><span>开源许可</span></div>
+</div></div></header>
+<div class="wrap">
+<nav>
+<a href="forms.html">器型谱 · 77 件</a>
+<a href="decision_report.html">自指导决策汇报</a>
+<a href="{GITHUB}">GitHub 仓库</a>
+<a href="{RELEASE}">冷存 v-coldstore-v39</a>
+<a href="PHILOSOPHY.md">灵魂</a>
+<a href="METACOGNITION.md">元认知</a>
+<a href="SKILLS.md">技能</a>
+<a href="WORKFLOW.md">工作流</a>
+<a href="ITERATIONS.md">迭代记录</a>
+<a href="REPORT.md">精度报告</a>
+</nav>
+
+<div class="card"><h2>这里是什么</h2>
+<p style="font-size:13px;margin:6px 0">从「边缘是直线你怎么是弧线」开始，
+经三视图统一、傅里叶频域设计、红线描摹、审核闭环，到拓扑线框可旋转 3D、
+77 器型八组与全谱三视图尺寸体系。每一轮的盲点、判据、裁决与自我纠错
+都写成文件，<b>没沉淀成代码结构或硬约束的改进不算升级</b>。</p>
+<p style="font-size:13px;margin:6px 0">内核：单一数据源 · 忠实优先于美观 ·
+可追溯 · 交付零依赖 · 校核闭环 · 参数化而非描图 · 不达目的不罢休。</p></div>
+
+<div class="card"><h2>新聊天怎么接上</h2>
+<p style="font-size:13px;margin:6px 0">clone 本仓库 → 读 <code>BOOTSTRAP.md</code>
+→ <code>make all</code> → <code>make self-direct</code>。
+<code>SNAPSHOT.json</code> 是 1320 文件逐项 sha256 清单；
+大页与生成资产按冷存口径挂 Release，包内保留原路径、解压即复原。</p></div>
+
+<div class="note"><b>口径如实</b>：数值按图面比例推算，非实测；
+AI 生成图全标「生成推断」，非真迹；内部自评与外部锚（Chamfer／覆盖率／
+接缝比／浏览器验收）分开记录；不宣称审美提升。
+Fernet 密文冷备在独立私有仓，不在本站。</div>
+
+<div class="card"><h2>本站怎么生成</h2>
+<p style="font-size:12px;margin:4px 0">
+<code>python3 tools/mkdocs_site.py</code> → <code>docs/index.html</code> /
+<code>docs/forms.html</code> / <code>docs/.nojekyll</code>；
+器型谱数据直接来自 <code>examples/v36/forms/registry_v36.json</code>，
+站点零外链、无 CDN，Pages 源为 <code>main /docs</code>。</p></div>
+</div>
+<footer>制器尚象 · vector-replica-kit ｜ MIT ｜ 由 {GITHUB} 与 mkdocs_site.py 生成</footer>
+</body></html>
+"""
+
+
+def forms_html(rows: list) -> str:
+    # B53：registry 原始顺序按轮次追加、组是交错的；
+    # 直接渲染会让同一组出现多个小标题（实测 10 个 sec / 8 组）。
+    # 谱系页按「组序 → key」排序，保证每组连续、标题唯一。
+    rows = sorted(rows, key=lambda x: (
+        GROUP_ORDER.index(x["group"]) if x["group"] in GROUP_ORDER
+        else 99, x["key"]))
+    data = json.dumps(rows, ensure_ascii=False, separators=(",", ":"))
+    group_opts = "".join(
+        '<option value="%s">%s</option>' % (g, GROUP_LABEL[g])
+        for g in GROUP_ORDER)
+    fams = sorted({r["family"] for r in rows})
+    fam_opts = "".join('<option value="%s">%s</option>' % (f, f)
+                       for f in fams)
+    return f"""<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>器型谱 · 77 件 ｜ vector-replica-kit</title><style>{CSS}</style></head><body>
+<header><div class="wrap"><h1>器型谱 · {len(rows)} 件</h1>
+<div class="sub">八组 / {len(fams)} 族 · 经典轨 → 案例轨 → 创新轨 → 受理队列 ·
+数据来自 registry_v36.json，逐件标展开比与零畸变画幅</div>
+<nav><a href="index.html">← 门户</a>
+<a href="decision_report.html">决策汇报</a>
+<a href="{GITHUB}">仓库</a></nav></div></header>
+<div class="wrap">
+<div class="bar"><input id="q" placeholder="搜器型 / key / 形制特征">
+<select id="grp"><option value="">全部组</option>{group_opts}</select>
+<select id="fam"><option value="">全部族</option>{fam_opts}</select>
+<button id="rst">重置</button><span class="sub" id="cnt"></span></div>
+<div id="out"></div>
+<div class="note">展开比按 <b>2πr/H</b> 口径；画幅 = 2048 / 展开比。
+棱器投影差按 cos(π/n) 如实记录，不强行统一。
+受理队列 11 件仍 0 升格；gen4 / gen5 为在研创新轨。
+所有剖面为按形制规范写的生成推断，非逐件实测复原。</div>
+</div>
+<footer>vector-replica-kit · mkdocs_site.py 生成 · 零外链</footer>
+<script>"use strict";
+const D={data};
+const $=s=>document.querySelector(s);
+const GL=__GL__;
+function esc(s){{return String(s==null?'—':s).replace(/[&<>"]/g,c=>
+ ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]))}}
+function render(){{
+ const q=$("#q").value.trim().toLowerCase(),g=$("#grp").value,f=$("#fam").value;
+ const F=D.filter(x=>(!g||x.group===g)&&(!f||x.family===f)&&
+  (!q||(x.title+" "+x.key+" "+x.meta+" "+x.family+" "+x.cls).toLowerCase().indexOf(q)>=0));
+ $("#cnt").textContent="命中 "+F.length+" / "+D.length+" 件";
+ let h="",cur="";
+ F.forEach(x=>{{
+  if(x.group!==cur){{cur=x.group;h+='<div class="sec">'+GL[cur]+
+   ' · '+F.filter(y=>y.group===cur).length+' 件</div><div id="grid">'}}
+  h+='<div class="f"><h3>'+esc(x.title)+'</h3>'+
+   '<div class="k">'+esc(x.key)+' · '+esc(x.gl)+' · '+esc(x.family)+
+   (x.facets?' · '+x.facets+' 棱':'')+'</div>'+
+   '<div class="d">展开比 <b>'+(x.ratio==null?'—':Number(x.ratio).toFixed(4))+
+   '</b> · 画幅 <b>'+(x.h==null?'—':x.h)+'</b>px · '+esc(x.interp)+'</div>'+
+   '<div class="d">'+esc(x.meta)+'</div>'+
+   (x.caveat?'<div class="c">口径：'+esc(x.caveat)+'</div>':'')+
+   '<div class="k">'+esc(x.source)+'</div></div>';
+  // 每组结束由下一组 sec 前关闭
+  const nxt=F[F.indexOf(x)+1];
+  if(!nxt||nxt.group!==cur)h+='</div>';
+ }});
+ $("#out").innerHTML=h||'<div class="card">无命中</div>';
+}}
+$("#q").oninput=render;$("#grp").onchange=render;$("#fam").onchange=render;
+$("#rst").onclick=()=>{{$("#q").value="";$("#grp").value="";$("#fam").value="";render()}};
+render();
+</script></body></html>
+""".replace("__GL__", json.dumps(GROUP_LABEL, ensure_ascii=False))
+
+
+def main() -> dict:
+    rows = load_forms()
+    os.makedirs(DOCS, exist_ok=True)
+    idx = index_html(len(rows), len({r["family"] for r in rows}))
+    forms = forms_html(rows)
+    with open(os.path.join(DOCS, "index.html"), "w",
+              encoding="utf-8") as f:
+        f.write(idx)
+    with open(os.path.join(DOCS, "forms.html"), "w",
+              encoding="utf-8") as f:
+        f.write(forms)
+    with open(os.path.join(DOCS, ".nojekyll"), "w",
+              encoding="utf-8") as f:
+        f.write("")
+    # 零外链自检：不得有外部 script/link/img src
+    bad = []
+    for name, h in (("index.html", idx), ("forms.html", forms)):
+        for pat in ("<script src=", "<link rel=\"stylesheet\"",
+                    "https://cdn", "<img src=\"http"):
+            if pat in h:
+                bad.append((name, pat))
+    r = {"forms": len(rows),
+         "families": len({x["family"] for x in rows}),
+         "groups": len({x["group"] for x in rows}),
+         "index_bytes": len(idx.encode()), "forms_bytes": len(forms.encode()),
+         "nojekyll": True, "external_deps": bad}
+    if bad:
+        raise SystemExit("零外链自检失败：" + str(bad))
+    return r
+
+
+if __name__ == "__main__":
+    print(json.dumps(main(), ensure_ascii=False, indent=2))

@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vector-replica-kit · 制器尚象工具链</title><style>
+:root{--bg:#f5f6f3;--ink:#22262c;--sub:#6b7280;--line:#e3e6e0;
+ --red:#c0392b;--blue:#3b6ea8;--gold:#8a6d3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"WenQuanYi Micro Hei",sans-serif;
+ line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:18px}
+header{padding:22px 18px;background:#fff;border-bottom:1px solid var(--line)}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:16px;margin:22px 0 8px}
+.sub{font-size:13px;color:var(--sub)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:8px;
+ padding:9px 13px;min-width:104px}
+.stat b{display:block;font-size:21px;color:var(--red);line-height:1.2}
+.stat span{font-size:11px;color:var(--sub)}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;
+ padding:13px 15px;margin-bottom:10px}
+a{color:var(--blue)}a:hover{color:var(--red)}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+nav a{font-size:12px;padding:7px 11px;border:1px solid var(--line);
+ border-radius:6px;background:#fff;text-decoration:none}
+.note{font-size:12px;color:var(--gold);background:#fff;
+ border:1px solid var(--line);border-radius:8px;padding:10px 13px;margin:10px 0}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button,input,select{font:inherit;font-size:12px;padding:7px 10px;
+ border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+input{flex:1;min-width:160px}button{cursor:pointer}
+#grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.f{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.f h3{font-size:13px;margin:0 0 3px}
+.f .k{font-size:10px;color:var(--sub)}
+.f .d{font-size:11px;color:#42536b;margin-top:4px}
+.f .c{font-size:10px;color:var(--gold);margin-top:3px}
+.sec{font-size:13px;font-weight:600;color:var(--blue);
+ margin:16px 0 7px;border-bottom:1px solid var(--line);padding-bottom:4px}
+footer{font-size:11px;color:var(--sub);padding:16px 18px 30px;text-align:center}
+code{background:#eef0ec;padding:1px 5px;border-radius:4px;font-size:11px}
+@media(max-width:640px){#grid{grid-template-columns:1fr}.stat{min-width:88px}}
+</style></head><body>
+<header><div class="wrap">
+<h1>vector-replica-kit</h1>
+<div class="sub">把一张参考图，变成一套可复用、可校核、可自指导的工具链 ·
+形 · 象 · 工 · 灵魂 · 元认知</div>
+<div class="stats">
+<div class="stat"><b>v3.9</b><span>当前版本</span></div>
+<div class="stat"><b>77</b><span>在册器型</span></div>
+<div class="stat"><b>16</b><span>族</span></div>
+<div class="stat"><b>317</b><span>全量单测</span></div>
+<div class="stat"><b>14</b><span>六期闸门</span></div>
+<div class="stat"><b>MIT</b><span>开源许可</span></div>
+</div></div></header>
+<div class="wrap">
+<nav>
+<a href="forms.html">器型谱 · 77 件</a>
+<a href="decision_report.html">自指导决策汇报</a>
+<a href="https://github.com/q1z2q3-debug/vector-replica-kit">GitHub 仓库</a>
+<a href="https://github.com/q1z2q3-debug/vector-replica-kit/releases/tag/v-coldstore-v39">冷存 v-coldstore-v39</a>
+<a href="PHILOSOPHY.md">灵魂</a>
+<a href="METACOGNITION.md">元认知</a>
+<a href="SKILLS.md">技能</a>
+<a href="WORKFLOW.md">工作流</a>
+<a href="ITERATIONS.md">迭代记录</a>
+<a href="REPORT.md">精度报告</a>
+</nav>
+
+<div class="card"><h2>这里是什么</h2>
+<p style="font-size:13px;margin:6px 0">从「边缘是直线你怎么是弧线」开始，
+经三视图统一、傅里叶频域设计、红线描摹、审核闭环，到拓扑线框可旋转 3D、
+77 器型八组与全谱三视图尺寸体系。每一轮的盲点、判据、裁决与自我纠错
+都写成文件，<b>没沉淀成代码结构或硬约束的改进不算升级</b>。</p>
+<p style="font-size:13px;margin:6px 0">内核：单一数据源 · 忠实优先于美观 ·
+可追溯 · 交付零依赖 · 校核闭环 · 参数化而非描图 · 不达目的不罢休。</p></div>
+
+<div class="card"><h2>新聊天怎么接上</h2>
+<p style="font-size:13px;margin:6px 0">clone 本仓库 → 读 <code>BOOTSTRAP.md</code>
+→ <code>make all</code> → <code>make self-direct</code>。
+<code>SNAPSHOT.json</code> 是 1320 文件逐项 sha256 清单；
+大页与生成资产按冷存口径挂 Release，包内保留原路径、解压即复原。</p></div>
+
+<div class="note"><b>口径如实</b>：数值按图面比例推算，非实测；
+AI 生成图全标「生成推断」，非真迹；内部自评与外部锚（Chamfer／覆盖率／
+接缝比／浏览器验收）分开记录；不宣称审美提升。
+Fernet 密文冷备在独立私有仓，不在本站。</div>
+
+<div class="card"><h2>本站怎么生成</h2>
+<p style="font-size:12px;margin:4px 0">
+<code>python3 tools/mkdocs_site.py</code> → <code>docs/index.html</code> /
+<code>docs/forms.html</code> / <code>docs/.nojekyll</code>；
+器型谱数据直接来自 <code>examples/v36/forms/registry_v36.json</code>，
+站点零外链、无 CDN，Pages 源为 <code>main /docs</code>。</p></div>
+</div>
+<footer>制器尚象 · vector-replica-kit ｜ MIT ｜ 由 https://github.com/q1z2q3-debug/vector-replica-kit 与 mkdocs_site.py 生成</footer>
+</body></html>
