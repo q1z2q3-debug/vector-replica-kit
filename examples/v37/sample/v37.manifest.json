@@ -1,0 +1,117 @@
+{
+  "version": "3.7",
+  "user_directive": "继续",
+  "method": "A_non_form_gap_closure + tenth_template_derivation + B35_B36_fix",
+  "base": "v3.6 77 器型八组 / 单文件零外链",
+  "done_this_round": [
+    "V13 四档棱线独立大页（4/6/8/12 棱，同一 35 点实测剖面）",
+    "一型六相补到 6 相（素坯基准另计，P 键共 7 档）",
+    "D15 / D18 有真实产物才升格；D12 与卷 21–30 口径不动",
+    "修 B35 决策版号硬编码 2.2、B36 v3.6 指导静默丢失",
+    "主 3D 页第十次强校验派生，新增 ⑯ 引擎轨档"
+  ],
+  "v13": {
+    "path": "out/v37/V13四档棱线独立页.html",
+    "bytes": 748691,
+    "offline": {
+      "external_refs": 4,
+      "real_external": 0,
+      "ok": true,
+      "bad_examples": [],
+      "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+    },
+    "tiers": [
+      4,
+      6,
+      8,
+      12
+    ]
+  },
+  "facets": {
+    "tiers": [
+      4,
+      6,
+      8,
+      12
+    ],
+    "count": 4,
+    "same_profile": true,
+    "distinct_geometry": true,
+    "seams_in_range": true,
+    "edge_ratios": [
+      0.7071,
+      0.866,
+      0.9239,
+      0.9659
+    ]
+  },
+  "phases": [
+    "素坯",
+    "汝窑开片",
+    "宜兴紫泥",
+    "德化白瓷",
+    "染付回纹带",
+    "白瓷描金",
+    "几何彩陶"
+  ],
+  "docs_recheck": {
+    "method": "只改有真实产物的条目；其余如实保留",
+    "items": [
+      {
+        "id": "D15",
+        "claim": "一型六相 · G 键切六相；素坯与原始页逐像素相同",
+        "before": "部分符合",
+        "after": "符合",
+        "evidence": "6 个材质相齐备（汝窑/紫泥/德化/染付/描金/几何彩陶）+ 素坯基准；本链用 P 键而非 G 键，但外壳 sha256 逐字节不变比「逐像素相同」更强；键位差异如实记录，不假装逐字复刻",
+        "note": "有真实 7 档与单变量校核，才升格"
+      },
+      {
+        "id": "D18",
+        "claim": "器形适配器 V13 · 四档棱线可切独立大页",
+        "before": "部分符合",
+        "after": "符合",
+        "evidence": "独立单文件页，4/6/8/12 四档可切、共用 35 点实测剖面、可旋转、零外链；cos(π/n) 差逐档记录",
+        "note": "独立大页真实生成并实开通过，才升格"
+      },
+      {
+        "id": "D12",
+        "claim": "GB 级母本与 Releases v-coldstore-* 冷存",
+        "before": "部分符合",
+        "after": "部分符合",
+        "evidence": "仅有原路径冷存，无 Releases 实体",
+        "note": "不硬造冷存实体"
+      },
+      {
+        "id": "卷21–30",
+        "claim": "第三批卷目",
+        "before": "按文档不并入",
+        "after": "按文档不并入",
+        "evidence": "文档写明「另存未并入本链」，口径一致",
+        "note": "不算遗漏、不强行并入"
+      }
+    ],
+    "upgraded": [
+      "D15",
+      "D18"
+    ],
+    "kept": [
+      "D12",
+      "卷21–30"
+    ],
+    "declaration": "B29 升格无证据教训延续：没有产物就不升格"
+  },
+  "main_page": {
+    "path": "out/v37/继续_拓扑线框可旋转3D.html",
+    "bytes": 31877744,
+    "offline": {
+      "external_refs": 4,
+      "real_external": 0,
+      "ok": true,
+      "bad_examples": [],
+      "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+    },
+    "phases": 7,
+    "models": 77
+  },
+  "declaration": "纯几何与视觉近似；推断结构显式标注；D15/D18 升格均有真实产物；D12 冷存与卷 21–30 仍按文档口径；受理队列 11 件仍 0 升格；不宣称审美提升"
+}

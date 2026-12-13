@@ -1,0 +1,452 @@
+[
+  {
+    "path": "front_centers.0",
+    "min": 392,
+    "max": 418,
+    "step": 4
+  },
+  {
+    "path": "front_centers.1",
+    "min": 1018,
+    "max": 1046,
+    "step": 4
+  },
+  {
+    "path": "front_overrides.0.body_R",
+    "min": 185,
+    "max": 215,
+    "step": 7
+  },
+  {
+    "path": "front_overrides.0.body_yc",
+    "min": 615,
+    "max": 655,
+    "step": 7
+  },
+  {
+    "path": "front_overrides.0.body_ry.0",
+    "min": 150,
+    "max": 205,
+    "step": 9
+  },
+  {
+    "path": "front_overrides.0.body_ry.1",
+    "min": 150,
+    "max": 205,
+    "step": 9
+  },
+  {
+    "path": "front_overrides.0.body_y0",
+    "min": 470,
+    "max": 500,
+    "step": 5
+  },
+  {
+    "path": "front_overrides.0.body_y1",
+    "min": 765,
+    "max": 800,
+    "step": 4
+  },
+  {
+    "path": "front_overrides.0.body_clip_r",
+    "min": 80,
+    "max": 130,
+    "step": 7
+  },
+  {
+    "path": "front_overrides.0.body_rings",
+    "min": 8,
+    "max": 18,
+    "step": 2
+  },
+  {
+    "path": "front_overrides.0.meridians",
+    "min": 12,
+    "max": 26,
+    "step": 2
+  },
+  {
+    "path": "front_overrides.0.lid_R",
+    "min": 110,
+    "max": 140,
+    "step": 5
+  },
+  {
+    "path": "front_overrides.0.lid_y0",
+    "min": 466,
+    "max": 490,
+    "step": 4
+  },
+  {
+    "path": "front_overrides.0.lid_y1",
+    "min": 480,
+    "max": 505,
+    "step": 3
+  },
+  {
+    "path": "front_overrides.0.knob_belly_R",
+    "min": 32,
+    "max": 52,
+    "step": 4
+  },
+  {
+    "path": "front_overrides.0.knob_y",
+    "min": 392,
+    "max": 420,
+    "step": 4
+  },
+  {
+    "path": "front_overrides.0.knob_top_R",
+    "min": 4,
+    "max": 14,
+    "step": 2
+  },
+  {
+    "path": "front_overrides.0.knob_top_y",
+    "min": 355,
+    "max": 375,
+    "step": 3
+  },
+  {
+    "path": "front_overrides.0.spout_x0",
+    "min": 155,
+    "max": 195,
+    "step": 7
+  },
+  {
+    "path": "front_overrides.0.spout_y0",
+    "min": 540,
+    "max": 580,
+    "step": 7
+  },
+  {
+    "path": "front_overrides.0.spout_x1",
+    "min": 250,
+    "max": 290,
+    "step": 7
+  },
+  {
+    "path": "front_overrides.0.spout_y1",
+    "min": 455,
+    "max": 495,
+    "step": 7
+  },
+  {
+    "path": "front_overrides.0.spout_r0",
+    "min": 36,
+    "max": 56,
+    "step": 4
+  },
+  {
+    "path": "front_overrides.0.spout_r1",
+    "min": 24,
+    "max": 40,
+    "step": 3
+  },
+  {
+    "path": "front_overrides.0.handle_dx",
+    "min": 205,
+    "max": 255,
+    "step": 7
+  },
+  {
+    "path": "front_overrides.0.handle_cy",
+    "min": 530,
+    "max": 580,
+    "step": 7
+  },
+  {
+    "path": "front_overrides.0.handle_rx",
+    "min": 84,
+    "max": 110,
+    "step": 5
+  },
+  {
+    "path": "front_overrides.0.handle_ry",
+    "min": 110,
+    "max": 145,
+    "step": 6
+  },
+  {
+    "path": "front_overrides.0.handle_w",
+    "min": 24,
+    "max": 36,
+    "step": 3
+  },
+  {
+    "path": "front_overrides.0.handle_stem_to",
+    "min": 170,
+    "max": 215,
+    "step": 6
+  },
+  {
+    "path": "front_overrides.1.body_R",
+    "min": 185,
+    "max": 215,
+    "step": 7
+  },
+  {
+    "path": "front_overrides.1.body_yc",
+    "min": 615,
+    "max": 655,
+    "step": 7
+  },
+  {
+    "path": "front_overrides.1.body_ry.0",
+    "min": 150,
+    "max": 205,
+    "step": 9
+  },
+  {
+    "path": "front_overrides.1.body_ry.1",
+    "min": 150,
+    "max": 205,
+    "step": 9
+  },
+  {
+    "path": "front_overrides.1.body_y0",
+    "min": 470,
+    "max": 500,
+    "step": 5
+  },
+  {
+    "path": "front_overrides.1.body_y1",
+    "min": 765,
+    "max": 800,
+    "step": 4
+  },
+  {
+    "path": "front_overrides.1.body_clip_r",
+    "min": 80,
+    "max": 130,
+    "step": 7
+  },
+  {
+    "path": "front_overrides.1.body_rings",
+    "min": 8,
+    "max": 18,
+    "step": 2
+  },
+  {
+    "path": "front_overrides.1.meridians",
+    "min": 12,
+    "max": 26,
+    "step": 2
+  },
+  {
+    "path": "front_overrides.1.lid_R",
+    "min": 110,
+    "max": 140,
+    "step": 5
+  },
+  {
+    "path": "front_overrides.1.lid_y0",
+    "min": 466,
+    "max": 490,
+    "step": 4
+  },
+  {
+    "path": "front_overrides.1.lid_y1",
+    "min": 480,
+    "max": 505,
+    "step": 3
+  },
+  {
+    "path": "front_overrides.1.knob_belly_R",
+    "min": 32,
+    "max": 52,
+    "step": 4
+  },
+  {
+    "path": "front_overrides.1.knob_y",
+    "min": 392,
+    "max": 420,
+    "step": 4
+  },
+  {
+    "path": "front_overrides.1.knob_top_R",
+    "min": 4,
+    "max": 14,
+    "step": 2
+  },
+  {
+    "path": "front_overrides.1.knob_top_y",
+    "min": 355,
+    "max": 375,
+    "step": 3
+  },
+  {
+    "path": "front_overrides.1.spout_x0",
+    "min": 155,
+    "max": 195,
+    "step": 7
+  },
+  {
+    "path": "front_overrides.1.spout_y0",
+    "min": 540,
+    "max": 580,
+    "step": 7
+  },
+  {
+    "path": "front_overrides.1.spout_x1",
+    "min": 250,
+    "max": 290,
+    "step": 7
+  },
+  {
+    "path": "front_overrides.1.spout_y1",
+    "min": 455,
+    "max": 495,
+    "step": 7
+  },
+  {
+    "path": "front_overrides.1.spout_r0",
+    "min": 36,
+    "max": 56,
+    "step": 4
+  },
+  {
+    "path": "front_overrides.1.spout_r1",
+    "min": 24,
+    "max": 40,
+    "step": 3
+  },
+  {
+    "path": "front_overrides.1.handle_dx",
+    "min": 205,
+    "max": 255,
+    "step": 7
+  },
+  {
+    "path": "front_overrides.1.handle_cy",
+    "min": 530,
+    "max": 580,
+    "step": 7
+  },
+  {
+    "path": "front_overrides.1.handle_rx",
+    "min": 84,
+    "max": 110,
+    "step": 5
+  },
+  {
+    "path": "front_overrides.1.handle_ry",
+    "min": 110,
+    "max": 145,
+    "step": 6
+  },
+  {
+    "path": "front_overrides.1.handle_w",
+    "min": 24,
+    "max": 36,
+    "step": 3
+  },
+  {
+    "path": "front_overrides.1.handle_stem_to",
+    "min": 170,
+    "max": 215,
+    "step": 6
+  },
+  {
+    "path": "top.r_body",
+    "min": 195,
+    "max": 212,
+    "step": 3
+  },
+  {
+    "path": "top.r_lid",
+    "min": 118,
+    "max": 138,
+    "step": 3
+  },
+  {
+    "path": "top.r_lid_in",
+    "min": 95,
+    "max": 115,
+    "step": 3
+  },
+  {
+    "path": "top.r_knob",
+    "min": 32,
+    "max": 48,
+    "step": 3
+  },
+  {
+    "path": "top.r_core",
+    "min": 6,
+    "max": 12,
+    "step": 1
+  },
+  {
+    "path": "top.circles",
+    "min": 7,
+    "max": 13,
+    "step": 1
+  },
+  {
+    "path": "top.rays",
+    "min": 24,
+    "max": 36,
+    "step": 2
+  },
+  {
+    "path": "top.handle_x0",
+    "min": 1370,
+    "max": 1400,
+    "step": 5
+  },
+  {
+    "path": "top.handle_x1",
+    "min": 1495,
+    "max": 1525,
+    "step": 5
+  },
+  {
+    "path": "top.handle_r",
+    "min": 22,
+    "max": 34,
+    "step": 2
+  },
+  {
+    "path": "top.spout_x0",
+    "min": 1815,
+    "max": 1845,
+    "step": 5
+  },
+  {
+    "path": "top.spout_x1",
+    "min": 1940,
+    "max": 1950,
+    "step": 5
+  },
+  {
+    "path": "top.spout_r0",
+    "min": 20,
+    "max": 32,
+    "step": 2
+  },
+  {
+    "path": "top.spout_r1",
+    "min": 40,
+    "max": 40,
+    "step": 3
+  },
+  {
+    "path": "front_overrides.0.meridian_phase",
+    "min": 0.0,
+    "max": 0.35,
+    "step": 0.05
+  },
+  {
+    "path": "front_overrides.1.meridian_phase",
+    "min": 0.0,
+    "max": 0.35,
+    "step": 0.05
+  },
+  {
+    "path": "top.ray_phase",
+    "min": 0.0,
+    "max": 0.25,
+    "step": 0.04
+  }
+]

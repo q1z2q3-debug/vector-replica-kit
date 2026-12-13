@@ -1,0 +1,68 @@
+{
+  "anchor": {
+    "name": "内径",
+    "mm": 200.0,
+    "px": 376.0,
+    "scale": 0.531915
+  },
+  "diameters_mm": {
+    "R_MAX": 324.5,
+    "R_BAND": 314.9,
+    "R_RIM_OUT": 192.6,
+    "R_RIM_IN": 175.5,
+    "R_FOOT": 175.5,
+    "R_CAV": 140.4,
+    "R_CAV2": 136.2
+  },
+  "heights_mm": {
+    "H": 186.2,
+    "h_up": 89.4,
+    "h_band": 6.4,
+    "h_dn": 68.1,
+    "h_foot": 21.3
+  },
+  "rim_thickness_mm": 8.5,
+  "radii_px": {
+    "R_MAX": 305.0,
+    "R_BAND": 296.0,
+    "R_RIM_OUT": 181.0,
+    "R_RIM_IN": 165.0,
+    "R_FOOT": 165.0,
+    "R_CAV": 132.0,
+    "R_CAV2": 128.0
+  },
+  "with_dims": true,
+  "layers": {
+    "paper": 1,
+    "grid": 72,
+    "frame": 8,
+    "corners": 8,
+    "splits": 4,
+    "axes": 5,
+    "mesh": 125,
+    "outline": 43,
+    "title": 1,
+    "seals": 6,
+    "given": 6,
+    "dims": 30,
+    "notes": 5
+  },
+  "check": {
+    "anchor": "内径",
+    "anchor_mm": 200.0,
+    "scale": 0.531915,
+    "height_chain": {
+      "parts": 186.29999999999998,
+      "total": 186.2,
+      "endpoint_mm": 1.1,
+      "gap": -0.1,
+      "ok": true
+    },
+    "rim_thickness": {
+      "derived": 8.5,
+      "declared": 8.5,
+      "ok": true
+    },
+    "anchor_roundtrip": true
+  }
+}

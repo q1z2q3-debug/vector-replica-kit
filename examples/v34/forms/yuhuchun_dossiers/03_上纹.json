@@ -1,0 +1,12 @@
+{
+  "stage": "③ 上纹",
+  "name": "六层长卷贴器",
+  "action": "按 2πr/H 反算画幅高 → 弧长 UV → 整圈闭合（2048−k，不缩回原宽）",
+  "verdict": "六层带名逐字一致；接缝比实测落在 0.68–1.21",
+  "gate": "弧长 UV ≠ 等 v · 接缝闭合",
+  "source_of_truth": "v3.1 经典轨 yuhuchun 剖面",
+  "unroll_ratio": 1.5394,
+  "zero_distortion_h_px": 1330,
+  "points": 35,
+  "declaration": "生成推断剖面，非逐件实测复原"
+}

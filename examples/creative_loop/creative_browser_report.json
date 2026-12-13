@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "html": "out/creative/AI设计闭环_五代进化谱系.html",
+  "runtime": {
+    "gens": 5,
+    "critics": 3,
+    "events": 5,
+    "absorption": 1.80454,
+    "peak": 2.06585,
+    "interval": "是",
+    "bigLoaded": true,
+    "bigW": 1100,
+    "tableRows": 6,
+    "criticLoaded": 3,
+    "intro": true,
+    "boundary": true
+  },
+  "generation_switch": {
+    "distinct_src": 5,
+    "widths": [
+      1100,
+      1100,
+      1100,
+      1100
+    ]
+  },
+  "keyboard_wrap_to_gen0": 0,
+  "offline": {
+    "external_refs": 0,
+    "real_external": 0,
+    "ok": true,
+    "bad_examples": [],
+    "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+  },
+  "console_page_errors": [],
+  "judge": "chromium 实开：5 代图全解码且逐代不同、3 批评图解码、轨迹表 6 行、诚实边界声明在位、0 错误、零外链"
+}

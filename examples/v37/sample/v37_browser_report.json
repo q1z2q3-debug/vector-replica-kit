@@ -1,0 +1,142 @@
+{
+  "ok": true,
+  "v13": {
+    "three": "128",
+    "renderer": true,
+    "obj": true,
+    "tier": 0,
+    "n": 4,
+    "tiers": [
+      4,
+      6,
+      8,
+      12
+    ],
+    "sameProfile": true,
+    "distinct": true,
+    "seams": [
+      0.807,
+      0.9001,
+      0.9659,
+      0.9659
+    ],
+    "cos": [
+      0.7071,
+      0.866,
+      0.9239,
+      0.9659
+    ],
+    "btnN": 7,
+    "hud": "V13 · 4 棱剖面 35 点 · 顶点 1440 · 边 2832接缝比 0.8070 · 展开比 1.6473cos(π/4) = 0.7071外接圆与边",
+    "gate": "阶段闸门：四档棱线共用 35 点梅瓶实测剖面，只换 facets（4 / 6 / 8 / 12）；四份几何 sha256 互不相同、接缝比全部落在 0.68–1.21；外接圆与边向投影差按 cos(π"
+  },
+  "v13_yaw": 2.651,
+  "v13_tier_pixels_distinct": 4,
+  "v13_drag_changed": true,
+  "main": {
+    "renderer": true,
+    "grid": true,
+    "mesh": true,
+    "glaze": true,
+    "bandsObj": true,
+    "caseN": 77,
+    "groups": {
+      "classical": 16,
+      "legacy": 5,
+      "intake": 11,
+      "gen4": 4,
+      "classical2": 4,
+      "gen5": 3,
+      "gap": 10,
+      "gap2": 24
+    },
+    "phasesN": 7,
+    "phaseNames": [
+      "素坯",
+      "汝窑开片",
+      "宜兴紫泥",
+      "德化白瓷",
+      "染付回纹带",
+      "白瓷描金",
+      "几何彩陶"
+    ],
+    "engineN": 4,
+    "engineCos": [
+      0.7071,
+      0.866,
+      0.9239,
+      0.9659
+    ],
+    "atlasN": 24,
+    "gateText": "阶段闸门：经典轨 14/14 全绿 → 「全部跑」把遗漏审计剩余项补完：第二批 24 件 / 7 族（瓶 5 / 罐 4 / 尊觚 1 / 壶 3 / 碗杯盘 6 / 棱器 1 / 杂器 4），四期 12 项闸门单独判定，一/二/三期历史闸门与旧 53 件 profile 逐点不变。共 77 器型八组；22 条口径零待做；V13 四档独立页与一型六相已补齐，D15 / D18 有真实产物才升格；D12 冷存与卷 21–30 仍按文档口径不动。⑮ 器型总谱档、⑯ 引擎轨档可查。",
+    "footer": "v3.7 · 继续：V13 四档棱线独立大页 / 一型六相 / 缺口收口 ｜ 77 器型八组 · 22 条口径零待做 · 单文件零外链断网可开",
+    "grpN": 8,
+    "caseBtnN": 77,
+    "texW": 2024
+  },
+  "engine_view": {
+    "mode": "engine",
+    "png_bytes": 135174
+  },
+  "phase_cycle": [
+    {
+      "i": 1,
+      "name": "汝窑开片"
+    },
+    {
+      "i": 2,
+      "name": "宜兴紫泥"
+    },
+    {
+      "i": 3,
+      "name": "德化白瓷"
+    },
+    {
+      "i": 4,
+      "name": "染付回纹带"
+    },
+    {
+      "i": 5,
+      "name": "白瓷描金"
+    },
+    {
+      "i": 6,
+      "name": "几何彩陶"
+    },
+    {
+      "i": 0,
+      "name": "素坯"
+    }
+  ],
+  "mode_regression": {
+    "⑮": true,
+    "⑭": true,
+    "⑪": true
+  },
+  "intake_still_clickable": {
+    "key": "ai_guided_v3",
+    "group": "intake"
+  },
+  "main_drag_changed": true,
+  "yaw_after_drag": 2.213,
+  "offline_v13": {
+    "external_refs": 4,
+    "real_external": 0,
+    "ok": true,
+    "bad_examples": [],
+    "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+  },
+  "offline_main": {
+    "external_refs": 4,
+    "real_external": 0,
+    "ok": true,
+    "bad_examples": [],
+    "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+  },
+  "console_page_errors": [],
+  "shots": [
+    "/data/workspace/继续验收截图/v13_4棱.png",
+    "/data/workspace/继续验收截图/v13_12棱.png"
+  ],
+  "judge": "chromium 双页实开：4 档独立页 / ⑯ 档 / 7 相 / ⑮⑭⑪ 回归 / 受理队列 / 双拖拽像素变化 / 0 错误 / 零外链"
+}

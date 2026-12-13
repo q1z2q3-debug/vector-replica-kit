@@ -1,0 +1,17 @@
+{
+  "threshold": 235,
+  "eps": 0.5,
+  "min_len": 3,
+  "paper": "#ffffff",
+  "line_color": "#d12f2a",
+  "stroke_width": 1.2,
+  "centers": [
+    405,
+    1032,
+    1680
+  ],
+  "merge_gap": 3.2,
+  "cos_thr": 0.35,
+  "eps2": 0.0,
+  "method": "direct_line_trace_refined"
+}

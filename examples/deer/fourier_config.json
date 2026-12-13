@@ -1,0 +1,43 @@
+{
+  "paper": "#fdfdfb",
+  "line_color": "#6a7fa8",
+  "stroke_width": 1.7,
+  "centers": [
+    460,
+    1288,
+    2119
+  ],
+  "K": 5,
+  "window": "none",
+  "sample_step": 2.0,
+  "max_N": 64,
+  "min_N": 8,
+  "tension": 0.5,
+  "threshold": 230,
+  "gates": {
+    "chamfer_max": 1.0,
+    "coverage_min": 0.97
+  },
+  "source_svg": "out/deer_FINAL_refine/refined.svg",
+  "basis": "dct",
+  "gain_k": 2,
+  "gain": 1.8,
+  "design_ops_applied": [
+    "harmonic_gain(k=2,g=1.8)"
+  ],
+  "bands": [
+    [
+      40,
+      860
+    ],
+    [
+      880,
+      1730
+    ],
+    [
+      1740,
+      2520
+    ]
+  ],
+  "method": "fourier_synth"
+}

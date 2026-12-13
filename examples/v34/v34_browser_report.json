@@ -1,0 +1,160 @@
+{
+  "ok": true,
+  "html": "out/v34/全部推进_拓扑线框可旋转3D.html",
+  "runtime": {
+    "mode": "3d",
+    "key": "zhihu",
+    "title": "执壶 · 短颈鼓腹",
+    "three": "128",
+    "renderer": true,
+    "grid": true,
+    "mesh": true,
+    "glaze": true,
+    "bandsObj": true,
+    "texLoaded": true,
+    "texW": 2024,
+    "caseN": 53,
+    "scrollN": 6,
+    "groups": {
+      "classical": 16,
+      "legacy": 5,
+      "intake": 11,
+      "gen4": 4,
+      "classical2": 4,
+      "gen5": 3,
+      "gap": 10
+    },
+    "focus": "zhihu",
+    "gateText": "阶段闸门：经典轨 14/14 件全绿 → 「全部推进」：经典 18 + 遗漏补谱 10 件（碗杯盘族首次入链）· 三十卷长卷 30/30 闭合 · 玉壶春四阶段与工序轨四色 · 执壶流/柄构件。共 53 器型七组；22 条文档口径重校核 符合 16 / 部分 4 / 待做 2。⑫⑬ 档可查；11 件受理队列仍 0 升格。",
+    "grpN": 7,
+    "pendN": 11,
+    "caseBtnN": 53,
+    "scroll30Closed": 30,
+    "scroll30Count": 30,
+    "scroll30Range": [
+      0.7447,
+      1.15
+    ],
+    "processColors": 4,
+    "processStages": 4,
+    "processOrder": 5,
+    "docCounts": {
+      "符合": 16,
+      "部分符合": 4,
+      "待做": 2
+    },
+    "singleVar": true
+  },
+  "scroll30": {
+    "mode": "scroll30",
+    "wall_ok": true,
+    "wall_w": 1280,
+    "png_bytes": 245080
+  },
+  "process": {
+    "mode": "process",
+    "png_bytes": 224433
+  },
+  "docs_ok": true,
+  "innovation_regression_ok": true,
+  "classical_regression_ok": true,
+  "gap_cases": [
+    {
+      "key": "liuye",
+      "group": "gap",
+      "verts": 1440
+    },
+    {
+      "key": "youchui",
+      "group": "gap",
+      "verts": 1440
+    },
+    {
+      "key": "biqi",
+      "group": "gap",
+      "verts": 1440
+    },
+    {
+      "key": "guaner",
+      "group": "gap",
+      "verts": 1440
+    },
+    {
+      "key": "congshi",
+      "group": "gap",
+      "verts": 1440
+    },
+    {
+      "key": "donggua",
+      "group": "gap",
+      "verts": 1440
+    },
+    {
+      "key": "chuji",
+      "group": "gap",
+      "verts": 1440
+    },
+    {
+      "key": "tiliang",
+      "group": "gap",
+      "verts": 1440
+    },
+    {
+      "key": "douli",
+      "group": "gap",
+      "verts": 1440
+    },
+    {
+      "key": "sifang",
+      "group": "gap",
+      "verts": 1440
+    }
+  ],
+  "scroll_cycle": [
+    {
+      "name": "AI 星云青花",
+      "w": 2024,
+      "seam": 0.8025
+    },
+    {
+      "name": "程序化六层",
+      "w": 2024,
+      "seam": 1.0258
+    },
+    {
+      "name": "gen4 · 设计基因终代",
+      "w": 2024,
+      "seam": 0.8889
+    },
+    {
+      "name": "纹饰渐进 round2",
+      "w": 2024,
+      "seam": 0.9126
+    },
+    {
+      "name": "纹饰渐进 round3",
+      "w": 2024,
+      "seam": 1.0728
+    },
+    {
+      "name": "AI 青花六层",
+      "w": 2024,
+      "seam": 1.0656
+    }
+  ],
+  "intake_still_clickable": {
+    "key": "ai_guided_v3",
+    "group": "intake"
+  },
+  "drag_changed_pixels": true,
+  "yaw_after_drag": 2.213,
+  "offline": {
+    "external_refs": 4,
+    "real_external": 0,
+    "ok": true,
+    "bad_examples": [],
+    "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+  },
+  "console_page_errors": [],
+  "judge": "chromium 实开：53 器型七组 / ⑫ 三十卷 30/30 闭合 / ⑬ 工序轨 4 色 5 阶段 / ⑪⑩⑨ 档回归 / 补谱 10 件逐件 / 6 母本 / 受理队列仍可点 / 拖拽像素变化 / 0 错误 / 零外链"
+}

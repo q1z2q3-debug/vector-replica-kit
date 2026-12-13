@@ -1,0 +1,358 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自指导推进 · 方案与成果汇报</title><style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#20242a;--sub:#6b7280;--line:#e5e8e3;
+--red:#c0392b;--blue:#3b6ea8;--green:#2e8b57;--amber:#b8860b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+line-height:1.65;padding:16px;max-width:820px;margin:0 auto}
+h1{font-size:21px;margin:4px 0 2px}h2{font-size:16px;margin:26px 0 10px;
+border-left:3px solid var(--red);padding-left:9px}
+.sub{color:var(--sub);font-size:12px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.kpi b{display:block;font-size:19px;color:var(--blue)}
+.kpi span{font-size:11px;color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+padding:14px;margin-bottom:12px;cursor:pointer;transition:.18s}
+.card:hover{border-color:var(--blue)}
+.card.sel{border:2px solid var(--red);box-shadow:0 2px 12px rgba(192,57,43,.12)}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;
+background:#eef3f9;color:var(--blue);margin-right:6px}
+.tag.rec{background:#fdecea;color:var(--red)}
+.opt{font-weight:600;font-size:15px;margin:8px 0 4px}
+.desc{font-size:13px;color:#3c434c}
+.res{font-size:12px;margin-top:9px;padding:9px;background:#f7f9f6;
+border-radius:8px;color:#374151}
+.res b{color:var(--green)}
+.risk{font-size:12px;color:var(--amber);margin-top:7px}
+.bar{height:5px;background:#e9ece7;border-radius:4px;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue)}
+.note{font-size:12px;color:var(--sub);background:#fff;border:1px dashed var(--line);
+border-radius:10px;padding:12px}
+.receipt{display:none;margin-top:14px;background:#20242a;color:#e8ece6;
+border-radius:10px;padding:13px;font-size:12px;white-space:pre-wrap;word-break:break-all}
+.receipt.on{display:block}
+button{background:var(--red);color:#fff;border:0;border-radius:9px;
+padding:9px 18px;font-size:13px;margin-top:10px}
+ul{padding-left:19px;font-size:13px}
+</style></head><body>
+<h1>自指导推进 · 方案与成果汇报</h1>
+<div class="sub">v3.9 · 生成于 2026-12-13 12:51 · 先出方案与成果，再由你选择 · 无外部依赖</div>
+<div class="kpis"><div class="kpi"><b>自指导满意度</b><span>1.0000 · 阈值 0.95 · 10 维</span></div>
+<div class="kpi"><b>首次演进</b><span>0.90 → 1.00 · 28 次运行记录</span></div>
+<div class="kpi"><b>引擎校核动作</b><span>21 项 · 全量单测另见 CHANGELOG</span></div>
+<div class="kpi"><b>插件自检</b><span>通过 · 2 个独立案例</span></div></div>
+
+<h2>继续 · 全谱三视图与尺寸体系（v3.9）</h2>
+<div class="note">
+你说「<b>继续</b>」，按自指导推进上一轮决策卡推荐项 <b>A</b>。
+<b>77 器型</b>统一到一套工程图册：正 / 侧 / 俯三视全部由
+<b>同一份 verts 极值投影</b>，俯视重叠环按最大径环 / 口沿环
+各取一条代表环、如实标注不伪造全环。
+逐件展开比 2π·rmax/H、零畸变画幅、棱数、族、出处、
+caveat、构件数、接缝比、三视最大径偏差汇成 <b>77 行 × 11 列全表</b>；
+独立图册单文件页可翻页 / 搜索 / 按族筛选 / 切全表。
+<b>六期 14 项闸门全绿</b>，展开比实测全域 1.0449–5.4632、
+画幅 375–1960px。38 件经典/补谱仍在 v3.6 严格界内；
+<b>3 件历史案例轨宽口器超出严格界，是历史真实值，
+如实登记例外、不放宽判据也不裁件</b>。
+主 3D 页第十二次强校验派生，新增 ⑱ 全谱三视图档。
+本轮还自查出 <b>B45</b> 台账口径分叉、<b>B46</b> 图册投影未居中、
+<b>B47</b> 总览固定缩放溢出，均已修并加断言。
+双页 chromium 实开、0 console 错误。
+</div>
+
+<h2>继续 · 附加构件实体化二期（v3.8）</h2>
+<div class="note">
+你说「<b>继续</b>」，按自指导推进上一轮决策卡推荐项 <b>A</b>。
+把 24 件补谱里「只立回转主体」的构件补成网格：
+<b>11 件 / 27 构件 / 948 条管状四边形网格边</b>，
+沿折线路径正交基取环（复用 <code>wire3d_ab.tubes</code>），
+半径 11 / 环 6 全件共享，只写 <code>tube_edges</code> 附加层。
+<b>五期 12 项闸门全绿</b>，77 件外壳 verts 与 v3.6 基线逐字节一致，
+G 管件开关从 2 件扩到 13 件。
+<b>caveat 只消 8 件构件类</b>，其余 14 件（盘口近似 / UV 弧长 /
+cos(π/n) / 折沿近似 / 连座台面 / 中心承圈）如实保留；
+烛台原写「不另立构件网格」，本轮补了即升级，连旧句一起消项避免语义冲突。
+执壶流柄 v3.4 已做、不重复计数。
+主 3D 页第十一次强校验派生，新增 ⑰ 构件档，chromium 实开 0 错误。
+</div>
+
+<h2>继续 · 非器型缺口收口（v3.7）</h2>
+<div class="note">
+你说「<b>继续</b>」，没有点名方案，于是按自指导推进上一轮决策卡的推荐项：
+把 v3.6 如实登记的<b>非器型缺口</b>收口。
+<b>V13 四档棱线独立大页</b>：4 / 6 / 8 / 12 棱共用 35 点梅瓶实测剖面，
+四份几何 sha256 互不相同，接缝比 0.8070–0.9659 全在 0.68–1.21，
+cos(π/n) 差逐档如实记录、不强行统一三视数字；页可拖拽旋转、四档可切、零外链。
+<b>一型六相</b>：补到 6 个材质相（素坯基准另计），P 键共 7 档。
+<b>D15 / D18 有真实产物才升格</b>；D12 冷存（无 Releases 实体）
+与卷 21–30（按文档不并入）口径不动。
+主 3D 页第十次强校验派生，新增 ⑯ 引擎轨档。
+同时修了三处自查缺陷：<b>B35</b> 决策版号硬编码 2.2、
+<b>B36</b> v3.6 指导因 G37 编号冲突静默丢失（重分配 G39）、
+<b>B38</b> 闸门条旧句「仍未做」与新结论「已补齐」语义冲突。
+双页 chromium 实开、0 console 错误。
+</div>
+
+<h2>全部跑 · 遗漏补谱第二批 / 77 器型八组（v3.6）</h2>
+<div class="note">
+你说「<b>全部跑</b>」。恢复执行后先查落盘状态，确认 v3.4 / v3.5
+（三十卷、四阶段、工序轨、曼陀罗、七子记）都已真实跑过，
+于是把上一轮<b>遗漏审计的剩余项</b>全部补上：
+<b>第二批 24 件 / 7 族</b>（瓶 5 / 罐 4 / 尊觚 1 / 壶 3 /
+碗杯盘 6 / 棱器 1 / 杂器 4），碗杯盘族从「只有斗笠碗」补成 <b>7 件</b>。
+逐件年代出处、形制特征、2πr/H 展开比与零畸变画幅，
+<b>四期 12 项闸门单独判定</b>，一/二/三期历史闸门与旧 53 件
+profile 逐点不变。共 <b>77 器型八组</b>，新增 ⑮ 器型总谱档，
+全部回流同一个可旋转 3D 单文件页。
+<b>非器型缺口如实登记、不升格</b>：V13 四档棱线独立大页、
+一型六相第六相仍未做；卷 21–30 按文档不并入；
+GB 冷存仅原路径部分符合。
+还抓出 <b>B28</b>：info 里动态 <code>DATA.cases.length</code> 变成 77 后，
+v3.4 行静态写「器型七组」会成错话 → 改成历史定值。
+</div>
+
+<h2>继续进度 · 曼陀罗三转 / 七子记 / 永久自举（v3.5）</h2>
+<div class="note">
+你说「<b>永久保存沙箱永久使用。继续进度</b>」。
+先如实说边界：<b>沙箱实例生命周期由平台决定，我无法承诺某个环境永远在线</b>；
+能永久保存的是<b>项目状态本身</b>——带逐文件 sha256 清单的自举快照，
+<code>make snapshot</code> 出包、<code>make restore</code> 逐项校验、
+<code>RESTORE.md</code> 写最短路径（<code>make all && make self-direct</code>），
+解压即复原、不依赖任何历史沙箱；存疑稿不销毁、包内保留原路径。
+进度上把最后两条口径补完：<b>D16 曼陀罗三转</b>（外/中两张纯几何母本，
+校回纹与放射，接缝比实测 0.9929 / 1.0000，判据 0.68–1.21 不动，
+<b>不硬套</b>文档的 1.09 / 0.81）；<b>D17 七子记</b>（7 帧等分角度，
+360/7=51.4286°，文档「每 52°」是取整标注，如实记口径差、不伪造闭合）。
+22 条文档口径终校核 <b>符合 18 / 部分 4 / 待做 0</b>，四条部分符合不升格；
+新增 ⑭ 母本与七角度档，53 器型七组不变。详见第 31 轮。
+</div>
+
+<h2>全部推进 · 三十卷 / 四阶段 / 工序轨 / 补谱（v3.4）</h2>
+<div class="note">
+你说「<b>跑，全力跑</b>」，上一轮列的三套方案是<b>并集不是单选</b>：
+<b>A</b> 三十卷青花长卷（原 6 母本 → 30 卷，新增 24 卷），
+首版仅 15/30 闭合，靠扩 (k, strength) 设计参数标定网格到 105 组/卷、
+共 3150 次实测，做到 <b>30/30 闭合</b>，接缝比 <b>0.7447–1.15</b>，
+判据 0.68–1.21 一个数没动；<b>B</b> 玉壶春 v4.1 四阶段工程目录
+（取证/判形/上纹/成器，每阶段留裁决与证据）+ 工序轨 4 色按
+坯→釉下彩→釉→火温→呈色五层立序，不是贴图换色；
+<b>C</b> 执壶流/柄管件 + 遗漏补谱 <b>10 件 6 族</b>（碗杯盘族首次入链），
+三期 10 项闸门单独判定。成果全部回流主产物：<b>53 器型七组</b>、
+⑫ 三十卷谱 / ⑬ 工序轨两新档。22 条文档口径<b>重校核只改有证据的 4 条</b>：
+符合 16 / 部分 4 / 待做 2；D16 曼陀罗三转、D17 七子记本轮未做，
+如实仍待做。详见第 30 轮。
+</div>
+
+<h2>继续推进 · 补谱 / gen5 / 文档逐条校核（v3.3）</h2>
+<div class="note">
+你说「继续推进」，并贴回《制器尚象 · 青花纹饰谱与上器》全文。
+按上一轮总账里 <b>已点名有排期</b> 的待做直接落地，不空手问偏好：
+<b>经典轨二期补谱 4 件</b>（执壶 / 渣斗 / 凤尾尊 / 棒槌瓶），
+逐件写年代出处与形制特征、按 2πr/H 算展开比与零畸变画幅，
+<b>二期 10 项闸门单独判定</b>，不改写一期 14/14 的历史闸门 —— 经典 14 → <b>18 件</b>。
+同时接上当前推荐项 <b>gen5 续跑</b>：v4 prompt 首次把「不采纳」的数字
+反写成<b>显式反例</b>（上轮 0.322 / 0.0679 不要重犯），
+新增 <b>J6 与 gen4 最小形状 L1 ≥ 0.12</b> 防「推进」变成抖动复制；
+560 候选池 → <b>3 件过判据</b>，4 个结构意图只有 3 个过，
+<b>不凑第 4 件</b>，G03 最优候选另库存疑。
+两条新分歧仍判不采纳：AI 线稿最大腹径 0.2712（要求 ≥0.75）、
+AI 评议把 gen5 收敛到离散度 0.3024→0.0549（B23 第三次重演）。
+文档 <b>22 条口径逐条量化校核</b>：符合 13 / 部分符合 3 / 待做 5 / 不适用 1；
+回纹不上颈部用 14 件经典实测肩/颈圆周比中位 <b>1.257</b>，
+文档写「六倍」但本链实测不等 6 → <b>不硬套</b>，结论靠结构设计。
+成果全部回流主产物：<b>43 器型六组</b>、⑪ 总账与校核档、
+零外链、0 console 错误。详见第 29 轮。
+</div>
+
+<h2>按闸门启动创新轨 · 判据 / gen4 / 分歧留档（v3.2）</h2>
+<div class="note">
+你选了 <b>A 按闸门启动创新轨</b>。抓出 <b>B24「启动即虚报」盲点</b>：
+闸门解锁后最容易把旧习作改个状态就算「启动」，或又造几件经典变体当原创。
+所以第一件事不是造器，而是先把「什么算创新」写成 <b>5 条机器可判定判据</b>
+（J1 名字不含经典器型名 · J2 形状 L1≥0.10 · J3 五维特征越界≥2 维 ·
+J4 经典谱未占结构区 · J5 族内不收敛）。
+11 件 v3.0 习作从「挂起」转「在研」= <b>进受理队列留裁决</b>，
+<b>9 归位经典 / 2 另库存疑 / 0 件升格</b>——转状态 ≠ 升格成果。
+真创新往经典谱未占结构区定向搜索：<b>480 候选池 → 判据接受 4 件</b>
+（接受率 0.83%），族内离散度 <b>0.345</b>。
+双向提升续跑：v1 自由评议 → v2 我写 4 条规则 →
+<b>v3 我写创新判据</b>（数值直接来自经典谱边界）注入 AI prompt。
+两条分歧都判<b>不采纳</b>并留档：① AI 按 v3 画的线稿最大腹径 0.322
+未达 ≥0.75；② AI 评议把 4 件收敛成几乎相同的经典瓶
+（族内离散度 0.344→0.0679、越界维度 9→0）。
+<b>不为「续跑成功」硬造 gen5</b>；被否稿另库存疑、不删不覆盖不合并。
+36 器型四组、⑩ 创新判据档、零外链、0 console 错误。详见第 28 轮。
+</div>
+
+<h2>先把经典形制做扎实，再谈创新（v3.1）</h2>
+<div class="note">
+你给了明确<b>先后</b>：「大缸、梅瓶、玉壶春瓶等经典器型的形制，
+经典都做完之后，然后再去找创新器型」。抓出 <b>B22 越级创新 / 冒名原创</b>：
+v3.0 直接跳到「我原创 8 形制」，而那 8 个名字（天球 / 蒜头 / 观音 / 胆 /
+花觚 / 橄榄…）其实几乎全是<b>经典器型名</b>——既跳过阶段，也把
+「参数化重写经典」虚报成原创。本轮归位：
+<b>经典轨 14 件 canonical</b>（含用户点名 3 件）逐件写形制特征与出处，
+按 <b>2πr/H</b> 算展开比、反算零畸变画幅高——
+梅瓶 <b>1.6462→1244</b>、葫芦 <b>1.477→1387</b> 自动对齐文档锚点；
+梅瓶 / 葫芦瓶按文档口径复核、顶点一个不动。
+<b>阶段闸门 9 项硬检查全绿</b>：经典「做完」是可判定的，不是一句「差不多了」；
+闸门打开，但<b>本轮只开闸门、不启动创新</b>——v3.0 的 11 件习作
+按「两仓并排、不覆盖不合并」原样挂起。
+另补 <b>B23 规范被评议带偏</b>：AI 评议把 14 件收敛成同一张细长瓶的脸，
+类间离散度 0.2278→0.1183、花觚喇叭口与葫芦双鼓消失，
+判定<b>不采纳</b>（4 条冲突），评议稿进另库存疑、不销毁。
+32 器型三轨分组、⑨ 经典谱系档、零外链、0 console 错误。详见第 27 轮。
+</div>
+
+<h2>我创作形制 · 纹饰渐进 · AI 互相提升（v3.0）</h2>
+<div class="note">
+按「直接去创作」<b>不先问偏好</b>，主体是<b>我</b>：
+先用 10 参数形制语法原创 <b>8 个器形</b>，每个带创作档案；
+谱系交 AI 评议 → 量化出 4 条数值意见 → 回写成 <b>2 个改良形制</b>；
+再<b>把我提炼的规则原文写进 v2 prompt</b> 让 AI 按我的约束画 →
+反推成 <b>1 个双向提升形制</b>。这补上了 <b>B21 单向提升盲点</b>：
+v2.8 只有 AI→我，本轮第一次有我→AI 的约束流。
+纹饰不一次铺满，<b>3 轮渐进 6→9→12</b> 个可替换单元，
+接缝比 1.1202 / 0.9126 / 1.0728 逐轮同判据实测。
+11 新形制 + 原 7 = <b>18 器型</b>、6 母本、⑦⑧ 过程档，
+<b>全部落回同一个可旋转 3D 单文件页</b>（B20 纪律），零外链、0 console 错误。
+详见第 26 轮。
+</div>
+
+<h2>AI 创新沉回主产物 · 融合落地（v2.9）</h2>
+<div class="note">
+你点名的是<b>「拓扑线框可旋转的 3D」</b>。抓出 <b>B20 成果旁挂盲点</b>：
+前两轮 AI 成果停在<b>独立页</b>（v2.7 素材页、v2.8 谱系页），
+主产物没吃到全部成果——那不算「落地」。这一轮全部沉回同一顶点集：
+<b>4 母本上器</b>（含 gen4 设计基因终代，接缝比 0.8889）、
+<b>⑥ 象层对照</b>（AI 成器渲染证「象」／同一 3D 模型正视线框证「形没漂」，
+进入本档自动对齐器型）、<b>5 材质相实时切</b>釉色壳、
+<b>gen4 六层带界 → 5 条 3D 分带环</b>（AI 的层节奏意见第一次落到几何标注层）。
+7 器型外壳 sha256 全部一致，材质相只改视觉层、一个顶点不动；
+chromium 实开 4 母本贴图解码、5 相釉色真实变化、分带环开关、
+象层/线框同型对照、拖拽旋转、<b>0 错误</b>。详见第 25 轮。
+</div>
+
+<h2>AI 设计指导 ⇄ 我的创造性闭环（v2.8）</h2>
+<div class="note">
+这轮把「不断吸收 AI 的指导来精进创造性」落成<b>可运行的五代闭环</b>，不是口号：
+AI 的设计判断被量化成<b>设计基因</b>（六层带界比例、每层墨量、重复周期、钴蓝主色、留白率），
+<b>回写程序化生成器</b>重新出图，新图再交给 AI 做设计批评。
+gen0 人工基线 → gen1/gen2 吸收两张 AI 长卷 → gen3 吸收两轮设计批评 →
+gen4 吸收终评收敛，共 <b>5 次 AI 指导事件</b>。
+基因位移 Δ 峰值 <b>2.0659</b> → 终值 <b>1.8045</b>（先发散后收敛）；
+逐代接缝比 1.1384 / 1.0593 / 1.0172 / 1.0017 / 0.8889，
+<b>全部在 0.68–1.21，判据一个数没动</b>。
+<b>诚实边界</b>：只承诺规则确实被改写、出图逐代真实变化、判据不漂移；
+<b>不宣称审美变得更精进</b>——「更好」是人的判断。详见第 24 轮。
+</div>
+
+<h2>AI 生图创新 · 三轨已落地（v2.7）</h2>
+<div class="note">
+按灵魂第 7 条<b>先出成果再请选</b>：9 张 AI 图全部落盘冻结并记 prompt/seed/sha256，
+统一标 <b>生成推断</b>。三轨分别是
+<b>① 新纹卷母本</b>（AI 写意单元 → 程序等分闭合 → UV 上器）、
+<b>② 一型四相材质</b>（轮廓偏差量化，不套用 3D 的 sha256 零偏差口径）、
+<b>③ 生成式新器型</b>（线稿逐行外轮廓反推 30 点剖面，进同一 3D 内核）。
+AI 原卷接缝比 <b>1.3184 / 8.3558</b> 未闭合，程序闭合后 <b>1.0656 / 0.8025</b>，
+两值分开记录不修饰；标定的是 k/strength 设计参数，判据区间一个数没动。
+生成物自带平台水印，已由色层分离去除——否则会绕成器身纹饰。
+chromium 实开：3 母本切换、4 材质相解码、7 器型、0 错误。详见第 23 轮。
+</div>
+
+<h2>上一轮裁决：A + B 已同时落地（v2.6）</h2>
+<div class="note">
+你说「AB推进」，两套<b>都独立落地</b>，没有折中合并：
+<b>A 结构层</b> 双层内壁＋口沿连接环、壶嘴/提梁管状网格，显式开关并标注为推断结构；
+<b>B 装饰层</b> 六层程序纹带、2048→2024 整圈闭合（接缝比 <b>1.0258</b>）、
+UV 弧长参数化、画幅高按 2πr/H 反算。
+单变量原则用 <b>6 器型外壳 sha256 前后一致</b>证明「形没漂」；
+chromium 实开四层开关（I/G/T/M）全部生效、贴图 2024px 内联解码、0 错误。
+接缝比从 21.73 经四次定位修到 1.0258，标定的是<b>设计参数</b>而非改判据。
+详见 <code>docs/ITERATIONS.md</code> 第 22 轮。
+</div>
+
+<h2>升维：单源 3D 模型驱动可旋转三视（v2.5）</h2>
+<div class="note">
+用 <code>q1z2q3-debug/zhiqi-shangxiang</code>（MIT，commit 4a68f07）的方法内核重新升级：
+35/45 点实测剖面、展开比 2πr/H、接缝闭合判据、正 n 棱弧长补偿、单文件零外链强校验。
+<b>几何只解一次</b>：6 器型的可旋转 3D / 三视 / 线稿 / 展开共用同一份顶点集；
+圆器三视最大径偏差 <b>0.0px</b>，彻底消除此前「正视与俯视两个最大径」。
+chromium 实开验收：renderer/grid/bone 全在、拖拽像素变化、四档与器型切换 0 错误；
+另出全矢量三视 PDF（0 文字对象）与 6 个 OBJ。详见第 21 轮记录。
+</div>
+
+<h2>新素材端到端：般若自在烧壶 三视图</h2>
+<div class="note">
+入口路由 <b>line_wire → trace_lines.py</b>（暗段中位 4px、dark_ratio 0.039）；
+adaptive-judge 给出 gates（Chamfer ≤1.0 / 覆盖 ≥0.97）并换 3 组 Canny 参数独立重测。
+竖版三视图暴露 <b>B14 版式盲点</b>：框架隐含「横版按 x 分三格」，已升级为任意矩形 regions 分区。
+三个版本均由真实产物算分，全部通过插件 gates。
+</div>
+
+<h2>上一轮裁决：接入工作流 已落地</h2>
+<div class="note">
+你说「接入工作流」，选择写回 <code>guidance.json</code>（G26）。
+三个插件已接进<b>实际 build 调用</b>，不再只活在 health_check：
+阶段 14 的 <code>structure.build</code> 由 auto-router 分类、adaptive-judge 给判据/带理由门槛/分区；
+阶段 13 的 <code>fourier.build</code> 由 spectrum-router 的 per_path 路由驱动 is_line。
+调用结果写进 <code>manifest.plugins</code> / <code>plugin_routing</code> 可复查；
+<b>插件失败自动降级</b>，56 项单测含「模拟插件整体失效」回归全绿。
+顺带修掉 svg_kit 的裸 open 警告。详见 <code>docs/ITERATIONS.md</code> 第 19 轮。
+</div>
+
+<h2>待你决定：下一步走哪条</h2>
+<div class="sub">每项都已附真实跑出的成果与代价；点卡片即选中，回执可复制发我。</div>
+<div class="card" id="optA" data-id="optA" data-name="A 剩余 caveat 逐项几何化（推荐）" data-next="分类表 → 边界裁决 → 逐件几何 → 三视复核" onclick="pick('optA')"><span class="tag rec">推荐</span><span class="tag">方案</span><div class="opt">A 剩余 caveat 逐项几何化（推荐）｜把 14 件非构件类近似升级为真实几何</div><div class="desc">盘口外翻、折沿、连座台面、中心承圈这几类v3.8 如实保留的近似，按器型规范逐件补环线/口沿构件；UV 弧长参数化与 cos(π/n) 则是口径差，不改几何、只写清。全谱三视图正好提供逐件正视/侧视/俯视的校核底图。</div><div class="res"><b>已作出的成果</b><br>v3.9 全谱体系已齐：<b>77 行全表 × 11 列</b>、77 件正/侧/俯同源投影、六期 <b>14 项闸门全绿</b>；展开比 [1.0449, 5.4632]、画幅 [375, 1960]；3 件历史宽口器超严格界如实登记例外；独立图册翻页/搜索/族筛选/全表 chromium 实开通过。</div><div class="risk">代价：每件都可能动到剖面或环线，与「外壳 verts 逐字节不变」的单变量口径会冲突，必须先定「哪些算新增层、哪些算改主体」的边界；不做无证据的口径抹平、不新增器型。</div><div class="bar"><i style="width:92%"></i></div></div>
+<div class="card" id="optB" data-id="optB" data-name="B 三视图深化：族谱矢量册" data-next="族分组 → SVG 投影器 → 弧长对照表 → 分册实开" onclick="pick('optB')"><span class="tag ">工程化</span><span class="tag">方案</span><div class="opt">B 三视图深化：族谱矢量册｜按 16 族导出矢量三视册 + UV 弧长对照</div><div class="desc">把 77 件三视按族分册导出为内联 SVG 矢量页，并为敞口浅器补 UV 弧长参数化对照表——展开比 2πr/H 与弧长口径差逐件并列，不抹平。</div><div class="res"><b>已作出的成果</b><br>三视内核现成（同一 verts 极值投影）；16 族 / 8 组统计、caveat 台账、构件数都在全表里；图册已有 6 canvas 真实绘制的像素分布断言（B46）。</div><div class="risk">代价：SVG 分册要重做一套投影与排版，包体会涨；弧长参数化是口径说明而非几何改造，不能写成「UV 已修好」的假升格。</div><div class="bar"><i style="width:85%"></i></div></div>
+<div class="card" id="optC" data-id="optC" data-name="C 冷存与第三批卷目口径收口" data-next="口径卡固化 → 平台能力确认 → 有则分流、无则明确不并入" onclick="pick('optC')"><span class="tag ">口径</span><span class="tag">方案</span><div class="opt">C 冷存与第三批卷目口径收口｜D12 Releases 冷存实体 + 卷 21–30 第三批</div><div class="desc">两项本链按文档口径一直没硬做：GB 级母本 / Releases v-coldstore-* 冷存实体；卷 21–30 第三批（文档写明「另存未并入本链」）。要么按文档真建冷存分流，要么把「为什么不动」写成可查口径。</div><div class="res"><b>已作出的成果</b><br>D12 与卷 21–30 在 v3.7/v3.8/v3.9 <b>如实保留不升格</b>；30 卷原卷按原路径冷存在 examples/v34/assets/scrolls/，主页面只内联缩略、不撑大单页。</div><div class="risk">代价：这两项按文档属于<b>本链不并入 / 站点级冷存</b>，强行做反而破坏口径一致性；不伪造 Releases 实体。</div><div class="bar"><i style="width:76%"></i></div></div>
+<div class="receipt" id="receipt"></div><button id="cp" onclick="copy()">复制回执</button>
+
+<h2>不达目的不罢休 · 当前迭代状态</h2>
+<div class="note">
+目的未达成时<b>不自行宣告完成</b>：满意度低于阈值 → 继续找缺口；
+连续无改进 → 触发突破补结构性缺口；达满意度 → 不空转，进入突破或<b>把方向交回给你裁决</b>。<br>
+停止判据是机器判据（阈值 0.95 / 连续 2 轮无增益），不是"我觉得够了"。<br>
+本轮状态：满意度 <b>1.0000</b>，运行 <b>28</b> 次，单测与插件自检均通过 →
+循环已达标，因此按 M-D <b>先汇报、由你选择</b>，不替你定方向。
+</div>
+
+<h2>十维自评（可被实测反驳）</h2><ul><li>guidance_coverage <b>1.00</b></li><li>skill_landing <b>1.00</b></li><li>verification <b>1.00</b></li><li>anti_self_proof <b>1.00</b></li><li>boundary_declaration <b>1.00</b></li><li>reproducibility <b>1.00</b></li><li>stop_criterion <b>1.00</b></li><li>breakthrough_criterion <b>1.00</b></li><li>plugin_contract <b>1.00</b></li><li>test_effectiveness <b>1.00</b></li></ul>
+<div class="note">这是<b>内部自评</b>，不是质量证明；L1 事实层的 Chamfer / 覆盖率 /
+跨参数偏差与独立单测才是外部锚。两者分开记录（M-B 防自证）。</div>
+
+<h2>沟通规则（已写入灵魂）</h2>
+<div class="note">
+① 需要你决定的，先把方案与成果做出来再问，不空手要偏好；<br>
+② 汇报载体是<b>自包含 HTML</b>，手机上可直接点开、可点选、可复制回执；<br>
+③ 你的选择写回 <code>guidance.json</code> 成为下一条指导，进
+<code>ITERATIONS.md</code> 记录本轮盲点，再跑 <code>make self-direct</code>；<br>
+④ 若一轮结束没有任何文件变化，按灵魂文档第七节：这轮没有发生过。
+</div>
+<script>
+function pick(id){
+  document.querySelectorAll('.card').forEach(function(c){c.classList.remove('sel')});
+  var el=document.getElementById(id); el.classList.add('sel');
+  var name=el.dataset.name;
+  try{localStorage.setItem('vrk_decision',name)}catch(e){}
+  var r=document.getElementById('receipt');
+  r.classList.add('on');
+  r.textContent='选择回执（复制这句回复即可）\n我选：'+name+
+    '\n\n—— 项目将据此进入下一轮自指导：'+el.dataset.next;
+}
+window.addEventListener('load',function(){
+  try{var v=localStorage.getItem('vrk_decision');if(!v)return;
+    document.querySelectorAll('.card').forEach(function(c){
+      if(c.dataset.name===v)pick(c.dataset.id||c.id)})}catch(e){}
+});
+function copy(){
+  var t=document.getElementById('receipt').textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(t)}else{
+    var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);
+    a.select();document.execCommand('copy');a.remove()}
+  var b=document.getElementById('cp');b.textContent='已复制';
+}
+</script></body></html>

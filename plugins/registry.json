@@ -1,0 +1,47 @@
+{
+  "version": "2.0",
+  "plugins": [
+    {
+      "id": "adaptive-judge",
+      "name": "判据自适应适配器插件",
+      "version": "1.0",
+      "trigger": "换素材类型时判据失效；需按区域选标量",
+      "entry": "plugins/adaptive_judge.py",
+      "provides": [
+        "per_region_judge",
+        "gate_calibration",
+        "cross_param_check"
+      ],
+      "health_check": "health_check(root): 3 个独立已标注案例分类正确、gates 带理由、跨参数偏差有界",
+      "registered_at": "2026-12-12T03:00:47"
+    },
+    {
+      "id": "spectrum-router",
+      "name": "频域路由插件",
+      "version": "1.0",
+      "trigger": "路径需判断是否走频域设计（多边形直通 / 曲线低通）",
+      "entry": "plugins/spectrum_router.py",
+      "provides": [
+        "basis_recommendation",
+        "K_hint",
+        "param_budget"
+      ],
+      "health_check": "health_check(root): 多边形/曲线两类样本给出正确旁路或设计建议，零 veto",
+      "registered_at": "2026-12-12T03:00:47"
+    },
+    {
+      "id": "auto-router",
+      "name": "素材类型路由插件",
+      "version": "1.0",
+      "trigger": "新参考图接入，需判定线框图 / 材质渲染图",
+      "entry": "plugins/auto_router.py",
+      "provides": [
+        "material_type",
+        "route_hint",
+        "dark_run_metrics"
+      ],
+      "health_check": "health_check(root): 两个已标注案例必须分类正确",
+      "registered_at": "2026-12-12T23:10:38"
+    }
+  ]
+}

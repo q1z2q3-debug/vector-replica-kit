@@ -1,0 +1,125 @@
+{
+  "version": "3.9",
+  "status": "awaiting_user_choice",
+  "report": "docs/decision_report.html",
+  "options": [
+    "A 剩余 caveat 逐项几何化（推荐）",
+    "B 三视图深化：族谱矢量册",
+    "C 冷存与第三批卷目口径收口"
+  ],
+  "rule": "先出方案与成果 → HTML 汇报 → 用户选择 → 写回 guidance.json",
+  "history": [
+    {
+      "chosen": "A 落地提案",
+      "decision_from": "docs/decision_report.html",
+      "guidance_item": "G25",
+      "status": "landed",
+      "evidence": "guidance.json G25 / plugins/proposals.json / docs/ITERATIONS.md#第18轮"
+    },
+    {
+      "chosen": "A 插件接入真实工作流（推荐）",
+      "guidance_item": "G26",
+      "status": "landed",
+      "evidence": "src/workflow_plugins.py / manifest.plugins / plugin_routing / 56 单测",
+      "note": "用户以文字直接选定，等价于 HTML 选项 A"
+    },
+    {
+      "chosen": "（新素材自指导：三版成果待选）",
+      "guidance_item": "G27",
+      "status": "awaiting_choice",
+      "evidence": "examples/teapot_portrait/case_report.json / docs/decision_report.html"
+    },
+    {
+      "chosen": "（明确指令：单源3D可旋转三视，已落地）",
+      "guidance_item": "G28",
+      "status": "landed",
+      "evidence": "out/wire3d/wire3d.manifest.json / examples/wire3d/browser_report.json / docs/decision_report.html"
+    },
+    {
+      "chosen": "A 内壁与构件实体化 + B 纹饰上器 UV 贴图链",
+      "guidance_item": "G29",
+      "status": "landed",
+      "evidence": "out/wire3d_ab/ab.manifest.json / examples/wire3d/ab_browser_report.json / docs/decision_report.html",
+      "note": "用户以「AB推进」同时选择两套，均独立落地"
+    },
+    {
+      "chosen": "AI生图创新推进更多（自指导主动三轨）",
+      "guidance_item": "G30",
+      "status": "landed",
+      "evidence": "out/ai_art/ai.manifest.json / examples/ai_art/ai_browser_report.json / docs/decision_report.html"
+    },
+    {
+      "chosen": "AI设计能力与自身设计能力融合、持续吸收AI指导（自指导主动闭环）",
+      "guidance_item": "G31",
+      "status": "landed",
+      "evidence": "examples/creative_loop/creative.manifest.json / creative_browser_report.json / docs/decision_report.html"
+    },
+    {
+      "chosen": "AI生图创新沉回可旋转3D主产物（自指导主动四层融合）",
+      "guidance_item": "G32",
+      "status": "landed",
+      "evidence": "out/fusion/fusion.manifest.json / examples/fusion/fusion_browser_report.json / docs/decision_report.html"
+    },
+    {
+      "chosen": "直接创作各种形制/丰富过程/纹饰渐进/AI互相提升（自指导主动）",
+      "guidance_item": "G33",
+      "status": "landed",
+      "evidence": "out/v30/v30.manifest.json / examples/v30/v30_browser_report.json / docs/decision_report.html"
+    },
+    {
+      "chosen": "先做完经典器型形制、经典完成后再找创新（自指导主动归位与闸门）",
+      "guidance_item": "G34",
+      "status": "landed",
+      "evidence": "out/v31/v31.manifest.json / examples/v31/v31_browser_report.json / docs/decision_report.html"
+    },
+    {
+      "chosen": "A 按闸门启动创新轨（用户点选）",
+      "guidance_item": "G35",
+      "status": "landed",
+      "evidence": "out/v32/v32.manifest.json / examples/v32/v32_browser_report.json / docs/decision_report.html"
+    },
+    {
+      "chosen": "继续推进（自指导按待做清单落地：补谱4 + gen5 3 + 文档校核）",
+      "guidance_item": "G36",
+      "status": "landed",
+      "evidence": "out/v33/v33.manifest.json / examples/v33/v33_browser_report.json / docs/decision_report.html"
+    },
+    {
+      "chosen": "跑，全力跑（A+B+C 全部推进，不挑一套）",
+      "guidance_item": "G37",
+      "status": "landed",
+      "evidence": "out/v34/v34.manifest.json / examples/v34/v34_browser_report.json / docs/decision_report.html"
+    },
+    {
+      "chosen": "永久保存沙箱永久使用。继续进度",
+      "guidance_item": "G38",
+      "status": "landed",
+      "evidence": "out/v35/v35.manifest.json / examples/v35/v35_browser_report.json / SNAPSHOT.json / RESTORE.md"
+    },
+    {
+      "chosen": "全部跑（按遗漏审计剩余项全落地）",
+      "guidance_item": "G37",
+      "status": "landed",
+      "evidence": "out/v36/v36.manifest.json / examples/v36/v36_browser_report.json / docs/decision_report.html"
+    },
+    {
+      "chosen": "继续（自指导按推荐项收口非器型缺口）",
+      "guidance_item": "G39",
+      "status": "landed",
+      "evidence": "out/v37/v37.manifest.json / examples/v37/v37_browser_report.json / docs/decision_report.html"
+    },
+    {
+      "chosen": "继续（自指导按推荐项 A 落地构件实体化二期）",
+      "guidance_item": "G40",
+      "status": "landed",
+      "evidence": "out/v38/v38.manifest.json / examples/v38/v38_browser_report.json / docs/decision_report.html"
+    },
+    {
+      "chosen": "继续（自指导按推荐项 A 落地全谱三视图与尺寸体系）",
+      "guidance_item": "G41",
+      "status": "landed",
+      "evidence": "out/v39/v39.manifest.json / examples/v39/v39_browser_report.json / docs/decision_report.html"
+    }
+  ],
+  "generated_at": "2026-12-13T12:51:45"
+}

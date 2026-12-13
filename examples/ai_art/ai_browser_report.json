@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "html": "out/ai_art/AI_拓扑线框可旋转3D.html",
+  "runtime": {
+    "mode": "3d",
+    "scroll": "AI 青花六层",
+    "key": "kongxiang",
+    "three": "128",
+    "renderer": true,
+    "grid": true,
+    "mesh": true,
+    "texW": 2024,
+    "texLoaded": true,
+    "scrollKeys": [
+      "AI 青花六层",
+      "AI 星云青花",
+      "程序化六层"
+    ],
+    "galleryN": 4,
+    "modelKeys": [
+      "kongxiang",
+      "bodhi",
+      "portrait",
+      "meiping",
+      "gourd",
+      "hexvessel",
+      "ai_nebula_vase"
+    ],
+    "seamNow": 1.0656,
+    "seamOriginal": 1.3184,
+    "maxDev": 0.1294
+  },
+  "scroll_cycle": [
+    {
+      "name": "AI 星云青花",
+      "w": 2024,
+      "seam": 0.8025
+    },
+    {
+      "name": "程序化六层",
+      "w": 2024,
+      "seam": 1.0258
+    },
+    {
+      "name": "AI 青花六层",
+      "w": 2024,
+      "seam": 1.0656
+    }
+  ],
+  "gallery": {
+    "mode": "gallery",
+    "n": 4,
+    "loaded": 4,
+    "widths": [
+      359,
+      359,
+      359,
+      359
+    ]
+  },
+  "unwrap_ok": true,
+  "ai_vessel": {
+    "key": "ai_nebula_vase",
+    "verts": 1440,
+    "title": "AI 生成式器型 · 星棱六瓣瓶",
+    "src": "生成推断（AI 概念线稿反推，非实测剖面）"
+  },
+  "gl_png_bytes": 438821,
+  "drag_changed_pixels": true,
+  "yaw_after_drag": 2.146,
+  "offline": {
+    "external_refs": 4,
+    "real_external": 0,
+    "ok": true,
+    "bad_examples": [],
+    "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+  },
+  "console_page_errors": [],
+  "judge": "chromium 实开：3 母本切换贴图解码 + 4 材质相解码 + 生成式器型 + 拖拽像素变化 + 0 错误 + 零外链"
+}

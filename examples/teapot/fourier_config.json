@@ -1,0 +1,14 @@
+{
+  "paper": "#ffffff",
+  "line_color": "#d12f2a",
+  "threshold": 235,
+  "gates": {
+    "chamfer_max": 2.0,
+    "coverage_min": 0.95
+  },
+  "centers": [
+    405,
+    1032,
+    1680
+  ]
+}

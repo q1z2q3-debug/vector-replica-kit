@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+out/
+*.pdf
+*.png
+*.svg
+!docs/*.svg
+.manifest.json
+*.manifest.json
+.DS_Store
+
+!examples/**/sample/*
+!examples/**/sample/

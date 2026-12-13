@@ -1,0 +1,14 @@
+{
+  "threshold": 235,
+  "eps": 0.5,
+  "min_len": 3,
+  "paper": "#ffffff",
+  "line_color": "#d12f2a",
+  "stroke_width": 2.4,
+  "centers": [
+    405,
+    1032,
+    1680
+  ],
+  "method": "direct_line_trace"
+}

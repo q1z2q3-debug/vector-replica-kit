@@ -1,0 +1,85 @@
+{
+  "version": "2.4",
+  "reference": "/data/inputs/CMP_20261212071718885_b3195289.png",
+  "material_type": "line_wire",
+  "route": "trace_lines.py",
+  "router_source": "plugin",
+  "judge": "extract_wire + support_ratio",
+  "gates": {
+    "chamfer_max": 1.0,
+    "coverage_min": 0.97
+  },
+  "gate_reasons": "线框图暗段中位 1–3px，暗像素即线；骨架伪影用原图线像素掩膜支持率判定",
+  "judge_source": "plugin",
+  "cross_param": {
+    "ok": true,
+    "reference_params": [
+      30,
+      90
+    ],
+    "independent_params": [
+      [
+        20,
+        60
+      ],
+      [
+        40,
+        120
+      ],
+      [
+        60,
+        150
+      ]
+    ],
+    "deviations": [
+      5.0,
+      0.0,
+      0.0
+    ],
+    "max_deviation_px": 5.0,
+    "note": "拟合与裁判不得同源；此处换 3 组 Canny 参数独立重测"
+  },
+  "variants": {
+    "描摹版": {
+      "chamfer": 0.641,
+      "coverage": 0.9838,
+      "out_supported": 1.0,
+      "path_count": 1999,
+      "bezier": 0,
+      "layers": 12,
+      "regions": {
+        "view1": 0.584,
+        "view2": 0.766,
+        "view3": 0.625
+      },
+      "gate_ok": true,
+      "pdf": null
+    },
+    "红线版": {
+      "chamfer": 0.644,
+      "coverage": 0.9837,
+      "out_supported": 1.0,
+      "path_count": 1999,
+      "bezier": 0,
+      "layers": 12,
+      "regions": {
+        "view1": 76.093,
+        "view2": 153.373,
+        "view3": 79.735
+      },
+      "gate_ok": true,
+      "pdf": null
+    },
+    "曲线化版": {
+      "chamfer": 0.585,
+      "coverage": 0.9861,
+      "out_supported": 0.9995,
+      "path_count": 1999,
+      "bezier": 1335,
+      "layers": 12,
+      "regions": null,
+      "gate_ok": true,
+      "pdf": null
+    }
+  }
+}

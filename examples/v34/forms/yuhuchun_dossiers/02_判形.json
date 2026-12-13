@@ -1,0 +1,12 @@
+{
+  "stage": "② 判形",
+  "name": "形制裁决",
+  "action": "与 14 件经典谱比对五维特征，判定属撇口垂腹玉壶春而非梅瓶/赏瓶",
+  "verdict": "展开比 1.5394 → 零畸变画幅 1330px；最大径位置落在下腹",
+  "gate": "五维特征至少 2 维与最近经典有区分",
+  "source_of_truth": "v3.1 经典轨 yuhuchun 剖面",
+  "unroll_ratio": 1.5394,
+  "zero_distortion_h_px": 1330,
+  "points": 35,
+  "declaration": "生成推断剖面，非逐件实测复原"
+}

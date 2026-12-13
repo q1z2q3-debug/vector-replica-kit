@@ -1,0 +1,34 @@
+{
+  "paper": "#f7f9f6",
+  "line_color": "#5a6274",
+  "stroke_width": 1.2,
+  "canny_lo": 30,
+  "canny_hi": 90,
+  "hough_thr": 55,
+  "min_len": 70,
+  "max_gap": 14,
+  "angle_tol": 3.0,
+  "angles": [
+    0,
+    60,
+    90,
+    120
+  ],
+  "bands": [
+    [
+      100,
+      760
+    ],
+    [
+      780,
+      1280
+    ],
+    [
+      1300,
+      1950
+    ]
+  ],
+  "threshold": 235,
+  "inner_ratio": 0.9,
+  "note_case": "材质渲染三视图；结构由 Hough+轮廓拟合，材质渐变/花体字不纳入线框"
+}

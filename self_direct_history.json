@@ -1,0 +1,283 @@
+[
+  {
+    "run": 1,
+    "baseline": 0.9,
+    "final": 1.0,
+    "steps": 10,
+    "veto": 0,
+    "trigger": "no_gain",
+    "unit_tests": true,
+    "plugin_health": true,
+    "note": "首次运行：缺口为 plugin_contract；突破生成 auto_router 插件并补齐至 1.0"
+  },
+  {
+    "run": 2,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 3,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 4,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 5,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 6,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 7,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": false,
+    "plugin_health": true
+  },
+  {
+    "run": 8,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 9,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 10,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 11,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 12,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 13,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": false,
+    "plugin_health": true
+  },
+  {
+    "run": 14,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 15,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 16,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 17,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": false,
+    "plugin_health": true
+  },
+  {
+    "run": 18,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 19,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 20,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 21,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 22,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 23,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 24,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "plugin_health": true
+  },
+  {
+    "run": 25,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": false,
+    "plugin_health": true
+  },
+  {
+    "run": 26,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": false,
+    "plugin_health": true
+  },
+  {
+    "run": 27,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": false,
+    "plugin_health": true
+  },
+  {
+    "run": 28,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": false,
+    "plugin_health": true
+  }
+]

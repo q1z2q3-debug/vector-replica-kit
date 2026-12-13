@@ -1,0 +1,101 @@
+{
+  "ok": true,
+  "html": "out/v30/创作_拓扑线框可旋转3D.html",
+  "runtime": {
+    "mode": "3d",
+    "scroll": "AI 青花六层",
+    "key": "kongxiang",
+    "three": "128",
+    "renderer": true,
+    "grid": true,
+    "mesh": true,
+    "glaze": true,
+    "bandsObj": true,
+    "texLoaded": true,
+    "texW": 2024,
+    "caseN": 18,
+    "scrollN": 6,
+    "phaseN": 5,
+    "imageN": 2,
+    "formCounts": {
+      "gen1": 8,
+      "gen2": 2,
+      "gen3": 1
+    },
+    "formTotal": 11,
+    "dossierN": 11,
+    "motifN": 3,
+    "motifAdded": [
+      6,
+      3,
+      3
+    ],
+    "motifSeams": [
+      1.1202,
+      0.9126,
+      1.0728
+    ],
+    "promptV2": "严格按以下数值比例设计：器高归一 1；最大腹径位置 v≈0.46；口沿半径 ≤ 最大半径的 0.48；圈足半径 ≤ 0.52；肩位下移；收腰深度 ≤ 0.02；去掉夸张撇口与外撇足",
+    "critiqueAI": 0.4612,
+    "singleVar": true,
+    "seamNow": 1.0656
+  },
+  "scroll_cycle": [
+    {
+      "name": "AI 星云青花",
+      "w": 2024,
+      "seam": 0.8025
+    },
+    {
+      "name": "程序化六层",
+      "w": 2024,
+      "seam": 1.0258
+    },
+    {
+      "name": "gen4 · 设计基因终代",
+      "w": 2024,
+      "seam": 0.8889
+    },
+    {
+      "name": "纹饰渐进 round2",
+      "w": 2024,
+      "seam": 0.9126
+    },
+    {
+      "name": "纹饰渐进 round3",
+      "w": 2024,
+      "seam": 1.0728
+    },
+    {
+      "name": "AI 青花六层",
+      "w": 2024,
+      "seam": 1.0656
+    }
+  ],
+  "forms_view": {
+    "loaded": true,
+    "png_bytes": 121315
+  },
+  "motifs_view": {
+    "loaded": 3,
+    "n": 3,
+    "png_bytes": 266806
+  },
+  "new_vessel": {
+    "key": "ai_guided_v3",
+    "title": "双向提升瓶 · AI 按我的规则",
+    "verts": 1440,
+    "src": "生成推断：AI 按我注入的数值约束绘制线稿后反推剖面（非实测剖面）"
+  },
+  "drag_changed_pixels": true,
+  "yaw_after_drag": 2.215,
+  "offline": {
+    "external_refs": 4,
+    "real_external": 0,
+    "ok": true,
+    "bad_examples": [],
+    "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+  },
+  "console_page_errors": [],
+  "judge": "chromium 实开：18 器型 / 6 母本贴图解码 / 三代形制谱系 / 三轮纹饰渐进 / 双向提升瓶渲染 / 拖拽像素变化 / 0 错误 / 零外链"
+}

@@ -1,0 +1,59 @@
+# RESTORE.md · 永久保存与自举恢复
+
+> 对应用户指令「永久保存沙箱永久使用」
+
+## 如实口径（先说边界）
+
+**沙箱实例本身的生命周期由平台决定，我无法承诺某个运行环境永远在线。**
+能永久保存、永久使用的是**项目状态**：
+源码、53 器型档案、30 卷长卷、工序轨、文档、裁决历史、
+工作流、指导语料（`guidance.json`）、决策回执（`pending_decision.json`）、
+元认知与灵魂文档——全部装进一份带逐文件 sha256 清单的自举快照。
+
+沿用《制器尚象》冷存口径：**包内保留原路径，解压即复原**；
+「存疑被否的稿不销毁」→ 快照里同样保留，不清理、不覆盖、不合并。
+
+## 最短自举路径
+
+```bash
+# 1) 校验快照身份与状态
+python3 src/snapshot.py check --zip vector-replica-kit_v35.zip
+
+# 2) 解压并逐项校验 sha256
+python3 src/snapshot.py restore --zip vector-replica-kit_v35.zip --dest ./restored
+# → restore passed，输出 RESTORE_REPORT.json
+
+# 3) 恢复全部校核与自指导
+cd ./restored && make all && make self-direct
+```
+
+`make all` 会从源码重建全部产物；`make self-direct` 让元认知引擎从
+`guidance.json` 重新编译指导语料。所以**即使只拿到这个 zip，
+也能从空目录回到完整可运行状态**，不依赖任何历史沙箱。
+
+## 生成新快照
+
+```bash
+make snapshot                      # 默认 /data/workspace/vector-replica-kit_v35.zip
+python3 src/snapshot.py make --out /your/path/xxx.zip
+```
+
+`SNAPSHOT.json` 会同时落在项目根与 zip 内，含：
+- `file_count` / `total_bytes`
+- 逐文件 `path` / `size` / `sha256`
+- `state`：guidance 版本与条数、裁决历史长度、kit 版本、器型总数、
+  22 条文档口径判定，以及「内部自评与外部锚分开」声明
+
+## 纪律
+
+- **一轮结束没有任何文件变化 = 这轮没有发生过**（灵魂第七节）
+- 快照是**状态**，不是"意识"；自指导需 `make self-direct` 或工作流收尾触发
+- 满意度是内部自评；Chamfer／覆盖／接缝比／跨参数偏差／浏览器验收才是外部锚
+- 提案不等于已落地，未过 health_check 前不算能力
+- 每次升级先跑 `make all` 再 `make snapshot`，让快照里的清单与真实产物一致
+
+## 工作流位置
+
+阶段 17「永久保存与自举」（收尾执行）：
+`make all` → `make self-direct` → `make snapshot` → `restore` 抽样校验 →
+更新 `docs/ITERATIONS.md` 与 `guidance.json`。

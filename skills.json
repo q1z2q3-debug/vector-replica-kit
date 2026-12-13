@@ -1,0 +1,606 @@
+{
+  "version": "2.2",
+  "role": "技能注册表：可被自指导引擎检索、组合、评分与扩展的能力单元",
+  "contract": {
+    "required_fields": [
+      "id",
+      "name",
+      "kind",
+      "trigger",
+      "solves",
+      "tools",
+      "outputs",
+      "verification"
+    ],
+    "kinds": [
+      "engineering",
+      "cognitive",
+      "meta"
+    ],
+    "promotion_rule": "一个能力只有同时具备 trigger / tools / verification / landed_asset 才登记为技能；否则只是想法"
+  },
+  "skills": [
+    {
+      "id": "S01",
+      "name": "图像锚点反推",
+      "kind": "engineering",
+      "trigger": "新参考图接入",
+      "solves": "把版式与几何还原成可复用的 px 锚点",
+      "tools": [
+        "src/measure.py"
+      ],
+      "outputs": [
+        "config.json"
+      ],
+      "failure_modes": [
+        "把推测当实测",
+        "基准取错中间量"
+      ],
+      "verification": "锚点回算 + 叠图比对",
+      "landed_asset": true
+    },
+    {
+      "id": "S02",
+      "name": "字形轮廓化",
+      "kind": "engineering",
+      "trigger": "题字/小字需零依赖交付",
+      "solves": "文字转路径，产物 0 文字对象",
+      "tools": [
+        "src/trace_glyphs.py"
+      ],
+      "outputs": [
+        "PDF/SVG 路径层"
+      ],
+      "failure_modes": [
+        "字体替换导致笔锋丢失",
+        "依赖本机字体"
+      ],
+      "verification": "verify.py text_objects==0",
+      "landed_asset": true
+    },
+    {
+      "id": "S03",
+      "name": "参数化拓扑几何",
+      "kind": "engineering",
+      "trigger": "旋转体/规则几何需可推演",
+      "solves": "母线生成经纬网格，改一处全图同步",
+      "tools": [
+        "src/wireframe.py",
+        "src/spec.py"
+      ],
+      "outputs": [
+        "分层 SVG"
+      ],
+      "failure_modes": [
+        "把案例特性当框架前提",
+        "润色节点造成弧线漂移"
+      ],
+      "verification": "edge_straightness() + spec.check()",
+      "landed_asset": true
+    },
+    {
+      "id": "S04",
+      "name": "尺寸工程",
+      "kind": "engineering",
+      "trigger": "需要标注/换算",
+      "solves": "单一基准派生全部数值",
+      "tools": [
+        "src/spec.py"
+      ],
+      "outputs": [
+        "尺寸链",
+        "manifest"
+      ],
+      "failure_modes": [
+        "只统一注释不统一生成源",
+        "错基准全盘皆错"
+      ],
+      "verification": "高度链闭合、唇厚一致、基准回算",
+      "landed_asset": true
+    },
+    {
+      "id": "S05",
+      "name": "格式交付",
+      "kind": "engineering",
+      "trigger": "需跨端打开",
+      "solves": "SVG/PDF/PNG/manifest 四件套",
+      "tools": [
+        "src/svg_kit.py"
+      ],
+      "outputs": [
+        "交付物"
+      ],
+      "failure_modes": [
+        "SVG 手机打不开",
+        "字体缺失"
+      ],
+      "verification": "免字体 SVG + PDF 0 文字对象",
+      "landed_asset": true
+    },
+    {
+      "id": "S06",
+      "name": "校核闭环",
+      "kind": "engineering",
+      "trigger": "每轮输出",
+      "solves": "机器验收而非看起来对",
+      "tools": [
+        "src/verify.py"
+      ],
+      "outputs": [
+        "verify 报告"
+      ],
+      "failure_modes": [
+        "校核器自身有 bug",
+        "在 SVG 文本里搜数值"
+      ],
+      "verification": "校核器能抓出自身错误",
+      "landed_asset": true
+    },
+    {
+      "id": "S07",
+      "name": "差异量化与归因",
+      "kind": "engineering",
+      "trigger": "需要知道像不像",
+      "solves": "双向 Chamfer、分区得分、热图",
+      "tools": [
+        "src/compare.py",
+        "src/diagnose.py"
+      ],
+      "outputs": [
+        "标量",
+        "热图"
+      ],
+      "failure_modes": [
+        "单一标量被钻空子",
+        "缩略图看不见构件缺陷"
+      ],
+      "verification": "四道闸门（分数/热图/构件放大/门槛）",
+      "landed_asset": true
+    },
+    {
+      "id": "S08",
+      "name": "直接描摹与拓扑追踪",
+      "kind": "engineering",
+      "trigger": "要几何级 1:1",
+      "solves": "线像素→骨架→连续边→语义分层",
+      "tools": [
+        "src/trace_lines.py"
+      ],
+      "outputs": [
+        "13 语义层 SVG"
+      ],
+      "failure_modes": [
+        "交点当阻断切碎线",
+        "粗线骨架毛刺"
+      ],
+      "verification": "support_ratio + 覆盖率 99%",
+      "landed_asset": true
+    },
+    {
+      "id": "S09",
+      "name": "瑕疵审核与收敛",
+      "kind": "engineering",
+      "trigger": "放大图发现瑕疵",
+      "solves": "审核清单→归因→优化→收敛→验收",
+      "tools": [
+        "src/audit.py",
+        "src/refine.py"
+      ],
+      "outputs": [
+        "审核报告",
+        "收敛记录"
+      ],
+      "failure_modes": [
+        "判据随素材过时",
+        "绝对门槛卡死 trade-off"
+      ],
+      "verification": "六项 verdict 全绿 + 相对基线有界门槛",
+      "landed_asset": true
+    },
+    {
+      "id": "S10",
+      "name": "以已交付物重绘",
+      "kind": "engineering",
+      "trigger": "根据自己画的再画一版",
+      "solves": "读回 SVG 路径→曲线化→重新分层",
+      "tools": [
+        "src/redraw.py"
+      ],
+      "outputs": [
+        "贝塞尔曲线版"
+      ],
+      "failure_modes": [
+        "网格切片漏掉整个线宽维度",
+        "凭单张放大图归责伪影"
+      ],
+      "verification": "分层抽样 + 多版本同区域对照",
+      "landed_asset": true
+    },
+    {
+      "id": "S11",
+      "name": "实心填充增强",
+      "kind": "engineering",
+      "trigger": "参考图含色块/实心结构",
+      "solves": "色相分离→独立轮廓层→剔除块内乱线",
+      "tools": [
+        "src/fillblocks.py"
+      ],
+      "outputs": [
+        "结构块层"
+      ],
+      "failure_modes": [
+        "全图连通合并把斑点粘成一片"
+      ],
+      "verification": "按轮廓独立提取 + 局部过冲比例",
+      "landed_asset": true
+    },
+    {
+      "id": "S12",
+      "name": "频域矢量设计",
+      "kind": "engineering",
+      "trigger": "要可推演性/数学工具",
+      "solves": "DFT/DCT 双基 + 算子 + 守恒校验",
+      "tools": [
+        "src/fourier.py",
+        "tests/test_fourier.py"
+      ],
+      "outputs": [
+        ".fourier.json",
+        "频谱图",
+        "帕累托图"
+      ],
+      "failure_modes": [
+        "旋转绕全局原点",
+        "低通把多边形抹圆",
+        "误信高级窗"
+      ],
+      "verification": "帕塞瓦尔守恒 + 变换等价性单测 + 直线直通",
+      "landed_asset": true
+    },
+    {
+      "id": "S13",
+      "name": "素材类型路由与结构拟合",
+      "kind": "engineering",
+      "trigger": "参考图是渲染图而非线框图",
+      "solves": "Canny+Hough 角度吸附→轮廓拟合→分层裁判→防自证",
+      "tools": [
+        "src/structure.py"
+      ],
+      "outputs": [
+        "参数化结构线框"
+      ],
+      "failure_modes": [
+        "入口假设未检验",
+        "拟合与裁判同源自证"
+      ],
+      "verification": "跨 3 组 Canny 参数重测 + 纹理占比记账",
+      "landed_asset": true
+    },
+    {
+      "id": "M01",
+      "name": "假设检验",
+      "kind": "cognitive",
+      "trigger": "准备沿用上一次的默认做法",
+      "solves": "把隐性前提显式列出并拿数据否证",
+      "tools": [
+        "docs/METACOGNITION.md",
+        "src/structure.py:split_judge"
+      ],
+      "outputs": [
+        "被否证的入口假设"
+      ],
+      "failure_modes": [
+        "从不质疑入口"
+      ],
+      "verification": "跨案例复用是否触发同类崩版",
+      "landed_asset": true
+    },
+    {
+      "id": "M02",
+      "name": "归因分层",
+      "kind": "cognitive",
+      "trigger": "发现瑕疵或异常",
+      "solves": "定位瑕疵在哪一阶段引入，而非归责最新一版",
+      "tools": [
+        "docs/METACOGNITION.md",
+        "多版本同区域对照"
+      ],
+      "outputs": [
+        "归因结论"
+      ],
+      "failure_modes": [
+        "凭单张放大图归责"
+      ],
+      "verification": "三阶段同区域对照",
+      "landed_asset": true
+    },
+    {
+      "id": "M03",
+      "name": "判据有效性",
+      "kind": "cognitive",
+      "trigger": "分数全绿但结果不能看",
+      "solves": "先验证判据能否抓到新瑕疵，再谈优化",
+      "tools": [
+        "src/audit.py",
+        "docs/ITERATIONS.md"
+      ],
+      "outputs": [
+        "判据替换记录"
+      ],
+      "failure_modes": [
+        "优化一个不适用的标量"
+      ],
+      "verification": "判据换素材后仍抓得到缺陷",
+      "landed_asset": true
+    },
+    {
+      "id": "M04",
+      "name": "测量闭环",
+      "kind": "cognitive",
+      "trigger": "用形容词描述质量（像/完美/更好）",
+      "solves": "识别正用直觉替代的可计算量，变成标量",
+      "tools": [
+        "src/compare.py",
+        "src/self_direct.py:satisfaction"
+      ],
+      "outputs": [
+        "可优化标量",
+        "收敛曲线"
+      ],
+      "failure_modes": [
+        "指标≠目标，被优化器钻空子"
+      ],
+      "verification": "配结构护栏 + 构件级验收",
+      "landed_asset": true
+    },
+    {
+      "id": "M05",
+      "name": "防自证",
+      "kind": "cognitive",
+      "trigger": "拟合与验收同源",
+      "solves": "换独立参数/独立数据源重测",
+      "tools": [
+        "src/structure.py:geometry_score"
+      ],
+      "outputs": [
+        "跨参数偏差"
+      ],
+      "failure_modes": [
+        "0 偏差的循环论证"
+      ],
+      "verification": "至少 3 组独立重测",
+      "landed_asset": true
+    },
+    {
+      "id": "M06",
+      "name": "边界声明",
+      "kind": "cognitive",
+      "trigger": "存在不可表达的信息",
+      "solves": "明确写出哪些内容不属于当前表达形式",
+      "tools": [
+        "manifest.note",
+        "docs/PHILOSOPHY.md"
+      ],
+      "outputs": [
+        "口径说明"
+      ],
+      "failure_modes": [
+        "把分数刷绿掩盖边界"
+      ],
+      "verification": "review 文档含显式边界段",
+      "landed_asset": true
+    },
+    {
+      "id": "M07",
+      "name": "沉淀判据",
+      "kind": "meta",
+      "trigger": "一轮改进结束",
+      "solves": "把改进变成代码结构或硬约束，否则下一轮重犯",
+      "tools": [
+        "CHANGELOG.md",
+        "docs/ITERATIONS.md",
+        "tests/"
+      ],
+      "outputs": [
+        "版本升级",
+        "单测"
+      ],
+      "failure_modes": [
+        "只写进聊天记录"
+      ],
+      "verification": "git 资产中存在对应文件",
+      "landed_asset": true
+    },
+    {
+      "id": "M08",
+      "name": "指导语料化",
+      "kind": "meta",
+      "trigger": "用户给出方向性指令",
+      "solves": "把一句话抽象成原则+算子+落地资产",
+      "tools": [
+        "guidance.json",
+        "docs/GUIDANCE.md"
+      ],
+      "outputs": [
+        "自指导源"
+      ],
+      "failure_modes": [
+        "逐字照抄而无抽象"
+      ],
+      "verification": "每条 landed 指向真实文件",
+      "landed_asset": true
+    },
+    {
+      "id": "M09",
+      "name": "自指导推进",
+      "kind": "meta",
+      "trigger": "需要无人逐步指挥的持续改进",
+      "solves": "状态评估→缺口→动作→校核→满意度→突破",
+      "tools": [
+        "src/self_direct.py",
+        "docs/SELF_DIRECT.md"
+      ],
+      "outputs": [
+        "自指导报告",
+        "插件提案"
+      ],
+      "failure_modes": [
+        "无停止判据的空转",
+        "为刷分自我膨胀"
+      ],
+      "verification": "满意度单调 + 硬护栏 + 单测",
+      "landed_asset": true
+    },
+    {
+      "id": "M10",
+      "name": "插件生成",
+      "kind": "meta",
+      "trigger": "现有技能组合不足以覆盖新素材",
+      "solves": "按契约生成可注册、可校验、可调用的新插件",
+      "tools": [
+        "src/plugin_kit.py",
+        "plugins/registry.json"
+      ],
+      "outputs": [
+        "插件 spec 与实现"
+      ],
+      "failure_modes": [
+        "只写提案不落地"
+      ],
+      "verification": "插件 health_check 通过且被路由调用",
+      "landed_asset": true
+    },
+    {
+      "id": "M11",
+      "name": "决策前置汇报",
+      "kind": "meta",
+      "trigger": "需要用户决定方向",
+      "solves": "先跑出多套方案与成果，用自包含HTML汇报由用户点选",
+      "tools": [
+        "src/decision_html.py",
+        "docs/decision_report.html"
+      ],
+      "outputs": [
+        "HTML汇报",
+        "pending_decision.json"
+      ],
+      "failure_modes": [
+        "空手要偏好",
+        "擅自替用户定方向",
+        "选项无真实成果"
+      ],
+      "verification": "HTML 无外部依赖、可点选可复制回执；每选项带实测数据与代价",
+      "landed_asset": true
+    },
+    {
+      "id": "M12",
+      "name": "迭代义务三态机",
+      "kind": "meta",
+      "trigger": "想宣告完成或想停",
+      "solves": "未达标继续、卡住突破、达标不空转",
+      "tools": [
+        "src/self_direct.py",
+        "docs/PHILOSOPHY.md#7"
+      ],
+      "outputs": [
+        "状态迁移",
+        "self_direct_history.json"
+      ],
+      "failure_modes": [
+        "重复空转",
+        "死锁",
+        "用形容词代替判据"
+      ],
+      "verification": "满意度单调 + 停止阈值 + 突破触发可复现",
+      "landed_asset": true
+    },
+    {
+      "id": "M13",
+      "name": "选择回写指导",
+      "kind": "meta",
+      "trigger": "用户作出选择",
+      "solves": "把裁决结果写回 guidance.json 成为下一轮自指导输入",
+      "tools": [
+        "guidance.json",
+        "docs/GUIDANCE.md"
+      ],
+      "outputs": [
+        "新指导条目",
+        "ITERATIONS 记录"
+      ],
+      "failure_modes": [
+        "选择只留在聊天里"
+      ],
+      "verification": "guidance.items 增加且 landed 指向真实文件",
+      "landed_asset": true
+    },
+    {
+      "id": "S14",
+      "name": "判据自适应适配器",
+      "kind": "engineering",
+      "trigger": "换素材类型时判据失效",
+      "solves": "按素材类型选判据组合与带理由的门槛，并按区域给裁判",
+      "tools": [
+        "plugins/adaptive_judge.py",
+        "plugins/auto_router.py"
+      ],
+      "outputs": [
+        "per_region_judge",
+        "gate_calibration",
+        "cross_param_check"
+      ],
+      "failure_modes": [
+        "门槛用默认无穷值放水",
+        "拟合与裁判同源自证",
+        "第三类实心填充未被识别"
+      ],
+      "verification": "health_check 覆盖 3 独立案例，gates 带 reason，跨参数偏差有界",
+      "landed_asset": true
+    },
+    {
+      "id": "S15",
+      "name": "拓扑保持的频域简化",
+      "kind": "engineering",
+      "trigger": "规则几何遇低通变圆 / 曲线需减系数",
+      "solves": "显式路由：多边形恒等直通，曲线 DCT K=5 设计，拓扑护栏否决误判",
+      "tools": [
+        "src/spectrum_router.py",
+        "plugins/spectrum_router.py"
+      ],
+      "outputs": [
+        "basis_recommendation",
+        "K_hint",
+        "param_budget"
+      ],
+      "failure_modes": [
+        "直通路径仍应用谐波增益导致变形",
+        "插件与src模块同名递归",
+        "用单一偏差门槛卡死两类分支"
+      ],
+      "verification": "health_check 分支标量：多边形零损直通、曲线预算下降且低通偏差≤30px",
+      "landed_asset": true
+    },
+    {
+      "id": "M14",
+      "name": "指导增量编译",
+      "kind": "meta",
+      "trigger": "用户给出新方向性指令",
+      "solves": "一句话自动编译成原则/算子/落地资产候选/status，landed 做文件存在性校验",
+      "tools": [
+        "src/guidance_compile.py",
+        "guidance.json"
+      ],
+      "outputs": [
+        "自指导条目候选",
+        "写回 guidance.json"
+      ],
+      "failure_modes": [
+        "逐字照抄而无抽象",
+        "伪造 landed 路径",
+        "插件名与核心模块同名"
+      ],
+      "verification": "health_check 5 条已知 cue 映射正确算子且候选文件真实存在",
+      "landed_asset": true
+    }
+  ]
+}

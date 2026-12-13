@@ -1,0 +1,323 @@
+{
+  "version": "3.1",
+  "method": "classical_first_gate_then_innovation",
+  "base": "v3.0 单一 3D 顶点集 / 单文件页（成果全部回流主产物，B20）",
+  "user_order": "大缸 / 梅瓶 / 玉壶春等经典形制 → 经典做完 → 再找创新器型",
+  "classical": {
+    "canonical": 14,
+    "review": 2,
+    "table": [
+      {
+        "key": "gang_long",
+        "title": "大龙缸 · 大口深腹",
+        "family": "缸罐类",
+        "era": "明清景德镇龙缸 / 大口缸系",
+        "ratio": 2.3562,
+        "h_px": 869,
+        "points": 30,
+        "facets": 0,
+        "sha256": "a064933a26365f56050539dcc423939902c4065d1ed89b0a406b145a2b98d4ca"
+      },
+      {
+        "key": "meiping_c",
+        "title": "梅瓶 · 35 点经典口径",
+        "family": "瓶类",
+        "era": "宋元梅瓶 / 用户文档 cases/patterns 口径",
+        "ratio": 1.6462,
+        "h_px": 1244,
+        "points": 35,
+        "facets": 0,
+        "sha256": "b4340943e1d9deac65ad9d4b3294b7a45c45f2c4881eea4377647eda870783cc"
+      },
+      {
+        "key": "yuhuchun",
+        "title": "玉壶春瓶 · 撇口垂腹",
+        "family": "瓶类",
+        "era": "宋元玉壶春 / 用户文档案例轨 v4.1",
+        "ratio": 1.5394,
+        "h_px": 1330,
+        "points": 35,
+        "facets": 0,
+        "sha256": "0719ed73d6e83a46352f9ee6abf3dd9a70de48aeca7f6d91793690356c1162c3"
+      },
+      {
+        "key": "tianqiu_c",
+        "title": "天球瓶 · 长直颈球腹",
+        "family": "瓶类",
+        "era": "永宣天球瓶",
+        "ratio": 1.6022,
+        "h_px": 1278,
+        "points": 30,
+        "facets": 0,
+        "sha256": "6368bb4b21e6f85d76a67c0685a8dcf965e01b13830fac5746b9a179d04cd64f"
+      },
+      {
+        "key": "suantou_c",
+        "title": "蒜头瓶 · 蒜头口",
+        "family": "瓶类",
+        "era": "秦汉蒜头壶 / 明清蒜头瓶",
+        "ratio": 1.4137,
+        "h_px": 1449,
+        "points": 30,
+        "facets": 0,
+        "sha256": "76e9d55ed596193d3ea55f1115146b8f72e969020043b79360cf9cd6005f376b"
+      },
+      {
+        "key": "guanyin_c",
+        "title": "观音瓶 / 观音尊",
+        "family": "瓶类",
+        "era": "康熙观音尊",
+        "ratio": 1.6022,
+        "h_px": 1278,
+        "points": 30,
+        "facets": 0,
+        "sha256": "a885ec6202a31d598dc11824f6ac2ca1083a1d26b492d3c61f3d3f64562fde7b"
+      },
+      {
+        "key": "dan_c",
+        "title": "胆瓶 · 细颈胆腹",
+        "family": "瓶类",
+        "era": "宋元胆瓶",
+        "ratio": 1.3509,
+        "h_px": 1516,
+        "points": 30,
+        "facets": 0,
+        "sha256": "9f8facbba76b645ebda9673559330ad396c8e62cd68be6c06d3b89dfd17d3bc0"
+      },
+      {
+        "key": "huagu_c",
+        "title": "花觚 · 三段喇叭口",
+        "family": "尊觚类",
+        "era": "商周青铜觚 / 明清瓷花觚",
+        "ratio": 1.885,
+        "h_px": 1086,
+        "points": 30,
+        "facets": 0,
+        "sha256": "86d5dfe95b827dcfddcb7a2770df269facf2f3e6f80916e5e2fdf197c4cfbc0a"
+      },
+      {
+        "key": "ganlan_c",
+        "title": "橄榄瓶 · 中腹鼓",
+        "family": "瓶类",
+        "era": "雍正橄榄瓶",
+        "ratio": 1.3509,
+        "h_px": 1516,
+        "points": 30,
+        "facets": 0,
+        "sha256": "386d0be0de099bfde678c73fc827cbc9d49a9363570244c7ab26cbb1a5e7548e"
+      },
+      {
+        "key": "shangping",
+        "title": "赏瓶 · 撇口圆腹",
+        "family": "瓶类",
+        "era": "雍正赏瓶（青花缠枝莲赏瓶）",
+        "ratio": 1.2881,
+        "h_px": 1590,
+        "points": 30,
+        "facets": 0,
+        "sha256": "501fcda7dbd6bfa95210a534ff9133b0deab22ed81bc9335cddcdf0279f0b19b"
+      },
+      {
+        "key": "jiangjun",
+        "title": "将军罐 · 宝珠顶盖",
+        "family": "缸罐类",
+        "era": "明清将军罐",
+        "ratio": 1.6022,
+        "h_px": 1278,
+        "points": 30,
+        "facets": 0,
+        "sha256": "5d0d70f9292533529ffb56287f4c58deb0fc6a3c87998d15ec3373657f0865c5"
+      },
+      {
+        "key": "hulu_c",
+        "title": "葫芦瓶 · 双鼓束腰",
+        "family": "瓶类",
+        "era": "宋元葫芦瓶 / 用户文档 45 点口径",
+        "ratio": 1.4765,
+        "h_px": 1387,
+        "points": 45,
+        "facets": 0,
+        "sha256": "beb0eeccbb7a1f3770d0ff309ad78a8b23668af74f925f8a800acb9938847e31"
+      },
+      {
+        "key": "bafang_meiping",
+        "title": "八方梅瓶",
+        "family": "棱器类",
+        "era": "明清八方梅瓶 / 用户文档器形适配器",
+        "ratio": 1.6462,
+        "h_px": 1244,
+        "points": 35,
+        "facets": 8,
+        "sha256": "b4340943e1d9deac65ad9d4b3294b7a45c45f2c4881eea4377647eda870783cc"
+      },
+      {
+        "key": "liufang_c",
+        "title": "六方瓶 · 直腹",
+        "family": "棱器类",
+        "era": "明清六方瓶 / 用户文档六方瓶单文件",
+        "ratio": 1.0996,
+        "h_px": 1862,
+        "points": 30,
+        "facets": 6,
+        "sha256": "64a7a799672d708e71d5864a643cf9f955badb30a79eedf0d6f0c58d47c6a23c"
+      }
+    ]
+  },
+  "doc_anchors": {
+    "meiping": {
+      "ratio": 1.6462,
+      "h_px": 1244
+    },
+    "gourd": {
+      "ratio": 1.477,
+      "h_px": 1387
+    }
+  },
+  "gate": {
+    "checks": {
+      "canonical_count": true,
+      "review_count": true,
+      "all_have_profile": true,
+      "all_have_provenance": true,
+      "all_ratio_positive": true,
+      "all_h_px_sane": true,
+      "meiping_anchor": true,
+      "gourd_anchor": true,
+      "profiles_monotonic": true
+    },
+    "passed": true,
+    "classical_done": true,
+    "innovation_unlocked": true,
+    "innovation_started_this_round": false,
+    "rule": "经典 14/14 + 两件文档锚点复核全部通过 → 闸门打开；「经典做完之后，然后再去找创新」→ 本轮**只开闸门不启动创新**，v3.0 的 11 件创新习作原样归档到创新仓，不删、不覆盖、不合并"
+  },
+  "critic": {
+    "method": "same_extractor_same_layout_same_normalization",
+    "silhouette_input": "examples/v31/assets/经典谱系_纯轮廓底图.png",
+    "mine": {
+      "diversity_l1": 0.2278,
+      "diversity_min": 0.0,
+      "identical_pairs": [
+        [
+          1,
+          12
+        ]
+      ],
+      "identical_note": "梅瓶与八方梅瓶正视剖面相同（棱数只改环向分面，不改正视轮廓），如实记录不虚报类间差异",
+      "v_at_max_std": 0.2128,
+      "v_at_max_range": [
+        0.0,
+        0.724
+      ],
+      "mouth_ratio_range": [
+        0.191,
+        1.0
+      ],
+      "mouth_ratio_std": 0.245,
+      "foot_ratio_std": 0.1292,
+      "features": {
+        "大龙缸_最宽": true,
+        "花觚_喇叭口": true,
+        "葫芦_双鼓束腰": true,
+        "玉壶春_垂腹偏下": true
+      }
+    },
+    "ai_critic": {
+      "diversity_l1": 0.1183,
+      "diversity_min": 0.0135,
+      "identical_pairs": [],
+      "identical_note": "梅瓶与八方梅瓶正视剖面相同（棱数只改环向分面，不改正视轮廓），如实记录不虚报类间差异",
+      "v_at_max_std": 0.0931,
+      "v_at_max_range": [
+        0.414,
+        0.655
+      ],
+      "mouth_ratio_range": [
+        0.355,
+        0.633
+      ],
+      "mouth_ratio_std": 0.0683,
+      "foot_ratio_std": 0.0751,
+      "features": {
+        "大龙缸_最宽": true,
+        "花觚_喇叭口": false,
+        "葫芦_双鼓束腰": false,
+        "玉壶春_垂腹偏下": true
+      }
+    },
+    "conflicts": [
+      "花觚_喇叭口：AI 评议后该特征消失",
+      "葫芦_双鼓束腰：AI 评议后该特征消失",
+      "类间离散度 0.2278 → 0.1183（14 件被收敛成同一类细长瓶）",
+      "口沿比例离散度 0.2450 → 0.0683（大小口差异被抹平）"
+    ],
+    "accepted": false,
+    "accepted_suggestions": 0,
+    "decision": "不采纳",
+    "rule": "经典器型以约定形制规范为准；生成模型的评议只证象、不立规。与规范冲突的意见进「另库存疑」，不删、不覆盖、不合并",
+    "quarantine": "examples/v31/assets/AI评议_经典谱系墙.png",
+    "provenance": {
+      "AI评议_经典谱系墙.png": {
+        "seed": 3,
+        "kind": "Image2Image(经典谱系墙)",
+        "url": "http://yb.woa.com/B1ZuSTVDrXW",
+        "gen_id": "5b6b57c98969",
+        "prompt": "把 14 件经典器型整体改得更纤秀高挑、横向收窄三成、最大径上移、口足收细，弱化大缸宽腹与花觚大喇叭口",
+        "role": "经典谱系评议（本轮判定不采纳）",
+        "sha256": "773cc578bf18ed8dd0f124cfe20df93c362bc5ebec1e9140b1d8516282ac6211",
+        "declaration": "生成推断 · 评议稿，本轮不采纳"
+      },
+      "象层_大龙缸.png": {
+        "seed": 6,
+        "kind": "Text2Image",
+        "url": "http://yb.woa.com/IfCXxGGKMjy",
+        "gen_id": "029fd39306a5",
+        "prompt": "明代青花大龙缸：大口微撇/深腹/矮宽稳重/六层纹饰绕整圈，3:4 展陈渲染",
+        "role": "象层参照 · 大龙缸（用户第一点名）",
+        "sha256": "9db8048d16dc597a6b41fecc0732a062d6866a6305ee7fe3aeb875ee2abb975c",
+        "declaration": "生成推断 · 象层参照，只证象不立规"
+      },
+      "象层_玉壶春瓶.png": {
+        "seed": 8,
+        "kind": "Text2Image",
+        "url": "http://yb.woa.com/EZytlIkMvXf",
+        "gen_id": "59c7197ed2da",
+        "prompt": "元代青花玉壶春瓶：撇口/细长颈/溜肩/垂腹/圈足外撇/S形曲线，3:4 展陈渲染",
+        "role": "象层参照 · 玉壶春瓶（用户第三点名）",
+        "sha256": "12ef0b08df17b26fe812d55a5f06505e1b83eed675250e4f3d09186f139f5cd9",
+        "declaration": "生成推断 · 象层参照，只证象不立规"
+      }
+    },
+    "declaration": "两谱用同一提取器、同一 4×4 布局、同一格高归一；不采纳不等于拒绝 AI，是经典规范优先"
+  },
+  "registry": {
+    "counts": {
+      "classical": 16,
+      "legacy": 5,
+      "innovation": 11,
+      "total": 32
+    },
+    "path": "examples/v31/forms/registry_v31.json"
+  },
+  "page": {
+    "path": "out/v31/经典形制_拓扑线框可旋转3D.html",
+    "bytes": 16058273,
+    "offline": {
+      "external_refs": 4,
+      "real_external": 0,
+      "ok": true,
+      "bad_examples": [],
+      "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+    },
+    "models": 32,
+    "scrolls": 6,
+    "counts": {
+      "classical": 16,
+      "legacy": 5,
+      "innovation": 11,
+      "total": 32
+    }
+  },
+  "focus": "gang_long",
+  "declaration": "经典器型按形制规范参数化，剖面为生成推断、非逐件实测；AI 评议与象层只证象不立规；创新轨本轮只解锁不启动；审美提升不宣称"
+}

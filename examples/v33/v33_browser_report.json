@@ -1,0 +1,159 @@
+{
+  "ok": true,
+  "html": "out/v33/继续推进_拓扑线框可旋转3D.html",
+  "runtime": {
+    "mode": "3d",
+    "key": "zhihu",
+    "title": "执壶 · 短颈鼓腹",
+    "three": "128",
+    "renderer": true,
+    "grid": true,
+    "mesh": true,
+    "glaze": true,
+    "bandsObj": true,
+    "texLoaded": true,
+    "texW": 2024,
+    "caseN": 43,
+    "scrollN": 6,
+    "groups": {
+      "classical": 16,
+      "legacy": 5,
+      "intake": 11,
+      "gen4": 4,
+      "classical2": 4,
+      "gen5": 3
+    },
+    "focus": "zhihu",
+    "gateText": "阶段闸门：经典轨 14/14 件全绿 → 经典轨 一期 14 + 二期补谱 4 = 18 件 · 创新轨 gen4 4 + gen5 3 在研（用户「继续推进」）。共 43 器型六组；11 件旧习作仍为受理队列、0 件升格。v4 反例约束 + J6 新判据；4 个 gen5 意图仅 3 个过，不凑第 4 件。文档 22 条口径逐条校核，⑪ 档可查。",
+    "grpN": 6,
+    "pendN": 11,
+    "caseBtnN": 43,
+    "phase2N": 4,
+    "phase2Keys": [
+      "执壶",
+      "渣斗",
+      "凤尾",
+      "棒槌"
+    ],
+    "gen5N": 3,
+    "docCounts": {
+      "符合": 13,
+      "待做": 5,
+      "不适用": 1,
+      "部分符合": 3
+    },
+    "docTodoN": 5,
+    "docPartialN": 3,
+    "fretMedian": 1.257,
+    "fretUnits": true,
+    "d3vmax": 0.2712,
+    "d4gen5": 0.3024,
+    "d4ai": 0.0549,
+    "todoFormsN": 9,
+    "scrollNow": 1.0656,
+    "singleVar": true
+  },
+  "phase2": [
+    {
+      "key": "zhihu",
+      "title": "执壶 · 短颈鼓腹",
+      "group": "classical2",
+      "verts": 1440,
+      "w": 2024
+    },
+    {
+      "key": "zhadou",
+      "title": "渣斗 · 大撇口",
+      "group": "classical2",
+      "verts": 1440,
+      "w": 2024
+    },
+    {
+      "key": "fengwei",
+      "title": "凤尾尊 · 凤尾喇叭口",
+      "group": "classical2",
+      "verts": 1440,
+      "w": 2024
+    },
+    {
+      "key": "bangchui",
+      "title": "棒槌瓶 · 折肩直筒",
+      "group": "classical2",
+      "verts": 1440,
+      "w": 2024
+    }
+  ],
+  "gen5": [
+    {
+      "key": "g01",
+      "title": "G01 · 悬垂细足",
+      "group": "gen5",
+      "verts": 1440
+    },
+    {
+      "key": "g02",
+      "title": "G02 · 敛口反喇叭",
+      "group": "gen5",
+      "verts": 1440
+    },
+    {
+      "key": "g04",
+      "title": "G04 · 宽肩急收细足",
+      "group": "gen5",
+      "verts": 1440
+    }
+  ],
+  "docs_view": {
+    "mode": "docs",
+    "png_bytes": 258539
+  },
+  "innovation_regression_ok": true,
+  "classical_regression_ok": true,
+  "scroll_cycle": [
+    {
+      "name": "AI 星云青花",
+      "w": 2024,
+      "seam": 0.8025
+    },
+    {
+      "name": "程序化六层",
+      "w": 2024,
+      "seam": 1.0258
+    },
+    {
+      "name": "gen4 · 设计基因终代",
+      "w": 2024,
+      "seam": 0.8889
+    },
+    {
+      "name": "纹饰渐进 round2",
+      "w": 2024,
+      "seam": 0.9126
+    },
+    {
+      "name": "纹饰渐进 round3",
+      "w": 2024,
+      "seam": 1.0728
+    },
+    {
+      "name": "AI 青花六层",
+      "w": 2024,
+      "seam": 1.0656
+    }
+  ],
+  "intake_still_clickable": {
+    "key": "ai_guided_v3",
+    "group": "intake"
+  },
+  "drag_changed_pixels": true,
+  "yaw_after_drag": 2.213,
+  "offline": {
+    "external_refs": 4,
+    "real_external": 0,
+    "ok": true,
+    "bad_examples": [],
+    "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+  },
+  "console_page_errors": [],
+  "judge": "chromium 实开：43 器型六组 / 补谱 4 件 / gen5 3 件 / ⑪ 总账校核档 / ⑩⑨ 档回归 / 6 母本 / 受理队列仍可点 / 拖拽像素变化 / 0 错误 / 零外链"
+}

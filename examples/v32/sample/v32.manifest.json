@@ -1,0 +1,479 @@
+{
+  "version": "3.2",
+  "user_choice": "A",
+  "method": "gate_unlocked_innovation_gen4_bidirectional_divergence",
+  "base": "v3.1 单一 3D 顶点集 / 单文件页（成果全部回流主产物，B20）",
+  "prompt_evolution": [
+    {
+      "version": "v1",
+      "direction": "我 → AI",
+      "text": "评议我原创的 8 个形制谱系，按克制/肩下移/收窄口足重画（自由评议，无数值约束）",
+      "asset": "原创形制谱系_底图.png",
+      "ai_output": "AI评议_形制谱系.png",
+      "seed": 3
+    },
+    {
+      "version": "v2",
+      "direction": "我 → AI（注入我提炼的规则）",
+      "text": "严格按以下数值比例设计：器高归一 1；最大腹径位置 v≈0.46；口沿半径 ≤ 最大半径的 0.48；圈足半径 ≤ 0.52；肩位下移；收腰深度 ≤ 0.02；去掉夸张撇口与外撇足",
+      "asset": null,
+      "ai_output": "AI按我的约束_形制线稿.png",
+      "seed": 8,
+      "note": "这些数字是我从 v1 的评议图里量化出来的；v2 由我写给 AI"
+    },
+    {
+      "version": "v3",
+      "direction": "我 → AI（注入我写的创新判据）",
+      "text": "严格按以下数值约束设计一件不是任何已知经典器型的回转体瓷器（这是我从 14 件经典形制谱里量化出来的创新判据，至少满足两条）：器高归一为 1；① 最大腹径位置 v≥0.75（超出经典谱上限）；② 圈足半径/最大半径 ≤0.33（低于经典谱下限 0.33）；③ 肩部 v=0.30 处半径/最大半径 ≤0.22（低于经典谱下限 0.22）；④ 中腰收腰深度 ≥0.18；不要画成梅瓶/玉壶春/天球/葫芦/花觚/大缸/蒜头/观音/胆/橄榄/赏瓶或任何已知经典瓶型；纯白底黑色均匀线描、左右对称、只画外轮廓与口沿圈足两条水平线，无文字无水印。",
+      "asset": null,
+      "ai_output": "AI按我的创新判据_线稿.png",
+      "seed": 11,
+      "numbers_from": "innovation_gate.classic_bounds()（14 件经典谱实测边界）",
+      "note": "B24：v2 只是「形制比例规则」，v3 第一次把「什么算创新」的判据写成 AI 的生成约束"
+    }
+  ],
+  "criteria": {
+    "J1": "标题不含经典器型名词表",
+    "J2": "与 14 件经典最小形状 L1 ≥ 0.10",
+    "J3": "5 维特征至少 2 维越出经典谱 [min,max]±0.02",
+    "J4": "落在经典谱未占结构区",
+    "J5": "gen4 族内两两 L1 均值 ≥ 0.08 且无同形对",
+    "bounds": {
+      "v_max": [
+        -0.02,
+        0.7488
+      ],
+      "mouth": [
+        0.1645,
+        1.02
+      ],
+      "foot": [
+        0.3335,
+        0.8867
+      ],
+      "waist": [
+        0.0034,
+        0.6489
+      ],
+      "shoulder": [
+        0.2233,
+        0.9916
+      ]
+    },
+    "note": "比较前各自按 rmax 归一，只比形状；经典谱 r 按器高归一、v3.0 语法是另一套尺度，绝对 r/H 不可混比"
+  },
+  "intake": {
+    "intake_state": "under_review",
+    "previous_state": "pending（v3.1 挂起待启）",
+    "note": "按方案 A 从「挂起」转为「在研」；转状态 ≠ 升格成果。11 件全部进受理队列并留裁决，两仓并排、不覆盖不合并",
+    "items": [
+      {
+        "key": "tianqiu",
+        "title": "云肩天球瓶",
+        "status": "归位经典轨",
+        "reason": "标题命中经典器型名：天球",
+        "shape_l1": 0.0783,
+        "nearest_classic": "liufang_c",
+        "checks": {
+          "J1_name_clean": false,
+          "J2_shape_distance": false,
+          "J3_feature_novelty": false,
+          "J4_structural_intent": false
+        },
+        "out_of_range_dims": []
+      },
+      {
+        "key": "danliu",
+        "title": "六棱胆瓶",
+        "status": "归位经典轨",
+        "reason": "标题命中经典器型名：胆瓶",
+        "shape_l1": 0.0801,
+        "nearest_classic": "jiangjun",
+        "checks": {
+          "J1_name_clean": false,
+          "J2_shape_distance": false,
+          "J3_feature_novelty": false,
+          "J4_structural_intent": false
+        },
+        "out_of_range_dims": []
+      },
+      {
+        "key": "shuanggu",
+        "title": "双鼓收腰瓶",
+        "status": "另库存疑",
+        "reason": "形状距最近经典仅 0.1215（<0.1）或越界维度不足",
+        "shape_l1": 0.1215,
+        "nearest_classic": "liufang_c",
+        "checks": {
+          "J1_name_clean": true,
+          "J2_shape_distance": true,
+          "J3_feature_novelty": false,
+          "J4_structural_intent": false
+        },
+        "out_of_range_dims": []
+      },
+      {
+        "key": "guanyin",
+        "title": "撇口观音瓶",
+        "status": "归位经典轨",
+        "reason": "标题命中经典器型名：观音",
+        "shape_l1": 0.0809,
+        "nearest_classic": "liufang_c",
+        "checks": {
+          "J1_name_clean": false,
+          "J2_shape_distance": false,
+          "J3_feature_novelty": false,
+          "J4_structural_intent": false
+        },
+        "out_of_range_dims": []
+      },
+      {
+        "key": "suantou",
+        "title": "八方蒜头瓶",
+        "status": "归位经典轨",
+        "reason": "标题命中经典器型名：蒜头/八方",
+        "shape_l1": 0.0806,
+        "nearest_classic": "liufang_c",
+        "checks": {
+          "J1_name_clean": false,
+          "J2_shape_distance": false,
+          "J3_feature_novelty": false,
+          "J4_structural_intent": false
+        },
+        "out_of_range_dims": []
+      },
+      {
+        "key": "huagu",
+        "title": "束腰花觚",
+        "status": "归位经典轨",
+        "reason": "标题命中经典器型名：花觚/觚",
+        "shape_l1": 0.1515,
+        "nearest_classic": "gang_long",
+        "checks": {
+          "J1_name_clean": false,
+          "J2_shape_distance": true,
+          "J3_feature_novelty": false,
+          "J4_structural_intent": false
+        },
+        "out_of_range_dims": []
+      },
+      {
+        "key": "ruijian",
+        "title": "直筒锐肩罐",
+        "status": "归位经典轨",
+        "reason": "标题命中经典器型名：罐",
+        "shape_l1": 0.0654,
+        "nearest_classic": "gang_long",
+        "checks": {
+          "J1_name_clean": false,
+          "J2_shape_distance": false,
+          "J3_feature_novelty": false,
+          "J4_structural_intent": false
+        },
+        "out_of_range_dims": [
+          "shoulder"
+        ]
+      },
+      {
+        "key": "ganlan",
+        "title": "橄榄瓶",
+        "status": "归位经典轨",
+        "reason": "标题命中经典器型名：橄榄",
+        "shape_l1": 0.0568,
+        "nearest_classic": "jiangjun",
+        "checks": {
+          "J1_name_clean": false,
+          "J2_shape_distance": false,
+          "J3_feature_novelty": false,
+          "J4_structural_intent": false
+        },
+        "out_of_range_dims": []
+      },
+      {
+        "key": "huagu_g2",
+        "title": "束腰花觚 · 评议改良",
+        "status": "归位经典轨",
+        "reason": "标题命中经典器型名：花觚/觚",
+        "shape_l1": 0.0557,
+        "nearest_classic": "jiangjun",
+        "checks": {
+          "J1_name_clean": false,
+          "J2_shape_distance": false,
+          "J3_feature_novelty": false,
+          "J4_structural_intent": false
+        },
+        "out_of_range_dims": []
+      },
+      {
+        "key": "suantou_g2",
+        "title": "八方蒜头瓶 · 评议改良",
+        "status": "归位经典轨",
+        "reason": "标题命中经典器型名：蒜头/八方",
+        "shape_l1": 0.0596,
+        "nearest_classic": "liufang_c",
+        "checks": {
+          "J1_name_clean": false,
+          "J2_shape_distance": false,
+          "J3_feature_novelty": false,
+          "J4_structural_intent": false
+        },
+        "out_of_range_dims": []
+      },
+      {
+        "key": "ai_guided_v3",
+        "title": "双向提升瓶 · AI 按我的规则",
+        "status": "另库存疑",
+        "reason": "形状距最近经典仅 0.1008（<0.1）或越界维度不足",
+        "shape_l1": 0.1008,
+        "nearest_classic": "ganlan_c",
+        "checks": {
+          "J1_name_clean": true,
+          "J2_shape_distance": true,
+          "J3_feature_novelty": false,
+          "J4_structural_intent": false
+        },
+        "out_of_range_dims": []
+      }
+    ],
+    "counts": {
+      "归位经典轨": 9,
+      "另库存疑": 2
+    },
+    "total": 11,
+    "admitted_as_innovation": 0
+  },
+  "gen4": {
+    "cases": [
+      {
+        "key": "n01",
+        "title": "N01 · 倒肩反鼓",
+        "intent": "最大径极靠下(v>0.78)，上部细收，与梅瓶/玉壶春的肩位相反",
+        "shape_l1": 0.1502,
+        "nearest_classic": "yuhuchun",
+        "out_dims": [
+          "v_max",
+          "foot",
+          "waist"
+        ],
+        "facets": 0
+      },
+      {
+        "key": "n02",
+        "title": "N02 · 双峰深束",
+        "intent": "上下双鼓 + 极深束腰，束腰深度超出经典谱（葫芦/花觚之外）",
+        "shape_l1": 0.1079,
+        "nearest_classic": "gang_long",
+        "out_dims": [
+          "foot",
+          "shoulder"
+        ],
+        "facets": 0
+      },
+      {
+        "key": "n03",
+        "title": "N03 · 阔口锥收",
+        "intent": "口极大而足极小、近单调锥收，经典谱里没有敞口锥体",
+        "shape_l1": 0.1231,
+        "nearest_classic": "gang_long",
+        "out_dims": [
+          "foot",
+          "shoulder"
+        ],
+        "facets": 0
+      },
+      {
+        "key": "n04",
+        "title": "N04 · 颈肩阶跃",
+        "intent": "极细长颈后肩部陡然外扩，形成阶跃节奏（非经典溜肩/丰肩渐变）",
+        "shape_l1": 0.1265,
+        "nearest_classic": "tianqiu_c",
+        "out_dims": [
+          "v_max",
+          "foot"
+        ],
+        "facets": 6
+      }
+    ],
+    "pool_size": 480,
+    "accept_rate": 0.0083,
+    "reject_reasons": {
+      "J2_shape_distance": 260,
+      "J3_feature_novelty": 434,
+      "J4_structural_intent": 464
+    },
+    "cohort": {
+      "pairs": 6,
+      "mean_l1": 0.345,
+      "min_l1": 0.1392,
+      "passed": true,
+      "note": "同口径形状归一；防 AI 评议把创新收敛成一张脸"
+    },
+    "wall": "examples/v32/assets/gen4_创新谱系墙.png"
+  },
+  "divergence": {
+    "divergence_1": {
+      "name": "AI 未满足我写的 v3 数值判据",
+      "verdict": {
+        "title": "AI 按 v3 判据重画",
+        "shape_l1": 0.1422,
+        "nearest_classic": "bafang_meiping",
+        "second_distance": 0.1422,
+        "features": {
+          "v_max": 0.322,
+          "mouth": 0.3888,
+          "foot": 0.6377,
+          "waist": 0.2101,
+          "shoulder": 0.996
+        },
+        "classic_names_hit": [],
+        "out_of_range": [
+          {
+            "dim": "shoulder",
+            "value": 0.996,
+            "classic_range": [
+              0.2233,
+              0.9916
+            ],
+            "side": "高"
+          }
+        ],
+        "checks": {
+          "J1_name_clean": true,
+          "J2_shape_distance": true,
+          "J3_feature_novelty": false,
+          "J4_structural_intent": false
+        },
+        "passed": false,
+        "sha256": "2e56feed1a81b7816b1cf6c24ea2264b2de1f20dc0361b322842a336aa0cce55"
+      },
+      "conflicts": [
+        "J3_feature_novelty",
+        "J4_structural_intent"
+      ],
+      "accepted": false,
+      "note": "AI 画成了丰肩收胫的常规瓶，最大腹径位置 0.322 未达我要求的 ≥0.75；如实记，不替它圆"
+    },
+    "divergence_2": {
+      "name": "AI 评议把 gen4 收敛成经典瓶（B23 在创新轨重演）",
+      "gen4_mean_l1": 0.344,
+      "ai_mean_l1": 0.0679,
+      "gen4_out_dims_total": 9,
+      "ai_out_dims_total": 0,
+      "cell_verdicts": [
+        {
+          "passed": false,
+          "shape_l1": 0.0613,
+          "out_dims": 0,
+          "nearest": "jiangjun"
+        },
+        {
+          "passed": false,
+          "shape_l1": 0.0938,
+          "out_dims": 0,
+          "nearest": "jiangjun"
+        },
+        {
+          "passed": false,
+          "shape_l1": 0.105,
+          "out_dims": 0,
+          "nearest": "jiangjun"
+        },
+        {
+          "passed": false,
+          "shape_l1": 0.0449,
+          "out_dims": 0,
+          "nearest": "jiangjun"
+        }
+      ],
+      "conflicts": [
+        "族内离散度 0.3440 → 0.0679（4 件创新被收敛成相似经典瓶）",
+        "越界特征维度合计 0（gen4 原谱 9 维越界，创新特征被抹平）"
+      ],
+      "accepted": false
+    },
+    "both_not_adopted": true,
+    "gen5_forced": false,
+    "quarantine": [
+      "AI按我的创新判据_线稿.png",
+      "AI评议_gen4.png"
+    ],
+    "rule": "分歧留档：不采纳不等于拒绝 AI；两条意见连同数值证据进另库存疑，不删、不覆盖、不合并；不为了满足「续跑成功」而硬造 gen5",
+    "declaration": "同口径：各自 rmax 归一后只比形状；gen4 与评议稿用同一 30 点重采样与同一判据"
+  },
+  "gen5_admitted": 0,
+  "provenance": {
+    "AI按我的创新判据_线稿.png": {
+      "seed": 11,
+      "kind": "Text2Image(注入我的创新判据)",
+      "url": "http://yb.woa.com/8T0g1f2oTpb",
+      "gen_id": "769e257b27fa",
+      "role": "按 v3 prompt 重画（分歧①证据，不采纳）",
+      "sha256": "7b4ad17755a7709e45c9ad58b9ef3354ef7fb06856bd20694c37074b82826153",
+      "size": [
+        1328,
+        1776
+      ],
+      "frozen_on_disk": true,
+      "declaration": "生成推断 · AI 象层/评议，非实测非真迹"
+    },
+    "AI评议_gen4.png": {
+      "seed": 5,
+      "kind": "Image2Image(gen4 谱系墙)",
+      "url": "http://yb.woa.com/LIwg3ZzVjxF",
+      "gen_id": "e1c6d8b275de",
+      "role": "gen4 评议（分歧②证据，不采纳）",
+      "sha256": "4cbc8307ca802616b5dab2942a384340dc44000c1393f550776f043f46b44e08",
+      "size": [
+        2464,
+        944
+      ],
+      "frozen_on_disk": true,
+      "declaration": "生成推断 · AI 象层/评议，非实测非真迹"
+    },
+    "象层_gen4_N01.png": {
+      "seed": 9,
+      "kind": "Text2Image",
+      "url": "http://yb.woa.com/4ez79GjXEb8",
+      "gen_id": "d481458da5da",
+      "role": "gen4 N01 成器象层（只证象，不立规）",
+      "sha256": "25bdad178dadcdd3713543500ed866f82493e1bac5b63d15daccb8bf28066586",
+      "size": [
+        1328,
+        1776
+      ],
+      "frozen_on_disk": true,
+      "declaration": "生成推断 · AI 象层/评议，非实测非真迹"
+    }
+  },
+  "registry": {
+    "counts": {
+      "classical": 16,
+      "legacy": 5,
+      "intake": 11,
+      "gen4": 4
+    },
+    "total": 36,
+    "path": "examples/v32/forms/registry_v32.json"
+  },
+  "page": {
+    "path": "out/v32/创新轨_拓扑线框可旋转3D.html",
+    "bytes": 17415643,
+    "offline": {
+      "external_refs": 4,
+      "real_external": 0,
+      "ok": true,
+      "bad_examples": [],
+      "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+    },
+    "models": 36,
+    "scrolls": 6,
+    "counts": {
+      "classical": 16,
+      "legacy": 5,
+      "intake": 11,
+      "gen4": 4
+    }
+  },
+  "focus": "n01",
+  "declaration": "gen4 为程序化生成推断剖面；AI 两条意见均判定不采纳、另库存疑不销毁；不宣称审美提升；11 件 v3.0 习作转在研但 0 件升格为创新成果"
+}

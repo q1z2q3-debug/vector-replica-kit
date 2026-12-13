@@ -1,0 +1,12 @@
+{
+  "stage": "④ 成器",
+  "name": "单文件三维",
+  "action": "贴图与线框同顶点集，材质另立一层，铭文只许叠加",
+  "verdict": "渲染图证象、线框图证形没漂；单变量原则锁定项逐条点名",
+  "gate": "shell sha256 前后一致 · 零外链",
+  "source_of_truth": "v3.1 经典轨 yuhuchun 剖面",
+  "unroll_ratio": 1.5394,
+  "zero_distortion_h_px": 1330,
+  "points": 35,
+  "declaration": "生成推断剖面，非逐件实测复原"
+}

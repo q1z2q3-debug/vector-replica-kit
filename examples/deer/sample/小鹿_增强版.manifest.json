@@ -1,0 +1,42 @@
+{
+  "method": "fillblock_enhanced",
+  "note": "深蓝结构块轮廓化为独立矢量层；剔除块内短骨架乱线。仍为纯矢量、0文字对象",
+  "source_svg": "out/deer_FINAL_redraw/redrawn.svg",
+  "blocks": 69,
+  "kept_paths": 7220,
+  "removed_spurs": 2012,
+  "layers": {
+    "blue_blocks": 69,
+    "view3_head": 762,
+    "view2_head": 829,
+    "view1_legs": 253,
+    "view2_legs": 149,
+    "view3_body": 630,
+    "view3_antler": 681,
+    "view1_antler": 715,
+    "view1_head": 1584,
+    "view1_body": 602,
+    "view2_antler": 338,
+    "view3_legs": 227,
+    "view2_body": 450
+  },
+  "fidelity": {
+    "chamfer": 0.511,
+    "bands": {
+      "view_1": 0.493,
+      "view_2": 0.564,
+      "view_3": 0.485
+    },
+    "worst_band": "view_2",
+    "coverage": {
+      "ref_covered": 0.9956,
+      "out_supported": 0.996
+    },
+    "wire_pixels": {
+      "ref": 465107,
+      "out": 552160
+    },
+    "pixel_ratio": 1.187
+  },
+  "recolorable": true
+}

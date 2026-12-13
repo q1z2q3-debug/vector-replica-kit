@@ -1,0 +1,43 @@
+{
+  "method": "direct_line_trace (skeletonize + polyline trace)",
+  "note": "几何直接来自参考图线像素；非参数化，改形体需重新描摹",
+  "threshold": 235,
+  "eps": 0.5,
+  "stroke_width": 2.4,
+  "line_color": "#d12f2a",
+  "path_count": 3806,
+  "layers": {
+    "view1_body": 400,
+    "view1_lid": 403,
+    "view3_top_body": 1011,
+    "view3_top_spout": 266,
+    "view1_handle": 211,
+    "view2_body": 383,
+    "view1_spout": 121,
+    "view2_knob": 108,
+    "view2_spout": 147,
+    "view2_lid": 395,
+    "view2_handle": 194,
+    "view1_knob": 103,
+    "view3_top_handle": 64
+  },
+  "fidelity": {
+    "chamfer": 0.737,
+    "bands": {
+      "view_1": 0.735,
+      "view_2": 0.734,
+      "view_3": 0.742
+    },
+    "worst_band": "view_3",
+    "coverage": {
+      "ref_covered": 0.9906,
+      "out_supported": 0.9997
+    },
+    "wire_pixels": {
+      "ref": 96733,
+      "out": 150390
+    },
+    "pixel_ratio": 1.555
+  },
+  "recolorable": true
+}

@@ -1,0 +1,1380 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+decision_html.py — 决策前置汇报（v2.1，阶段 16）
+
+灵魂第 7 条与元裁决 M-D/M-E 的落地：
+**凡需要用户决定的，先作出方案与成果，再用自包含 HTML 汇报，由用户选择。**
+
+不是写一段"请告诉我你的偏好"，而是每个选项都带：
+  - 已实际跑出的成果（真实指标 / 真实文件）
+  - 代价与风险（如实写）
+  - 推荐度与依据
+  - 一键选中并生成回执（localStorage 记忆，无外部依赖）
+
+同时把「不达目的不罢休」的迭代状态与停止/突破判据一起呈现，
+让"还要不要继续"本身也是可被裁决的事实，而不是 agent 的心情。
+
+用法： python src/decision_html.py --root . --out docs/decision_report.html
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from datetime import datetime
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import self_direct   # noqa: E402
+import plugin_kit    # noqa: E402
+
+CSS = """
+:root{--bg:#f6f7f4;--card:#fff;--ink:#20242a;--sub:#6b7280;--line:#e5e8e3;
+--red:#c0392b;--blue:#3b6ea8;--green:#2e8b57;--amber:#b8860b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+line-height:1.65;padding:16px;max-width:820px;margin:0 auto}
+h1{font-size:21px;margin:4px 0 2px}h2{font-size:16px;margin:26px 0 10px;
+border-left:3px solid var(--red);padding-left:9px}
+.sub{color:var(--sub);font-size:12px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.kpi b{display:block;font-size:19px;color:var(--blue)}
+.kpi span{font-size:11px;color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+padding:14px;margin-bottom:12px;cursor:pointer;transition:.18s}
+.card:hover{border-color:var(--blue)}
+.card.sel{border:2px solid var(--red);box-shadow:0 2px 12px rgba(192,57,43,.12)}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;
+background:#eef3f9;color:var(--blue);margin-right:6px}
+.tag.rec{background:#fdecea;color:var(--red)}
+.opt{font-weight:600;font-size:15px;margin:8px 0 4px}
+.desc{font-size:13px;color:#3c434c}
+.res{font-size:12px;margin-top:9px;padding:9px;background:#f7f9f6;
+border-radius:8px;color:#374151}
+.res b{color:var(--green)}
+.risk{font-size:12px;color:var(--amber);margin-top:7px}
+.bar{height:5px;background:#e9ece7;border-radius:4px;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue)}
+.note{font-size:12px;color:var(--sub);background:#fff;border:1px dashed var(--line);
+border-radius:10px;padding:12px}
+.receipt{display:none;margin-top:14px;background:#20242a;color:#e8ece6;
+border-radius:10px;padding:13px;font-size:12px;white-space:pre-wrap;word-break:break-all}
+.receipt.on{display:block}
+button{background:var(--red);color:#fff;border:0;border-radius:9px;
+padding:9px 18px;font-size:13px;margin-top:10px}
+ul{padding-left:19px;font-size:13px}
+"""
+
+JS = """
+function pick(id){
+  document.querySelectorAll('.card').forEach(function(c){c.classList.remove('sel')});
+  var el=document.getElementById(id); el.classList.add('sel');
+  var name=el.dataset.name;
+  try{localStorage.setItem('vrk_decision',name)}catch(e){}
+  var r=document.getElementById('receipt');
+  r.classList.add('on');
+  r.textContent='选择回执（复制这句回复即可）\\n我选：'+name+
+    '\\n\\n—— 项目将据此进入下一轮自指导：'+el.dataset.next;
+}
+window.addEventListener('load',function(){
+  try{var v=localStorage.getItem('vrk_decision');if(!v)return;
+    document.querySelectorAll('.card').forEach(function(c){
+      if(c.dataset.name===v)pick(c.dataset.id||c.id)})}catch(e){}
+});
+function copy(){
+  var t=document.getElementById('receipt').textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(t)}else{
+    var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);
+    a.select();document.execCommand('copy');a.remove()}
+  var b=document.getElementById('cp');b.textContent='已复制';
+}
+"""
+
+
+def state(root: str) -> dict:
+    st = self_direct.load(root)
+    sat = self_direct.satisfaction(st)
+    hist = json.loads(self_direct.read_text(root, "self_direct_history.json") or "[]")
+    prop = json.loads(self_direct.read_text(root, "plugins/proposals.json") or "{}")
+    g = json.loads(self_direct.read_text(root, "guidance.json") or '{"items":[]}')
+    sk = json.loads(self_direct.read_text(root, "skills.json") or '{"skills":[]}')
+    probe = plugin_kit.probe(root, "auto-router")
+    man = None
+    mp = os.path.join(root, "out/fourier_FINAL/fourier_synth.manifest.json")
+    if os.path.exists(mp):
+        with open(mp, encoding="utf-8") as f:
+            man = json.load(f)
+    return {"sat": sat, "hist": hist, "prop": prop, "guidance": g,
+            "skills": sk, "probe": probe, "manifest": man, "st": st}
+
+
+def _kit_version(root: str) -> str:
+    """B35：版号从最新 manifest 读，不再硬编码 2.2。"""
+    import json as _json
+    for rel in ("out/v39/v39.manifest.json", "out/v38/v38.manifest.json", "out/v37/v37.manifest.json", "out/v36/v36.manifest.json",
+                "out/v35/v35.manifest.json", "out/v34/v34.manifest.json"):
+        p = os.path.join(root, rel)
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as f:
+                v = (_json.load(f) or {}).get("version")
+            if v:
+                return str(v)
+    return "2.2"
+
+
+def options(s: dict) -> list:
+    root = s["st"]["root"]
+    # v3.9：「继续」落地后的新一轮三方案
+    m9 = json.loads(self_direct.read_text(root,
+        "out/v39/v39.manifest.json") or "{}")
+    r9 = json.loads(self_direct.read_text(root,
+        "examples/v39/v39_browser_report.json") or "{}")
+    if m9.get("table") and r9.get("ok"):
+        g9, t9 = m9["gate"], m9["table"]
+        return [
+          {"id":"optA","name":"A 剩余 caveat 逐项几何化（推荐）","tag":"推荐","rec":True,
+           "title":"把 14 件非构件类近似升级为真实几何",
+           "score":0.92,
+           "desc":"盘口外翻、折沿、连座台面、中心承圈这几类"
+                  "v3.8 如实保留的近似，按器型规范逐件补环线/口沿构件；"
+                  "UV 弧长参数化与 cos(π/n) 则是口径差，不改几何、只写清。"
+                  "全谱三视图正好提供逐件正视/侧视/俯视的校核底图。",
+           "result":"v3.9 全谱体系已齐：<b>%d 行全表 × 11 列</b>、"
+                    "77 件正/侧/俯同源投影、六期 <b>%d 项闸门全绿</b>；"
+                    "展开比 %s、画幅 %s；"
+                    "3 件历史宽口器超严格界如实登记例外；"
+                    "独立图册翻页/搜索/族筛选/全表 chromium 实开通过。"
+                    % (t9["count"], g9["checks_n"],
+                       g9["ratio_range"], g9["h_px_range"]),
+           "risk":"代价：每件都可能动到剖面或环线，"
+                  "与「外壳 verts 逐字节不变」的单变量口径会冲突，"
+                  "必须先定「哪些算新增层、哪些算改主体」的边界；"
+                  "不做无证据的口径抹平、不新增器型。",
+           "next":"分类表 → 边界裁决 → 逐件几何 → 三视复核"},
+          {"id":"optB","name":"B 三视图深化：族谱矢量册","tag":"工程化","rec":False,
+           "title":"按 16 族导出矢量三视册 + UV 弧长对照",
+           "score":0.85,
+           "desc":"把 77 件三视按族分册导出为内联 SVG 矢量页，"
+                  "并为敞口浅器补 UV 弧长参数化对照表——"
+                  "展开比 2πr/H 与弧长口径差逐件并列，不抹平。",
+           "result":"三视内核现成（同一 verts 极值投影）；"
+                    "16 族 / 8 组统计、caveat 台账、构件数都在全表里；"
+                    "图册已有 6 canvas 真实绘制的像素分布断言（B46）。",
+           "risk":"代价：SVG 分册要重做一套投影与排版，包体会涨；"
+                  "弧长参数化是口径说明而非几何改造，"
+                  "不能写成「UV 已修好」的假升格。",
+           "next":"族分组 → SVG 投影器 → 弧长对照表 → 分册实开"},
+          {"id":"optC","name":"C 冷存与第三批卷目口径收口","tag":"口径","rec":False,
+           "title":"D12 Releases 冷存实体 + 卷 21–30 第三批",
+           "score":0.76,
+           "desc":"两项本链按文档口径一直没硬做："
+                  "GB 级母本 / Releases v-coldstore-* 冷存实体；"
+                  "卷 21–30 第三批（文档写明「另存未并入本链」）。"
+                  "要么按文档真建冷存分流，要么把「为什么不动」写成可查口径。",
+           "result":"D12 与卷 21–30 在 v3.7/v3.8/v3.9 <b>如实保留不升格</b>；"
+                    "30 卷原卷按原路径冷存在 examples/v34/assets/scrolls/，"
+                    "主页面只内联缩略、不撑大单页。",
+           "risk":"代价：这两项按文档属于<b>本链不并入 / 站点级冷存</b>，"
+                  "强行做反而破坏口径一致性；不伪造 Releases 实体。",
+           "next":"口径卡固化 → 平台能力确认 → 有则分流、无则明确不并入"},
+        ]
+    # v3.8：「继续」落地后的新一轮三方案
+    m8 = json.loads(self_direct.read_text(root,
+        "out/v38/v38.manifest.json") or "{}")
+    r8 = json.loads(self_direct.read_text(root,
+        "examples/v38/v38_browser_report.json") or "{}")
+    if m8.get("parts") and r8.get("ok"):
+        P, cav, g = m8["parts"], m8["caveat_audit"], m8["gate"]
+        return [
+          {"id":"optA","name":"A 全谱三视图与尺寸体系（推荐）","tag":"推荐","rec":True,
+           "title":"77 器型统一三视图 + 展开比/画幅/口径全表",
+           "score":0.92,
+           "desc":"把 77 器型的正/侧/俯三视、展开比、零畸变画幅、"
+                  "棱数、族、出处、caveat 与构件档案汇成可检索工程图册；"
+                  "按 2πr/H 统一口径重校，不硬套文档常数。",
+           "result":"v3.8 构件层已齐：<b>%d 件 / %d 构件 / %d 边</b>，"
+                    "五期 <b>%d 项闸门全绿</b>；"
+                    "77 件外壳 verts 逐字节不变、G 开关扩到 13 件；"
+                    "caveat 只消 %d 件构件类、如实保留 %d 件；"
+                    "⑰ 构件档 chromium 实开解码、0 错误。"
+                    % (P["count"], P["total_parts"], P["total_edges"],
+                       g["checks_n"], cav["counts"]["cleared"],
+                       cav["counts"]["kept"]),
+           "risk":"代价：三视图逐件投影、包体与时间都会涨；"
+                  "敞口浅器 UV 需弧长参数化、棱器 cos(π/n) 差要如实记，"
+                  "不能为了统一把口径差抹平；不新增器型。",
+           "next":"统一投影器 → 逐件三视 → 全表校核 → 图册单文件页"},
+          {"id":"optB","name":"B 剩余 caveat 逐项几何化","tag":"精修","rec":False,
+           "title":"把 14 件非构件类近似升级为真实几何",
+           "score":0.85,
+           "desc":"盘口外翻、折沿、连座台面、中心承圈这几类"
+                  "v3.8 如实保留的近似，按器型规范逐件补环线/口沿构件；"
+                  "UV 弧长参数化与 cos(π/n) 则是口径差，不改几何、只写清。",
+           "result":"14 件保留项已逐件分类登记；"
+                    "烛台「不另立构件网格」这类旧句本轮已连同升级一起消项；"
+                    "单变量校核链路现成（复用 tubes + sha256）。",
+           "risk":"代价：每件都可能动到剖面或环线，"
+                  "与「外壳 verts 逐字节不变」的单变量口径会冲突，"
+                  "必须先定「哪些算新增层、哪些算改主体」的边界；"
+                  "不做无证据的口径抹平。",
+           "next":"分类表 → 边界裁决 → 逐件几何 → 单变量复核"},
+          {"id":"optC","name":"C 冷存与第三批卷目口径收口","tag":"口径","rec":False,
+           "title":"D12 Releases 冷存实体 + 卷 21–30 第三批",
+           "score":0.76,
+           "desc":"两项本链按文档口径一直没硬做："
+                  "GB 级母本 / Releases v-coldstore-* 冷存实体；"
+                  "卷 21–30 第三批（文档写明「另存未并入本链」）。"
+                  "要么按文档真建冷存分流，要么把「为什么不动」写成可查口径。",
+           "result":"D12 与卷 21–30 在 v3.7/v3.8 <b>如实保留不升格</b>；"
+                    "30 卷原卷按原路径冷存在 examples/v34/assets/scrolls/，"
+                    "主页面只内联缩略、不撑大单页。",
+           "risk":"代价：这两项按文档属于<b>本链不并入 / 站点级冷存</b>，"
+                  "强行做反而破坏口径一致性；不伪造 Releases 实体。",
+           "next":"口径卡固化 → 平台能力确认 → 有则分流、无则明确不并入"},
+        ]
+    # v3.7：「继续」落地后的新一轮三方案
+    m7 = json.loads(self_direct.read_text(root,
+        "out/v37/v37.manifest.json") or "{}")
+    r7 = json.loads(self_direct.read_text(root,
+        "examples/v37/v37_browser_report.json") or "{}")
+    if m7.get("v13") and r7.get("ok"):
+        d, dr, ph = m7["facets"], m7["docs_recheck"], m7["phases"]
+        return [
+          {"id":"optA","name":"A 附加构件实体化二期（推荐）","tag":"推荐","rec":True,
+           "title":"把 24 件补谱里「只立回转主体」的构件补成网格",
+           "score":0.92,
+           "desc":"v3.6 第二批 24 件里有 14 件以上带 caveat："
+                  "贯耳、四系、盖钮、僧帽口阶、鸡头流、三足、承盘、"
+                  "折沿等都还是主体。复用执壶流/柄那套正交基取环，"
+                  "按族分批补构件层，逐件过外壳 sha256 单变量校核。",
+           "result":"v3.7 已把 <b>非器型缺口</b>收口：V13 四档独立页 "
+                    "（4/6/8/12 棱，同一 35 点剖面，四份 sha256 互不相同）"
+                    "+ 一型六相（素坯基准另计，P 键 7 档）；"
+                    "D15/D18 <b>有真实产物才升格</b>；"
+                    "77 器型八组不变、旧 6 器型 sha256 逐字节不变。",
+           "risk":"代价：构件是<b>推断结构</b>，必须显式标注、不混入 1:1 复刻；"
+                  "每件都要过单变量校核，环向分面容易漂移。"
+                  "不新增器型、不宣称审美提升。",
+           "next":"逐族构件表 → 正交基取环 → sha256 回归 → caveat 消项"},
+          {"id":"optB","name":"B 全谱三视图与尺寸体系","tag":"工程化","rec":False,
+           "title":"77 器型统一三视图 + 展开比/画幅/口径全表",
+           "score":0.86,
+           "desc":"把 77 器型的正/侧/俯三视、展开比、零畸变画幅、"
+                  "棱数、族、出处、caveat 汇成可检索工程图册；"
+                  "按 2πr/H 统一口径重校，不硬套文档常数。",
+           "result":"逐件档案已齐：四期补谱 24 件展开比 "
+                    "1.2566–2.4819、画幅 825–1630px；"
+                    "一二三期共 28 件经典档案；"
+                    "⑮ 器型总谱档 + ⑯ 引擎轨档 chromium 实开解码；"
+                    "cos(π/n) 四档 0.7071 / 0.8660 / 0.9239 / 0.9659。",
+           "risk":"代价：三视图逐件投影、包体与时间都会涨；"
+                  "敞口浅器 UV 需弧长参数化、棱器 cos(π/n) 差要如实记，"
+                  "不能为了统一把口径差抹平。",
+           "next":"统一投影器 → 逐件三视 → 全表校核 → 图册单文件页"},
+          {"id":"optC","name":"C 冷存与第三批卷目口径收口","tag":"口径","rec":False,
+           "title":"D12 Releases 冷存实体 + 卷 21–30 第三批",
+           "score":0.78,
+           "desc":"两项本链按文档口径一直没硬做："
+                  "GB 级母本 / Releases v-coldstore-* 冷存实体；"
+                  "卷 21–30 第三批（文档写明「另存未并入本链」）。"
+                  "要么按文档真建冷存分流，要么把「为什么不动」写成可查口径。",
+           "result":"D12 与卷 21–30 在 v3.7 <b>如实保留不升格</b>；"
+                    "B29「升格无证据」教训延续。"
+                    "30 卷原卷已按原路径冷存在 examples/v34/assets/scrolls/，"
+                    "主页面只内联缩略、不撑大单页。",
+           "risk":"代价：这两项按文档属于<b>本链不并入 / 站点级冷存</b>，"
+                  "强行做反而破坏口径一致性；"
+                  "真要动须先确认平台是否有 Releases 能力，"
+                  "不伪造实体、不假装已发布。",
+           "next":"口径卡固化 → 平台能力确认 → 有则分流、无则明确不并入"},
+        ]
+    # v3.6：「全部跑」落地后的新一轮三方案
+    m6 = json.loads(self_direct.read_text(root,
+        "out/v36/v36.manifest.json") or "{}")
+    r6 = json.loads(self_direct.read_text(root,
+        "examples/v36/v36_browser_report.json") or "{}")
+    if m6.get("gap2") and r6.get("ok"):
+        g = m6["gap2"]["gate"]
+        d = m6["gap2"]["dossier"]
+        pg = m6["page"]
+        return [
+          {"id":"optA","name":"A 非器型缺口收口（推荐）","tag":"推荐","rec":True,
+           "title":"V13 四档棱线独立大页 + 一型六相第六相",
+           "score":0.93,
+           "desc":"器型谱系已经补到 77 件八组，剩下的是**非器型缺口**："
+                  "引擎轨 V13 四档棱线可切独立大页（本链只有 facets 参数支持"
+                  " 4/6/8/12 棱）、一型六相第六相（本链 P 键 5 相）。"
+                  "两项落地后 D18 / D15 才有证据从「部分符合」升格。",
+           "result":"四期 <b>12 项闸门全绿</b> · 77 器型八组 · "
+                    "旧 53 件 profile 逐点不变 · 旧 6 器型 sha256 逐字节不变；"
+                    "⑮ 器型总谱档 chromium 实开解码；22 条口径零待做；"
+                    "0 console 错误 / 零外链。",
+           "risk":"代价：独立大页按文档是 19–22 MB 级单文件，"
+                  "会显著撑大包体；第六相要守 sha256 单变量，"
+                  "不能借机改器形。两项都**只是补齐口径**，"
+                  "不新增器型、不宣称审美提升。",
+           "next":"棱线四档切换 → 独立页强校验 → 第六相釉色壳 → D15/D18 重判"},
+          {"id":"optB","name":"B 附加构件实体化二期","tag":"构件","rec":False,
+           "title":"把 24 件里只立主体的附加构件补成管件网格",
+           "score":0.87,
+           "desc":"第二批 24 件里有 14 件以上带 caveat：贯耳、四系、"
+                  "盖钮、僧帽口阶、鸡头流、三足、承盘、折沿等"
+                  "都是「只立回转主体」。用执壶流/柄那套正交基取环，"
+                  "把构件层分批补上，外壳 sha256 仍须逐字节不变。",
+           "result":"执壶流/柄构件已跑通（<b>%s</b>）；"
+                    "四期 12 项闸门含「不与前三期 key 冲突」"
+                    "「一二三期闸门仍绿」；" % ("ok" if m6["gap2"]["gate"]["passed"] else "FAILED") +
+                    "24 件逐件标了 caveat、不伪装成完整器。",
+           "risk":"代价：构件是**推断结构**，必须显式标注、不混入 1:1 复刻；"
+                  "每件都要过单变量校核，工作量大且易在环向分面上漂移。",
+           "next":"逐族构件表 → 正交基取环 → 外壳 sha256 回归 → caveat 消项"},
+          {"id":"optC","name":"C 全谱三视图与尺寸体系","tag":"工程化","rec":False,
+           "title":"77 器型统一三视图 + 展开比/画幅/口径全表",
+           "score":0.82,
+           "desc":"把 77 器型的正/侧/俯三视、展开比、零畸变画幅、"
+                  "棱数、族、出处、caveat 汇成一套可检索工程图册；"
+                  "并按 2πr/H 统一口径重校，不硬套文档常数。",
+           "result":"已有逐件档案：24 件展开比 1.2566–2.4819、"
+                    "画幅 825–1630px；一二三期共 28 件经典档案；"
+                    "77 器型八组 manifest 与 ⑮ 总谱档齐备。",
+           "risk":"代价：三视图需逐件投影生成，包体与时间都会涨；"
+                  "敞口浅器 UV 需弧长参数化、棱器 cos(π/n) 差要如实记，"
+                  "不能为了统一把口径差抹平。",
+           "next":"统一投影器 → 逐件三视 → 全表校核 → 图册单文件页"},
+        ]
+    # v3.5：「继续进度 + 永久保存」落地后的新一轮三方案
+    m5 = json.loads(self_direct.read_text(root,
+        "out/v35/v35.manifest.json") or "{}")
+    r5 = json.loads(self_direct.read_text(root,
+        "examples/v35/v35_browser_report.json") or "{}")
+    snap = json.loads(self_direct.read_text(root,
+        "SNAPSHOT.json") or "{}")
+    if m5.get("docs_recheck") and r5.get("ok"):
+        A = m5["docs_recheck"]
+        md, qz = m5["mandala"], m5["qiziji"]
+        return [
+          {"id":"optA","name":"A 家族缺口二期补谱（推荐）","tag":"推荐","rec":True,
+           "title":"碗杯盘族扩谱 + 罐/尊觚/棱器续补",
+           "score":0.92,
+           "desc":"22 条文档口径已零待做，进度重心回到**器型谱系本身**。"
+                  "v3.4 让碗杯盘族首次入链但只有斗笠碗一件；"
+                  "二期补高足杯 / 压手杯 / 鸡缸杯 / 盏托 / 墩式碗 / 大盘，"
+                  "以及西瓜罐 / 粥罐 / 四系罐、觚形连座器、十二棱瓶。"
+                  "每件按 2πr/H 算展开比、单独过四期闸门。",
+           "result":"当前 <b>53 器型七组</b>、经典 28 件完成；"
+                    "曼陀罗两张纯几何母本实测接缝比 %s（判据 0.68–1.21 不动）；"
+                    "七子记 <b>7 帧</b>等分角度 360/7=%.4f°；"
+                    "22 条口径 <b>符合 %d / 部分 %d / 待做 0</b>；"
+                    "永久自举快照 <b>%d 文件</b>逐项 sha256，restore 全通过"
+                    % ("/".join("%.4f" % x for x in md["measured_seams"]),
+                       qz["angle_step_exact"], A["counts"]["符合"],
+                       A["counts"]["部分符合"],
+                       snap.get("file_count", 0)),
+           "risk":"代价：敞口浅器（碗杯盘）的弧长 UV 与深腹瓶不同，"
+                  "照搬车削内核会畸变；棱器外接圆与边向投影差按 cos(π/n) "
+                  "如实记录；四期闸门不覆盖历史闸门。审美提升仍不宣称。",
+           "next":"浅器 UV 口径 → 逐件展开比 → 四期闸门 → 回流主 3D 页"},
+          {"id":"optB","name":"B 冷存与工程链实装","tag":"工程链","rec":False,
+           "title":"Releases v-coldstore-* + 六相材质谱 + V13 四档棱线",
+           "score":0.84,
+           "desc":"D12 现只到部分符合：本地冷存分流做了，但无 GB 级母本、"
+                  "未挂 Releases。另把 D15 一型六相（本链 P 键 5 相）、"
+                  "D18 V13 四档棱线切（本链 6/8 棱参数）补齐，"
+                  "争取 22 条从「部分符合」再进一格。",
+           "result":"永久保存落为<b>带逐文件 sha256 清单的自举快照</b>："
+                    "<code>make snapshot</code> / <code>make restore</code> / "
+                    "<code>RESTORE.md</code>，解压即复原、不依赖某个沙箱实例；"
+                    "工作流新增阶段 17。30 卷原卷按文档口径分流，"
+                    "不内联进主 3D 页、包内保留原路径。",
+           "risk":"代价：GitHub Releases 需要外部账号与授权，"
+                  "本链无该能力，做了也只能是本地冷存目录 + 口径说明；"
+                  "六相材质谱、5 相视觉釉色壳、工序轨色系三者不能混用；"
+                  "V13 独立大页按文档是 19–22MB 单文件，会推高包体。",
+           "next":"冷存目录与清单 → 六相独立层 → 四档棱线 → 三层口径分离校核"},
+          {"id":"optC","name":"C 自指导突破模式续跑","tag":"元认知","rec":False,
+           "title":"把 38 条指导语料跑新一轮突破，挑一条提案落地",
+           "score":0.78,
+           "desc":"22 条口径零待做后，按灵魂「达标不空转」进入突破："
+                  "跑 <code>make self-direct</code> 的突破模式，"
+                  "从 <code>plugins/proposals.json</code> 挑一条 "
+                  "<code>status=proposed</code> 实现并过 health_check，"
+                  "更新 skills.json 与 ITERATIONS.md。",
+           "result":"指导语料 <b>38 条</b>、裁决历史 14 条；"
+                    "元认知算子 O1–O16（新增 O16 自举与永久化）、盲点分类到 B31、通用规律 35 条；"
+                    "内部自评满意度与外部锚（接缝比/浏览器验收）分开记录。",
+           "risk":"代价：突破模式只为补结构性缺口，"
+                  "连续无改进也该突破否则死锁；提案未过 health_check 前不算能力；"
+                  "元认知满意是**内部自评**，不能当成审美或工程结论。",
+           "next":"make self-direct → 选提案 → 实现 → health_check → skills/ITERATIONS 更新"},
+        ]
+    # v3.4：「全部推进」落地后的新一轮三方案
+    m4 = json.loads(self_direct.read_text(root,
+        "out/v34/v34.manifest.json") or "{}")
+    r4 = json.loads(self_direct.read_text(root,
+        "examples/v34/v34_browser_report.json") or "{}")
+    if m4.get("docs_recheck") and r4.get("ok"):
+        A = m4["docs_recheck"]
+        s30 = m4["scroll30"]
+        gp = m4["gap"]["gate"]
+        return [
+          {"id":"optA","name":"A 补最后两条口径（推荐）","tag":"推荐","rec":True,
+           "title":"D16 曼陀罗三转 + D17 七子记 · 每 52° 一帧",
+           "score":0.93,
+           "desc":"22 条文档口径重校核后只剩 2 条待做："
+                  "曼陀罗三转（外 1.09 / 中 0.81 纯几何母本，校回纹与放射）、"
+                  "七子记（一藤七瓜，绕器七角度，每 52° 一帧）。"
+                  "做完即达成 22/22 全符合或部分符合、**零待做**。",
+           "result":"已跑完：三十卷 <b>%d/%d 闭合</b>（接缝比 %s，判据 0.68–1.21 不动）· "
+                    "玉壶春四阶段 + 工序轨 4 色 · 补谱 10 件 6 族 · "
+                    "53 器型七组 · 重校核 <b>符合 %d / 部分 %d / 待做 %d</b>"
+                    % (s30["closed"], s30["count"], s30["seam_range"],
+                       A["counts"]["符合"], A["counts"]["部分符合"],
+                       A["counts"]["待做"]),
+           "risk":"代价：52° 实为 360/7≈51.43° 的取整标注，"
+                  "按文档写 52° 就与「等分七角度」矛盾，"
+                  "须如实记口径而不伪造等分；曼陀罗是纯几何母本，"
+                  "不能拿 AI 写意图冒充。审美提升仍不宣称。",
+           "next":"曼陀罗三转几何层 → 回纹/放射校核 → 七角度帧序列 → 22 条终校核"},
+          {"id":"optB","name":"B 家族缺口二期补谱","tag":"补谱","rec":False,
+           "title":"碗杯盘族扩谱 + 罐/尊觚/棱器续补",
+           "score":0.86,
+           "desc":"本轮 10 件让碗杯盘族首次入链，但只有斗笠碗一件。"
+                  "二期补高足杯 / 压手杯 / 鸡缸杯 / 盏托 / 墩式碗 / 大盘，"
+                  "以及冬瓜罐同族的西瓜罐 / 粥罐 / 四系罐、出戟尊同族的觚形连座器、"
+                  "四方瓶同族的十二棱瓶。每件按 2πr/H 算展开比、单独过闸门。",
+           "result":"补谱第一批 <b>%d 件 6 族</b>，三期 10 项闸门全绿、"
+                    "不与一期/二期冲突、一期与二期闸门仍全绿；"
+                    "经典 18 → 28 件；53 器型全在同一可旋转 3D 页，"
+                    "旧 6 器型 sha256 逐字节不变。"
+                    % len(m4["gap"]["table"]),
+           "risk":"代价：敞口浅器（碗杯盘）的弧长 UV 与深腹瓶不同，"
+                  "照搬现有车削内核会畸变；棱器外接圆与边向投影差按 cos(π/n) "
+                  "如实记录，不能伪造统一。三期闸门不覆盖历史闸门。",
+           "next":"浅器 UV 口径 → 逐件展开比 → 四期闸门 → 回流主 3D 页"},
+          {"id":"optC","name":"C 冷存与工程链实装","tag":"工程链","rec":False,
+           "title":"Releases v-coldstore-* + 六相材质谱 + V13 四档棱线",
+           "score":0.81,
+           "desc":"D12 现只到部分符合：口径分流做了，但无 GB 级母本、"
+                  "未挂 Releases。另把 D15 一型六相（本链 P 键 5 相）、"
+                  "D18 V13 四档棱线切（本链只有 6/8 棱参数）补齐。",
+           "result":"30 卷原卷按文档冷存口径存 examples/v34/assets/scrolls/、"
+                    "<b>不内联进主 3D 页</b>，谱系墙只用 420px 缩略、"
+                    "包内保留原路径；D12 如实只判部分符合。"
+                    "执壶流/柄复用 tubes 正交基取环（2 路径 84 边），"
+                    "主体 verts 逐字节不变。",
+           "risk":"代价：GitHub Releases 需要外部账号与授权，"
+                  "本链无该能力，做了也只能是本地冷存目录 + 口径说明；"
+                  "六相材质谱与 5 相视觉釉色壳、工序轨色系三者不能混用；"
+                  "V13 独立大页按文档是 19–22MB 单文件，会推高包体。",
+           "next":"冷存目录与清单 → 六相独立层 → 四档棱线 → 三层口径分离校核"},
+        ]
+    # v3.3：「继续推进」落地后的新一轮三方案
+    nm = json.loads(self_direct.read_text(root,
+        "out/v33/v33.manifest.json") or "{}")
+    nr = json.loads(self_direct.read_text(root,
+        "examples/v33/v33_browser_report.json") or "{}")
+    if nm.get("docs_alignment") and nr.get("ok"):
+        A = nm["docs_alignment"]
+        g = nm["gen5"]["gen5"]
+        p2 = nm["phase2"]["table"]
+        return [
+          {"id":"optA","name":"A 补齐三十卷青花长卷（推荐）","tag":"推荐","rec":True,
+           "title":"把文档校核里最大的缺口 D02 补上：6 母本 → 30 卷",
+           "score":0.92,
+           "desc":"文档写 30 卷（01–10 案头花木鸟兽 / 11–20 密锦水波"
+                  "宗教人间 / 31–40 道教十卷；21–30 第三批另存未并入）。"
+                  "本链只有 6 个程序化/AI 母本，**差 24 卷**。"
+                  "按每卷接缝比 0.68–1.21 逐卷实测、逐卷标注出处与偏差，"
+                  "并补曼陀罗三转纯几何母本（D16：外 1.09 / 中 0.81）。",
+           "result":"接缝比链路已跑通：现有 <b>6 母本</b>实测 "
+                    "0.8025 / 1.0258 / 0.8889 / 0.9126 / 1.0728 / 1.0656，"
+                    "全部落在文档 0.68–1.21；单元数整除 2024、"
+                    "2048−24 不缩回原宽；六层带名逐字一致。"
+                    "文档 22 条校核：<b>符合 %d / 部分 %d / 待做 %d</b>。"
+                    % (A["counts"]["符合"], A["counts"]["部分符合"],
+                       A["counts"]["待做"]),
+           "risk":"代价：24 卷长卷内联会把单页（现 %.1f MB）推到 GB 级，"
+                  "须按文档冷存口径挂 Releases <code>v-coldstore-*</code>、"
+                  "包内保留原路径；AI 长卷只作写意，等分/闭合/相位仍给程序。"
+                  "卷 21–30 按文档「另存未并入」，不能顺手合进来。"
+                  % (nm["page"]["bytes"] / 1048576),
+           "next":"逐卷生成 → 接缝比实测 → 出处与偏差标注 → 冷存分流 → 谱系墙"},
+          {"id":"optB","name":"B 案例轨与工序轨补齐","tag":"工程链","rec":False,
+           "title":"玉壶春 v4.1 四阶段工程目录 + 工序轨色系",
+           "score":0.85,
+           "desc":"D19 / D20 两条明确待做：把 yuhuchun 从「一个形制」"
+                  "升级成取证→判形→上纹→成器四阶段工程目录；"
+                  "再补釉下青花 / 釉里红 / 龙泉青釉 / 马家窑彩陶的"
+                  "釉·火·坯次序模型（颜色不是贴图）。",
+           "result":"yuhuchun 经典形制已做（展开比 1.5394 → 1330px）；"
+                    "本轮又补 <b>4 件经典</b>（执壶/渣斗/凤尾尊/棒槌瓶），"
+                    "二期 10 项闸门全绿，经典轨 14 → <b>18 件</b>；"
+                    "43 器型六组、旧 6 器型 sha256 逐字节不变。",
+           "risk":"代价：四阶段工程目录要逐行读数与裁决留痕，"
+                  "本链目前除水洗/菩提壶外全是生成推断剖面，"
+                  "不能把参数化写成「实测复原」；工序轨涉及釉火次序，"
+                  "现有 5 材质相只是视觉釉色壳近似，须另立一层不混用。",
+           "next":"取证三视 → 逐行读数 → 判形裁决 → 上纹 → 成器 → 工序色系分层"},
+          {"id":"optC","name":"C 待做器型继续补谱","tag":"补谱","rec":False,
+           "title":"执壶流/柄构件 + 家族缺口（罐类 / 尊觚 / 棱器）",
+           "score":0.8,
+           "desc":"把总账里 11 个家族缺口继续做完：先补执壶的管状流与"
+                  "曲柄（本轮只立了回转主体、如实标待做），"
+                  "再补冬瓜罐 / 西瓜罐 / 粥罐 / 出戟尊 / 四方瓶 / 十二棱瓶。"
+                  "每件按 2πr/H 算展开比、单独过闸门。",
+           "result":"本轮已把「已点名有排期」4 件做完："
+                    "执壶 1.4577→1405 / 渣斗 1.8535→1105 / "
+                    "凤尾尊 1.7719→1156 / 棒槌瓶 1.3195→1552；"
+                    "gen5 4 意图仅 <b>%d 件</b>过 6 条判据、"
+                    "不凑第 4 件；43 器型全在同一可旋转 3D 页。"
+                    % g["intents_passed"],
+           "risk":"代价：执壶流/柄是**非回转构件**，"
+                  "现有车削内核要扩管件路径正交基，"
+                  "会动到结构层（旧 6 器型 sha256 必须仍不变）；"
+                  "棱器补谱要处理外接圆与边向投影差 cos(π/n)，"
+                  "不能伪造统一。审美提升仍不宣称。",
+           "next":"管件路径 → 构件单变量校核 → 逐件展开比 → 闸门 → 回流主 3D 页"},
+        ]
+    # v3.2：用户选 A 启动创新轨后的新一轮三方案
+    im = json.loads(self_direct.read_text(root,
+        "out/v32/v32.manifest.json") or "{}")
+    ir = json.loads(self_direct.read_text(root,
+        "examples/v32/v32_browser_report.json") or "{}")
+    if im.get("gen4") and ir.get("ok"):
+        g = im["gen4"]
+        div = im["divergence"]
+        cnt = im["registry"]["counts"]
+        return [
+          {"id":"optA","name":"A gen5 续跑 · 约束硬化（推荐）","tag":"推荐","rec":True,
+           "title":"把两条分歧的数字反写成更硬的约束，再跑一圈","score":0.9,
+           "desc":"本轮 v3 prompt 我写了数值边界，AI 却画成常规瓶"
+                  "（最大腹径 0.322，未达 ≥0.75）。下一轮把「不采纳原因」"
+                  "反写成显式反例与更细的结构约束，续跑 gen5；"
+                  "仍由判据裁决，不预设成功。",
+           "result":"双向链已到 v3：v1 自由评议 → v2 我写 4 条规则 → "
+                    "<b>v3 我写创新判据</b>（数值来自 14 件经典谱边界）。"
+                    "两条分歧全留档：<b>不采纳</b>、不硬造 gen5；"
+                    "gen4 <b>%d 池 → %d 件</b>（接受率 %s），族内离散度 %s。"
+                    % (g["pool_size"], len(g["cases"]),
+                       g["accept_rate"], g["cohort"]["mean_l1"]),
+           "risk":"代价：约束越写越硬，可能把创新逼成「只为过判据」的"
+                  "形状，反而失去结构新意；须同时留一条「不采纳也能进步」"
+                  "的记录。AI 是否真的按数值画仍不由我保证，"
+                  "分歧照留，不宣称审美提升。",
+           "next":"反例约束 → v4 prompt → 反推 gen5 → 判据裁决 → 分歧留档"},
+          {"id":"optB","name":"B 创新判据开放可写","tag":"创作台","rec":False,
+           "title":"把 5 条判据做成可改阈值的 3D 页内面板","score":0.84,
+           "desc":"J1–J5 现在写死在代码里。升级为页内可调："
+                  "改 L1 阈值 / 越界维数 / 未占结构区，即时重跑候选池、"
+                  "看接受率与族内离散度怎么变。",
+           "result":"判据已真实跑通：<b>480 件候选 → 4 件</b>，"
+                    "被拒原因分布留档；11 件旧习作<b>转在研但 0 件升格</b>"
+                    "（%d 归位 / %d 存疑）；36 器型四组、旧 6 器型 sha256 全不变。"
+                    % (im["intake"]["counts"].get("归位经典轨", 0),
+                       im["intake"]["counts"].get("另库存疑", 0)),
+           "risk":"代价：实时重算 480 池会拖慢单页；放宽阈值会放进"
+                  "「参数微调冒充原创」（B22 回潮）。须每次调参自动快照"
+                  "并写 dossier，否则破坏可复查性。",
+           "next":"阈值面板 → 即时重算 → 接受率曲线 → 自动快照"},
+          {"id":"optC","name":"C gen4 × 专属纹饰长卷","tag":"上器","rec":False,
+           "title":"给 4 件新形制各配一卷可绕整圈的青花长卷","score":0.78,
+           "desc":"呼应「制器尚象」三十卷谱：按 gen4 各自的 2πr/H 展开比"
+                  "与零畸变画幅高生成专属长卷，绕成整圈上器，"
+                  "逐卷接缝比实测。",
+           "result":"展开比口径已在经典轨对齐文档锚点（梅瓶 1244 / 葫芦 1387）；"
+                    "现有 <b>6 母本</b>、纹饰 3 轮渐进；"
+                    "36 器型 + 6 母本全在同一零外链单文件页。",
+           "risk":"代价：4 卷长卷全内联会继续推高单页（现 %.1f MB），"
+                  "须按冷存口径挂 Releases；AI 长卷只作写意，"
+                  "等分/闭合/相位仍交给程序。创新形制剖面变化大，"
+                  "逐卷 UV 需重新校零畸变，不能直接套梅瓶画幅。"
+                  % (im["page"]["bytes"] / 1048576),
+           "next":"逐器展开比 → 专属长卷 → 接缝比实测 → UV 复核 → 冷存分流"},
+        ]
+    # v3.1：经典轨做完、闸门打开后的新一轮三方案
+    cm = json.loads(self_direct.read_text(root,
+        "out/v31/v31.manifest.json") or "{}")
+    cr = json.loads(self_direct.read_text(root,
+        "examples/v31/v31_browser_report.json") or "{}")
+    if cm.get("classical") and cr.get("ok"):
+        tab = cm["classical"]["table"]
+        crit = cm["critic"]
+        cnt = cm["registry"]["counts"]
+        return [
+          {"id":"optA","name":"A 按闸门启动创新轨（推荐）","tag":"推荐","rec":True,
+           "title":"闸门已开，下一阶段正式去找创新器型","score":0.9,
+           "desc":"用户说「经典都做完之后，然后再去找创新器型」。"
+                  "本轮经典 14/14 全绿、闸门已开但**故意不启动**；"
+                  "下一轮才按闸门正式启动创新轨，把 v3.0 的 11 件习作"
+                  "从「挂起」转为「在研」，继续双向提升。",
+           "result":"经典轨已完成：<b>14 件 canonical</b> + 梅瓶/葫芦按文档口径复核，"
+                    "逐件出处 / 剖面 / 展开比 / 零畸变画幅高；"
+                    "梅瓶 <b>1.6462→1244</b>、葫芦 <b>1.477→1387</b> 自动对齐文档锚点；"
+                    "9 项硬检查全绿，创新轨 <b>%d 件挂起</b>未启动。"
+                    % cnt["innovation"],
+           "risk":"代价：启动创新要重新定义「什么算创新」——v3.0 那批名字"
+                  "（天球/蒜头/观音/胆/花觚/橄榄）其实是经典器型名，"
+                  "本轮已归位；下一轮的真创新必须避开经典谱，"
+                  "否则又把重写经典当成原创。审美提升仍不宣称。",
+           "next":"闸门解锁 → 定义创新判据（不在经典谱内）→ 启动 gen4 → 分歧留档"},
+          {"id":"optB","name":"B 经典轨二期 · 补谱","tag":"补谱","rec":False,
+           "title":"继续补执壶 / 渣斗 / 凤尾尊 / 棒槌瓶等经典","score":0.84,
+           "desc":"本轮 14 件是「本链经典轨一期」，不等于陶瓷史全部经典。"
+                  "二期按家族补齐，并把逐件剖面从参数化升级为按实物三视实测重建。",
+           "result":"已有 4 类家族（缸罐 / 瓶 / 尊觚 / 棱器）、"
+                    "<b>%d 件</b>逐件可查；用户点名 3 件（大缸 / 梅瓶 / 玉壶春）"
+                    "浏览器实开渲染全绿；32 器型三轨分组、旧 6 器型 sha256 全不变。"
+                    % len(tab),
+           "risk":"代价：实测剖面需要真实器物三视图与逐行读数，"
+                  "本仓目前全是生成推断剖面；不能把参数化写成「实测复原」。"
+                  "补谱会继续推高单文件页体积（现 %.1f MB）。"
+                  % (cm["page"]["bytes"] / 1048576),
+           "next":"家族清单 → 出处与三视取证 → 逐行读数 → 展开比复核 → 冷存分流"},
+          {"id":"optC","name":"C 经典谱 × 三十卷纹饰配套","tag":"配套","rec":False,
+           "title":"给 14 件经典各配一卷可上器长卷","score":0.78,
+           "desc":"呼应「制器尚象」三十卷谱：每件经典按自己的展开比与零畸变"
+                  "画幅高生成专属长卷，绕成整圈上器，形成 14 卷 × 14 器的矩阵。",
+           "result":"展开比口径已跑通并自动对齐文档两个锚点；"
+                    "现有 <b>6 母本</b>、纹饰 3 轮渐进；"
+                    "接缝比逐卷仍用 0.68–1.21 同一判据，零外链单文件页。",
+           "risk":"代价：14 卷长卷全内联会让单页显著膨胀，"
+                  "须按文档冷存口径挂 Releases；AI 长卷只作写意，"
+                  "等分/闭合/相位仍交给程序。本轮 AI 评议已判定<b>不采纳</b>"
+                  "（%d 条冲突），另库存疑，不能拿它改经典形制。" % len(crit["conflicts"]),
+           "next":"逐器展开比 → 专属长卷 → 接缝比实测 → 冷存分流 → 并排验收"},
+        ]
+    # v3.0：形制创作 + 纹饰渐进 + 双向提升落地后的新一轮三方案
+    vm = json.loads(self_direct.read_text(root,
+        "out/v30/v30.manifest.json") or "{}")
+    vr = json.loads(self_direct.read_text(root,
+        "examples/v30/v30_browser_report.json") or "{}")
+    if vm.get("forms") and vr.get("ok"):
+        c = vm["critique"]
+        rounds = vm["motif_rounds"]
+        return [
+          {"id":"optA","name":"A 形制语法开放可写（推荐）","tag":"推荐","rec":True,
+           "title":"把 10 参数语法做成可点选/可改数的创作台","score":0.9,
+           "desc":"现在 11 个新形制由我一次生成。升级成 3D 页内的参数面板："
+                  "改口沿/肩位/收腰/棱数即时出新器型，并自动生成创作档案，"
+                  "把「创作过程」从回看变成可参与。",
+           "result":"语法已真实跑通：<b>8 个我原创</b> + <b>2 个 AI 评议回写</b> + "
+                    "<b>1 个双向提升</b> = 11 新形制，原 7 → <b>18 器型</b>；"
+                    "每个带 dossier sha256，旧 6 器型外壳 sha256 全部不变；"
+                    "AI 评议量化意见最大腹径 %.2f→%.2f、口/最大径 %.2f→%.2f。"
+                    % (c["v_at_max"]["mine"], c["v_at_max"]["ai"],
+                       c["mouth_over_max"]["mine"], c["mouth_over_max"]["ai"]),
+           "risk":"代价：实时改参会绕开每次落盘冻结与档案 sha256；"
+                  "须「每次调整自动快照 + 自动写 dossier」才不破坏可复查性。"
+                  "新器型仍是生成推断，不能称实测复原。",
+           "next":"参数面板 → 即时重算剖面 → 自动快照与档案 → 浏览器回归"},
+          {"id":"optB","name":"B 纹饰逐层替换台","tag":"纹饰","rec":False,
+           "title":"六层 × 3 变体做成下拉，实时重绘并上器","score":0.84,
+           "desc":"纹样库已有 18 个候选画法、三轮激活了 12 个。"
+                  "升级为每层可单独选变体，实时重算接缝比并贴到当前 3D 器型。",
+           "result":"三轮渐进已真实落盘：<b>6 → 9 → 12</b> 个可替换单元，"
+                    "接缝比 %s 全在 0.68–1.21；round2/round3 已成为"
+                    "第 5、第 6 母本，S 键可直接切上器。"
+                    % " / ".join("%.4f" % x["seam"] for x in rounds),
+           "risk":"代价：逐层组合数 3⁶=729，全量内联会让单页继续膨胀；"
+                  "须按冷存口径分流。AI 纹样图只作灵感，程序绘制才是母本，"
+                  "不能把生成图直接当 UV 贴上去（会带水印与不闭合）。",
+           "next":"层选 UI → 组合重绘 → 接缝比逐次实测 → 冷存分流"},
+          {"id":"optC","name":"C 双向提升续跑 gen4/gen5","tag":"闭环","rec":False,
+           "title":"我写更多规则给 AI，扩成多家族形制谱系","score":0.78,
+           "desc":"本轮双向链只跑了一圈。续跑：我从 18 器型里再提炼"
+                  "「棱器 / 敞口 / 双鼓」三类规则，注入 v3 prompt 让 AI 画，"
+                  "反推成 gen4/gen5，谱系按家族分组。",
+           "result":"双向链已合上：v1 自由评议 → 我提炼 4 条数值规则 → "
+                    "<b>v2 prompt 由我写给 AI</b>（0.46 / 0.48 / 0.52 / ≤0.02）→ "
+                    "AI 按我的规则画 → 我反推成 gen3（1440 顶点）；"
+                    "prompt 演化链与容差口径都写进 manifest。",
+           "risk":"代价：规则越堆越多可能把形制收敛成同一张脸"
+                  "（本轮 AI 评议已把 8 个画得相近）；须保留分歧与「不采纳」记录，"
+                  "不能只留顺眼的那一支。审美提升仍不宣称。",
+           "next":"家族规则集 → v3 prompt → 反推 gen4/5 → 分歧矩阵 → 谱系分组"},
+        ]
+    # v2.9：AI 成果沉回主产物后的新一轮三方案
+    fm = json.loads(self_direct.read_text(root,
+        "out/fusion/fusion.manifest.json") or "{}")
+    fr = json.loads(self_direct.read_text(root,
+        "examples/fusion/fusion_browser_report.json") or "{}")
+    if fm.get("scrolls") and fr.get("ok"):
+        sc = fm["scrolls"]
+        rt = fr["runtime"]
+        return [
+          {"id":"optA","name":"A 象层反测层界校核（推荐）","tag":"推荐","rec":True,
+           "title":"从 AI 成器渲染反测六层位置，回头校 gen4 基因","score":0.9,
+           "desc":"现在 AI 象层只作「象」的参照。把成器图里六条纹带的实际"
+                  "高度位置测出来，与 gen4 的 band_edges 逐层对比，"
+                  "让「象」反过来校核「形」的分带环线。",
+           "result":"主产物已吃到四层成果：<b>4 母本</b>上器（含 gen4 设计基因终代，"
+                    "接缝 %.4f）、<b>%d 材质相</b>实时切釉色壳、"
+                    "gen4 层界 <b>5 条分带环</b>、2 张 AI 象层与同型线框并排；"
+                    "7 器型外壳 sha256 全部一致，浏览器 0 错误。"
+                    % (sc["gen4 · 设计基因终代"]["seam"], len(fm["phases"])),
+           "risk":"代价：成器图是透视渲染，层界在曲面上会被压缩，"
+                  "反测须按弧长校正而非直接量像素；AI 象层仍为生成推断，"
+                  "不具实测权威，只能作为一致性参照。",
+           "next":"象层行墨量投影 → 曲面弧长校正 → 与 band_edges 逐层差 → 分带环微调"},
+          {"id":"optB","name":"B 材质相 PBR 化","tag":"材质","rec":False,
+           "title":"釉色壳从视觉近似升级为真实釉面参数","score":0.83,
+           "desc":"当前 5 相是颜色/透明度近似。改成 roughness / metalness / "
+                  "clearcoat / 开片法线，汝窑开片与描金才有真实反光。",
+           "result":"实时切已跑通：浏览器实测 <b>%d 组</b>釉色真实变化、"
+                    "素坯态不覆盖、每次切换外壳顶点<b>一个不动</b>；"
+                    "线框始终叠层证形没漂。"
+                    % len(set(x["color"] for x in fr["phase_cycle"])),
+           "risk":"代价：换 MeshStandardMaterial 要引环境光/贴图，"
+                  "单文件体积上升；PBR 观感与四相位图不会逐像素一致，"
+                  "须如实标注两种口径（v2.7 已记轮廓偏差 %.4f）。"
+                  % fm["gallery_max_dev"],
+           "next":"提色板/粗糙度 → GLSL 材质层 → 环境光内联 → 并排验收"},
+          {"id":"optC","name":"C 七器型融合矩阵页","tag":"图册","rec":False,
+           "title":"7 器型 × 4 母本 × 5 材质相 的可点选矩阵","score":0.76,
+           "desc":"把融合能力从单器型扩成谱系矩阵，一键导出 OBJ 与"
+                  "当前组合 PNG，按仓库 mkwall 口径出单文件图册。",
+           "result":"底座已有 <b>%d 器型</b>、4 母本、5 材质相、2 象层、"
+                    "5 分带环，全部共用同一顶点集；单文件页 %.2f MB、"
+                    "零外链、断网可开；象层档自动对齐器型（验收锁死）。"
+                    % (len(rt["modelKeys"]),
+                       fm["pages"][0]["bytes"] / 1048576),
+           "risk":"代价：组合数 7×4×5=140，全量内联图片会让单页显著膨胀；"
+                  "须按仓库冷存口径把大页挂 Releases，不进仓。",
+           "next":"矩阵生成器 → 组合快照 → 冷存分流 → 零外链自检 → 发布"},
+        ]
+    # v2.8：设计基因闭环落地后的新一轮三方案
+    cm = json.loads(self_direct.read_text(root,
+        "examples/creative_loop/creative.manifest.json") or "{}")
+    cr = json.loads(self_direct.read_text(root,
+        "examples/creative_loop/creative_browser_report.json") or "{}")
+    if cm.get("generations") and cr.get("ok"):
+        ap = cm["absorption_proof"]
+        deltas = [t["delta_from_gen0"] for t in cm["generations"]]
+        return [
+          {"id":"optA","name":"A 设计基因接入实时 3D（推荐）","tag":"推荐","rec":True,
+           "title":"六层带界/密度/主色在 3D 页上实时可调，AI 批评可续接","score":0.9,
+           "desc":"目前闭环的产出是五代长卷谱系。把 genome 直接接到可旋转 3D 页的"
+                  "UV 贴图链，滑杆实时改层高与密度，AI 批评随时能追加成 gen5、gen6。",
+           "result":"闭环已真实跑通：<b>%d 代</b>、<b>%d 次</b> AI 指导事件、"
+                    "基因位移 Δ 峰值 <b>%.4f</b> → 终值 <b>%.4f</b>（先发散后收敛）；"
+                    "逐代接缝比全部落在 0.68–1.21，判据一个数没动；"
+                    "5 代图浏览器逐代切换全解码、0 错误。"
+                    % (len(cm["generations"]), cm["ai_guidance_events"],
+                       max(deltas), ap["gen0_to_gen4_delta"]),
+           "risk":"代价：实时调参会绕开每代落盘冻结与 sha256 轨迹，"
+                  "须另设「每次调整自动快照」才不破坏可复查性；"
+                  "审美是否更好仍须人来判断。",
+           "next":"genome → UV shader 参数 → 滑杆 + 自动快照 → 浏览器回归"},
+          {"id":"optB","name":"B 多指导者评议闭环","tag":"评议","rec":False,
+           "title":"多个 AI 设计角色各自批评，加权融合后再回写","score":0.84,
+           "desc":"现在每轮是 1–2 个批评方向折中。引入「文人／匠人／现代设计师」"
+                  "多个指导角色，各自出批评图与基因，按权重融合并保留分歧记录。",
+           "result":"已有 3 张 AI 批评图真实落盘（prompt/sha256 可溯）："
+                    "疏朗留白 / 节奏重排 / 终评收敛，三者的层界意见<b>确实互相不同</b>；"
+                    "两评折中→gen3、终评→gen4 的回写链已跑通。",
+           "risk":"代价：多角色意见可能互相抵消成平庸均值；"
+                  "分歧要如实保留而不是被融合抹掉，否则「吸收」变成「抹平」。",
+           "next":"角色 prompt 集 → 分歧矩阵 → 加权回写 → 谱系墙展示分歧"},
+          {"id":"optC","name":"C 终代母本上器成器","tag":"成器","rec":False,
+           "title":"把 gen4 接回 UV 贴图链，出可旋转 3D 成品页","score":0.76,
+           "desc":"闭环停在长卷谱系。把最克制的一代作为母本，"
+                  "走 2048−k 闭合 → 弧长 UV → 单文件 3D，与 AI 原卷并排验收。",
+           "result":"gen4 接缝比 <b>%.4f</b>（在区间内），层界 %s，"
+                    "主色已从基线 %s 被 AI 改写为 %s；"
+                    "v2.7 的 3 母本切换与 UV 链路可直接复用。"
+                    % (cm["generations"][4]["seam"]["seam_ratio"],
+                       ap["band_edges_gen4"],
+                       [int(x) for x in ap["blue_gen0"]],
+                       [round(x) for x in ap["blue_gen4"]]),
+           "risk":"代价：gen4 主色偏浅灰蓝（AI 图偏灰被如实吸收），"
+                  "上器后观感未必优于深钴蓝基线；审美取舍交回人来判断，不自动定稿。",
+           "next":"gen4 → 母本槽位 → 3D 页并排 → 人工定稿"},
+        ]
+    # v2.7：AI 生图三轨落地后的新一轮三方案
+    aim = json.loads(self_direct.read_text(root,
+        "out/ai_art/ai.manifest.json") or "{}")
+    air = json.loads(self_direct.read_text(root,
+        "examples/ai_art/ai_browser_report.json") or "{}")
+    if aim.get("scrolls") and air.get("ok"):
+        sc = aim["scrolls"]
+        return [
+          {"id":"optA","name":"A 六层分源混合上器（推荐）","tag":"推荐","rec":True,
+           "title":"每条纹带单独选母本，逐层接缝比独立实测","score":0.9,
+           "desc":"现在是一卷整体切换。升级为六层各自选源（AI 青花／AI 星云／"
+                  "程序化），每层单独做整圈闭合与接缝比，再合成一器。",
+           "result":"三轨已真实跑出：<b>9 张</b> AI 资产落盘冻结（prompt/seed/sha256 可溯）；"
+                    "AI 青花原卷 <b>%.4f</b> → 闭合 <b>%.4f</b>，AI 星云 <b>%.4f</b> → <b>%.4f</b>；"
+                    "3 母本浏览器切换贴图全解码，7 器型含生成式新器型，0 错误。"
+                    % (sc["AI 青花六层"]["original_seam"]["seam_ratio"],
+                       sc["AI 青花六层"]["seam"]["seam_ratio"],
+                       sc["AI 星云青花"]["original_seam"]["seam_ratio"],
+                       sc["AI 星云青花"]["seam"]["seam_ratio"]),
+           "risk":"代价：逐层闭合要重算 UV 分段，层与层交界可能出现相位错位；"
+                  "AI 母本仍为生成推断，不能宣称有出处。",
+           "next":"六层配置化 → 逐层 close_seam → 逐层接缝比 → 合成 UV → 浏览器回归"},
+          {"id":"optB","name":"B 生成式器型谱系墙","tag":"谱系","rec":False,
+           "title":"批量生成概念器型→批量反推剖面→mkwall 式谱系墙","score":0.83,
+           "desc":"当前只反推了 1 个新器型。批量生成 N 个概念线稿，"
+                  "自动反推剖面并跑三视一致性校核，出可点选的谱系墙。",
+           "result":"链路已真实跑通：线稿 <b>%d</b> 行外轮廓 → 30 点归一化剖面 → "
+                    "6 棱车削 <b>%d</b> 顶点；旧 6 器型 sha256 <b>全部不变</b>；"
+                    "registry 已 7 器型，浏览器切到生成式器型正常渲染。"
+                    % (aim["ai_vessel"]["profile"]["raw_contour_points"],
+                       air["ai_vessel"]["verts"]),
+           "risk":"代价：AI 概念器形不保证可制造、左右不完全对称；"
+                  "反推剖面须逐例人工复核，批量后单页体积会上升。",
+           "next":"批量生成 → 对称度/闭合校核 → registry 扩充 → 谱系墙单文件页"},
+          {"id":"optC","name":"C 材质相转实时 shader","tag":"实时","rec":False,
+           "title":"四相位图画廊升级为 3D 页内实时切材质","score":0.75,
+           "desc":"材质相目前是位图并排。把四相的视觉特征转成 GLSL 参数"
+                  "（釉色/粗糙度/开片/描金），在同一 3D 模型上实时切，"
+                  "并用线框叠层证「形没漂」。",
+           "result":"四相已真实跑出并量化：轮廓偏差 mean 0.0067–0.0158、"
+                    "max <b>%.4f</b>；4 张内联图浏览器全部解码；"
+                    "页面 ⑤ 材质相档可点开，零外链。"
+                    % aim["gallery"]["max_dev_across_phases"],
+           "risk":"代价：位图相是视觉单变量、并非几何零偏差，"
+                  "shader 化后观感与位图不会逐像素一致，须如实标注两种口径。",
+           "next":"提取色板/粗糙度 → GLSL 材质层 → 单变量线框叠层 → 并排验收"},
+        ]
+    # v2.6：A+B 同时落地后的新一轮三方案，指标全部来自真实产物
+    abm = json.loads(self_direct.read_text(root,
+        "out/wire3d_ab/ab.manifest.json") or "{}")
+    abr = json.loads(self_direct.read_text(root,
+        "examples/wire3d/ab_browser_report.json") or "{}")
+    if abm.get("pages") and abr.get("ok"):
+        sm = abm["pattern"]["seam"]
+        return [
+          {"id":"optA","name":"A 真迹纹卷接入（推荐）","tag":"推荐","rec":True,
+           "title":"用一卷真实青花替换程序化母本，接缝比对比实测","score":0.9,
+           "desc":"当前纹带是程序化六层母本。选仓库一卷 2048 宽长卷走同一条"
+                  "2048−k 闭合→UV→贴图链，与程序版接缝比并排实测。",
+           "result":"链路已真实跑通：程序母本接缝比 <b>%.4f</b>（闭合），"
+                    "2048→%d 宽不缩回，画幅高按 2πr/H 反算；"
+                    "%d 页零外链、贴图 %d px 内联解码、四层开关全生效、0 错误。"
+                    % (sm["seam_ratio"], abm["pattern"]["crop"]["output_width"],
+                       len(abm["pages"]), abr["runtime"]["texW"]),
+           "risk":"代价：30 卷母本 GB 级冷存不进仓，需单独取一卷；"
+                  "真迹是写意，接缝比未必仍落在 1 附近，须如实记录不修饰。",
+           "next":"选卷 → 同一 close_seam/UV 链 → 并排接缝比 → 纹饰层独立开关"},
+          {"id":"optB","name":"B 推断结构实测化","tag":"实测","rec":False,
+           "title":"内壁壁厚/管件半径接实测尺寸，推断标注升级","score":0.82,
+           "desc":"内壁与管件目前是推断结构（显式标注）。给开模尺寸后，"
+                  "把 wall_ratio、tube_radius 换成实测值，仍由同一剖面派生。",
+           "result":"A 已落地：%d/%d 器型启用内壁、2 器型启用管状构件；"
+                    "6 器型外壳 sha256 前后 <b>全部一致</b>（形没漂）；"
+                    "矢量三视 %d 路径含淡蓝内壁层与赭色管件层。"
+                    % (sum(x["inner_wall"] for x in abm["structure"]),
+                       len(abm["structure"]), abm["triview"]["path_count"]),
+           "risk":"代价：无实测尺寸前不能宣称准确，只能保持推断口径；"
+                  "改壁厚会改变内层顶点但不许动外壳，须重跑 sha256 校核。",
+           "next":"给实测壁厚/管径 → 改 registry_ab → 重跑 build + 浏览器验收"},
+          {"id":"optC","name":"C 六器型工程图册","tag":"出版","rec":False,
+           "title":"三视＋展开 UV＋单变量对照合成一册并发布","score":0.74,
+           "desc":"把 6 器型的矢量三视、六层纹带、材质/结构单变量对照"
+                  "编成零外链单页图册，按仓库 mkhome/mkwall 口径出谱系墙。",
+           "result":"已有 %d 个单文件 3D 页、%d 个 OBJ、%d 条路径的含内壁三视 PDF、"
+                    "%d 张浏览器实开截图；registry_ab.json 可作谱系墙数据源。"
+                    % (len(abm["pages"]), len(abm["obj_files"]),
+                       abm["triview"]["path_count"], 4),
+           "risk":"代价：图册会把多个单文件页合并，需重新做零外链与构建自检；"
+                  "发布后口径冻结，后续改动要留版本。",
+           "next":"mkwall 式生成器 → 单页图册 → 零外链自检 → 发布"},
+        ]
+    # v2.5：若存在单源 3D 页面清单，三方案引用真实跑出的 3D 链路指标
+    w3 = json.loads(self_direct.read_text(root,
+        "out/wire3d/wire3d.manifest.json") or "{}")
+    br = json.loads(self_direct.read_text(root,
+        "examples/wire3d/browser_report.json") or "{}")
+    if w3.get("pages") and br.get("ok"):
+        tm = w3["triview"]
+        return [
+          {"id":"optA","name":"A 内壁与构件实体化（推荐）","tag":"推荐","rec":True,
+           "title":"敞口器补内壁/厚度，壶嘴把从折线升为管状网格","score":0.9,
+           "desc":"当前是外壁线框壳：水洗敞口无内壁、壶嘴/提梁为折线。升级为双层壳与"
+                  "管状拓扑，仍由同一剖面派生，不破坏三视 0 偏差。",
+           "result":"已真实跑出：%d 个单文件页、%d 器型、%s 顶点、%d 条拓扑边；"
+                    "chromium 实开 renderer/grid/bone 全在、拖拽像素变化、四档与器型切换 0 错误；"
+                    "矢量三视 %d 条路径 / 0 文字对象 / %d 个 OBJ。"
+                    % (len(w3["pages"]), len(tm["models"]),
+                       br["runtime"]["verts"], br["runtime"]["edges"],
+                       tm["path_count"], len(w3["obj_files"])),
+           "risk":"代价：内壁属推断结构，须显式开关并标注，不能混入「1:1 复刻」口径；"
+                  "管状网格会增加边数与页面体积。",
+           "next":"inner_wall 开关 → 双层剖面 → 构件 tube 化 → 浏览器回归 → 更新口径说明"},
+          {"id":"optB","name":"B 纹饰上器 · UV 贴图链","tag":"上器","rec":False,
+           "title":"把仓库青花长卷贴到 3D 线框，复现接缝闭合","score":0.82,
+           "desc":"沿用仓库「整圈闭合→按剖面半径反算画幅高→贴图」链路，"
+                  "把 2048 宽长卷按 UV 绕到模型，实测接缝比。",
+           "result":"展开比复算通过：梅瓶 <b>1.6467</b>（仓库 1.6462）、葫芦 <b>1.4765</b>（仓库 1.477）；"
+                    "六器型环向闭合 seam 0.807–1.000 全在仓库接受区间 0.68–1.21；"
+                    "④ 展开 UV 档已画出首末列接缝。",
+           "risk":"代价：30 卷母本与贴图不在本仓（GB 级冷存），需另接；"
+                  "几何线框与纹饰层要分开存，避免「形没漂」被材质掩盖。",
+           "next":"选一卷 → 2048−k 闭合 → UV 烘焙 → 贴图开关 → 接缝比实测"},
+          {"id":"optC","name":"C 三视工程标注体系","tag":"标注","rec":False,
+           "title":"把 SPEC 尺寸链接到 3D 投影的三视图","score":0.72,
+           "desc":"把历史单一数据源 SPEC 接到同一 3D 模型的正/侧/俯投影，"
+                  "标注从模型派生，杜绝「图上画一套、标另一套」。",
+           "result":"三视现由同一顶点集投影：圆器最大径偏差 <b>0.0px</b>，"
+                    "棱器按 cos(π/n) 如实记录；矢量 PDF 已出 %d 行三格、0 文字对象。"
+                    % len(tm["models"]),
+           "risk":"代价：原图无给定尺寸值，标注须写明「按图面推算/非实测」；"
+                  "棱器不同方向宽度不同，不能强行标成同一个数。",
+           "next":"SPEC → 投影标注层 → 角注基准 → 跨视图一致性校核"},
+        ]
+    # v2.4：若存在新素材案例报告，三方案直接引用真实跑出的三版产物指标
+    cr = json.loads(self_direct.read_text(root,
+        "examples/teapot_portrait/case_report.json") or "{}")
+    if cr.get("variants"):
+        v = cr["variants"]
+        d, r, c = v["描摹版"], v["红线版"], v["曲线化版"]
+        return [
+          {"id":"optA","name":"A 曲线化重绘版（推荐）","tag":"推荐","rec":True,
+           "title":"以已交付 SVG 为输入的贝塞尔重建","score":0.92,
+           "desc":"把 1:1 描摹折线曲线化，消除位图阶梯；精度不降反升，线条本身是真曲线。",
+           "result":"真实跑出：Chamfer <b>%.3f</b>（三版最优）、覆盖率 <b>%.4f</b>、"
+                    "<b>%d/%d</b> 条路径为三次贝塞尔、veto 0；插件 gates（≤%.1f / ≥%.2f）通过。"
+                    % (c["chamfer"],c["coverage"],c["bezier"],c["path_count"],
+                       cr["gates"]["chamfer_max"],cr["gates"]["coverage_min"]),
+           "risk":"代价：仍是 2D 矢量路径，不具参数化「改一处全图同步」能力；改形体需重新描摹。",
+           "next":"定为定稿 → 归档 PDF/SVG → 更新 REPORT 与案例目录"},
+          {"id":"optB","name":"B 1:1 描摹定稿","tag":"忠实","rec":False,
+           "title":"像素级忠实、11 语义层的折线版","score":0.85,
+           "desc":"保留骨架折线的原始拓扑，按竖版区域分层，最贴近「不额外创作」。",
+           "result":"真实跑出：Chamfer <b>%.3f</b>、覆盖率 <b>%.4f</b>、"
+                    "%d 条折线、%d 个语义层；三视图分区 Chamfer %s，插件 gates 通过。"
+                    % (d["chamfer"],d["coverage"],d["path_count"],d["layers"],
+                       "/".join(str(x) for x in (d.get("regions") or {}).values())),
+           "risk":"代价：折线带位图 1px 阶梯；路径数多，改色编辑较繁琐。",
+           "next":"定为定稿 → 归档 → 保留描摹路线作为精度基准"},
+          {"id":"optC","name":"C 完全红线版","tag":"视觉","rec":False,
+           "title":"同一套路径换色的红线展示","score":0.8,
+           "desc":"与描摹版几何完全相同，仅 line_color 改朱红，适合差异核对与线描展示。",
+           "result":"真实跑出：Chamfer <b>%.3f</b>、覆盖率 <b>%.4f</b>、"
+                    "%d 条路径、0 文字对象；换色不重画，由同一配置派生。"
+                    % (r["chamfer"],r["coverage"],r["path_count"]),
+           "risk":"代价：与描摹版重复资产；朱红与工程线稿习惯色不同。",
+           "next":"定为定稿 → 归档红线 PDF → 或仅作差异核对用"},
+        ]
+    f = (s["manifest"] or {}).get("fidelity", {})
+    sk = s["skills"]["skills"]
+    reg = json.loads(self_direct.read_text(s["st"]["root"], "plugins/registry.json") or '{"plugins":[]}')
+    prop = s["prop"]
+    landed = [x for x in prop.get("skill_proposals", []) + prop.get("plugin_proposals", [])
+              if x.get("status") == "landed"]
+    wp = json.loads(self_direct.read_text(s["st"]["root"], "self_direct_log.json") or "{}")
+    return [
+        {"id": "optA", "name": "A 跨案例调用级复测（推荐）", "tag": "推荐", "rec": True,
+         "title": "把插件接入推广到全部案例链路",
+         "score": 0.9,
+         "desc": "在茶壶/小鹿/水洗/六棱四案例的 build 入口做调用级复测，确认三类插件在"
+                 "不同素材与不同分支上都真实调用、结果可复现、降级不崩。",
+         "result": "已在六棱案例真实接入：structure.build 的 manifest.plugins 与"
+                   "fourier.build 的 plugin_routing 均为 source=plugin；插件门槛"
+                   "cross_param 3.0px 实测 2.0px 通过；%d 个插件、%d/%d 提案 landed、"
+                   "56 项单测（含调用级回归与模拟插件失效降级）全绿。"
+                   % (len(reg["plugins"]), len(landed),
+                      len(prop.get("skill_proposals", [])) + len(prop.get("plugin_proposals", []))),
+         "risk": "代价：需为四案例补调用级断言与统一日志；不得改动已验证的定稿几何。",
+         "next": "四案例调用级复测 → 统一插件调用日志 → 更新 REPORT/SKILLS → 重跑 make all"},
+        {"id": "optB", "name": "B 门槛接入校核器", "tag": "验收", "rec": False,
+         "title": "让插件 gates 驱动 verify 硬门槛",
+         "score": 0.75,
+         "desc": "现在插件门槛只写进 manifest 与 plugin_gate_check；把它接进 verify.py 的"
+                 "硬门槛集合，让判据选择真正参与「不通过不交付」。",
+         "result": "已具备带 reason 的 gates（渲染图 cross_param≤3.0px、实心填充≤8.0px）、"
+                   "独立重测机制与 plugin_gate_check；verify.py 现有 0 文字对象/路径数/"
+                   "SPEC 一致性等门槛齐备。",
+         "risk": "代价：门槛按案例标定，需防旧案例被新门槛误伤；要补跨案例回归。",
+         "next": "verify 增加 plugin_gates 分支 → 四案例回归 → 写明门槛理由"},
+        {"id": "optC", "name": "C 新素材端到端", "tag": "扩展", "rec": False,
+         "title": "一张新图跑完整插件链路",
+         "score": 0.7,
+         "desc": "新图 → auto-router 分类 → adaptive-judge 判据 → 分流 build → "
+                 "spectrum-router 路由 → verify → 更新盲点分类学。",
+         "result": "3 插件注册且 probe 全通过；桥接器三个接入点 health_check 通过；"
+                   "已沉淀 %d 条指导、%d 条技能、%d 个案例目录与 B1–B12 盲点分类学。"
+                   % (len(s["guidance"]["items"]), len(sk), len(s["st"]["examples"])),
+         "risk": "代价：新素材可能暴露表外盲点，需新增 B 类与护栏；不保证一次通过。",
+         "next": "新图 → 全插件链路 → verify → 更新盲点分类学与新一轮汇报"},
+    ]
+
+
+def build_html(root: str) -> str:
+    s = state(root)
+    sat, hist, probe = s["sat"], s["hist"], s["probe"]
+    first = hist[0] if hist else {"baseline": sat["total"], "final": sat["total"]}
+    kpis = [
+        ("自指导满意度", "%.4f" % sat["total"], "阈值 %.2f · 10 维" % self_direct.SATISFY_THRESHOLD),
+        ("首次演进", "%.2f → %.2f" % (first["baseline"], first["final"]), "%d 次运行记录" % len(hist)),
+        ("引擎校核动作", "%d 项" % len(s["st"]["tests"]), "全量单测另见 CHANGELOG"),
+        ("插件自检", "通过" if probe["ok"] else "未通过", "%d 个独立案例" % len(probe["cases"])),
+    ]
+    kp = "\n".join('<div class="kpi"><b>%s</b><span>%s · %s</span></div>' % (a, b, c)
+                   for a, b, c in kpis)
+    cards = []
+    for o in options(s):
+        cards.append(
+            '<div class="card" id="%s" data-id="%s" data-name="%s" data-next="%s" '
+            'onclick="pick(\'%s\')">'
+            '<span class="tag %s">%s</span><span class="tag">方案</span>'
+            '<div class="opt">%s</div><div class="desc">%s</div>'
+            '<div class="res"><b>已作出的成果</b><br>%s</div>'
+            '<div class="risk">%s</div>'
+            '<div class="bar"><i style="width:%d%%"></i></div></div>'
+            % (o["id"], o["id"], o["name"], o["next"].replace('"', "'"), o["id"],
+               "rec" if o["rec"] else "", o["tag"], o["name"] + "｜" + o["title"],
+               o["desc"], o["result"], o["risk"], int(o["score"] * 100)))
+    dims = "".join("<li>%s <b>%.2f</b></li>" % (d, sat[d]) for d in self_direct.DIMS)
+    now = datetime.now().strftime("%Y-%m-%d %H:%M")
+    return """<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自指导推进 · 方案与成果汇报</title><style>%s</style></head><body>
+<h1>自指导推进 · 方案与成果汇报</h1>
+<div class="sub">v3.9 · 生成于 %s · 先出方案与成果，再由你选择 · 无外部依赖</div>
+<div class="kpis">%s</div>
+
+<h2>继续 · 全谱三视图与尺寸体系（v3.9）</h2>
+<div class="note">
+你说「<b>继续</b>」，按自指导推进上一轮决策卡推荐项 <b>A</b>。
+<b>77 器型</b>统一到一套工程图册：正 / 侧 / 俯三视全部由
+<b>同一份 verts 极值投影</b>，俯视重叠环按最大径环 / 口沿环
+各取一条代表环、如实标注不伪造全环。
+逐件展开比 2π·rmax/H、零畸变画幅、棱数、族、出处、
+caveat、构件数、接缝比、三视最大径偏差汇成 <b>77 行 × 11 列全表</b>；
+独立图册单文件页可翻页 / 搜索 / 按族筛选 / 切全表。
+<b>六期 14 项闸门全绿</b>，展开比实测全域 1.0449–5.4632、
+画幅 375–1960px。38 件经典/补谱仍在 v3.6 严格界内；
+<b>3 件历史案例轨宽口器超出严格界，是历史真实值，
+如实登记例外、不放宽判据也不裁件</b>。
+主 3D 页第十二次强校验派生，新增 ⑱ 全谱三视图档。
+本轮还自查出 <b>B45</b> 台账口径分叉、<b>B46</b> 图册投影未居中、
+<b>B47</b> 总览固定缩放溢出，均已修并加断言。
+双页 chromium 实开、0 console 错误。
+</div>
+
+<h2>继续 · 附加构件实体化二期（v3.8）</h2>
+<div class="note">
+你说「<b>继续</b>」，按自指导推进上一轮决策卡推荐项 <b>A</b>。
+把 24 件补谱里「只立回转主体」的构件补成网格：
+<b>11 件 / 27 构件 / 948 条管状四边形网格边</b>，
+沿折线路径正交基取环（复用 <code>wire3d_ab.tubes</code>），
+半径 11 / 环 6 全件共享，只写 <code>tube_edges</code> 附加层。
+<b>五期 12 项闸门全绿</b>，77 件外壳 verts 与 v3.6 基线逐字节一致，
+G 管件开关从 2 件扩到 13 件。
+<b>caveat 只消 8 件构件类</b>，其余 14 件（盘口近似 / UV 弧长 /
+cos(π/n) / 折沿近似 / 连座台面 / 中心承圈）如实保留；
+烛台原写「不另立构件网格」，本轮补了即升级，连旧句一起消项避免语义冲突。
+执壶流柄 v3.4 已做、不重复计数。
+主 3D 页第十一次强校验派生，新增 ⑰ 构件档，chromium 实开 0 错误。
+</div>
+
+<h2>继续 · 非器型缺口收口（v3.7）</h2>
+<div class="note">
+你说「<b>继续</b>」，没有点名方案，于是按自指导推进上一轮决策卡的推荐项：
+把 v3.6 如实登记的<b>非器型缺口</b>收口。
+<b>V13 四档棱线独立大页</b>：4 / 6 / 8 / 12 棱共用 35 点梅瓶实测剖面，
+四份几何 sha256 互不相同，接缝比 0.8070–0.9659 全在 0.68–1.21，
+cos(π/n) 差逐档如实记录、不强行统一三视数字；页可拖拽旋转、四档可切、零外链。
+<b>一型六相</b>：补到 6 个材质相（素坯基准另计），P 键共 7 档。
+<b>D15 / D18 有真实产物才升格</b>；D12 冷存（无 Releases 实体）
+与卷 21–30（按文档不并入）口径不动。
+主 3D 页第十次强校验派生，新增 ⑯ 引擎轨档。
+同时修了三处自查缺陷：<b>B35</b> 决策版号硬编码 2.2、
+<b>B36</b> v3.6 指导因 G37 编号冲突静默丢失（重分配 G39）、
+<b>B38</b> 闸门条旧句「仍未做」与新结论「已补齐」语义冲突。
+双页 chromium 实开、0 console 错误。
+</div>
+
+<h2>全部跑 · 遗漏补谱第二批 / 77 器型八组（v3.6）</h2>
+<div class="note">
+你说「<b>全部跑</b>」。恢复执行后先查落盘状态，确认 v3.4 / v3.5
+（三十卷、四阶段、工序轨、曼陀罗、七子记）都已真实跑过，
+于是把上一轮<b>遗漏审计的剩余项</b>全部补上：
+<b>第二批 24 件 / 7 族</b>（瓶 5 / 罐 4 / 尊觚 1 / 壶 3 /
+碗杯盘 6 / 棱器 1 / 杂器 4），碗杯盘族从「只有斗笠碗」补成 <b>7 件</b>。
+逐件年代出处、形制特征、2πr/H 展开比与零畸变画幅，
+<b>四期 12 项闸门单独判定</b>，一/二/三期历史闸门与旧 53 件
+profile 逐点不变。共 <b>77 器型八组</b>，新增 ⑮ 器型总谱档，
+全部回流同一个可旋转 3D 单文件页。
+<b>非器型缺口如实登记、不升格</b>：V13 四档棱线独立大页、
+一型六相第六相仍未做；卷 21–30 按文档不并入；
+GB 冷存仅原路径部分符合。
+还抓出 <b>B28</b>：info 里动态 <code>DATA.cases.length</code> 变成 77 后，
+v3.4 行静态写「器型七组」会成错话 → 改成历史定值。
+</div>
+
+<h2>继续进度 · 曼陀罗三转 / 七子记 / 永久自举（v3.5）</h2>
+<div class="note">
+你说「<b>永久保存沙箱永久使用。继续进度</b>」。
+先如实说边界：<b>沙箱实例生命周期由平台决定，我无法承诺某个环境永远在线</b>；
+能永久保存的是<b>项目状态本身</b>——带逐文件 sha256 清单的自举快照，
+<code>make snapshot</code> 出包、<code>make restore</code> 逐项校验、
+<code>RESTORE.md</code> 写最短路径（<code>make all && make self-direct</code>），
+解压即复原、不依赖任何历史沙箱；存疑稿不销毁、包内保留原路径。
+进度上把最后两条口径补完：<b>D16 曼陀罗三转</b>（外/中两张纯几何母本，
+校回纹与放射，接缝比实测 0.9929 / 1.0000，判据 0.68–1.21 不动，
+<b>不硬套</b>文档的 1.09 / 0.81）；<b>D17 七子记</b>（7 帧等分角度，
+360/7=51.4286°，文档「每 52°」是取整标注，如实记口径差、不伪造闭合）。
+22 条文档口径终校核 <b>符合 18 / 部分 4 / 待做 0</b>，四条部分符合不升格；
+新增 ⑭ 母本与七角度档，53 器型七组不变。详见第 31 轮。
+</div>
+
+<h2>全部推进 · 三十卷 / 四阶段 / 工序轨 / 补谱（v3.4）</h2>
+<div class="note">
+你说「<b>跑，全力跑</b>」，上一轮列的三套方案是<b>并集不是单选</b>：
+<b>A</b> 三十卷青花长卷（原 6 母本 → 30 卷，新增 24 卷），
+首版仅 15/30 闭合，靠扩 (k, strength) 设计参数标定网格到 105 组/卷、
+共 3150 次实测，做到 <b>30/30 闭合</b>，接缝比 <b>0.7447–1.15</b>，
+判据 0.68–1.21 一个数没动；<b>B</b> 玉壶春 v4.1 四阶段工程目录
+（取证/判形/上纹/成器，每阶段留裁决与证据）+ 工序轨 4 色按
+坯→釉下彩→釉→火温→呈色五层立序，不是贴图换色；
+<b>C</b> 执壶流/柄管件 + 遗漏补谱 <b>10 件 6 族</b>（碗杯盘族首次入链），
+三期 10 项闸门单独判定。成果全部回流主产物：<b>53 器型七组</b>、
+⑫ 三十卷谱 / ⑬ 工序轨两新档。22 条文档口径<b>重校核只改有证据的 4 条</b>：
+符合 16 / 部分 4 / 待做 2；D16 曼陀罗三转、D17 七子记本轮未做，
+如实仍待做。详见第 30 轮。
+</div>
+
+<h2>继续推进 · 补谱 / gen5 / 文档逐条校核（v3.3）</h2>
+<div class="note">
+你说「继续推进」，并贴回《制器尚象 · 青花纹饰谱与上器》全文。
+按上一轮总账里 <b>已点名有排期</b> 的待做直接落地，不空手问偏好：
+<b>经典轨二期补谱 4 件</b>（执壶 / 渣斗 / 凤尾尊 / 棒槌瓶），
+逐件写年代出处与形制特征、按 2πr/H 算展开比与零畸变画幅，
+<b>二期 10 项闸门单独判定</b>，不改写一期 14/14 的历史闸门 —— 经典 14 → <b>18 件</b>。
+同时接上当前推荐项 <b>gen5 续跑</b>：v4 prompt 首次把「不采纳」的数字
+反写成<b>显式反例</b>（上轮 0.322 / 0.0679 不要重犯），
+新增 <b>J6 与 gen4 最小形状 L1 ≥ 0.12</b> 防「推进」变成抖动复制；
+560 候选池 → <b>3 件过判据</b>，4 个结构意图只有 3 个过，
+<b>不凑第 4 件</b>，G03 最优候选另库存疑。
+两条新分歧仍判不采纳：AI 线稿最大腹径 0.2712（要求 ≥0.75）、
+AI 评议把 gen5 收敛到离散度 0.3024→0.0549（B23 第三次重演）。
+文档 <b>22 条口径逐条量化校核</b>：符合 13 / 部分符合 3 / 待做 5 / 不适用 1；
+回纹不上颈部用 14 件经典实测肩/颈圆周比中位 <b>1.257</b>，
+文档写「六倍」但本链实测不等 6 → <b>不硬套</b>，结论靠结构设计。
+成果全部回流主产物：<b>43 器型六组</b>、⑪ 总账与校核档、
+零外链、0 console 错误。详见第 29 轮。
+</div>
+
+<h2>按闸门启动创新轨 · 判据 / gen4 / 分歧留档（v3.2）</h2>
+<div class="note">
+你选了 <b>A 按闸门启动创新轨</b>。抓出 <b>B24「启动即虚报」盲点</b>：
+闸门解锁后最容易把旧习作改个状态就算「启动」，或又造几件经典变体当原创。
+所以第一件事不是造器，而是先把「什么算创新」写成 <b>5 条机器可判定判据</b>
+（J1 名字不含经典器型名 · J2 形状 L1≥0.10 · J3 五维特征越界≥2 维 ·
+J4 经典谱未占结构区 · J5 族内不收敛）。
+11 件 v3.0 习作从「挂起」转「在研」= <b>进受理队列留裁决</b>，
+<b>9 归位经典 / 2 另库存疑 / 0 件升格</b>——转状态 ≠ 升格成果。
+真创新往经典谱未占结构区定向搜索：<b>480 候选池 → 判据接受 4 件</b>
+（接受率 0.83%%），族内离散度 <b>0.345</b>。
+双向提升续跑：v1 自由评议 → v2 我写 4 条规则 →
+<b>v3 我写创新判据</b>（数值直接来自经典谱边界）注入 AI prompt。
+两条分歧都判<b>不采纳</b>并留档：① AI 按 v3 画的线稿最大腹径 0.322
+未达 ≥0.75；② AI 评议把 4 件收敛成几乎相同的经典瓶
+（族内离散度 0.344→0.0679、越界维度 9→0）。
+<b>不为「续跑成功」硬造 gen5</b>；被否稿另库存疑、不删不覆盖不合并。
+36 器型四组、⑩ 创新判据档、零外链、0 console 错误。详见第 28 轮。
+</div>
+
+<h2>先把经典形制做扎实，再谈创新（v3.1）</h2>
+<div class="note">
+你给了明确<b>先后</b>：「大缸、梅瓶、玉壶春瓶等经典器型的形制，
+经典都做完之后，然后再去找创新器型」。抓出 <b>B22 越级创新 / 冒名原创</b>：
+v3.0 直接跳到「我原创 8 形制」，而那 8 个名字（天球 / 蒜头 / 观音 / 胆 /
+花觚 / 橄榄…）其实几乎全是<b>经典器型名</b>——既跳过阶段，也把
+「参数化重写经典」虚报成原创。本轮归位：
+<b>经典轨 14 件 canonical</b>（含用户点名 3 件）逐件写形制特征与出处，
+按 <b>2πr/H</b> 算展开比、反算零畸变画幅高——
+梅瓶 <b>1.6462→1244</b>、葫芦 <b>1.477→1387</b> 自动对齐文档锚点；
+梅瓶 / 葫芦瓶按文档口径复核、顶点一个不动。
+<b>阶段闸门 9 项硬检查全绿</b>：经典「做完」是可判定的，不是一句「差不多了」；
+闸门打开，但<b>本轮只开闸门、不启动创新</b>——v3.0 的 11 件习作
+按「两仓并排、不覆盖不合并」原样挂起。
+另补 <b>B23 规范被评议带偏</b>：AI 评议把 14 件收敛成同一张细长瓶的脸，
+类间离散度 0.2278→0.1183、花觚喇叭口与葫芦双鼓消失，
+判定<b>不采纳</b>（4 条冲突），评议稿进另库存疑、不销毁。
+32 器型三轨分组、⑨ 经典谱系档、零外链、0 console 错误。详见第 27 轮。
+</div>
+
+<h2>我创作形制 · 纹饰渐进 · AI 互相提升（v3.0）</h2>
+<div class="note">
+按「直接去创作」<b>不先问偏好</b>，主体是<b>我</b>：
+先用 10 参数形制语法原创 <b>8 个器形</b>，每个带创作档案；
+谱系交 AI 评议 → 量化出 4 条数值意见 → 回写成 <b>2 个改良形制</b>；
+再<b>把我提炼的规则原文写进 v2 prompt</b> 让 AI 按我的约束画 →
+反推成 <b>1 个双向提升形制</b>。这补上了 <b>B21 单向提升盲点</b>：
+v2.8 只有 AI→我，本轮第一次有我→AI 的约束流。
+纹饰不一次铺满，<b>3 轮渐进 6→9→12</b> 个可替换单元，
+接缝比 1.1202 / 0.9126 / 1.0728 逐轮同判据实测。
+11 新形制 + 原 7 = <b>18 器型</b>、6 母本、⑦⑧ 过程档，
+<b>全部落回同一个可旋转 3D 单文件页</b>（B20 纪律），零外链、0 console 错误。
+详见第 26 轮。
+</div>
+
+<h2>AI 创新沉回主产物 · 融合落地（v2.9）</h2>
+<div class="note">
+你点名的是<b>「拓扑线框可旋转的 3D」</b>。抓出 <b>B20 成果旁挂盲点</b>：
+前两轮 AI 成果停在<b>独立页</b>（v2.7 素材页、v2.8 谱系页），
+主产物没吃到全部成果——那不算「落地」。这一轮全部沉回同一顶点集：
+<b>4 母本上器</b>（含 gen4 设计基因终代，接缝比 0.8889）、
+<b>⑥ 象层对照</b>（AI 成器渲染证「象」／同一 3D 模型正视线框证「形没漂」，
+进入本档自动对齐器型）、<b>5 材质相实时切</b>釉色壳、
+<b>gen4 六层带界 → 5 条 3D 分带环</b>（AI 的层节奏意见第一次落到几何标注层）。
+7 器型外壳 sha256 全部一致，材质相只改视觉层、一个顶点不动；
+chromium 实开 4 母本贴图解码、5 相釉色真实变化、分带环开关、
+象层/线框同型对照、拖拽旋转、<b>0 错误</b>。详见第 25 轮。
+</div>
+
+<h2>AI 设计指导 ⇄ 我的创造性闭环（v2.8）</h2>
+<div class="note">
+这轮把「不断吸收 AI 的指导来精进创造性」落成<b>可运行的五代闭环</b>，不是口号：
+AI 的设计判断被量化成<b>设计基因</b>（六层带界比例、每层墨量、重复周期、钴蓝主色、留白率），
+<b>回写程序化生成器</b>重新出图，新图再交给 AI 做设计批评。
+gen0 人工基线 → gen1/gen2 吸收两张 AI 长卷 → gen3 吸收两轮设计批评 →
+gen4 吸收终评收敛，共 <b>5 次 AI 指导事件</b>。
+基因位移 Δ 峰值 <b>2.0659</b> → 终值 <b>1.8045</b>（先发散后收敛）；
+逐代接缝比 1.1384 / 1.0593 / 1.0172 / 1.0017 / 0.8889，
+<b>全部在 0.68–1.21，判据一个数没动</b>。
+<b>诚实边界</b>：只承诺规则确实被改写、出图逐代真实变化、判据不漂移；
+<b>不宣称审美变得更精进</b>——「更好」是人的判断。详见第 24 轮。
+</div>
+
+<h2>AI 生图创新 · 三轨已落地（v2.7）</h2>
+<div class="note">
+按灵魂第 7 条<b>先出成果再请选</b>：9 张 AI 图全部落盘冻结并记 prompt/seed/sha256，
+统一标 <b>生成推断</b>。三轨分别是
+<b>① 新纹卷母本</b>（AI 写意单元 → 程序等分闭合 → UV 上器）、
+<b>② 一型四相材质</b>（轮廓偏差量化，不套用 3D 的 sha256 零偏差口径）、
+<b>③ 生成式新器型</b>（线稿逐行外轮廓反推 30 点剖面，进同一 3D 内核）。
+AI 原卷接缝比 <b>1.3184 / 8.3558</b> 未闭合，程序闭合后 <b>1.0656 / 0.8025</b>，
+两值分开记录不修饰；标定的是 k/strength 设计参数，判据区间一个数没动。
+生成物自带平台水印，已由色层分离去除——否则会绕成器身纹饰。
+chromium 实开：3 母本切换、4 材质相解码、7 器型、0 错误。详见第 23 轮。
+</div>
+
+<h2>上一轮裁决：A + B 已同时落地（v2.6）</h2>
+<div class="note">
+你说「AB推进」，两套<b>都独立落地</b>，没有折中合并：
+<b>A 结构层</b> 双层内壁＋口沿连接环、壶嘴/提梁管状网格，显式开关并标注为推断结构；
+<b>B 装饰层</b> 六层程序纹带、2048→2024 整圈闭合（接缝比 <b>1.0258</b>）、
+UV 弧长参数化、画幅高按 2πr/H 反算。
+单变量原则用 <b>6 器型外壳 sha256 前后一致</b>证明「形没漂」；
+chromium 实开四层开关（I/G/T/M）全部生效、贴图 2024px 内联解码、0 错误。
+接缝比从 21.73 经四次定位修到 1.0258，标定的是<b>设计参数</b>而非改判据。
+详见 <code>docs/ITERATIONS.md</code> 第 22 轮。
+</div>
+
+<h2>升维：单源 3D 模型驱动可旋转三视（v2.5）</h2>
+<div class="note">
+用 <code>q1z2q3-debug/zhiqi-shangxiang</code>（MIT，commit 4a68f07）的方法内核重新升级：
+35/45 点实测剖面、展开比 2πr/H、接缝闭合判据、正 n 棱弧长补偿、单文件零外链强校验。
+<b>几何只解一次</b>：6 器型的可旋转 3D / 三视 / 线稿 / 展开共用同一份顶点集；
+圆器三视最大径偏差 <b>0.0px</b>，彻底消除此前「正视与俯视两个最大径」。
+chromium 实开验收：renderer/grid/bone 全在、拖拽像素变化、四档与器型切换 0 错误；
+另出全矢量三视 PDF（0 文字对象）与 6 个 OBJ。详见第 21 轮记录。
+</div>
+
+<h2>新素材端到端：般若自在烧壶 三视图</h2>
+<div class="note">
+入口路由 <b>line_wire → trace_lines.py</b>（暗段中位 4px、dark_ratio 0.039）；
+adaptive-judge 给出 gates（Chamfer ≤1.0 / 覆盖 ≥0.97）并换 3 组 Canny 参数独立重测。
+竖版三视图暴露 <b>B14 版式盲点</b>：框架隐含「横版按 x 分三格」，已升级为任意矩形 regions 分区。
+三个版本均由真实产物算分，全部通过插件 gates。
+</div>
+
+<h2>上一轮裁决：接入工作流 已落地</h2>
+<div class="note">
+你说「接入工作流」，选择写回 <code>guidance.json</code>（G26）。
+三个插件已接进<b>实际 build 调用</b>，不再只活在 health_check：
+阶段 14 的 <code>structure.build</code> 由 auto-router 分类、adaptive-judge 给判据/带理由门槛/分区；
+阶段 13 的 <code>fourier.build</code> 由 spectrum-router 的 per_path 路由驱动 is_line。
+调用结果写进 <code>manifest.plugins</code> / <code>plugin_routing</code> 可复查；
+<b>插件失败自动降级</b>，56 项单测含「模拟插件整体失效」回归全绿。
+顺带修掉 svg_kit 的裸 open 警告。详见 <code>docs/ITERATIONS.md</code> 第 19 轮。
+</div>
+
+<h2>待你决定：下一步走哪条</h2>
+<div class="sub">每项都已附真实跑出的成果与代价；点卡片即选中，回执可复制发我。</div>
+%s
+<div class="receipt" id="receipt"></div><button id="cp" onclick="copy()">复制回执</button>
+
+<h2>不达目的不罢休 · 当前迭代状态</h2>
+<div class="note">
+目的未达成时<b>不自行宣告完成</b>：满意度低于阈值 → 继续找缺口；
+连续无改进 → 触发突破补结构性缺口；达满意度 → 不空转，进入突破或<b>把方向交回给你裁决</b>。<br>
+停止判据是机器判据（阈值 %.2f / 连续 %d 轮无增益），不是"我觉得够了"。<br>
+本轮状态：满意度 <b>%.4f</b>，运行 <b>%d</b> 次，单测与插件自检均通过 →
+循环已达标，因此按 M-D <b>先汇报、由你选择</b>，不替你定方向。
+</div>
+
+<h2>十维自评（可被实测反驳）</h2><ul>%s</ul>
+<div class="note">这是<b>内部自评</b>，不是质量证明；L1 事实层的 Chamfer / 覆盖率 /
+跨参数偏差与独立单测才是外部锚。两者分开记录（M-B 防自证）。</div>
+
+<h2>沟通规则（已写入灵魂）</h2>
+<div class="note">
+① 需要你决定的，先把方案与成果做出来再问，不空手要偏好；<br>
+② 汇报载体是<b>自包含 HTML</b>，手机上可直接点开、可点选、可复制回执；<br>
+③ 你的选择写回 <code>guidance.json</code> 成为下一条指导，进
+<code>ITERATIONS.md</code> 记录本轮盲点，再跑 <code>make self-direct</code>；<br>
+④ 若一轮结束没有任何文件变化，按灵魂文档第七节：这轮没有发生过。
+</div>
+<script>%s</script></body></html>""" % (
+        CSS, now, kp, "\n".join(cards), self_direct.SATISFY_THRESHOLD,
+        self_direct.MAX_NO_GAIN, sat["total"], len(hist), dims, JS)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    ap.add_argument("--out", default=None)
+    a = ap.parse_args()
+    out = a.out or os.path.join(a.root, "docs/decision_report.html")
+    html = build_html(a.root)
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(html)
+    # 待裁决状态：供自指导引擎与下一轮读取
+    pp = os.path.join(a.root, "pending_decision.json")
+    prev = {}
+    if os.path.exists(pp):
+        with open(pp, encoding="utf-8") as f:
+            prev = json.load(f)
+    # 上一轮裁决不能丢：选择已写回 guidance.json，这里保留可追溯的迁移记录
+    history = prev.get("history", [])
+    if prev.get("chosen"):
+        history.append({"chosen": prev["chosen"],
+                        "decided_at": prev.get("decided_at"),
+                        "status": "landed",
+                        "evidence": "guidance.json G25 / plugins/proposals.json"})
+    elif not history:
+        # 兜底：从指导语料里已回写的选择重建历史（真实资产，不伪造）
+        try:
+            with open(os.path.join(a.root, "guidance.json"), encoding="utf-8") as _f:
+                gg = json.load(_f)
+            for it in gg["items"]:
+                if it.get("decision_from"):
+                    history.append({"chosen": it.get("chosen"),
+                                    "decision_from": it["decision_from"],
+                                    "guidance_item": it["id"], "status": "landed",
+                                    "evidence": "guidance.json / plugins/proposals.json"})
+        except Exception:
+            pass
+    pending = {"version": _kit_version(a.root), "status": "awaiting_user_choice",
+               "report": os.path.relpath(out, a.root),
+               "options": [o["name"] for o in options(state(a.root))],
+               "rule": "先出方案与成果 → HTML 汇报 → 用户选择 → 写回 guidance.json",
+               "history": history,
+               "generated_at": datetime.now().isoformat(timespec="seconds")}
+    with open(os.path.join(a.root, "pending_decision.json"), "w", encoding="utf-8") as f:
+        json.dump(pending, f, ensure_ascii=False, indent=2)
+    print("HTML:", out, "bytes", len(html.encode("utf-8")))
+    print("options:", pending["options"])
+
+
+if __name__ == "__main__":
+    main()

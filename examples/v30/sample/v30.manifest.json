@@ -1,0 +1,207 @@
+{
+  "version": "3.0",
+  "method": "form_grammar + motif_rounds + bidirectional_ai_guidance",
+  "base": "v2.9 单一 3D 顶点集 / 单文件页（成果全部回流主产物，B20）",
+  "models": 18,
+  "scrolls": 6,
+  "forms": {
+    "gen1_original": 8,
+    "gen2_ai_guided": 2,
+    "gen3_bidirectional": 1,
+    "total_new": 11
+  },
+  "critique": {
+    "v_at_max": {
+      "mine": 0.4025,
+      "ai": 0.4612,
+      "delta": 0.0587
+    },
+    "mouth_over_max": {
+      "mine": 0.6072,
+      "ai": 0.477
+    },
+    "foot_over_max": {
+      "mine": 0.6118,
+      "ai": 0.5192
+    },
+    "waist_over_max": {
+      "mine": 0.0647,
+      "ai": 0.0027
+    },
+    "judge": "比值口径：评议图器形在格内留白，绝对 r/H 不可直接比；只比位置与相对比例，避免口径错配",
+    "ai_cells": 8,
+    "rules": {
+      "belly_v_target": 0.46,
+      "mouth_ratio_cap": 0.48,
+      "foot_ratio_cap": 0.52,
+      "waist_cap": 0.0,
+      "note": "这四条既回写我的语法参数，也原文注入给 AI 的 v2 prompt"
+    }
+  },
+  "prompt_evolution": [
+    {
+      "version": "v1",
+      "direction": "我 → AI",
+      "text": "评议我原创的 8 个形制谱系，按克制/肩下移/收窄口足重画（自由评议，无数值约束）",
+      "asset": "原创形制谱系_底图.png",
+      "ai_output": "AI评议_形制谱系.png",
+      "seed": 3
+    },
+    {
+      "version": "v2",
+      "direction": "我 → AI（注入我提炼的规则）",
+      "text": "严格按以下数值比例设计：器高归一 1；最大腹径位置 v≈0.46；口沿半径 ≤ 最大半径的 0.48；圈足半径 ≤ 0.52；肩位下移；收腰深度 ≤ 0.02；去掉夸张撇口与外撇足",
+      "asset": null,
+      "ai_output": "AI按我的约束_形制线稿.png",
+      "seed": 8,
+      "note": "这些数字是我从 v1 的评议图里量化出来的；v2 由我写给 AI"
+    }
+  ],
+  "bidirectional_proof": {
+    "direction_1": "AI 评议我的 8 形制 → 我量化出 4 条数值规则",
+    "direction_2": "我把 4 条规则原文写进 v2 prompt → AI 按我的规则画 → 我反推吸收",
+    "prompt_v2_is_mine": true,
+    "prompt_v2_numbers_from_critique": true,
+    "waist_tolerance_note": "评议实测收腰比 0.001；注入 prompt 时写「≤0.02」而非绝对 0，是我给的工程容差，不是测量值，如实记录不假装逐字照搬",
+    "note": "v2.8 只有「我改完再给 AI 看」；本轮显式把我提炼的规则注入 AI 生成约束，构成双向提升"
+  },
+  "form_dossiers": 11,
+  "motif_rounds": [
+    {
+      "round": 1,
+      "added": 6,
+      "seam": 1.1202,
+      "closed": true,
+      "source": "我原有六层程序母本（无 AI 指导）"
+    },
+    {
+      "round": 2,
+      "added": 3,
+      "seam": 0.9126,
+      "closed": true,
+      "source": "AI 新纹样单元灵感长卷"
+    },
+    {
+      "round": 3,
+      "added": 3,
+      "seam": 1.0728,
+      "closed": true,
+      "source": "AI 纹样收敛评议图"
+    }
+  ],
+  "scroll_seams": {
+    "AI 青花六层": {
+      "source": 1.3184,
+      "closed": 1.0656
+    },
+    "AI 星云青花": {
+      "source": 8.3558,
+      "closed": 0.8025
+    },
+    "程序化六层": {
+      "source": 1.0258,
+      "closed": 1.0258
+    },
+    "gen4 · 设计基因终代": {
+      "source": 0.8889,
+      "closed": 0.8889
+    },
+    "纹饰渐进 round2": {
+      "source": 0.9126,
+      "closed": 0.9126
+    },
+    "纹饰渐进 round3": {
+      "source": 1.0728,
+      "closed": 1.0728
+    }
+  },
+  "form_provenance": {
+    "AI评议_形制谱系.png": {
+      "seed": 3,
+      "kind": "Image2Image(我的谱系底图)",
+      "url": "http://yb.woa.com/3i44dh0Wy9v",
+      "gen_id": "44ad567db13b",
+      "prompt": "评议 8 个原创形制：整体收得更克制、肩位下移、最大腹径偏下、收腰不深、口足收窄、去夸张撇口外撇足，保留 4×2 网格纯白黑线",
+      "role": "形制评议（gen2 依据）",
+      "sha256": "2a0dce95ad76c1665bfac17d01ab4b28808c901b4bebb5a06c75b906e16ec323",
+      "size": [
+        1808,
+        1296
+      ],
+      "frozen_on_disk": true,
+      "declaration": "生成推断（AI 形制意见，非实测器物）"
+    },
+    "AI按我的约束_形制线稿.png": {
+      "seed": 8,
+      "kind": "Text2Image(注入我的数值规则)",
+      "url": "http://yb.woa.com/KhPagVSsP9S",
+      "gen_id": "0f2e3eb7fb51",
+      "prompt": "严格按以下数值比例设计：器高归一 1；最大腹径位置 v≈0.46；口沿半径 ≤ 最大半径的 0.48；圈足半径 ≤ 0.52；肩位下移；收腰深度 ≤ 0.02；去掉夸张撇口与外撇足",
+      "role": "按我约束重画（gen3 依据，双向提升证据）",
+      "sha256": "941c437af33a60b9898f4de4bbaf6ae333cf586ccabc894a95c4fcf8dbd06ad3",
+      "size": [
+        1328,
+        1776
+      ],
+      "frozen_on_disk": true,
+      "declaration": "生成推断（AI 形制意见，非实测器物）"
+    }
+  },
+  "motif_provenance": {
+    "AI灵感_新纹样单元.png": {
+      "seed": 6,
+      "kind": "Text2Image",
+      "url": "http://yb.woa.com/4zsMFTnyJ9H",
+      "gen_id": "aa05881b2cb0",
+      "prompt": "2:1 青花新纹样单元库：方胜盘长/折枝石榴桃实/卷云磬纹/海水托宝珠/缠枝灵芝/冰裂落花，等距重复相位一致",
+      "role": "纹样单元灵感（round 2 依据）",
+      "sha256": "1209958df8972b6cad760c02fb0293db749694fddfdbbda1212ea3ca6ec955ef",
+      "size": [
+        2160,
+        1088
+      ],
+      "frozen_on_disk": true,
+      "declaration": "生成推断（AI 纹样意见，非真迹）"
+    },
+    "AI评议_纹样收敛.png": {
+      "seed": 4,
+      "kind": "Image2Image(灵感图)",
+      "url": "http://yb.woa.com/AV6qSxBDtMQ",
+      "gen_id": "1c35abde1fcb",
+      "prompt": "评议六层长卷：单元减到克制密度、主纹减为四组加大留白、层界更清晰、便于逐层替换组合",
+      "role": "纹样收敛评议（round 3 依据）",
+      "sha256": "54d764b3c337a59e1afd089d0d64a52c5280c77a2570fbdc85996ff0719a0afa",
+      "size": [
+        2160,
+        1088
+      ],
+      "frozen_on_disk": true,
+      "declaration": "生成推断（AI 纹样意见，非真迹）"
+    }
+  },
+  "pages": [
+    {
+      "path": "out/v30/创作_拓扑线框可旋转3D.html",
+      "bytes": 11426766,
+      "offline": {
+        "external_refs": 4,
+        "real_external": 0,
+        "ok": true,
+        "bad_examples": [],
+        "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+      },
+      "models": 18,
+      "scrolls": [
+        "AI 青花六层",
+        "AI 星云青花",
+        "程序化六层",
+        "gen4 · 设计基因终代",
+        "纹饰渐进 round2",
+        "纹饰渐进 round3"
+      ]
+    }
+  ],
+  "single_variable_ok": true,
+  "offline_ok": true,
+  "declaration": "形制由我参数化原创，AI 只作评议与按我规则重画；纹样由程序绘制，AI 图只作单元灵感与收敛意见；全部生成推断，非实测非真迹；审美提升不宣称"
+}

@@ -1,0 +1,56 @@
+{
+  "threshold": 230,
+  "eps": 0.5,
+  "min_len": 3,
+  "paper": "#fdfdfb",
+  "line_color": "#d12f2a",
+  "stroke_width": 2.2,
+  "centers": [
+    460,
+    1288,
+    2119
+  ],
+  "bands": [
+    [
+      40,
+      860
+    ],
+    [
+      880,
+      1730
+    ],
+    [
+      1740,
+      2520
+    ]
+  ],
+  "layer_mode": "height",
+  "height_bands": [
+    [
+      "antler",
+      60,
+      440
+    ],
+    [
+      "head",
+      440,
+      880
+    ],
+    [
+      "body",
+      880,
+      1180
+    ],
+    [
+      "legs",
+      1180,
+      1440
+    ]
+  ],
+  "gates": {
+    "chamfer_max": 1.0,
+    "coverage_min": 0.97,
+    "note": "蓝色细线+极密网格，覆盖率天花板低于茶壶案例；以描摹基线 0.9804 为参照；已启用骨架毛刺剪枝 prune=5"
+  },
+  "prune": 5
+}

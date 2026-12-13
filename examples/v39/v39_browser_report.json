@@ -1,0 +1,162 @@
+{
+  "ok": true,
+  "atlas": {
+    "rows": 77,
+    "gate": {
+      "passed": true,
+      "checks_n": 14,
+      "ratio_range": [
+        1.0449,
+        5.4632
+      ],
+      "h_px_range": [
+        375,
+        1960
+      ]
+    },
+    "groups": {
+      "classical": 16,
+      "classical2": 4,
+      "gap": 10,
+      "gap2": 24,
+      "gen4": 4,
+      "gen5": 3,
+      "intake": 11,
+      "legacy": 5
+    },
+    "exceptions": 3,
+    "cards": 6,
+    "canvases": 6,
+    "famN": 17,
+    "pinfo": "第 1 / 13 页 · 命中 77 件",
+    "gateText": "六期 14 项闸门全绿：77 件逐件三视同源、展开比 / 画幅 / 棱数 / 族 / 出处 / caveat / 构件数全表可检索；展开比实测全域 1.0449–5.4632、画幅 375–1960px。本链新增的经典与补谱 38 件仍在 v3.6 严格界 0.8–3.2 / 600–2400 内；3 件历史案例轨宽口器 / 壶超出严格界，是历史真实值，如实登记例外、不放宽判据也不裁件（舍利子空相水洗 5.4632 / 菩提無礙壺 3.2720 / 般若自在烧壶 3.7699）。俯视重叠环按最大径环 / 口沿环各取一条代表环，不伪造全环。",
+    "foot": "v3.9 · 全谱三视图与尺寸图册 ｜ 77 件 · 三视同源由同一 verts 投影 · 六期 14 项闸门全绿 · 零外链断网可开 ｜ 三视由同一 verts 极值投影；俯视只取代表环并如实标注；展开比按实测 2π·rmax/H、与标称插值微差逐件记录；UV 弧长口径差与 cos(π/n) 投影"
+  },
+  "atlas_canvas_png_bytes": [
+    5511,
+    5203,
+    5333
+  ],
+  "atlas_zones": {
+    "zones": [
+      27200,
+      27304,
+      27028
+    ],
+    "sides": [
+      [
+        13683,
+        13517
+      ],
+      [
+        13643,
+        13661
+      ],
+      [
+        13443,
+        13585
+      ]
+    ],
+    "w": 583,
+    "h": 150
+  },
+  "atlas_paging": {
+    "next": {
+      "info": "第 2 / 13 页 · 命中 77 件",
+      "first": "胆瓶 · 细颈胆腹"
+    },
+    "back": "第 1 / 13 页 · 命中 77 件",
+    "keyboard": "第 2 / 13 页 · 命中 77 件"
+  },
+  "atlas_search": {
+    "n": 1,
+    "title": "僧帽壶",
+    "info": "第 1 / 1 页 · 命中 1 件"
+  },
+  "atlas_family_filter": {
+    "n": 6,
+    "info": "第 1 / 2 页 · 命中 7 件",
+    "famText": "douli · 补谱第一批 · 碗杯盘类"
+  },
+  "atlas_table": {
+    "rows": 77,
+    "cols": 11,
+    "visible": "block",
+    "gridHidden": "none"
+  },
+  "main": {
+    "renderer": true,
+    "grid": true,
+    "mesh": true,
+    "glaze": true,
+    "bandsObj": true,
+    "caseN": 77,
+    "caseBtnN": 77,
+    "grpN": 8,
+    "catalogN": 77,
+    "samples": 6,
+    "catalogGate": {
+      "passed": true,
+      "checks_n": 14,
+      "ratio_range": [
+        1.0449,
+        5.4632
+      ],
+      "h_px_range": [
+        375,
+        1960
+      ]
+    },
+    "phasesN": 7,
+    "engineN": 4,
+    "atlasN": 24,
+    "partsN": 11,
+    "withTube": 13,
+    "gateText": "阶段闸门：经典轨 14/14 全绿 → 「全部跑」把遗漏审计剩余项补完：第二批 24 件 / 7 族（瓶 5 / 罐 4 / 尊觚 1 / 壶 3 / 碗杯盘 6 / 棱器 1 / 杂器 4），四期 12 项闸门单独判定，一/二/三期历史闸门与旧 53 件 profile 逐点不变。共 77 器型八组；22 条口径零待做；V13 四档独立页与一型六相已补齐，D15 / D18 有真实产物才升格；D12 冷存与卷 21–30 仍按文档口径不动。⑮ 器型总谱档、⑯ 引擎轨档、⑰ 构件档、⑱ 全谱三视图档可查。附加构件实体化二期：11 件 / 27 构件 / 948 边，五期 12 项闸门全绿，外壳 verts 逐字节不变；caveat 只消 8 件「只立回转主体」类，其余 14 件如实保留。全谱三视图与尺寸体系：77 件正/侧/俯同源投影 + 展开比/画幅/棱数/族/出处/caveat 全表，六期 14 项闸门全绿；独立图册单文件页已另存、两页并排不合并。",
+    "footer": "v3.9 · 继续：全谱三视图与尺寸体系 / 77 件正侧俯同源 ｜ 77 器型八组 · 22 条口径零待做 · 单文件零外链断网可开",
+    "texW": 2024
+  },
+  "catalog_view": {
+    "mode": "catalog",
+    "png_bytes": 141538
+  },
+  "mode_regression": {
+    "⑰": true,
+    "⑯": true,
+    "⑮": true,
+    "⑭": true,
+    "⑪": true
+  },
+  "phase_cycle": [
+    "汝窑开片",
+    "宜兴紫泥",
+    "德化白瓷",
+    "染付回纹带",
+    "白瓷描金",
+    "几何彩陶",
+    "素坯"
+  ],
+  "intake_still_clickable": {
+    "key": "ai_guided_v3",
+    "group": "intake"
+  },
+  "drag_changed": true,
+  "yaw_after_drag": 2.213,
+  "verts_preserved_vs_v36": true,
+  "offline_atlas": {
+    "external_refs": 0,
+    "real_external": 0,
+    "ok": true,
+    "bad_examples": [],
+    "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+  },
+  "offline_main": {
+    "external_refs": 4,
+    "real_external": 0,
+    "ok": true,
+    "bad_examples": [],
+    "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+  },
+  "console_page_errors": [],
+  "judge": "chromium 双页实开：77 行全表 / 翻页 / 搜索 / 族筛选 / 全表切换 / 6 canvas 真实绘制 / ⑱ 档 / ⑰⑯⑮⑭⑪ 回归 / 7 相 / 受理队列 / 拖拽 / verts 不变 / 0 错误 / 零外链"
+}

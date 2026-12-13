@@ -1,0 +1,394 @@
+{
+  "version": "3.8",
+  "user_directive": "继续",
+  "method": "A_component_solidification_phase2 + eleventh_template_derivation",
+  "base": "v3.7 77 器型八组 / 单文件零外链",
+  "done_this_round": [
+    "11 件 / 27 构件 / 948 条管状四边形网格边补成附加层",
+    "五期 12 项闸门单独判定，外壳 verts 逐字节不变",
+    "caveat 只消 8 件「只立回转主体」类，其余 14 件如实保留",
+    "⑰ 构件档 + G 开关扩展，全部回流同一主 3D 页"
+  ],
+  "parts": {
+    "count": 11,
+    "total_parts": 27,
+    "total_edges": 948,
+    "table": [
+      {
+        "key": "xigua",
+        "parts": [
+          "盖钮"
+        ],
+        "part_count": 1,
+        "edge_segments": 24,
+        "tube_radius": 11.0,
+        "tube_ring": 6,
+        "parts_sha256": "1335e35987754b2b9eef773d292868a5b4242b9f753ed2aca29bca6853fb7242"
+      },
+      {
+        "key": "zhouguan",
+        "parts": [
+          "双耳·左",
+          "双耳·右"
+        ],
+        "part_count": 2,
+        "edge_segments": 72,
+        "tube_radius": 11.0,
+        "tube_ring": 6,
+        "parts_sha256": "cb519ffae7b99da94b4dc50500cf34f74422d9ba50f86459c98f8d095ad6b791"
+      },
+      {
+        "key": "sixi",
+        "parts": [
+          "四系·前左",
+          "四系·前右",
+          "四系·后左",
+          "四系·后右"
+        ],
+        "part_count": 4,
+        "edge_segments": 96,
+        "tube_radius": 11.0,
+        "tube_ring": 6,
+        "parts_sha256": "29ee97dfb14c3b508b26d735e3565e259c1c80c153de6ad815a91799631a59e6"
+      },
+      {
+        "key": "gaiguan",
+        "parts": [
+          "宝珠顶盖钮",
+          "盖沿环"
+        ],
+        "part_count": 2,
+        "edge_segments": 72,
+        "tube_radius": 11.0,
+        "tube_ring": 6,
+        "parts_sha256": "c5a80e4b1ea938f4abbfbfcc5b7598ceafd7217685f34f5d69e12a9da3796458"
+      },
+      {
+        "key": "sengmao",
+        "parts": [
+          "僧帽口阶",
+          "弯流",
+          "曲柄"
+        ],
+        "part_count": 3,
+        "edge_segments": 132,
+        "tube_radius": 11.0,
+        "tube_ring": 6,
+        "parts_sha256": "ed95f5a622ce2478a744f3bf8aa5975cd455e31ecfff14d33cbfd55eb7111001"
+      },
+      {
+        "key": "jitou",
+        "parts": [
+          "鸡头流",
+          "圆柄"
+        ],
+        "part_count": 2,
+        "edge_segments": 84,
+        "tube_radius": 11.0,
+        "tube_ring": 6,
+        "parts_sha256": "93a47df202cc8ab4afd460280ca28782bffabde4da35d378f4fe3d4be0ffbde5"
+      },
+      {
+        "key": "geshi",
+        "parts": [
+          "三足·前",
+          "三足·左后",
+          "三足·右后"
+        ],
+        "part_count": 3,
+        "edge_segments": 72,
+        "tube_radius": 11.0,
+        "tube_ring": 6,
+        "parts_sha256": "e180498a1446938b6dc541cf45e6268dd74bedc1d9c3496111a8175cba8322ef"
+      },
+      {
+        "key": "zhutai",
+        "parts": [
+          "上承盘沿",
+          "烛扦"
+        ],
+        "part_count": 2,
+        "edge_segments": 72,
+        "tube_radius": 11.0,
+        "tube_ring": 6,
+        "parts_sha256": "2f71abe49f37e8eda0bcf379926a41169dc63d1af49ed92e271631f572f7c84e"
+      },
+      {
+        "key": "guaner",
+        "parts": [
+          "贯耳·左",
+          "贯耳·右"
+        ],
+        "part_count": 2,
+        "edge_segments": 72,
+        "tube_radius": 11.0,
+        "tube_ring": 6,
+        "parts_sha256": "2200ff1dedb1e6815a700edef8beb7e08d9236f380777383f10482c999912eee"
+      },
+      {
+        "key": "chuji",
+        "parts": [
+          "出戟·前",
+          "出戟·后",
+          "出戟·左",
+          "出戟·右"
+        ],
+        "part_count": 4,
+        "edge_segments": 144,
+        "tube_radius": 11.0,
+        "tube_ring": 6,
+        "parts_sha256": "400a773c3390ad59accdd93713ea14d05df424ae5257f4a8c3f65ce45cad7567"
+      },
+      {
+        "key": "tiliang",
+        "parts": [
+          "提梁",
+          "弯流"
+        ],
+        "part_count": 2,
+        "edge_segments": 108,
+        "tube_radius": 11.0,
+        "tube_ring": 6,
+        "parts_sha256": "e27f16b6509199adb12e310ee8a1ca26ea09b0a9db8cb42bc7eff80ddc0aa737"
+      }
+    ]
+  },
+  "single_variable": {
+    "base_models": 77,
+    "now_models": 77,
+    "common": 77,
+    "all_verts_preserved": true,
+    "sha256_equivalent": true,
+    "note": "构件只写入 tube_edges 附加层，不进 verts；77 件外壳逐字节不变，形没漂"
+  },
+  "caveat_audit": {
+    "cleared": [
+      {
+        "key": "xigua",
+        "title": "西瓜罐",
+        "before": "盖钮为附加构件，本链只立回转主体",
+        "after": "盖钮为附加构件，构件已补（推断结构，显式标注，不混入 1:1 复刻）",
+        "kind": "component_class"
+      },
+      {
+        "key": "zhouguan",
+        "title": "粥罐",
+        "before": "双耳为附加构件，本链只立回转主体",
+        "after": "双耳为附加构件，构件已补（推断结构，显式标注，不混入 1:1 复刻）",
+        "kind": "component_class"
+      },
+      {
+        "key": "sixi",
+        "title": "四系罐",
+        "before": "四系为附加构件，本链只立回转主体",
+        "after": "四系为附加构件，构件已补（推断结构，显式标注，不混入 1:1 复刻）",
+        "kind": "component_class"
+      },
+      {
+        "key": "gaiguan",
+        "title": "盖罐",
+        "before": "宝珠顶盖为附加构件，本链只立回转主体",
+        "after": "宝珠顶盖为附加构件，构件已补（推断结构，显式标注，不混入 1:1 复刻）",
+        "kind": "component_class"
+      },
+      {
+        "key": "sengmao",
+        "title": "僧帽壶",
+        "before": "僧帽口阶、流、柄均为附加构件，本链只立回转主体",
+        "after": "僧帽口阶、流、柄均为附加构件，构件已补（推断结构，显式标注，不混入 1:1 复刻）",
+        "kind": "component_class"
+      },
+      {
+        "key": "jitou",
+        "title": "鸡头壶",
+        "before": "鸡头流与圆柄为附加构件，本链只立回转主体",
+        "after": "鸡头流与圆柄为附加构件，构件已补（推断结构，显式标注，不混入 1:1 复刻）",
+        "kind": "component_class"
+      },
+      {
+        "key": "geshi",
+        "title": "鬲式炉",
+        "before": "三足与出筋为附加构件，本链只立回转主体",
+        "after": "三足与出筋为附加构件，构件已补（推断结构，显式标注，不混入 1:1 复刻）",
+        "kind": "component_class"
+      },
+      {
+        "key": "zhutai",
+        "title": "烛台",
+        "before": "承盘与烛扦按连续剖面近似，不另立构件网格",
+        "after": "承盘与烛扦按连续剖面近似，承盘与烛扦已补构件网格（推断结构，显式标注）",
+        "kind": "upgrade_from_no_mesh"
+      }
+    ],
+    "kept": [
+      {
+        "key": "zhichui",
+        "title": "纸槌瓶",
+        "caveat": "盘口为口沿外翻，本链按直口近似，如实记录",
+        "reason": "非构件类／非本轮范围，如实保留"
+      },
+      {
+        "key": "taibai",
+        "title": "太白尊 / 莱菔尊",
+        "caveat": "太白尊为矮器，展开比口径仍按 2πr/H 同算",
+        "reason": "非构件类／非本轮范围，如实保留"
+      },
+      {
+        "key": "pankou",
+        "title": "盘口瓶",
+        "caveat": "盘口按口沿外撇半径近似，非独立盘口构件",
+        "reason": "非构件类／非本轮范围，如实保留"
+      },
+      {
+        "key": "lianzuo",
+        "title": "觚形连座器",
+        "caveat": "连座按连续剖面近似，座与觚的分段台面未另立环线",
+        "reason": "非构件类／非本轮范围，如实保留"
+      },
+      {
+        "key": "tuohu",
+        "title": "唾壶",
+        "caveat": "与渣斗形近，按器高归一后独立成件，不合并",
+        "reason": "非构件类／非本轮范围，如实保留"
+      },
+      {
+        "key": "gaozu",
+        "title": "高足杯",
+        "caveat": "敞口浅器：展开比按 2πr/H 同算，UV 需弧长参数化",
+        "reason": "非构件类／非本轮范围，如实保留"
+      },
+      {
+        "key": "yashou",
+        "title": "压手杯",
+        "caveat": "敞口浅器：展开比按 2πr/H 同算，UV 需弧长参数化",
+        "reason": "非构件类／非本轮范围，如实保留"
+      },
+      {
+        "key": "jigang",
+        "title": "鸡缸杯",
+        "caveat": "敞口浅器：展开比按 2πr/H 同算，UV 需弧长参数化",
+        "reason": "非构件类／非本轮范围，如实保留"
+      },
+      {
+        "key": "zhantuo",
+        "title": "盏托",
+        "caveat": "中心承圈未另立环线；极扁器展开比偏大，如实记录",
+        "reason": "非构件类／非本轮范围，如实保留"
+      },
+      {
+        "key": "dunshi",
+        "title": "墩式碗",
+        "caveat": "敞口深器：展开比按 2πr/H 同算",
+        "reason": "非构件类／非本轮范围，如实保留"
+      },
+      {
+        "key": "dapan",
+        "title": "大盘",
+        "caveat": "折沿按连续斜壁近似；极扁器展开比最大，如实记录不裁掉",
+        "reason": "非构件类／非本轮范围，如实保留"
+      },
+      {
+        "key": "shierleng",
+        "title": "十二棱瓶",
+        "caveat": "12 棱外接圆与边向投影差按 cos(π/12) 如实记录",
+        "reason": "非构件类／非本轮范围，如实保留"
+      },
+      {
+        "key": "bitong",
+        "title": "笔筒",
+        "caveat": "纯筒形：展开比按最大半径（近等径）同算",
+        "reason": "非构件类／非本轮范围，如实保留"
+      },
+      {
+        "key": "huapen",
+        "title": "花盆",
+        "caveat": "折沿按连续斜壁近似",
+        "reason": "非构件类／非本轮范围，如实保留"
+      }
+    ],
+    "clearable": [
+      "chuji",
+      "gaiguan",
+      "geshi",
+      "guaner",
+      "jitou",
+      "sengmao",
+      "sixi",
+      "tiliang",
+      "xigua",
+      "zhouguan",
+      "zhutai"
+    ],
+    "first_batch": [
+      {
+        "key": "guaner",
+        "title": "贯耳瓶",
+        "source_note": "宋官窑 / 雍正仿官贯耳瓶 ｜ 遗漏补谱第一批 · 展开比 1.2881 · 画幅 1590 ｜ 贯耳为附加构件，本链只立回转主体"
+      },
+      {
+        "key": "chuji",
+        "title": "出戟尊",
+        "source_note": "宋钧窑 / 明清仿出戟尊 ｜ 遗漏补谱第一批 · 展开比 1.6022 · 画幅 1278 ｜ 出戟凸棱为附加构件，本链只立回转主体"
+      },
+      {
+        "key": "tiliang",
+        "title": "提梁壶",
+        "source_note": "明清提梁壶 / 紫砂与瓷 ｜ 遗漏补谱第一批 · 展开比 1.5394 · 画幅 1330 ｜ 提梁与弯流为附加构件，本链只立回转主体"
+      }
+    ],
+    "counts": {
+      "cleared": 8,
+      "kept": 14,
+      "total_parts": 27,
+      "keys": 11
+    },
+    "declaration": "只消「本链只立回转主体」这一类；盘口近似 / UV 弧长 / cos(π/n) / 折沿近似 / 连座台面 / 中心承圈 全部如实保留；执壶流柄 v3.4 已做，不重复计数"
+  },
+  "gate": {
+    "checks": {
+      "keys_11": true,
+      "no_duplicate_key": true,
+      "all_have_edges": true,
+      "all_have_sha": true,
+      "distinct_parts_sha": true,
+      "tube_radius_ring_shared": true,
+      "single_variable": true,
+      "caveat_only_component_class": true,
+      "no_semantic_conflict_in_caveat": true,
+      "no_unsupported_clear": true,
+      "non_component_caveats_kept": true,
+      "zhihu_not_recounted": true
+    },
+    "passed": true,
+    "phase": 5,
+    "checks_n": 12,
+    "declaration": "只消「本链只立回转主体」这一类；盘口近似 / UV 弧长 / cos(π/n) / 折沿近似 / 连座台面 / 中心承圈 全部如实保留；执壶流柄 v3.4 已做，不重复计数"
+  },
+  "page": {
+    "path": "out/v38/继续_构件实体化_拓扑线框可旋转3D.html",
+    "bytes": 31920450,
+    "offline": {
+      "external_refs": 4,
+      "real_external": 0,
+      "ok": true,
+      "bad_examples": [],
+      "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+    },
+    "models": 77,
+    "injected": [
+      "xigua",
+      "zhouguan",
+      "sixi",
+      "gaiguan",
+      "sengmao",
+      "jitou",
+      "geshi",
+      "zhutai",
+      "guaner",
+      "chuji",
+      "tiliang"
+    ],
+    "with_tube_edges": 13
+  },
+  "declaration": "构件为推断结构、显式标注、不混入 1:1 复刻；只消构件类 caveat，盘口近似 / UV 弧长 / cos(π/n) / 折沿近似 / 连座台面 / 中心承圈如实保留；执壶流柄 v3.4 已做不重复；77 器型八组不变、受理队列 11 件仍 0 升格；不宣称审美提升"
+}

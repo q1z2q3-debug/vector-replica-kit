@@ -1,0 +1,204 @@
+{
+  "version": "2.9",
+  "method": "ai_generated_assets_fused_into_rotatable_wireframe_3d",
+  "base": "v2.5 单一 3D 顶点集 / v2.6 结构+装饰层 / v2.7 AI 三轨 / v2.8 设计基因",
+  "scrolls": {
+    "AI 青花六层": {
+      "seam": 1.0656,
+      "closed": true,
+      "source_seam": 1.3184,
+      "judge_interval": [
+        0.68,
+        1.21
+      ],
+      "calibration": {
+        "k": 8,
+        "strength": 0.8
+      }
+    },
+    "AI 星云青花": {
+      "seam": 0.8025,
+      "closed": true,
+      "source_seam": 8.3558,
+      "judge_interval": [
+        0.68,
+        1.21
+      ],
+      "calibration": {
+        "k": 32,
+        "strength": 0.2
+      }
+    },
+    "程序化六层": {
+      "seam": 1.0258,
+      "closed": true,
+      "source_seam": 1.0258,
+      "judge_interval": [
+        0.68,
+        1.21
+      ],
+      "calibration": {
+        "k": 24,
+        "strength": 0.2
+      }
+    },
+    "gen4 · 设计基因终代": {
+      "seam": 0.8889,
+      "closed": true,
+      "source_seam": 0.8889,
+      "judge_interval": [
+        0.68,
+        1.21
+      ],
+      "calibration": {
+        "k": 64,
+        "strength": 0.2,
+        "scan_rows": 30,
+        "judge_interval": [
+          0.68,
+          1.21
+        ]
+      }
+    }
+  },
+  "phases": [
+    {
+      "name": "素坯",
+      "color": "#ffffff",
+      "opacity": 0.0
+    },
+    {
+      "name": "汝窑开片",
+      "color": "#a8c6c0",
+      "opacity": 0.3
+    },
+    {
+      "name": "宜兴紫泥",
+      "color": "#6b4436",
+      "opacity": 0.34
+    },
+    {
+      "name": "德化白瓷",
+      "color": "#fff4dc",
+      "opacity": 0.26
+    },
+    {
+      "name": "白瓷描金",
+      "color": "#d8b25a",
+      "opacity": 0.24
+    }
+  ],
+  "image_layers": [
+    {
+      "name": "象层参照 · 经典梅瓶",
+      "source": "成器象层_梅瓶_gen4.png",
+      "declaration": "生成推断 · 象层参照，不作几何依据"
+    },
+    {
+      "name": "象层参照 · 生成式器型",
+      "source": "成器象层_星棱六瓣瓶.png",
+      "declaration": "生成推断 · 象层参照，不作几何依据"
+    }
+  ],
+  "gene_bands": {
+    "edges": [
+      0.0,
+      0.0946,
+      0.3086,
+      0.4261,
+      0.5869,
+      0.8247,
+      1.0
+    ],
+    "baseline_edges": [
+      0.0,
+      0.075,
+      0.2,
+      0.32,
+      0.74,
+      0.87,
+      1.0
+    ],
+    "delta": 1.80454,
+    "ring_count": 5
+  },
+  "provenance": {
+    "成器象层_梅瓶_gen4.png": {
+      "seed": 4,
+      "kind": "Image2Image(gen4 长卷 + 素坯梅瓶)",
+      "url": "http://yb.woa.com/Df3eQlzdv6t",
+      "gen_id": "61b297022529",
+      "prompt": "第一张 gen4 六层展开长卷，第二张素白梅瓶；把纹样按器型绕成整圈，出 3:4 博物馆展陈渲染；去水印",
+      "role": "象层参照 · 经典梅瓶",
+      "sha256": "3d9250c9f62a87bf9aa9f19a3bed96dd292e0ae8b367b39d11ca5f46b5f2c27b",
+      "size": [
+        1328,
+        1776
+      ],
+      "frozen_on_disk": true,
+      "watermark": "生成指令要求去水印但模型未完全执行；展示层统一遮罩，原始冻结图保留标记作证",
+      "declaration": "生成推断（AI 成器想象图，非实测器物照片）"
+    },
+    "成器象层_星棱六瓣瓶.png": {
+      "seed": 6,
+      "kind": "Image2Image(概念器型 + gen4 长卷)",
+      "url": "http://yb.woa.com/58fTl3jywCd",
+      "gen_id": "22fcdaeb0c7e",
+      "prompt": "第一张星棱六瓣瓶概念图，第二张 gen4 长卷；保留六道棱脊与六瓣花口，六层纹样绕成整圈，出 3:4 展陈渲染；去水印",
+      "role": "象层参照 · 生成式器型",
+      "sha256": "c050682fb6b8f8fd43f57340bd335d3be196212ea1758ac083bfc65bafa133f0",
+      "size": [
+        1328,
+        1776
+      ],
+      "frozen_on_disk": true,
+      "watermark": "生成指令要求去水印但模型未完全执行；展示层统一遮罩，原始冻结图保留标记作证",
+      "declaration": "生成推断（AI 成器想象图，非实测器物照片）"
+    }
+  },
+  "gallery_max_dev": 0.1294,
+  "pages": [
+    {
+      "path": "out/fusion/融合_拓扑线框可旋转3D.html",
+      "bytes": 5739616,
+      "offline": {
+        "external_refs": 4,
+        "real_external": 0,
+        "ok": true,
+        "bad_examples": [],
+        "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+      },
+      "models": 7,
+      "scrolls": [
+        "AI 青花六层",
+        "AI 星云青花",
+        "程序化六层",
+        "gen4 · 设计基因终代"
+      ],
+      "focus": "kongxiang"
+    },
+    {
+      "path": "out/fusion/融合_生成式器型.html",
+      "bytes": 3728870,
+      "offline": {
+        "external_refs": 4,
+        "real_external": 0,
+        "ok": true,
+        "bad_examples": [],
+        "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+      },
+      "models": 1,
+      "scrolls": [
+        "AI 青花六层",
+        "AI 星云青花",
+        "程序化六层",
+        "gen4 · 设计基因终代"
+      ],
+      "focus": "ai_nebula_vase"
+    }
+  ],
+  "model_count": 7,
+  "single_variable_ok": true,
+  "offline_all_ok": true,
+  "declaration": "AI 图与基因均为生成推断；象层只证「象」、线框证「形没漂」；材质相是视觉层，不改任何顶点"
+}

@@ -1,0 +1,16 @@
+{
+  "paper": "#ffffff",
+  "line_color": "#d12f2a",
+  "stroke_width": 1.2,
+  "centers": [
+    405,
+    1032,
+    1680
+  ],
+  "rdp_eps": 0.8,
+  "tension": 0.55,
+  "min_curve_pts": 3,
+  "smooth": true,
+  "source_svg": "out/refine_final/refined.svg",
+  "method": "redraw_from_delivered_svg"
+}

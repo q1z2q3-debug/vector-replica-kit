@@ -1,0 +1,55 @@
+{
+  "method": "redraw_from_delivered_svg",
+  "note": "几何输入为本 kit 已交付的 SVG 路径，非原图位图、非配置参数",
+  "source_svg": "out/teapot_portrait/复刻版.svg",
+  "path_count": 1999,
+  "kinds": {
+    "line": 664,
+    "bezier": 1335
+  },
+  "stroke_width": 2.1,
+  "line_color": "#d12f2a",
+  "rdp_eps": 0.7,
+  "tension": 0.33,
+  "layers": {
+    "view3_handle_lid": 425,
+    "view3_body_upper": 121,
+    "view1_body": 662,
+    "view1_dimension": 56,
+    "view1_handle_arch": 281,
+    "view2_handle_knurl": 110,
+    "view1_lid": 12,
+    "view2_body": 168,
+    "view2_dimension": 66,
+    "view3_body_lower": 94,
+    "view1_front": 2,
+    "view2_lid": 2
+  },
+  "recolorable": true,
+  "fidelity": {
+    "chamfer": 0.585,
+    "bands": {
+      "view_1": 0.521,
+      "view_2": 0.546,
+      "view_3": 0.762
+    },
+    "worst_band": "view_3",
+    "coverage": {
+      "ref_covered": 0.9861,
+      "out_supported": 0.9995
+    },
+    "wire_pixels": {
+      "ref": 83390,
+      "out": 74451
+    },
+    "pixel_ratio": 0.893
+  },
+  "raw_path_count": 1999,
+  "median_path_len": 8.0,
+  "support_mean": 1.0,
+  "jitter": {
+    "turn_per_px": 0.035,
+    "total_turn_rad": 5175.1,
+    "total_len": 147798.7
+  }
+}

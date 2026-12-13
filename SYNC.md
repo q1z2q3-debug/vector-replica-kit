@@ -1,0 +1,44 @@
+# vector-replica-kit · 私有仓库同步说明（v3.9）
+
+## 本次同步
+
+新建私有仓库 **`q1z2q3-debug/vector-replica-kit`**，推入
+**331 个文件 / 16.83 MB** 的可复现主干：
+
+- `src/` 全部源码（v39、build_3d_page_v39、verify_v39、vault 同步链等）
+- `tests/` 全量单测、`docs/` 灵魂/元认知/技能/工作流/迭代记录/决策汇报
+- `plugins/` 插件契约与已注册插件
+- `third_party/` 复用内核与 three.min.js r128（MIT 口径见 `SOURCE.md`）
+- 根配置：`guidance.json`、`skills.json`、`pending_decision.json`、
+  `SNAPSHOT.json`、`self_direct_*.json`、`Makefile`、`README.md` 等
+- `examples/` 中 <2 MB 的样例与设计源文件
+
+## 冷存口径（沿用参考站「制器尚象」）
+
+> GB 级母本与大页不进仓，挂 Releases：`v-coldstore-*`，包内保留原路径，解压即复原。
+
+按此口径**未推** 194 个文件 / 301.54 MB：
+
+| 类别 | 例 |
+|---|---|
+| 各代主 3D 单文件页（>10 MB） | `examples/v36..v39/sample/*拓扑线框可旋转3D.html` 10.9–30.5 MB |
+| 生成资产 / 位图 / 矢量原稿 | `*.png` / `*.jpg` / `*.svg` / `*.pdf` |
+| 中间产物 | `out/`（项目 .gitignore 已排除） |
+| 日志 / 缓存 | `*.log`、`__pycache__`、`*.pyc` |
+
+这些文件**保留在本地工作区**，未删除、未改名；将来挂 Releases 时按原路径复原。
+仓库里保留 `SNAPSHOT.json`（1320 文件 sha256 清单），可据此核对完整性。
+
+## 安全
+
+- 仓库内**无任何明文凭证、口令、token**；`.gitignore` 排除 `.vault/` 与口令类文件
+- 推送凭证只在 `http.extraheader` 里随 git 进程传递，**不写进 `.git/config`**
+- `.vault/` 的 Fernet 密文冷备在独立私有仓
+  `q1z2q3-debug/runze-fernet-vault` 与 `q1z2q3-debug/runze-vault`，两仓互不涉及
+
+## 状态
+
+- 当前版本 **v3.9**：77 器型八组、全谱三视图与尺寸体系、六期 14 项闸门
+- 全量单测 317 项 OK；chromium 双页实开 0 console 错误
+- 决策卡 `docs/decision_report.html` 待用户裁决：
+  A 剩余 caveat 逐项几何化（推荐）/ B 族谱矢量册 / C 冷存与第三批卷目口径收口

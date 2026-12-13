@@ -1,0 +1,112 @@
+{
+  "ok": true,
+  "html": "out/v31/经典形制_拓扑线框可旋转3D.html",
+  "runtime": {
+    "mode": "3d",
+    "key": "gang_long",
+    "title": "大龙缸 · 大口深腹",
+    "three": "128",
+    "renderer": true,
+    "grid": true,
+    "mesh": true,
+    "glaze": true,
+    "bandsObj": true,
+    "texLoaded": true,
+    "texW": 2024,
+    "caseN": 32,
+    "scrollN": 6,
+    "tracks": {
+      "classical": 16,
+      "legacy": 5,
+      "innovation": 11
+    },
+    "focus": "gang_long",
+    "gateText": "阶段闸门：经典轨 14/14 件全绿 → 创新轨 闸门已开 · 下一阶段启动（本轮只开闸门，不启动创新）。「经典做完之后，然后再去找创新器型」——v3.0 的 11 件习作原样归档、不删不覆盖不合并。经典以形制规范为准，AI 评议只证象不立规。",
+    "grpN": 3,
+    "pendN": 11,
+    "caseBtnN": 32,
+    "classicalN": 14,
+    "meipingRatio": 1.6462,
+    "meipingH": 1244,
+    "gourdH": 1387,
+    "gateChecks": 9,
+    "gateStarted": false,
+    "criticDecision": "不采纳",
+    "criticN": 4,
+    "scrollNow": 1.0656,
+    "singleVar": true
+  },
+  "named_classics": [
+    {
+      "key": "gang_long",
+      "title": "大龙缸 · 大口深腹",
+      "verts": 1440,
+      "w": 2024
+    },
+    {
+      "key": "meiping_c",
+      "title": "梅瓶 · 35 点经典口径",
+      "verts": 1440,
+      "w": 2024
+    },
+    {
+      "key": "yuhuchun",
+      "title": "玉壶春瓶 · 撇口垂腹",
+      "verts": 1440,
+      "w": 2024
+    }
+  ],
+  "classical_view": {
+    "loaded": true,
+    "w": 1000,
+    "png_bytes": 192574
+  },
+  "scroll_cycle": [
+    {
+      "name": "AI 星云青花",
+      "w": 2024,
+      "seam": 0.8025
+    },
+    {
+      "name": "程序化六层",
+      "w": 2024,
+      "seam": 1.0258
+    },
+    {
+      "name": "gen4 · 设计基因终代",
+      "w": 2024,
+      "seam": 0.8889
+    },
+    {
+      "name": "纹饰渐进 round2",
+      "w": 2024,
+      "seam": 0.9126
+    },
+    {
+      "name": "纹饰渐进 round3",
+      "w": 2024,
+      "seam": 1.0728
+    },
+    {
+      "name": "AI 青花六层",
+      "w": 2024,
+      "seam": 1.0656
+    }
+  ],
+  "innovation_still_clickable": {
+    "key": "ai_guided_v3",
+    "track": "innovation",
+    "title": "双向提升瓶 · AI 按我的规则"
+  },
+  "drag_changed_pixels": true,
+  "yaw_after_drag": 2.215,
+  "offline": {
+    "external_refs": 4,
+    "real_external": 0,
+    "ok": true,
+    "bad_examples": [],
+    "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+  },
+  "console_page_errors": [],
+  "judge": "chromium 实开：32 器型三轨分组 / 用户点名三件渲染 / ⑨ 经典谱系档 / 闸门未启动创新 / 6 母本解码 / 拖拽像素变化 / 0 错误 / 零外链"
+}

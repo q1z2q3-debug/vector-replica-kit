@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "html": "out/wire3d/拓扑线框三视图_可旋转3D.html",
+  "runtime": {
+    "mode": "3d",
+    "key": "kongxiang",
+    "three": "128",
+    "renderer": true,
+    "grid": true,
+    "bone": true,
+    "verts": 1344,
+    "edges": 2640
+  },
+  "three_revision": "128",
+  "gl_png_bytes": 129061,
+  "drag_changed_pixels": true,
+  "yaw_after_drag": 2.146,
+  "modes": {
+    "views": true,
+    "line": true,
+    "unwrap": true
+  },
+  "case_switch": "meiping",
+  "offline": {
+    "external_refs": 4,
+    "real_external": 0,
+    "ok": true,
+    "bad_examples": [],
+    "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+  },
+  "console_page_errors": [],
+  "judge": "chromium 实开：渲染对象存在 + 拖拽像素变化 + 四档/器型切换 + 零错误"
+}

@@ -1,0 +1,38 @@
+{
+  "style": "wireframe",
+  "note": "本图无任何给定尺寸标注，故不做 px→mm 换算；下列均为实测图面锚点(px)",
+  "canvas": [
+    2048,
+    1152
+  ],
+  "front_centers": [
+    402,
+    1032
+  ],
+  "top_center": [
+    1680,
+    590
+  ],
+  "body_R_px": 200,
+  "top_r_body_px": 201,
+  "main_radii_px": [
+    201,
+    129,
+    105,
+    40,
+    8
+  ],
+  "profile_type": "elliptic arc (曲面旋转体，非直线母线)",
+  "layers": {
+    "paper": 1,
+    "outline": 34,
+    "handle": 38,
+    "body_mesh": 96,
+    "lid": 104,
+    "knob": 88,
+    "spout": 34,
+    "top_mesh": 67,
+    "top_outline": 9
+  },
+  "no_text_no_dims": true
+}

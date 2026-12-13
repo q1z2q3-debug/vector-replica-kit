@@ -1,0 +1,56 @@
+{
+  "method": "fourier_synth",
+  "note": "几何由傅里叶描述子低通重建；整图由复系数表达，旋转/缩放/镜像/谐波增益均为系数变换",
+  "source_svg": "out/refine_final/refined.svg",
+  "basis": "dct",
+  "K": 5,
+  "window": "none",
+  "tension": 0.5,
+  "stroke_width": 1.7,
+  "line_color": "#d12f2a",
+  "path_count": 2208,
+  "coeff_count": 22080,
+  "coeff_per_path": 10.0,
+  "real_param_count": 22080,
+  "source_control_points": 13056,
+  "param_compression_vs_control": 0.1544,
+  "parseval_mean_error": 0.0,
+  "curvature_bandwidth": {
+    "before": 0.44429,
+    "after": 0.42953
+  },
+  "layers": {
+    "view1_body": 227,
+    "view1_lid": 240,
+    "view3_top_body": 578,
+    "view3_top_spout": 152,
+    "view1_handle": 125,
+    "view2_body": 220,
+    "view1_spout": 70,
+    "view2_knob": 62,
+    "view2_spout": 84,
+    "view2_lid": 235,
+    "view2_handle": 115,
+    "view3_top_handle": 40,
+    "view1_knob": 60
+  },
+  "fidelity": {
+    "chamfer": 0.781,
+    "bands": {
+      "view_1": 0.781,
+      "view_2": 0.765,
+      "view_3": 0.794
+    },
+    "worst_band": "view_3",
+    "coverage": {
+      "ref_covered": 0.9892,
+      "out_supported": 0.9973
+    },
+    "wire_pixels": {
+      "ref": 107797,
+      "out": 121456
+    },
+    "pixel_ratio": 1.127
+  },
+  "recolorable": true
+}

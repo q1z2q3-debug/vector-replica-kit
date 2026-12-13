@@ -1,0 +1,12 @@
+{
+  "stage": "① 取证",
+  "name": "三视读数",
+  "action": "取正/侧/俯三视，逐行读外轮廓半径，归一到器高 1",
+  "verdict": "口径：只作线性插值，不补造圆滑鼓棱（承舍利子空相水洗口径）",
+  "gate": "读数 35 点 · 单调 v · 无负半径",
+  "source_of_truth": "v3.1 经典轨 yuhuchun 剖面",
+  "unroll_ratio": 1.5394,
+  "zero_distortion_h_px": 1330,
+  "points": 35,
+  "declaration": "生成推断剖面，非逐件实测复原"
+}

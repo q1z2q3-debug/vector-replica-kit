@@ -1,0 +1,134 @@
+{
+  "ok": true,
+  "html": "out/fusion/融合_拓扑线框可旋转3D.html",
+  "runtime": {
+    "mode": "3d",
+    "scroll": "AI 青花六层",
+    "phase": 0,
+    "bands": true,
+    "key": "kongxiang",
+    "three": "128",
+    "renderer": true,
+    "grid": true,
+    "mesh": true,
+    "glaze": true,
+    "bandsObj": true,
+    "glazeVisible": false,
+    "glazeColor": "ffffff",
+    "glazeOpacity": 0,
+    "bandVerts": 480,
+    "seg": 48,
+    "texW": 2024,
+    "texLoaded": true,
+    "scrollKeys": [
+      "AI 青花六层",
+      "AI 星云青花",
+      "程序化六层",
+      "gen4 · 设计基因终代"
+    ],
+    "phaseN": 5,
+    "imageN": 2,
+    "bandEdges": 7,
+    "modelKeys": [
+      "kongxiang",
+      "bodhi",
+      "portrait",
+      "meiping",
+      "gourd",
+      "hexvessel",
+      "ai_nebula_vase"
+    ],
+    "seamNow": 1.0656,
+    "singleVar": true,
+    "declaration": "AI 图与基因均为生成推断；象层只证「象」、线框证「形没漂」；材质相是视觉层，不改任何顶点"
+  },
+  "scroll_cycle": [
+    {
+      "name": "AI 星云青花",
+      "w": 2024,
+      "seam": 0.8025
+    },
+    {
+      "name": "程序化六层",
+      "w": 2024,
+      "seam": 1.0258
+    },
+    {
+      "name": "gen4 · 设计基因终代",
+      "w": 2024,
+      "seam": 0.8889
+    },
+    {
+      "name": "AI 青花六层",
+      "w": 2024,
+      "seam": 1.0656
+    }
+  ],
+  "phase_cycle": [
+    {
+      "name": "汝窑开片",
+      "color": "a8c6c0",
+      "opacity": 0.3,
+      "visible": true
+    },
+    {
+      "name": "宜兴紫泥",
+      "color": "6b4436",
+      "opacity": 0.34,
+      "visible": true
+    },
+    {
+      "name": "德化白瓷",
+      "color": "fff4dc",
+      "opacity": 0.26,
+      "visible": true
+    },
+    {
+      "name": "白瓷描金",
+      "color": "d8b25a",
+      "opacity": 0.24,
+      "visible": true
+    },
+    {
+      "name": "素坯",
+      "color": "ffffff",
+      "opacity": 0,
+      "visible": false
+    }
+  ],
+  "bands_toggle": {
+    "off_present": false,
+    "on": {
+      "present": true,
+      "verts": 480
+    }
+  },
+  "image_layer": {
+    "mode": "image",
+    "n": 2,
+    "alignedKey": "meiping",
+    "loaded": 2,
+    "widths": [
+      900,
+      900
+    ]
+  },
+  "flat_png_bytes": 325519,
+  "ai_vessel": {
+    "key": "ai_nebula_vase",
+    "verts": 1440,
+    "src": "生成推断（AI 概念线稿反推，非实测剖面）"
+  },
+  "gl_png_bytes": 443116,
+  "drag_changed_pixels": true,
+  "yaw_after_drag": 2.285,
+  "offline": {
+    "external_refs": 4,
+    "real_external": 0,
+    "ok": true,
+    "bad_examples": [],
+    "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+  },
+  "console_page_errors": [],
+  "judge": "chromium 实开：4 母本贴图解码 + 5 材质相釉色真实变化 + 基因分带 5 环开关 + 象层/线框并排 + 生成式器型 + 拖拽像素变化 + 0 错误 + 零外链"
+}

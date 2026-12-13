@@ -1,0 +1,123 @@
+{
+  "ok": true,
+  "runtime": {
+    "three": "128",
+    "renderer": true,
+    "grid": true,
+    "mesh": true,
+    "glaze": true,
+    "bandsObj": true,
+    "caseN": 77,
+    "grpN": 8,
+    "caseBtnN": 77,
+    "withTube": [
+      "bodhi",
+      "portrait",
+      "guaner",
+      "chuji",
+      "tiliang",
+      "xigua",
+      "zhouguan",
+      "sixi",
+      "gaiguan",
+      "sengmao",
+      "jitou",
+      "geshi",
+      "zhutai"
+    ],
+    "partsN": 11,
+    "partsEdges": 948,
+    "partsGate": {
+      "checks_n": 12,
+      "passed": true,
+      "single_variable": true,
+      "common": 77
+    },
+    "caveat": {
+      "cleared": 8,
+      "kept": 14,
+      "cleared_keys": [
+        "xigua",
+        "zhouguan",
+        "sixi",
+        "gaiguan",
+        "sengmao",
+        "jitou",
+        "geshi",
+        "zhutai"
+      ],
+      "upgrade_from_no_mesh": [
+        "zhutai"
+      ]
+    },
+    "gateText": "阶段闸门：经典轨 14/14 全绿 → 「全部跑」把遗漏审计剩余项补完：第二批 24 件 / 7 族（瓶 5 / 罐 4 / 尊觚 1 / 壶 3 / 碗杯盘 6 / 棱器 1 / 杂器 4），四期 12 项闸门单独判定，一/二/三期历史闸门与旧 53 件 profile 逐点不变。共 77 器型八组；22 条口径零待做；V13 四档独立页与一型六相已补齐，D15 / D18 有真实产物才升格；D12 冷存与卷 21–30 仍按文档口径不动。⑮ 器型总谱档、⑯ 引擎轨档、⑰ 构件档可查。附加构件实体化二期：11 件 / 27 构件 / 948 边，五期 12 项闸门全绿，外壳 verts 逐字节不变；caveat 只消 8 件「只立回转主体」类，其余 14 件如实保留。",
+    "footer": "v3.8 · 继续：附加构件实体化二期 / 11 件 / 27 构件 ｜ 77 器型八组 · 22 条口径零待做 · 单文件零外链断网可开",
+    "phasesN": 7,
+    "engineN": 4,
+    "atlasN": 24,
+    "texW": 2024
+  },
+  "verts_preserved_vs_v37": true,
+  "parts_view": {
+    "mode": "parts",
+    "png_bytes": 106686
+  },
+  "g_toggles": [
+    {
+      "key": "xigua",
+      "changed": true,
+      "tube_len": 144
+    },
+    {
+      "key": "sixi",
+      "changed": true,
+      "tube_len": 576
+    },
+    {
+      "key": "sengmao",
+      "changed": true,
+      "tube_len": 792
+    },
+    {
+      "key": "geshi",
+      "changed": true,
+      "tube_len": 432
+    },
+    {
+      "key": "guaner",
+      "changed": true,
+      "tube_len": 432
+    },
+    {
+      "key": "chuji",
+      "changed": true,
+      "tube_len": 864
+    },
+    {
+      "key": "tiliang",
+      "changed": true,
+      "tube_len": 648
+    }
+  ],
+  "mode_regression": {
+    "⑯": true,
+    "⑮": true,
+    "⑭": true,
+    "⑪": true
+  },
+  "intake_still_clickable": {
+    "key": "ai_guided_v3",
+    "group": "intake"
+  },
+  "drag_changed": true,
+  "yaw_after_drag": 2.213,
+  "offline": {
+    "external_refs": 4,
+    "real_external": 0,
+    "ok": true,
+    "bad_examples": [],
+    "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+  },
+  "console_page_errors": [],
+  "judge": "chromium 实开：⑰ 构件档 / 11 件注入 / 7 件 G 开关像素变化 / 77 verts 与 v3.7 逐字节一致 / ⑯⑮⑭⑪ 回归 / 受理队列 / 拖拽 / 0 错误 / 零外链"
+}

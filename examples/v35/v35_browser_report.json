@@ -1,0 +1,96 @@
+{
+  "ok": true,
+  "html": "out/v35/继续进度_拓扑线框可旋转3D.html",
+  "runtime": {
+    "mode": "3d",
+    "key": "zhihu",
+    "renderer": true,
+    "grid": true,
+    "mesh": true,
+    "texLoaded": true,
+    "caseN": 53,
+    "groups": {
+      "classical": 16,
+      "legacy": 5,
+      "intake": 11,
+      "gen4": 4,
+      "classical2": 4,
+      "gen5": 3,
+      "gap": 10
+    },
+    "gateText": "阶段闸门：经典轨 14/14 件全绿 → 「继续进度」：补最后两条口径 → 曼陀罗三转（外/中纯几何母本，校回纹与放射）＋七子记（一藤七瓜，绕器等分七角度帧）。22 条文档口径重校核 符合 18 / 部分 4 / 待做 0；53 器型七组不变。永久保存落为带 sha256 清单的自举快照，解压即复原、不依赖某个沙箱实例（见 RESTORE.md）。⑭ 档可查。",
+    "grpN": 7,
+    "mandalaCounts": {
+      "符合": 18,
+      "部分符合": 4
+    },
+    "mandalaYaws": [
+      0,
+      51.4286,
+      102.8571,
+      154.2857,
+      205.7143,
+      257.1429,
+      308.5714
+    ],
+    "mandalaLines": 6,
+    "docCounts": {
+      "符合": 18,
+      "部分符合": 4
+    },
+    "singleVar": true
+  },
+  "mandala_view": {
+    "mode": "mandala",
+    "aOk": true,
+    "bOk": true,
+    "frames": 7,
+    "frameOk": 7
+  },
+  "mandala_png_bytes": 211522,
+  "regressions": {
+    "scroll30": true,
+    "process": true,
+    "docs": true,
+    "innovation": true,
+    "classical": true,
+    "key_W": "mandala"
+  },
+  "scroll_cycle": [
+    {
+      "name": "AI 星云青花",
+      "seam": 0.8025
+    },
+    {
+      "name": "程序化六层",
+      "seam": 1.0258
+    },
+    {
+      "name": "gen4 · 设计基因终代",
+      "seam": 0.8889
+    },
+    {
+      "name": "纹饰渐进 round2",
+      "seam": 0.9126
+    },
+    {
+      "name": "纹饰渐进 round3",
+      "seam": 1.0728
+    },
+    {
+      "name": "AI 青花六层",
+      "seam": 1.0656
+    }
+  ],
+  "drag_changed_pixels": true,
+  "yaw_after_drag": 2.213,
+  "offline": {
+    "external_refs": 4,
+    "real_external": 0,
+    "ok": true,
+    "bad_examples": [],
+    "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+  },
+  "console_page_errors": [],
+  "judge": "chromium 实开：⑭ 双母本 + 7 帧全解码 / 22 条零待做 / ⑫⑬⑪⑩⑨ 档回归 / W 快捷键 / 6 母本 / 拖拽像素变化 / 0 错误 / 零外链"
+}

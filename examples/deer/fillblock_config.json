@@ -1,0 +1,30 @@
+{
+  "bands": [
+    [
+      40,
+      860
+    ],
+    [
+      880,
+      1730
+    ],
+    [
+      1740,
+      2520
+    ]
+  ],
+  "threshold": 230,
+  "line_color": "#6a7fa8",
+  "paper": "#fdfdfb",
+  "prune_short": 16.0,
+  "close_k": 3,
+  "min_area": 120,
+  "fill_opacity": 0.38,
+  "fill": "#a9bdd9",
+  "method": "fillblock_enhanced",
+  "gates": {
+    "chamfer_max": 1.0,
+    "coverage_min": 0.97,
+    "note": "蓝色细线+极密网格，覆盖率天花板低于茶壶案例；以描摹基线 0.9804 为参照；已启用骨架毛刺剪枝 prune=5"
+  }
+}

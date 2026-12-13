@@ -1,0 +1,635 @@
+{
+  "version": "3.9",
+  "role": "自指导源：用户在本项目全程给出的业务指导，抽象为可复用原则与元认知算子",
+  "note": "cue 为用户指导的语义摘要，非逐字转录；landed 指向本项目内已落地的资产。status=landed 表示已沉淀为代码/文档/硬约束，open 表示仍可作为下一轮自指导的候选方向。",
+  "operators": [
+    "O1_假设检验",
+    "O2_归因分层",
+    "O3_判据有效性",
+    "O4_测量闭环",
+    "O5_减法",
+    "O6_口径统一",
+    "O7_防自证",
+    "O8_输入来源切换",
+    "O9_表示空间切换",
+    "O10_中间量复用",
+    "O11_边界声明",
+    "O12_沉淀判据",
+    "O13_决策前置",
+    "O14_成果先行",
+    "O15_迭代义务",
+    "O16_自举与永久化"
+  ],
+  "items": [
+    {
+      "id": "G01",
+      "cue": "复刻 1:1，不要额外创作",
+      "principle": "原图没有的元素一个不加；原图有的原位保留",
+      "operator": "O5_减法",
+      "landed": [
+        "docs/PHILOSOPHY.md#2",
+        "src/build.py:--no-dims"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G02",
+      "cue": "边缘是直线你怎么是弧线",
+      "principle": "参考图的几何类型优先于框架的润色默认；加中间节点前先问原图有没有",
+      "operator": "O1_假设检验",
+      "landed": [
+        "src/wireframe.py:lerp_profile",
+        "docs/ITERATIONS.md#第2轮"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G03",
+      "cue": "标出所有尺寸 / 再确认标注是否统一正确 / 标注错的地方要修改",
+      "principle": "统一必须落到生成源；错基准要回退到分歧点而非叠补丁",
+      "operator": "O6_口径统一",
+      "landed": [
+        "src/spec.py",
+        "docs/ITERATIONS.md#第3轮"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G04",
+      "cue": "三视图标注和数据都必须统一参考",
+      "principle": "同一特征在三个视图只允许一个值，几何与标注同源",
+      "operator": "O6_口径统一",
+      "landed": [
+        "src/spec.py:SPEC",
+        "docs/PHILOSOPHY.md#1"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G05",
+      "cue": "最大半径按 200mm，其他的重新标注更新",
+      "principle": "基准可替换：改一处，全图数值自动同步",
+      "operator": "O6_口径统一",
+      "landed": [
+        "src/spec.py:R_MAX_MM",
+        "examples/washbasin/config.json:anchor_mm"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G06",
+      "cue": "比对一下，复刻这个，不要额外创作",
+      "principle": "新参考图 = 基准重置 + 减法，不是叠加上一版资产",
+      "operator": "O5_减法",
+      "landed": [
+        "docs/ITERATIONS.md#第6轮",
+        "src/trace_glyphs.py"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G07",
+      "cue": "取消所有标注，只说明符合正常水洗尺寸",
+      "principle": "交付可降级到最简形态；说明与图形分离",
+      "operator": "O5_减法",
+      "landed": [
+        "src/build.py:--no-dims"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G08",
+      "cue": "形成 github 项目发给我，全部包括灵魂、技能、工作流程等等通用又复用的，深度思考，多轮思考总结升级",
+      "principle": "改进必须沉淀为代码结构或硬约束，否则不算升级",
+      "operator": "O12_沉淀判据",
+      "landed": [
+        "docs/PHILOSOPHY.md",
+        "docs/SKILLS.md",
+        "docs/WORKFLOW.md",
+        "docs/ITERATIONS.md"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G09",
+      "cue": "你再来用一遍",
+      "principle": "跨案例复用是检验通用性的唯一方法；专找被当成默认值的局部选择",
+      "operator": "O8_输入来源切换",
+      "landed": [
+        "src/wireframe.py:arc_profile",
+        "docs/ITERATIONS.md#第7轮"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G10",
+      "cue": "还有很大的空间来提升和升级，进一步思考，调用元认知能力，不断参考我发的图，不断迭代直到完美 1:1 复刻并超越",
+      "principle": "元认知 = 识别我正用直觉替代哪个可计算的量；把它变成标量，迭代才真的收敛",
+      "operator": "O4_测量闭环",
+      "landed": [
+        "src/compare.py:chamfer",
+        "src/optimize.py",
+        "docs/ITERATIONS.md#第8轮"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G11",
+      "cue": "还有完全红线的来，既然你可以画红线，怎么不直接用呢",
+      "principle": "回头检查诊断阶段已拿到的中间量，答案可能一直在手里",
+      "operator": "O10_中间量复用",
+      "landed": [
+        "src/trace_lines.py",
+        "docs/ITERATIONS.md#第10轮"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G12",
+      "cue": "你去审核一下瑕疵部分，优化一下就行，这个也加入工作流中，不断优化直到最佳",
+      "principle": "优化闭环必须常驻工作流，不是一次性补丁；审核以原图为裁判",
+      "operator": "O3_判据有效性",
+      "landed": [
+        "src/audit.py",
+        "src/refine.py",
+        "docs/WORKFLOW.md#阶段10"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G13",
+      "cue": "现在你可以根据你画的，完全重新画一版吗",
+      "principle": "输入来源是一种设计选择：自己的交付物也能当新起点，原图退化为裁判",
+      "operator": "O8_输入来源切换",
+      "landed": [
+        "src/redraw.py",
+        "docs/WORKFLOW.md#阶段11"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G14",
+      "cue": "通过傅里叶变换来设计矢量图，升级突破一下 / 数学工具等科学工具用起来",
+      "principle": "换表示空间比换输入来源更根本；数学工具提供可校验的不变量与可组合算子",
+      "operator": "O9_表示空间切换",
+      "landed": [
+        "src/fourier.py",
+        "tests/test_fourier.py",
+        "docs/WORKFLOW.md#阶段13"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G15",
+      "cue": "你去看看 / 你去审核一下 / 比对一下",
+      "principle": "无明确指令时先做诊断与归因，再决定动作；不要用默认链路硬套",
+      "operator": "O2_归因分层",
+      "landed": [
+        "src/structure.py:split_judge",
+        "src/diagnose.py"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G16",
+      "cue": "审核一下瑕疵部分，优化一下就行",
+      "principle": "口头列出的代价未必是真瑕疵；量化后决定修什么、不修什么",
+      "operator": "O3_判据有效性",
+      "landed": [
+        "docs/ITERATIONS.md#第11轮",
+        "src/audit.py:support_ratio"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G17",
+      "cue": "所有尺寸 / 数据都必须统一参考",
+      "principle": "验收要防自证：换独立参数重测，避免拟合与裁判同源",
+      "operator": "O7_防自证",
+      "landed": [
+        "src/structure.py:geometry_score"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G18",
+      "cue": "不要额外创作",
+      "principle": "明确声明哪些信息不可被当前表达形式承载，承认边界比把分数刷绿更忠实",
+      "operator": "O11_边界声明",
+      "landed": [
+        "docs/PHILOSOPHY.md#v1.8推论",
+        "examples/hexvessel/NOTES.md"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G19",
+      "cue": "github 项目目前要深度思考，元认知能力，不断迭代反思突破的技能与能力，还有作为 agent 必备的思维与灵魂，技能等全部总结进项目里",
+      "principle": "心智层也要成为可交付资产：思维、元认知、指导语料、技能注册表缺一不可",
+      "operator": "O12_沉淀判据",
+      "landed": [
+        "docs/AGENT_MIND.md",
+        "docs/METACOGNITION.md",
+        "docs/GUIDANCE.md",
+        "skills.json"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G20",
+      "cue": "之后要成为自指导推进行动持续迭代，直到元认知满意为止甚至突破更好的技能与插件",
+      "principle": "自指导 = 状态评估→缺口→动作→校核→满意度→突破；停止与突破都必须是机器判据",
+      "operator": "O4_测量闭环",
+      "landed": [
+        "src/self_direct.py",
+        "docs/SELF_DIRECT.md",
+        "plugins/"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G21",
+      "cue": "可以",
+      "principle": "用户确认即进入下一阶段，不把确认当作收工；继续按自指导推进",
+      "operator": "O15_迭代义务",
+      "landed": [
+        "docs/PHILOSOPHY.md#7",
+        "docs/ITERATIONS.md#第17轮"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G22",
+      "cue": "要有不断迭代反思，不达目的不罢休",
+      "principle": "未达标不宣告完成；卡住即突破；达标不空转；每轮必须改变状态",
+      "operator": "O15_迭代义务",
+      "landed": [
+        "docs/PHILOSOPHY.md#7",
+        "src/self_direct.py:SATISFY_THRESHOLD",
+        "docs/AGENT_MIND.md"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G23",
+      "cue": "和我沟通，要让决定的先作出方案和成果，通过html汇报，让我选择，写入灵魂",
+      "principle": "需要用户决定时先跑出方案与成果，用自包含HTML汇报由用户点选；不空手要偏好、不擅自定方向；选择写回指导语料",
+      "operator": "O13_决策前置",
+      "landed": [
+        "docs/PHILOSOPHY.md#M-D",
+        "src/decision_html.py",
+        "docs/decision_report.html",
+        "docs/WORKFLOW.md#阶段16",
+        "docs/AGENT_MIND.md"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G24",
+      "cue": "让我选择（裁决权归用户）",
+      "principle": "方向裁决权属于用户；agent 提供可比较实物与如实代价，不替用户选",
+      "operator": "O14_成果先行",
+      "landed": [
+        "docs/PHILOSOPHY.md#M-E",
+        "plugins/proposals.json",
+        "pending_decision.json"
+      ],
+      "status": "landed"
+    },
+    {
+      "id": "G25",
+      "cue": "A（落地提案）",
+      "principle": "用户从HTML汇报中选定方案后，该选择成为下一条自指导输入；engineer按契约实现提案、通过独立health_check才算landed，选择未回写前不计沉淀",
+      "operator": "O13_决策前置",
+      "landed": [
+        "guidance.json",
+        "plugins/adaptive_judge.py",
+        "src/spectrum_router.py",
+        "src/guidance_compile.py",
+        "plugins/registry.json",
+        "docs/ITERATIONS.md#第18轮"
+      ],
+      "status": "landed",
+      "decision_from": "docs/decision_report.html",
+      "chosen": "A 落地提案"
+    },
+    {
+      "id": "G26",
+      "cue": "接入工作流",
+      "principle": "用户选定「插件接入真实工作流」后，插件必须进入实际 build 调用而非只活在 health_check；调用结果写进 manifest 可复查，插件失败须降级不拖垮主链路",
+      "operator": "O13_决策前置",
+      "landed": [
+        "guidance.json",
+        "src/workflow_plugins.py",
+        "src/structure.py",
+        "src/fourier.py",
+        "tests/test_workflow_integration.py",
+        "docs/WORKFLOW.md",
+        "docs/ITERATIONS.md#第19轮"
+      ],
+      "status": "landed",
+      "decision_from": "docs/decision_report.html",
+      "chosen": "A 插件接入真实工作流"
+    },
+    {
+      "id": "G27",
+      "cue": "（无提问上传新竖版三视图）",
+      "principle": "无明确指令时先做入口诊断与路由、先出真实成果再交裁决；换版式同样要检验隐含假设，写死的坐标分带不是公理",
+      "operator": "O1_假设检验",
+      "landed": [
+        "guidance.json",
+        "src/trace_lines.py",
+        "examples/teapot_portrait/trace_config.json",
+        "examples/teapot_portrait/case_report.json",
+        "docs/ITERATIONS.md#第20轮"
+      ],
+      "status": "landed",
+      "note": "由阶段14入口路由自指导触发，非用户文字指令"
+    },
+    {
+      "id": "G28",
+      "cue": "可旋转3D https://q1z2q3-debug.github.io/zhiqi-shangxiang 用这个仓库重新升级，拓扑线框的三视图可旋转3D",
+      "principle": "把三视图从2D各自描摹升维为单一3D模型的多向正交投影；复用外部仓库方法内核须注明来源与许可、口径可复算、推断与实测分开标注；交付单文件零外链且用真实浏览器验收",
+      "operator": "O8_输入来源切换",
+      "landed": [
+        "guidance.json",
+        "third_party/zhiqi_core/SOURCE.md",
+        "src/wire3d.py",
+        "src/build_3d_page.py",
+        "src/verify_3d_page.py",
+        "examples/wire3d/registry.json",
+        "tests/test_wire3d.py",
+        "docs/ITERATIONS.md#第21轮"
+      ],
+      "status": "landed",
+      "decision_from": "用户明确指令",
+      "chosen": "单源 3D 模型驱动可旋转三视"
+    },
+    {
+      "id": "G29",
+      "cue": "AB推进",
+      "principle": "用户同时选 A+B 时两套都落地，不合并成折中方案；结构层与装饰层分开存、各自可开关；推断结构显式标注不混入复刻口径；单变量原则用 sha256 证明形没漂；按仓库判据标定设计参数而非改判据放水",
+      "operator": "O13_决策前置",
+      "landed": [
+        "guidance.json",
+        "src/wire3d_ab.py",
+        "src/build_3d_page_ab.py",
+        "src/verify_3d_page_ab.py",
+        "examples/wire3d/registry_ab.json",
+        "tests/test_wire3d_ab.py",
+        "docs/ITERATIONS.md#第22轮"
+      ],
+      "status": "landed",
+      "decision_from": "docs/decision_report.html",
+      "chosen": "A 内壁与构件实体化 + B 纹饰上器 UV 贴图链"
+    },
+    {
+      "id": "G30",
+      "cue": "用ai生图创新推进更多",
+      "principle": "AI生成图作为第四类入口素材，按角色路由而非硬套既有判据；AI写意交给模型、等分闭合交给程序；生成物一律标生成推断并记录prompt/seed/源/sha256且落盘冻结；平台水印必须色层分离否则会绕成器身纹饰；AI原卷与程序闭合后接缝比分开如实记录；跨模态不可复现时量化偏差而不套用几何零偏差口径",
+      "operator": "O8_输入来源切换",
+      "landed": [
+        "guidance.json",
+        "src/ai_art.py",
+        "src/build_3d_page_ai.py",
+        "src/verify_3d_page_ai.py",
+        "examples/ai_art/registry_ai.json",
+        "examples/ai_art/assets/",
+        "tests/test_ai_art.py",
+        "docs/ITERATIONS.md#第23轮"
+      ],
+      "status": "landed",
+      "decision_from": "用户明确指令",
+      "chosen": "AI生图三轨：新纹卷母本/一型四相/生成式新器型",
+      "note": "本轮由自指导按灵魂第7条主动推进，未先问偏好；成果与下一轮方案用HTML汇报交回裁决"
+    },
+    {
+      "id": "G31",
+      "cue": "AI生成能力与设计能力融合、不断吸收AI指导精进创造性",
+      "principle": "把创造性拆成可量化、可回写、可逐代复查的设计基因；AI给设计批评→参数回写程序化生成器→重新出图→再交AI批评，形成有停止权的闭环；只承诺规则被改写与判据不漂移，不宣称审美提升；吸收必须留数值轨迹，否则只是口号",
+      "operator": "O7_防自证",
+      "landed": [
+        "guidance.json",
+        "src/design_genome.py",
+        "src/creative_loop.py",
+        "src/build_creative_page.py",
+        "src/verify_creative_page.py",
+        "examples/creative_loop/",
+        "tests/test_creative_loop.py",
+        "docs/ITERATIONS.md#第24轮"
+      ],
+      "status": "landed",
+      "decision_from": "用户元指令（方向性，未指定做法）",
+      "chosen": "五代进化闭环：AI设计批评⇄设计基因回写",
+      "note": "按灵魂第7条不先问偏好，自指导把抽象元指令落成可运行机制；B19创造性空泛化盲点入分类学；全量回归抓出 operator 必须是单个合法算子，组合写法已修正（第 24 轮第 4 处自我纠错）"
+    },
+    {
+      "id": "G32",
+      "cue": "拓扑线框可旋转3D + AI生图创新去丰富和落地",
+      "principle": "创新成果必须沉回用户点名的主产物，旁挂的独立页不算落地；沿用同一顶点集与单文件零外链内核，只增层不改顶点；象层证象、线框证形，两者必须同型对照；材质相只改视觉层；基因参数落到几何标注层；模板复用强校验派生不重写",
+      "operator": "O14_成果先行",
+      "landed": [
+        "guidance.json",
+        "src/fusion_3d.py",
+        "src/build_3d_page_fusion.py",
+        "src/fusion_overview.py",
+        "src/verify_fusion.py",
+        "examples/fusion/",
+        "tests/test_fusion.py",
+        "docs/ITERATIONS.md#第25轮"
+      ],
+      "status": "landed",
+      "decision_from": "用户点名主产物的方向性指令",
+      "chosen": "四层融合落地：4母本上器/象层对照/材质相实时切/基因分带",
+      "note": "按灵魂第7条不先问偏好；抓出B20成果旁挂盲点：前两轮AI成果停在独立页没回主产物"
+    },
+    {
+      "id": "G33",
+      "cue": "直接创作各种形制、丰富创作过程、纹饰慢慢丰富、借助AI互相提升",
+      "principle": "创作主体是我：把器形拆成可书写的参数语法，先原创再请AI评议；过程本身要有可查档案；纹饰按轮次渐进激活而非一次铺满；互相提升要求双向约束流——AI意见回写我的参数，我提炼的规则也要注入AI的生成prompt；全部回流用户点名的主产物，不另开新页",
+      "operator": "O14_成果先行",
+      "landed": [
+        "guidance.json",
+        "src/form_grammar.py",
+        "src/motif_library.py",
+        "src/v30_loop.py",
+        "src/build_3d_page_v30.py",
+        "src/v30_overview.py",
+        "src/verify_v30.py",
+        "examples/v30/",
+        "tests/test_v30.py",
+        "docs/ITERATIONS.md#第26轮"
+      ],
+      "status": "landed",
+      "decision_from": "用户方向性元指令（直接去创作）",
+      "chosen": "11 新形制 + 3 轮纹饰 + 双向 prompt 演化，全部落回可旋转 3D",
+      "note": "抓出B21单向提升盲点：v2.8只有AI→我，本轮补上我→AI的约束注入；按灵魂第7条不先问偏好"
+    },
+    {
+      "id": "G34",
+      "cue": "设计大缸、梅瓶、玉壶春瓶等经典器型形制，经典都做完之后再去找创新器型",
+      "principle": "先立后破：用户给了明确先后，经典谱未立不能跳到创新；把v3.0误标为原创的经典器型名归位、只按形制规范重写；经典做完必须是可判定的闸门（逐件出处/剖面/展开比/画幅高/文档锚点），闸门打开但本轮不启动创新；经典以约定形制规范为准，AI评议只证象不立规，与规范冲突的意见进另库存疑不销毁；创新习作按两仓并排口径不删不覆盖不合并",
+      "operator": "O14_成果先行",
+      "landed": [
+        "guidance.json",
+        "src/classical_forms.py",
+        "src/classical_gate.py",
+        "src/build_3d_page_v31.py",
+        "src/v31_overview.py",
+        "src/verify_v31.py",
+        "examples/v31/",
+        "tests/test_v31.py",
+        "docs/ITERATIONS.md#第27轮"
+      ],
+      "status": "landed",
+      "decision_from": "用户明确给出先后顺序的方向性指令",
+      "chosen": "经典轨14件canonical+2件文档复核做完、闸门打开、创新轨挂起待启",
+      "note": "抓出B22越级创新/冒名原创、B23规范被评议带偏；按灵魂第7条不先问偏好；本轮第一次行使不采纳权"
+    },
+    {
+      "id": "G35",
+      "cue": "用户选 A：按闸门启动创新轨",
+      "principle": "闸门解锁后第一件事不是又造几件器，而是把「什么算创新」写成机器可判定的规则；启动不等于虚报——11件旧习作转在研只进受理队列留裁决，0件升格；真创新往经典谱未占结构区定向搜索并过判据；双向提升续跑要把判据原文写进AI的v3 prompt；AI意见与判据冲突时不采纳、分歧连同数值证据另库存疑，不为「续跑成功」硬造gen5；全部回流主产物",
+      "operator": "O14_成果先行",
+      "landed": [
+        "guidance.json",
+        "src/innovation_gate.py",
+        "src/v32_loop.py",
+        "src/build_3d_page_v32.py",
+        "src/v32_overview.py",
+        "src/verify_v32.py",
+        "examples/v32/",
+        "tests/test_v32.py",
+        "docs/ITERATIONS.md#第28轮"
+      ],
+      "status": "landed",
+      "decision_from": "用户点选决策卡 A",
+      "chosen": "5条创新判据 + gen4四件 + v3 prompt + 两条分歧不采纳留档",
+      "note": "抓出B24启动即虚报盲点、提取器被格子边框污染（读出恒定r矩形）；第一次把「什么算创新」写成AI生成约束；不硬造gen5"
+    },
+    {
+      "id": "G36",
+      "cue": "继续推进（不指定方向，并贴回《制器尚象》全文作参考）",
+      "principle": "不空手问偏好：按上一轮总账里「已点名有排期」的待做直接落地，同时接上当前推荐方案；先把文档指导逐条量化校核再动手，不把注释写了当做到；新做要单独闸门，不覆盖历史闸门；下一代创新必须加「不是上一代抖动复制」的新判据，且过不了判据的意图如实存疑、不凑数；把「不采纳」的数字反写成显式反例给AI，AI照不照做都如实记；校核器自身也会被版式变化带偏（页面变长导致拖拽落在视口外），要调试校核器",
+      "operator": "O14_成果先行",
+      "landed": [
+        "guidance.json",
+        "src/phase33.py",
+        "src/gen5_gate.py",
+        "src/build_3d_page_v33.py",
+        "src/v33_overview.py",
+        "src/verify_v33.py",
+        "examples/v33/",
+        "tests/test_v33.py",
+        "docs/ITERATIONS.md#第29轮"
+      ],
+      "status": "landed",
+      "decision_from": "用户简短指令「继续推进」+ 贴回参考文档",
+      "chosen": "经典二期补谱4件 + gen5续跑3件 + 文档22条校核 + 43器型六组主3D页",
+      "note": "抓出B25推进即凑数、B26文档口径靠注释自证；第一次量化回纹颈部口径并明确不硬套文档的数字6；4个gen5意图仅3个过判据不补第4件；v4反例约束AI仍没照做如实记；验收器因页面变长假失败已修"
+    },
+    {
+      "id": "G37",
+      "cue": "跑，全力跑（授权把上一轮「全部推进」清单一次做完）",
+      "principle": "全部推进 ≠ 把三套方案挑一套：按清单逐条落地并全部回流主产物；补齐参考文档的缺口要逐条量化校核、判据一个数不动；设计参数标定优先于放宽判据；工程目录每阶段留裁决与证据；口径重校核只改有真实产物支撑的条目，未做的条目如实仍待做；冷存分流写进口径但无 GB 级母本就只判部分符合；家族缺口补谱要单独闸门、不覆盖历史闸门；验收器第 5 次被裸 open 警告抓到，继续先调试校核器",
+      "operator": "O14_成果先行",
+      "landed": [
+        "guidance.json",
+        "src/v34.py",
+        "src/v34_registry.py",
+        "src/build_3d_page_v34.py",
+        "src/v34_overview.py",
+        "src/verify_v34.py",
+        "examples/v34/",
+        "tests/test_v34.py",
+        "docs/ITERATIONS.md#第30轮"
+      ],
+      "status": "landed",
+      "decision_from": "用户「跑，全力跑」",
+      "chosen": "A 三十卷 + B 四阶段/工序轨 + C 构件/补谱 + 22 条口径重校核 + 53 器型七组主 3D 页",
+      "note": "抓出 B28 全部推进即挑一套、B29 升格无证据；三十卷 15/30 → 30/30 靠扩大 k/strength 标定网格（判据 0.68–1.21 不动），周期性绘制修闭合边界；D16/D17 本轮未做仍判待做；D12 无 GB 冷存只到部分符合"
+    },
+    {
+      "id": "G38",
+      "cue": "永久保存沙箱永久使用。继续进度",
+      "principle": "不能承诺某个沙箱实例永远在线；永久保存的是项目状态本身——带逐文件 sha256 清单的自举快照，解压即复原、不依赖运行环境；沿用冷存口径包内保留原路径，存疑稿不销毁；快照是状态不是意识，自指导需 make self-direct 触发；继续进度按上一轮决策卡推荐项把最后两条口径补完；文档常数只作参考不硬套，自己实测另记；取整标注如实记口径差，不伪造闭合；一轮结束无文件变化等于没发生",
+      "operator": "O16_自举与永久化",
+      "landed": [
+        "guidance.json",
+        "src/v35.py",
+        "src/v35_registry.py",
+        "src/build_3d_page_v35.py",
+        "src/verify_v35.py",
+        "src/snapshot.py",
+        "RESTORE.md",
+        "SNAPSHOT.json",
+        "examples/v35/",
+        "tests/test_v35.py",
+        "docs/ITERATIONS.md#第31轮"
+      ],
+      "status": "landed",
+      "decision_from": "用户「永久保存沙箱永久使用。继续进度」",
+      "chosen": "D16 曼陀罗三转 + D17 七子记 + 永久自举快照；22 条口径零待做；53 器型七组不变；⑭ 母本与七角度档",
+      "note": "抓出 B30 永久=依赖沙箱实例、B31 零待做即显示缺失；曼陀罗实测 0.9929/1.0000 不硬套文档 1.09/0.81；七子记按 360/7=51.4286 等分、文档 52 为取整；⑭ 档待做 0 显示 undefined 与验收器 bbox=None 两处自身缺陷已修"
+    },
+    {
+      "id": "G39",
+      "cue": "继续（v3.6 之后的简短指令，未点名方案）",
+      "principle": "不空手问偏好，按决策卡推荐项推进；非器型缺口只有做出真实产物才升格口径；恢复后先查落盘状态与编号冲突（B35/B36）；独立页与主页面共用语义校核，动态数字与静态组数描述一起看",
+      "operator": "O15_迭代义务",
+      "landed": [
+        "src/v37.py",
+        "src/build_3d_page_v37.py",
+        "src/verify_v37.py",
+        "tests/test_v37.py",
+        "examples/v37/",
+        "out/v37/",
+        "docs/ITERATIONS.md#第33轮"
+      ],
+      "status": "landed",
+      "decision_from": "用户「继续」",
+      "chosen": "V13 四档棱线独立大页 + 一型六相第六相 + D15/D18 有证据升格 + B35/B36 修复",
+      "note": "上一轮手工新增指导时用了已占用的 G37，被 if-not-exists 静默挡掉 → v3.6 指导丢失；裁决历史 guidance_item 错指到别的回合。本轮从 max(id)+1 分配，并核对 history 末条；B44：operator 复用已登记 O15_迭代义务，不自造编号（原 O16_缺口收口 会与元认知算子表漂移）"
+    },
+    {
+      "id": "G40",
+      "cue": "继续（v3.7 之后的简短指令，未点名方案）",
+      "principle": "简短指令按决策卡推荐项推进、不再问偏好；附加构件只进 tube_edges 附加层、外壳 verts 逐字节不变；caveat 只消构件类，近似/UV/cos/折沿/台面/承圈类如实保留；旧文案写「不另立构件网格」而本轮补了，要连旧句一起消项避免语义冲突；已做过的构件不重复计数；新增期次闸门单独判定",
+      "operator": "O15_迭代义务",
+      "landed": [
+        "src/v38.py",
+        "src/build_3d_page_v38.py",
+        "src/v38_overview.py",
+        "src/verify_v38.py",
+        "tests/test_v38.py",
+        "examples/v38/",
+        "out/v38/",
+        "docs/ITERATIONS.md#第34轮"
+      ],
+      "status": "landed",
+      "decision_from": "用户「继续」",
+      "chosen": "A 附加构件实体化二期：11 件 / 27 构件 / 948 边 + ⑰ 构件档",
+      "note": "沿折线路径正交基取环复用 wire3d_ab.tubes；半径 11 / 环 6 全件共享；五期 12 项闸门；校核器自身第 8 次被调试（裸 open 警告 + 拍脑袋断言 66 vs 实测 106）；B44：operator 复用已登记 O15_迭代义务，不自造编号（原 O16_构件实体化 会与元认知算子表漂移）"
+    },
+    {
+      "id": "G41",
+      "cue": "继续（v3.8 之后的简短指令，未点名方案）",
+      "principle": "简短指令按决策卡推荐项推进、不再问偏好；三视必须由同一 verts 投影，俯视重叠环只取代表环并如实标注；全谱范围超严格界的历史真实值要如实登记例外，不放宽判据也不裁件；标注/台账类口径以最新台账为唯一来源，不重读源表旧文案；展示器按每行自身极值归一；新增期次闸门单独判定",
+      "operator": "O15_迭代义务",
+      "landed": [
+        "src/v39.py",
+        "src/build_3d_page_v39.py",
+        "src/v39_overview.py",
+        "src/verify_v39.py",
+        "tests/test_v39.py",
+        "examples/v39/",
+        "out/v39/",
+        "docs/ITERATIONS.md#第35轮"
+      ],
+      "status": "landed",
+      "decision_from": "用户「继续」",
+      "chosen": "A 全谱三视图与尺寸体系：77 件正侧俯同源 + 尺寸全表 + 独立图册页",
+      "note": "沿 B36/B44 教训从 max(id)+1 分配、operator 复用已登记 O15；六期 14 项闸门；B45 台账口径分叉 / B46 投影未居中 / B47 总览固定缩放溢出"
+    }
+  ]
+}

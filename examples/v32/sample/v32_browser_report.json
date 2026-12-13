@@ -1,0 +1,129 @@
+{
+  "ok": true,
+  "html": "out/v32/创新轨_拓扑线框可旋转3D.html",
+  "runtime": {
+    "mode": "3d",
+    "key": "n01",
+    "title": "N01 · 倒肩反鼓",
+    "three": "128",
+    "renderer": true,
+    "grid": true,
+    "mesh": true,
+    "glaze": true,
+    "bandsObj": true,
+    "texLoaded": true,
+    "texW": 2024,
+    "caseN": 36,
+    "scrollN": 6,
+    "groups": {
+      "classical": 16,
+      "legacy": 5,
+      "intake": 11,
+      "gen4": 4
+    },
+    "focus": "n01",
+    "gateText": "阶段闸门：经典轨 14/14 件全绿 → 创新轨 已启动 · gen4 在研（用户选 A，闸门正式解锁）。先立 5 条创新判据再生成；11 件 v3.0 习作转「在研」= 受理队列留裁决，0 件升格（9 归位经典 / 2 另库存疑）。AI 两条意见与判据冲突 → 不采纳、分歧留档。",
+    "grpN": 4,
+    "pendN": 11,
+    "caseBtnN": 36,
+    "gen4BtnPend": 0,
+    "pool": 480,
+    "rate": 0.0083,
+    "cohort": 0.345,
+    "intake": "9 归位经典轨 / 2 另库存疑 / 0 升格",
+    "d1vmax": 0.322,
+    "d1target": 0.75,
+    "d2gen4": 0.344,
+    "d2ai": 0.0679,
+    "d2dg": 9,
+    "d2da": 0,
+    "classicalDone": "14/14",
+    "scrollNow": 1.0656,
+    "singleVar": true
+  },
+  "gen4": [
+    {
+      "key": "n01",
+      "title": "N01 · 倒肩反鼓",
+      "group": "gen4",
+      "verts": 1440,
+      "w": 2024
+    },
+    {
+      "key": "n02",
+      "title": "N02 · 双峰深束",
+      "group": "gen4",
+      "verts": 1440,
+      "w": 2024
+    },
+    {
+      "key": "n03",
+      "title": "N03 · 阔口锥收",
+      "group": "gen4",
+      "verts": 1440,
+      "w": 2024
+    },
+    {
+      "key": "n04",
+      "title": "N04 · 颈肩阶跃",
+      "group": "gen4",
+      "verts": 1440,
+      "w": 2024
+    }
+  ],
+  "innovation_view": {
+    "a": true,
+    "b": true,
+    "wa": 1100,
+    "wb": 1100,
+    "png_bytes": 161327
+  },
+  "classical_regression_ok": true,
+  "scroll_cycle": [
+    {
+      "name": "AI 星云青花",
+      "w": 2024,
+      "seam": 0.8025
+    },
+    {
+      "name": "程序化六层",
+      "w": 2024,
+      "seam": 1.0258
+    },
+    {
+      "name": "gen4 · 设计基因终代",
+      "w": 2024,
+      "seam": 0.8889
+    },
+    {
+      "name": "纹饰渐进 round2",
+      "w": 2024,
+      "seam": 0.9126
+    },
+    {
+      "name": "纹饰渐进 round3",
+      "w": 2024,
+      "seam": 1.0728
+    },
+    {
+      "name": "AI 青花六层",
+      "w": 2024,
+      "seam": 1.0656
+    }
+  ],
+  "intake_still_clickable": {
+    "key": "ai_guided_v3",
+    "group": "intake"
+  },
+  "drag_changed_pixels": true,
+  "yaw_after_drag": 2.215,
+  "offline": {
+    "external_refs": 4,
+    "real_external": 0,
+    "ok": true,
+    "bad_examples": [],
+    "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+  },
+  "console_page_errors": [],
+  "judge": "chromium 实开：36 器型四组 / gen4 四件渲染 / ⑩ 创新判据档双图解码 / ⑨ 经典档回归 / 6 母本 / 受理队列仍可点 / 拖拽像素变化 / 0 错误 / 零外链"
+}

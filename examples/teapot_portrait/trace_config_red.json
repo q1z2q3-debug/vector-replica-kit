@@ -1,0 +1,105 @@
+{
+  "threshold": 235,
+  "eps": 0.6,
+  "min_len": 3,
+  "prune": 5,
+  "paper": "#ffffff",
+  "line_color": "#d12f2a",
+  "stroke_width": 1.6,
+  "method": "direct_line_trace",
+  "regions": [
+    [
+      60,
+      20,
+      790,
+      840
+    ],
+    [
+      800,
+      20,
+      1350,
+      840
+    ],
+    [
+      400,
+      845,
+      1050,
+      1486
+    ]
+  ],
+  "centers": [
+    385,
+    1065,
+    720
+  ],
+  "layer_mode": "region",
+  "region_names": [
+    "front",
+    "side",
+    "top"
+  ],
+  "region_subbands": [
+    [
+      [
+        0.0,
+        0.2,
+        "handle_arch"
+      ],
+      [
+        0.2,
+        0.3,
+        "lid"
+      ],
+      [
+        0.3,
+        0.88,
+        "body"
+      ],
+      [
+        0.88,
+        1.01,
+        "dimension"
+      ]
+    ],
+    [
+      [
+        0.0,
+        0.2,
+        "handle_knurl"
+      ],
+      [
+        0.2,
+        0.3,
+        "lid"
+      ],
+      [
+        0.3,
+        0.88,
+        "body"
+      ],
+      [
+        0.88,
+        1.01,
+        "dimension"
+      ]
+    ],
+    [
+      [
+        0.0,
+        0.35,
+        "body_upper"
+      ],
+      [
+        0.35,
+        0.65,
+        "handle_lid"
+      ],
+      [
+        0.65,
+        1.01,
+        "body_lower"
+      ]
+    ]
+  ],
+  "note": "竖版三视图：正视左上/侧视右上/俯视下方居中；regions 解除横版三格 x 分带隐含假设 | 完全红线版"
+}

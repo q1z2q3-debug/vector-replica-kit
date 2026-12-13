@@ -1,0 +1,42 @@
+{
+  "paper": "#f7f9f6",
+  "line_color": "#5a6274",
+  "stroke_width": 1.2,
+  "centers": [
+    405,
+    1032,
+    1680
+  ],
+  "K": 5,
+  "window": "none",
+  "sample_step": 2.0,
+  "max_N": 64,
+  "min_N": 8,
+  "tension": 0.5,
+  "threshold": 235,
+  "gates": {
+    "chamfer_max": 2.0,
+    "coverage_min": 0.95
+  },
+  "source_svg": "out/hex_结构版.svg",
+  "basis": "dct",
+  "gain_k": 2,
+  "gain": 1.5,
+  "design_ops_applied": [
+    "harmonic_gain(k=2,g=1.5)"
+  ],
+  "bands": [
+    [
+      100,
+      760
+    ],
+    [
+      780,
+      1280
+    ],
+    [
+      1300,
+      1950
+    ]
+  ]
+}

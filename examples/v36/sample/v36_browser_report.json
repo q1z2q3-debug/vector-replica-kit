@@ -1,0 +1,152 @@
+{
+  "ok": true,
+  "html": "out/v36/全部跑_拓扑线框可旋转3D.html",
+  "runtime": {
+    "mode": "3d",
+    "key": "zhihu",
+    "title": "执壶 · 短颈鼓腹",
+    "three": "128",
+    "renderer": true,
+    "grid": true,
+    "mesh": true,
+    "glaze": true,
+    "bandsObj": true,
+    "texLoaded": true,
+    "texW": 2024,
+    "caseN": 77,
+    "scrollN": 6,
+    "groups": {
+      "classical": 16,
+      "legacy": 5,
+      "intake": 11,
+      "gen4": 4,
+      "classical2": 4,
+      "gen5": 3,
+      "gap": 10,
+      "gap2": 24
+    },
+    "focus": "zhihu",
+    "gateText": "阶段闸门：经典轨 14/14 全绿 → 「全部跑」把遗漏审计剩余项补完：第二批 24 件 / 7 族（瓶 5 / 罐 4 / 尊觚 1 / 壶 3 / 碗杯盘 6 / 棱器 1 / 杂器 4），四期 12 项闸门单独判定，一/二/三期历史闸门与旧 53 件 profile 逐点不变。共 77 器型八组；22 条口径零待做；V13 四档棱线独立大页 / 一型六相第六相仍未做，如实登记不升格。⑮ 器型总谱档可查。",
+    "grpN": 8,
+    "pendN": 11,
+    "caseBtnN": 77,
+    "atlasN": 24,
+    "atlasGate": {
+      "checks_n": 12,
+      "passed": true,
+      "canonical_total": 52
+    },
+    "atlasFamily": "壶类 3 / 尊觚类 1 / 杂器类 4 / 棱器类 1 / 瓶类 5 / 碗杯盘类 6 / 缸罐类 4",
+    "atlasGapsN": 5,
+    "scrollNow": 1.0656,
+    "singleVar": true
+  },
+  "rendered_gap2": [
+    {
+      "key": "zhuiba",
+      "title": "锥把瓶",
+      "group": "gap2",
+      "verts": 1440,
+      "w": 2024
+    },
+    {
+      "key": "xigua",
+      "title": "西瓜罐",
+      "group": "gap2",
+      "verts": 1440,
+      "w": 2024
+    },
+    {
+      "key": "lianzuo",
+      "title": "觚形连座器",
+      "group": "gap2",
+      "verts": 1440,
+      "w": 2024
+    },
+    {
+      "key": "sengmao",
+      "title": "僧帽壶",
+      "group": "gap2",
+      "verts": 1440,
+      "w": 2024
+    },
+    {
+      "key": "gaozu",
+      "title": "高足杯",
+      "group": "gap2",
+      "verts": 1440,
+      "w": 2024
+    },
+    {
+      "key": "shierleng",
+      "title": "十二棱瓶",
+      "group": "gap2",
+      "verts": 1440,
+      "w": 2024
+    },
+    {
+      "key": "geshi",
+      "title": "鬲式炉",
+      "group": "gap2",
+      "verts": 1440,
+      "w": 2024
+    }
+  ],
+  "atlas_view": {
+    "mode": "atlas",
+    "png_bytes": 136331
+  },
+  "mode_regression": {
+    "⑭": true,
+    "⑬": true,
+    "⑫": true,
+    "⑪": true
+  },
+  "scroll_cycle": [
+    {
+      "name": "AI 星云青花",
+      "w": 2024,
+      "seam": 0.8025
+    },
+    {
+      "name": "程序化六层",
+      "w": 2024,
+      "seam": 1.0258
+    },
+    {
+      "name": "gen4 · 设计基因终代",
+      "w": 2024,
+      "seam": 0.8889
+    },
+    {
+      "name": "纹饰渐进 round2",
+      "w": 2024,
+      "seam": 0.9126
+    },
+    {
+      "name": "纹饰渐进 round3",
+      "w": 2024,
+      "seam": 1.0728
+    },
+    {
+      "name": "AI 青花六层",
+      "w": 2024,
+      "seam": 1.0656
+    }
+  ],
+  "intake_still_clickable": {
+    "key": "ai_guided_v3",
+    "group": "intake"
+  },
+  "drag_changed_pixels": true,
+  "yaw_after_drag": 2.213,
+  "offline": {
+    "external_refs": 4,
+    "real_external": 0,
+    "ok": true,
+    "bad_examples": [],
+    "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+  },
+  "console_page_errors": [],
+  "judge": "chromium 实开：77 器型八组 / ⑮ 器型总谱 / 补谱二批 7 族抽样渲染 / ⑭⑬⑫⑪ 档回归 / 6 母本 / 受理队列仍可点 / 拖拽像素变化 / 0 错误 / 零外链"
+}

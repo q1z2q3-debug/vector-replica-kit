@@ -1,0 +1,56 @@
+{
+  "method": "redraw_from_delivered_svg",
+  "note": "几何输入为本 kit 已交付的 SVG 路径，非原图位图、非配置参数",
+  "source_svg": "out/refine_final/refined.svg",
+  "path_count": 2208,
+  "kinds": {
+    "bezier": 1803,
+    "line": 405
+  },
+  "stroke_width": 1.2,
+  "line_color": "#d12f2a",
+  "rdp_eps": 0.8,
+  "tension": 0.55,
+  "layers": {
+    "view1_body": 227,
+    "view1_lid": 240,
+    "view3_top_body": 578,
+    "view3_top_spout": 152,
+    "view1_handle": 125,
+    "view2_body": 220,
+    "view1_spout": 70,
+    "view2_knob": 62,
+    "view2_spout": 84,
+    "view2_lid": 235,
+    "view2_handle": 115,
+    "view3_top_handle": 40,
+    "view1_knob": 60
+  },
+  "recolorable": true,
+  "fidelity": {
+    "chamfer": 0.883,
+    "bands": {
+      "view_1": 0.879,
+      "view_2": 0.886,
+      "view_3": 0.883
+    },
+    "worst_band": "view_2",
+    "coverage": {
+      "ref_covered": 0.9882,
+      "out_supported": 0.9996
+    },
+    "wire_pixels": {
+      "ref": 96733,
+      "out": 95718
+    },
+    "pixel_ratio": 0.99
+  },
+  "raw_path_count": 2208,
+  "median_path_len": 19.05,
+  "support_mean": 1.0,
+  "jitter": {
+    "turn_per_px": 0.1035,
+    "total_turn_rad": 6129.2,
+    "total_len": 59233.4
+  }
+}

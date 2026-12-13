@@ -1,0 +1,128 @@
+{
+  "version": "3.9",
+  "user_directive": "继续",
+  "method": "A_full_spectrum_triview_and_dimensions + twelfth_template_derivation",
+  "base": "v3.8 77 器型八组 / 单文件零外链",
+  "done_this_round": [
+    "77 件正/侧/俯三视由同一 verts 极值投影",
+    "展开比/画幅/棱数/族/出处/caveat/构件数全表落盘可检索",
+    "独立图册单文件页：翻页/搜索/族筛选/全表切换",
+    "六期 14 项闸门全绿；历史例外如实登记不放宽判据",
+    "修 B45 口径分叉：caveat 以 v3.8 台账为唯一口径"
+  ],
+  "table": {
+    "path": "examples/v39/全谱三视图与尺寸全表.json",
+    "bytes": 318764,
+    "count": 77,
+    "sha256": "bb65b449395b6688ea3f67566b418f7574966bb2990b1720be7b8a8726c5d2bc"
+  },
+  "triview": {
+    "count": 77,
+    "homologous": true,
+    "note": "三视由同一 verts 极值投影；俯视只取代表环并如实标注；展开比按实测 2π·rmax/H、与标称插值微差逐件记录；UV 弧长口径差与 cos(π/n) 投影差不抹平"
+  },
+  "gate": {
+    "checks": {
+      "count_77": true,
+      "eight_groups": true,
+      "all_fields_present": true,
+      "triview_from_same_verts": true,
+      "triview_shape_wellformed": true,
+      "strict_band_for_new_forms": true,
+      "legacy_exceptions_honest": true,
+      "range_recorded": true,
+      "h_px_formula": true,
+      "declared_matches_or_delta_recorded": true,
+      "seam_in_range": true,
+      "facet_cos_honest": true,
+      "no_semantic_conflict": true,
+      "single_variable": true
+    },
+    "passed": true,
+    "phase": 6,
+    "checks_n": 14,
+    "ratio_range": [
+      1.0449,
+      5.4632
+    ],
+    "h_px_range": [
+      375,
+      1960
+    ],
+    "families": [
+      "AI 指导轨",
+      "创新轨 · gen4",
+      "创新轨 · gen5",
+      "原创轨",
+      "双向提升轨",
+      "器形轨",
+      "壶类",
+      "尊觚类",
+      "杂器类",
+      "棱器类",
+      "瓶类",
+      "瓶类 · 经典复核",
+      "生成轨",
+      "碗杯盘类",
+      "结构轨",
+      "缸罐类"
+    ],
+    "group_counts": {
+      "classical": 16,
+      "classical2": 4,
+      "gap": 10,
+      "gap2": 24,
+      "gen4": 4,
+      "gen5": 3,
+      "intake": 11,
+      "legacy": 5
+    },
+    "legacy_exceptions": [
+      {
+        "key": "kongxiang",
+        "title": "舍利子空相水洗",
+        "ratio": 5.4632,
+        "h_px": 375
+      },
+      {
+        "key": "bodhi",
+        "title": "菩提無礙壺",
+        "ratio": 3.272,
+        "h_px": 626
+      },
+      {
+        "key": "portrait",
+        "title": "般若自在烧壶",
+        "ratio": 3.7699,
+        "h_px": 543
+      }
+    ],
+    "declaration": "三视由同一 verts 极值投影；俯视只取代表环并如实标注；展开比按实测 2π·rmax/H、与标称插值微差逐件记录；UV 弧长口径差与 cos(π/n) 投影差不抹平"
+  },
+  "atlas": {
+    "path": "out/v39/全谱三视图与尺寸图册.html",
+    "bytes": 327401,
+    "offline": {
+      "external_refs": 0,
+      "real_external": 0,
+      "ok": true,
+      "bad_examples": [],
+      "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+    },
+    "rows": 77
+  },
+  "main_page": {
+    "path": "out/v39/继续_全谱三视图_拓扑线框可旋转3D.html",
+    "bytes": 31949084,
+    "offline": {
+      "external_refs": 4,
+      "real_external": 0,
+      "ok": true,
+      "bad_examples": [],
+      "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+    },
+    "models": 77,
+    "catalog_samples": 6
+  },
+  "declaration": "三视同源由同一 verts 投影；俯视只取代表环并如实标注；3 件历史案例轨宽口器超严格界如实登记例外、不裁件；caveat 唯一口径是 v3.8 台账；77 器型八组与外壳 verts 不变、受理队列 11 件仍 0 升格；不宣称审美提升"
+}

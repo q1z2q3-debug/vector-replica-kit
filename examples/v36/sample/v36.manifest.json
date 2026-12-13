@@ -1,0 +1,416 @@
+{
+  "version": "3.6",
+  "user_directive": "全部跑",
+  "method": "gap_audit_remainder + phase4_gate + ninth_template_derivation",
+  "base": "v3.5 53 器型七组 / 单文件零外链",
+  "done_this_round": [
+    "遗漏审计剩余 24 件 / 7 族全部补谱（碗杯盘族补成整族）",
+    "四期 12 项闸门单独判定，一/二/三期闸门不动",
+    "77 器型八组回流同一可旋转 3D 页，新增 ⑮ 器型总谱档",
+    "非器型缺口（V13 四档 / 六相）如实登记、不升格"
+  ],
+  "gap2": {
+    "gate": {
+      "checks": {
+        "count": true,
+        "families_covered": true,
+        "bowl_family_completed": true,
+        "no_collision_with_any_phase": true,
+        "all_provenance": true,
+        "all_profile_30": true,
+        "ratio_sane": true,
+        "h_px_sane": true,
+        "monotonic": true,
+        "doc_anchor_unchanged": true,
+        "phase1_2_3_gates_still_green": true,
+        "non_form_gaps_honest": true
+      },
+      "passed": true,
+      "phase": 4,
+      "canonical_total": 52,
+      "families": [
+        "壶类",
+        "尊觚类",
+        "杂器类",
+        "棱器类",
+        "瓶类",
+        "碗杯盘类",
+        "缸罐类"
+      ],
+      "family_counts": {
+        "壶类": 3,
+        "尊觚类": 1,
+        "杂器类": 4,
+        "棱器类": 1,
+        "瓶类": 5,
+        "碗杯盘类": 6,
+        "缸罐类": 4
+      },
+      "non_form_gaps": [
+        {
+          "item": "引擎轨 V13 四档棱线独立大页",
+          "status": "未做",
+          "note": "本链 facets 参数支持 6/8/12/4 棱，但无四档可切独立大页；文档口径 D18 仍为「部分符合」，不升格"
+        },
+        {
+          "item": "一型六相 · 第六相（几何彩陶 / 骨瓷 / 摩洛哥彩陶）",
+          "status": "未做",
+          "note": "本链 P 键 5 相视觉釉色壳；sha256 零偏差比逐像素相同更强，但相数与口径不同，D15 仍为「部分符合」"
+        },
+        {
+          "item": "卷 21–30 第三批",
+          "status": "按文档口径不并入",
+          "note": "文档写明「另存未并入本链」，本链同样不并入，口径一致，不算遗漏"
+        },
+        {
+          "item": "GB 级母本 / 冷存 Releases",
+          "status": "部分符合",
+          "note": "30 卷原卷按原路径冷存在 examples/v34/assets/scrolls/，但无 Releases v-coldstore-* 实体；如实保留 D12 部分符合"
+        }
+      ],
+      "note": "四期 12 项闸门单独判定，不覆盖一/二/三期任何历史闸门；碗杯盘族补成 7 件（含三期斗笠碗）；非器型项只登记、不计入器型数"
+    },
+    "dossier": {
+      "count": 24,
+      "families": {
+        "壶类": 3,
+        "尊觚类": 1,
+        "杂器类": 4,
+        "棱器类": 1,
+        "瓶类": 5,
+        "碗杯盘类": 6,
+        "缸罐类": 4
+      },
+      "table": [
+        {
+          "key": "zhuiba",
+          "title": "锥把瓶",
+          "family": "瓶类",
+          "era": "康熙锥把瓶 · 豇豆红",
+          "features": "细长锥把颈 · 小口 · 圆鼓扁腹 · 矮圈足，颈长近器高一半",
+          "ratio": 1.3509,
+          "h_px": 1516,
+          "facets": 0,
+          "caveat": "",
+          "sha256": "0d8f5efad601fc4ae3c232dba493c86890d165fe0e3908caf16f8b6b3bcb84c9"
+        },
+        {
+          "key": "zhichui",
+          "title": "纸槌瓶",
+          "family": "瓶类",
+          "era": "宋汝窑 / 明清仿纸槌瓶",
+          "features": "盘口短直颈 · 折肩 · 直筒腹微收 · 平底，形如纸槌",
+          "ratio": 1.2566,
+          "h_px": 1630,
+          "facets": 0,
+          "caveat": "盘口为口沿外翻，本链按直口近似，如实记录",
+          "sha256": "c56e66506e7c88c440a455ccfd0f8722de493839e1f05be41a57db094daa8a92"
+        },
+        {
+          "key": "denglong",
+          "title": "灯笼瓶",
+          "family": "瓶类",
+          "era": "乾隆灯笼瓶",
+          "features": "短颈 · 圆肩 · 筒状鼓腹如灯笼 · 圈足，腹高占器身大半",
+          "ratio": 1.4451,
+          "h_px": 1417,
+          "facets": 0,
+          "caveat": "",
+          "sha256": "2750195d81509f44332c4715be562055af6bf773a562852bfa43f1655891748c"
+        },
+        {
+          "key": "taibai",
+          "title": "太白尊 / 莱菔尊",
+          "family": "瓶类",
+          "era": "康熙太白尊 · 豇豆红文房具",
+          "features": "小口短颈 · 半球形宽肩 · 腹下急收 · 平底，矮圆如莱菔",
+          "ratio": 1.665,
+          "h_px": 1230,
+          "facets": 0,
+          "caveat": "太白尊为矮器，展开比口径仍按 2πr/H 同算",
+          "sha256": "99391551d779a6b2f7effe0b75b681d71a52f7cf0befc10b81c6bf7b51217fb4"
+        },
+        {
+          "key": "pankou",
+          "title": "盘口瓶",
+          "family": "瓶类",
+          "era": "六朝青瓷 / 唐盘口瓶",
+          "features": "大盘口 · 长束颈 · 丰肩 · 鼓腹下收 · 平底",
+          "ratio": 1.4451,
+          "h_px": 1417,
+          "facets": 0,
+          "caveat": "盘口按口沿外撇半径近似，非独立盘口构件",
+          "sha256": "4569ce8b9a9513984b2ca40d0bd8651a78820b74a7111e5bdf51ad30a45ed229"
+        },
+        {
+          "key": "xigua",
+          "title": "西瓜罐",
+          "family": "缸罐类",
+          "era": "清中期西瓜罐",
+          "features": "小口 · 圆鼓腹近球 · 矮圈足，盖钮为附加构件",
+          "ratio": 1.7279,
+          "h_px": 1185,
+          "facets": 0,
+          "caveat": "盖钮为附加构件，本链只立回转主体",
+          "sha256": "0befc8c87e40336077bc8bd9b1acd7961019acf0429d208b1928b2a9204af558"
+        },
+        {
+          "key": "zhouguan",
+          "title": "粥罐",
+          "family": "缸罐类",
+          "era": "清中期粥罐",
+          "features": "直口 · 短颈 · 筒腹近等径 · 圈足，矮阔",
+          "ratio": 1.332,
+          "h_px": 1538,
+          "facets": 0,
+          "caveat": "双耳为附加构件，本链只立回转主体",
+          "sha256": "1c971cf4512afc1e3979fbc0750988925c4de93ef3aa02be6fae649f06f6321e"
+        },
+        {
+          "key": "sixi",
+          "title": "四系罐",
+          "family": "缸罐类",
+          "era": "六朝至唐四系罐",
+          "features": "直口 · 丰肩 · 鼓腹 · 平底，肩部四系为附加构件",
+          "ratio": 1.5394,
+          "h_px": 1330,
+          "facets": 0,
+          "caveat": "四系为附加构件，本链只立回转主体",
+          "sha256": "6836a8b1cd38a22cd566c97deafb4f917f1dd45b4debd6cb14368d1b0e04ec99"
+        },
+        {
+          "key": "gaiguan",
+          "title": "盖罐",
+          "family": "缸罐类",
+          "era": "明宣德 / 清盖罐",
+          "features": "直口 · 丰肩 · 鼓腹下收 · 圈足，宝珠顶盖为附加构件",
+          "ratio": 1.4954,
+          "h_px": 1370,
+          "facets": 0,
+          "caveat": "宝珠顶盖为附加构件，本链只立回转主体",
+          "sha256": "011ed01a91b3f14ba61ee6997e7ec705e64eda0ea0fe0d946c3e50c882d91fab"
+        },
+        {
+          "key": "lianzuo",
+          "title": "觚形连座器",
+          "family": "尊觚类",
+          "era": "明清觚形连座供器",
+          "features": "大喇叭口 · 长细颈 · 中鼓腹 · 高台座外撇，口足皆张",
+          "ratio": 1.6965,
+          "h_px": 1207,
+          "facets": 0,
+          "caveat": "连座按连续剖面近似，座与觚的分段台面未另立环线",
+          "sha256": "c94a6b3dc8b5770afeb6b7b57bfa8792af73b07201dd631df900d05b2da72be8"
+        },
+        {
+          "key": "sengmao",
+          "title": "僧帽壶",
+          "family": "壶类",
+          "era": "明宣德 / 紫砂僧帽壶",
+          "features": "僧帽口沿 · 短颈 · 鼓腹 · 圈足，流与曲柄为附加构件",
+          "ratio": 1.3823,
+          "h_px": 1482,
+          "facets": 0,
+          "caveat": "僧帽口阶、流、柄均为附加构件，本链只立回转主体",
+          "sha256": "161344c6f9aba8dea8e4a57b21d697551c3cb91df29af50297656d2cfb610f53"
+        },
+        {
+          "key": "jitou",
+          "title": "鸡头壶",
+          "family": "壶类",
+          "era": "六朝越窑鸡头壶",
+          "features": "盘口 · 细颈 · 圆鼓腹 · 平底，鸡头流与圆柄为附加构件",
+          "ratio": 1.3823,
+          "h_px": 1482,
+          "facets": 0,
+          "caveat": "鸡头流与圆柄为附加构件，本链只立回转主体",
+          "sha256": "9f092ae4d4acc3339334a97e66a0f1fc6dd791bc8c13056eaaf45c2ba532c4e4"
+        },
+        {
+          "key": "tuohu",
+          "title": "唾壶",
+          "family": "壶类",
+          "era": "六朝至宋唾壶 / 渣斗近亲",
+          "features": "大撇口 · 极短束颈 · 扁圆腹 · 矮圈足，矮阔",
+          "ratio": 1.6965,
+          "h_px": 1207,
+          "facets": 0,
+          "caveat": "与渣斗形近，按器高归一后独立成件，不合并",
+          "sha256": "9bfb7c068eb6aed202d2f1e8b9e23b316350dd624ab30eb3600a3e18e09c402c"
+        },
+        {
+          "key": "gaozu",
+          "title": "高足杯",
+          "family": "碗杯盘类",
+          "era": "元明高足杯 / 马上杯",
+          "features": "撇口深腹 · 腹下骤收 · 细高足外撇，足长近器高四成",
+          "ratio": 1.9478,
+          "h_px": 1051,
+          "facets": 0,
+          "caveat": "敞口浅器：展开比按 2πr/H 同算，UV 需弧长参数化",
+          "sha256": "75e9b3143d37515db49339cee2bd2df096f23f44bada2157fabeb022d7fa5357"
+        },
+        {
+          "key": "yashou",
+          "title": "压手杯",
+          "family": "碗杯盘类",
+          "era": "明永乐压手杯",
+          "features": "撇口 · 深弧腹 · 矮圈足，口沿厚而重心稳",
+          "ratio": 2.0735,
+          "h_px": 988,
+          "facets": 0,
+          "caveat": "敞口浅器：展开比按 2πr/H 同算，UV 需弧长参数化",
+          "sha256": "024d0947a757e5dfe10c6fcbb730699527e21ab7eb321494b56df86ab5e64338"
+        },
+        {
+          "key": "jigang",
+          "title": "鸡缸杯",
+          "family": "碗杯盘类",
+          "era": "明成化鸡缸杯",
+          "features": "敞口 · 浅斜直壁 · 卧足，矮阔近坦口",
+          "ratio": 2.1363,
+          "h_px": 959,
+          "facets": 0,
+          "caveat": "敞口浅器：展开比按 2πr/H 同算，UV 需弧长参数化",
+          "sha256": "f87607e4280461f313147afd4840840aaf6148fae9de712074bec2ae58af7f36"
+        },
+        {
+          "key": "zhantuo",
+          "title": "盏托",
+          "family": "碗杯盘类",
+          "era": "宋影青 / 建窑盏托",
+          "features": "浅盘托面外张 · 中心承圈微凸 · 矮圈足，极扁",
+          "ratio": 2.2619,
+          "h_px": 905,
+          "facets": 0,
+          "caveat": "中心承圈未另立环线；极扁器展开比偏大，如实记录",
+          "sha256": "4af5a2c3c3f6ceb6aff61238162649aa7712506f3b01c0569c162b139b2b8669"
+        },
+        {
+          "key": "dunshi",
+          "title": "墩式碗",
+          "family": "碗杯盘类",
+          "era": "明墩式碗",
+          "features": "直口 · 深直壁近筒 · 下腹圆收 · 矮圈足",
+          "ratio": 1.8221,
+          "h_px": 1124,
+          "facets": 0,
+          "caveat": "敞口深器：展开比按 2πr/H 同算",
+          "sha256": "01cc9d6f434a281d0962d7a05d9125d75a0127f55cd68446d55b66509b48b038"
+        },
+        {
+          "key": "dapan",
+          "title": "大盘",
+          "family": "碗杯盘类",
+          "era": "元明青花大盘",
+          "features": "折沿大口 · 浅弧壁 · 矮圈足，径高比极大",
+          "ratio": 2.4819,
+          "h_px": 825,
+          "facets": 0,
+          "caveat": "折沿按连续斜壁近似；极扁器展开比最大，如实记录不裁掉",
+          "sha256": "e53d6f5a3e3b9fb063092fc2a6ff0dd54137c1719374bce370c138d4e28ad90f"
+        },
+        {
+          "key": "shierleng",
+          "title": "十二棱瓶",
+          "family": "棱器类",
+          "era": "明清十二棱瓶",
+          "features": "直口 · 丰肩 · 鼓腹下收 · 十二棱环向分面",
+          "ratio": 1.4326,
+          "h_px": 1430,
+          "facets": 12,
+          "caveat": "12 棱外接圆与边向投影差按 cos(π/12) 如实记录",
+          "sha256": "d64f5148bca90bcc1c6f07ec43b22ad64f20f15b3221ad1c6b6e4156badf9b67"
+        },
+        {
+          "key": "geshi",
+          "title": "鬲式炉",
+          "family": "杂器类",
+          "era": "宋龙泉鬲式炉",
+          "features": "宽折沿 · 短颈 · 扁圆腹 · 三足（本链只立回转主体）",
+          "ratio": 1.885,
+          "h_px": 1086,
+          "facets": 0,
+          "caveat": "三足与出筋为附加构件，本链只立回转主体",
+          "sha256": "d7df057c75909671bcb559cee9dad4bdf68a21b6a70747573d1a4e4da9e0073d"
+        },
+        {
+          "key": "bitong",
+          "title": "笔筒",
+          "family": "杂器类",
+          "era": "明末清初笔筒",
+          "features": "直口 · 直筒腹等径 · 平底 / 浅圈足，无颈无肩",
+          "ratio": 1.3509,
+          "h_px": 1516,
+          "facets": 0,
+          "caveat": "纯筒形：展开比按最大半径（近等径）同算",
+          "sha256": "2256adb94dbf789e9c97fe243ffdab8cbcbb08fb755889e70eb9477f490440fe"
+        },
+        {
+          "key": "huapen",
+          "title": "花盆",
+          "family": "杂器类",
+          "era": "明宣德 / 清花盆",
+          "features": "大折沿 · 斜直壁下收 · 矮圈足，口大于足近一倍",
+          "ratio": 2.0735,
+          "h_px": 988,
+          "facets": 0,
+          "caveat": "折沿按连续斜壁近似",
+          "sha256": "33aadc0b25b19aff9a92d631f2e943d03f816fc0d8bf2af5b5f0df3e9b8f49cc"
+        },
+        {
+          "key": "zhutai",
+          "title": "烛台",
+          "family": "杂器类",
+          "era": "明清瓷烛台",
+          "features": "小承盘 · 细长柱 · 中鼓节 · 大高足外撇",
+          "ratio": 1.6022,
+          "h_px": 1278,
+          "facets": 0,
+          "caveat": "承盘与烛扦按连续剖面近似，不另立构件网格",
+          "sha256": "a152b093360440b64a82d70e300d6df36907adeafe6a637c0b5fd1799ec0cd23"
+        }
+      ],
+      "declaration": "全部按年代器型规范参数化的生成推断剖面，非实测复原；附加构件只立回转主体并如实标注；碗杯盘族 UV 弧长口径差、棱器 cos(π/n) 差均如实记录"
+    }
+  },
+  "registry": {
+    "counts": {
+      "classical": 16,
+      "legacy": 5,
+      "intake": 11,
+      "gen4": 4,
+      "classical2": 4,
+      "gen5": 3,
+      "gap": 10,
+      "gap2": 24
+    },
+    "total": 77,
+    "old_53_profiles_preserved": true,
+    "path": "examples/v36/forms/registry_v36.json"
+  },
+  "page": {
+    "path": "out/v36/全部跑_拓扑线框可旋转3D.html",
+    "bytes": 31735175,
+    "offline": {
+      "external_refs": 4,
+      "real_external": 0,
+      "ok": true,
+      "bad_examples": [],
+      "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+    },
+    "models": 77,
+    "counts": {
+      "classical": 16,
+      "legacy": 5,
+      "intake": 11,
+      "gen4": 4,
+      "classical2": 4,
+      "gen5": 3,
+      "gap": 10,
+      "gap2": 24
+    },
+    "scrolls": 6
+  },
+  "declaration": "全部为生成推断剖面、非实测复原；附加构件只立回转主体并逐件标 caveat；V13 四档棱线独立大页与一型六相第六相仍未做；受理队列 11 件仍 0 升格；不宣称审美提升"
+}

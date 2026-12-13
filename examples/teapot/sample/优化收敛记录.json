@@ -1,0 +1,594 @@
+[
+  {
+    "round": 0,
+    "params": [
+      1.3,
+      1.2,
+      0.35,
+      0.0
+    ],
+    "objective": 11.8257,
+    "veto": true,
+    "chamfer": 0.851,
+    "paths": 2995,
+    "pixel_ratio": 0.981
+  },
+  {
+    "round": 1,
+    "params": [
+      1.3,
+      1.2,
+      0.75,
+      0.0
+    ],
+    "objective": 11.9816,
+    "veto": true,
+    "chamfer": 0.85,
+    "paths": 3376,
+    "pixel_ratio": 0.958
+  },
+  {
+    "round": 2,
+    "params": [
+      1.3,
+      1.8,
+      0.35,
+      0.0
+    ],
+    "objective": 11.6426,
+    "veto": true,
+    "chamfer": 0.849,
+    "paths": 2512,
+    "pixel_ratio": 0.999
+  },
+  {
+    "round": 3,
+    "params": [
+      1.3,
+      1.8,
+      0.75,
+      0.0
+    ],
+    "objective": 11.7347,
+    "veto": true,
+    "chamfer": 0.851,
+    "paths": 2742,
+    "pixel_ratio": 0.988
+  },
+  {
+    "round": 4,
+    "params": [
+      1.3,
+      2.5,
+      0.35,
+      0.0
+    ],
+    "objective": 1.5924,
+    "veto": false,
+    "chamfer": 0.842,
+    "paths": 2304,
+    "pixel_ratio": 1.015
+  },
+  {
+    "round": 5,
+    "params": [
+      1.3,
+      2.5,
+      0.75,
+      0.0
+    ],
+    "objective": 1.6381,
+    "veto": false,
+    "chamfer": 0.845,
+    "paths": 2485,
+    "pixel_ratio": 1.006
+  },
+  {
+    "round": 6,
+    "params": [
+      1.3,
+      3.2,
+      0.35,
+      0.0
+    ],
+    "objective": 1.5846,
+    "veto": false,
+    "chamfer": 0.842,
+    "paths": 2208,
+    "pixel_ratio": 1.029
+  },
+  {
+    "round": 7,
+    "params": [
+      1.3,
+      3.2,
+      0.75,
+      0.0
+    ],
+    "objective": 1.6183,
+    "veto": false,
+    "chamfer": 0.845,
+    "paths": 2351,
+    "pixel_ratio": 1.02
+  },
+  {
+    "round": 8,
+    "params": [
+      1.5,
+      1.2,
+      0.35,
+      0.0
+    ],
+    "objective": 1.7991,
+    "veto": false,
+    "chamfer": 0.842,
+    "paths": 2995,
+    "pixel_ratio": 1.008
+  },
+  {
+    "round": 9,
+    "params": [
+      1.5,
+      1.2,
+      0.75,
+      0.0
+    ],
+    "objective": 1.9342,
+    "veto": false,
+    "chamfer": 0.841,
+    "paths": 3376,
+    "pixel_ratio": 0.982
+  },
+  {
+    "round": 10,
+    "params": [
+      1.5,
+      1.8,
+      0.35,
+      0.0
+    ],
+    "objective": 1.681,
+    "veto": false,
+    "chamfer": 0.841,
+    "paths": 2512,
+    "pixel_ratio": 1.03
+  },
+  {
+    "round": 11,
+    "params": [
+      1.5,
+      1.8,
+      0.75,
+      0.0
+    ],
+    "objective": 1.7347,
+    "veto": false,
+    "chamfer": 0.843,
+    "paths": 2742,
+    "pixel_ratio": 1.017
+  },
+  {
+    "round": 12,
+    "params": [
+      1.5,
+      2.5,
+      0.35,
+      0.0
+    ],
+    "objective": 1.6366,
+    "veto": false,
+    "chamfer": 0.835,
+    "paths": 2304,
+    "pixel_ratio": 1.047
+  },
+  {
+    "round": 13,
+    "params": [
+      1.5,
+      2.5,
+      0.75,
+      0.0
+    ],
+    "objective": 1.6797,
+    "veto": false,
+    "chamfer": 0.837,
+    "paths": 2485,
+    "pixel_ratio": 1.037
+  },
+  {
+    "round": 14,
+    "params": [
+      1.5,
+      3.2,
+      0.35,
+      0.0
+    ],
+    "objective": 1.631,
+    "veto": false,
+    "chamfer": 0.834,
+    "paths": 2208,
+    "pixel_ratio": 1.063
+  },
+  {
+    "round": 15,
+    "params": [
+      1.5,
+      3.2,
+      0.75,
+      0.0
+    ],
+    "objective": 1.6621,
+    "veto": false,
+    "chamfer": 0.836,
+    "paths": 2351,
+    "pixel_ratio": 1.053
+  },
+  {
+    "round": 16,
+    "params": [
+      1.7,
+      1.2,
+      0.35,
+      0.0
+    ],
+    "objective": 1.8807,
+    "veto": false,
+    "chamfer": 0.826,
+    "paths": 2995,
+    "pixel_ratio": 1.069
+  },
+  {
+    "round": 17,
+    "params": [
+      1.7,
+      1.2,
+      0.75,
+      0.0
+    ],
+    "objective": 1.9524,
+    "veto": false,
+    "chamfer": 0.824,
+    "paths": 3376,
+    "pixel_ratio": 1.04
+  },
+  {
+    "round": 18,
+    "params": [
+      1.7,
+      1.8,
+      0.35,
+      0.0
+    ],
+    "objective": 1.7632,
+    "veto": false,
+    "chamfer": 0.824,
+    "paths": 2512,
+    "pixel_ratio": 1.092
+  },
+  {
+    "round": 19,
+    "params": [
+      1.7,
+      1.8,
+      0.75,
+      0.0
+    ],
+    "objective": 1.8169,
+    "veto": false,
+    "chamfer": 0.826,
+    "paths": 2742,
+    "pixel_ratio": 1.079
+  },
+  {
+    "round": 20,
+    "params": [
+      1.7,
+      2.5,
+      0.35,
+      0.0
+    ],
+    "objective": 1.7188,
+    "veto": false,
+    "chamfer": 0.818,
+    "paths": 2304,
+    "pixel_ratio": 1.109
+  },
+  {
+    "round": 21,
+    "params": [
+      1.7,
+      2.5,
+      0.75,
+      0.0
+    ],
+    "objective": 1.7629,
+    "veto": false,
+    "chamfer": 0.821,
+    "paths": 2485,
+    "pixel_ratio": 1.099
+  },
+  {
+    "round": 22,
+    "params": [
+      1.7,
+      3.2,
+      0.35,
+      0.0
+    ],
+    "objective": 1.7158,
+    "veto": false,
+    "chamfer": 0.818,
+    "paths": 2208,
+    "pixel_ratio": 1.126
+  },
+  {
+    "round": 23,
+    "params": [
+      1.7,
+      3.2,
+      0.75,
+      0.0
+    ],
+    "objective": 1.7469,
+    "veto": false,
+    "chamfer": 0.82,
+    "paths": 2351,
+    "pixel_ratio": 1.116
+  },
+  {
+    "round": 24,
+    "params": [
+      1.9,
+      1.2,
+      0.35,
+      0.0
+    ],
+    "objective": 1.9191,
+    "veto": false,
+    "chamfer": 0.826,
+    "paths": 2995,
+    "pixel_ratio": 1.093
+  },
+  {
+    "round": 25,
+    "params": [
+      1.9,
+      1.2,
+      0.75,
+      0.0
+    ],
+    "objective": 1.986,
+    "veto": false,
+    "chamfer": 0.824,
+    "paths": 3376,
+    "pixel_ratio": 1.061
+  },
+  {
+    "round": 26,
+    "params": [
+      1.9,
+      1.8,
+      0.35,
+      0.0
+    ],
+    "objective": 1.808,
+    "veto": false,
+    "chamfer": 0.824,
+    "paths": 2512,
+    "pixel_ratio": 1.12
+  },
+  {
+    "round": 27,
+    "params": [
+      1.9,
+      1.8,
+      0.75,
+      0.0
+    ],
+    "objective": 1.8585,
+    "veto": false,
+    "chamfer": 0.826,
+    "paths": 2742,
+    "pixel_ratio": 1.105
+  },
+  {
+    "round": 28,
+    "params": [
+      1.9,
+      2.5,
+      0.35,
+      0.0
+    ],
+    "objective": 1.7678,
+    "veto": false,
+    "chamfer": 0.819,
+    "paths": 2304,
+    "pixel_ratio": 1.139
+  },
+  {
+    "round": 29,
+    "params": [
+      1.9,
+      2.5,
+      0.75,
+      0.0
+    ],
+    "objective": 1.8093,
+    "veto": false,
+    "chamfer": 0.821,
+    "paths": 2485,
+    "pixel_ratio": 1.128
+  },
+  {
+    "round": 30,
+    "params": [
+      1.9,
+      3.2,
+      0.35,
+      0.0
+    ],
+    "objective": 1.7644,
+    "veto": false,
+    "chamfer": 0.817,
+    "paths": 2208,
+    "pixel_ratio": 1.157
+  },
+  {
+    "round": 31,
+    "params": [
+      1.9,
+      3.2,
+      0.75,
+      0.0
+    ],
+    "objective": 1.7939,
+    "veto": false,
+    "chamfer": 0.819,
+    "paths": 2351,
+    "pixel_ratio": 1.146
+  },
+  {
+    "round": 32,
+    "params": [
+      2.1,
+      1.2,
+      0.35,
+      0.0
+    ],
+    "objective": 1.9741,
+    "veto": false,
+    "chamfer": 0.825,
+    "paths": 2995,
+    "pixel_ratio": 1.128
+  },
+  {
+    "round": 33,
+    "params": [
+      2.1,
+      1.2,
+      0.75,
+      0.0
+    ],
+    "objective": 2.0336,
+    "veto": false,
+    "chamfer": 0.822,
+    "paths": 3376,
+    "pixel_ratio": 1.092
+  },
+  {
+    "round": 34,
+    "params": [
+      2.1,
+      1.8,
+      0.35,
+      0.0
+    ],
+    "objective": 1.8684,
+    "veto": false,
+    "chamfer": 0.822,
+    "paths": 2512,
+    "pixel_ratio": 1.159
+  },
+  {
+    "round": 35,
+    "params": [
+      2.1,
+      1.8,
+      0.75,
+      0.0
+    ],
+    "objective": 1.9183,
+    "veto": false,
+    "chamfer": 0.825,
+    "paths": 2742,
+    "pixel_ratio": 1.143
+  },
+  {
+    "round": 36,
+    "params": [
+      2.1,
+      2.5,
+      0.35,
+      0.0
+    ],
+    "objective": 1.833,
+    "veto": false,
+    "chamfer": 0.817,
+    "paths": 2304,
+    "pixel_ratio": 1.181
+  },
+  {
+    "round": 37,
+    "params": [
+      2.1,
+      2.5,
+      0.75,
+      0.0
+    ],
+    "objective": 1.8739,
+    "veto": false,
+    "chamfer": 0.82,
+    "paths": 2485,
+    "pixel_ratio": 1.169
+  },
+  {
+    "round": 38,
+    "params": [
+      2.1,
+      3.2,
+      0.35,
+      0.0
+    ],
+    "objective": 1.8322,
+    "veto": false,
+    "chamfer": 0.816,
+    "paths": 2208,
+    "pixel_ratio": 1.2
+  },
+  {
+    "round": 39,
+    "params": [
+      2.1,
+      3.2,
+      0.75,
+      0.0
+    ],
+    "objective": 1.8601,
+    "veto": false,
+    "chamfer": 0.818,
+    "paths": 2351,
+    "pixel_ratio": 1.188
+  },
+  {
+    "round": 40,
+    "params": "neighborhood",
+    "objective": 1.5668,
+    "veto": false,
+    "chamfer": 0.845,
+    "paths": 2208
+  },
+  {
+    "round": 41,
+    "params": "neighborhood",
+    "objective": 1.5846,
+    "veto": false,
+    "chamfer": 0.842,
+    "paths": 2208
+  },
+  {
+    "round": 42,
+    "params": "neighborhood",
+    "objective": 11.6552,
+    "veto": true,
+    "chamfer": 0.895,
+    "paths": 2208
+  },
+  {
+    "round": 43,
+    "params": "neighborhood",
+    "objective": 1.6122,
+    "veto": false,
+    "chamfer": 0.836,
+    "paths": 2208
+  }
+]

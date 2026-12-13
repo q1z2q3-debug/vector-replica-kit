@@ -1,0 +1,128 @@
+{
+  "method": "structure_parametric",
+  "note": "输入为材质渲染图；几何来自 Hough 角度吸附 + 正六边形/矩形参数化拟合，非像素描摹",
+  "source": "/data/inputs/CMP_20261212022356497_fb9a9354.png",
+  "paper": "#f7f9f6",
+  "line_color": "#5a6274",
+  "stroke_width": 1.2,
+  "fit": {
+    "hexagon": {
+      "cx": 1621.5,
+      "cy": 597.5,
+      "R": 286.5,
+      "top": 349.38372181575835,
+      "bot": 845.6162781842417,
+      "bbox": [
+        1335,
+        343,
+        573,
+        509
+      ],
+      "n_segments": 118,
+      "source": "contour_bbox"
+    },
+    "front": {
+      "verticals": [
+        144.75,
+        281.5,
+        315.75,
+        544.25,
+        580.0,
+        717.5
+      ],
+      "horizontals": [
+        355.0,
+        380.1666666666667,
+        504.57142857142856,
+        783.6666666666666,
+        821.25,
+        843.5
+      ],
+      "xmin": 142,
+      "xmax": 721,
+      "ymin": 350,
+      "ymax": 848,
+      "bbox": [
+        142,
+        350,
+        579,
+        498
+      ],
+      "source": "contour_bbox"
+    },
+    "side": {
+      "verticals": [
+        812.6666666666666,
+        1024.0,
+        1230.3333333333333
+      ],
+      "horizontals": [
+        355.4,
+        378.0,
+        845.875
+      ],
+      "xmin": 809,
+      "xmax": 1239,
+      "ymin": 350,
+      "ymax": 853,
+      "bbox": [
+        809,
+        350,
+        430,
+        503
+      ],
+      "source": "contour_bbox"
+    },
+    "segments": 184,
+    "angle_hist": {
+      "0": 63,
+      "90": 26,
+      "120": 44,
+      "60": 51
+    },
+    "angle_residual_mean": 0.271
+  },
+  "layers": {
+    "view1_rim": 2,
+    "view1_base": 2,
+    "view1_edge": 6,
+    "view1_plate": 4,
+    "view1_monogram": 6,
+    "view2_rim": 2,
+    "view2_base": 1,
+    "view2_edge": 3,
+    "view3_outer": 1,
+    "view3_inner": 1,
+    "view3_spokes": 6
+  },
+  "path_count": 34,
+  "fidelity": {
+    "chamfer": 7.180195056290468,
+    "ref_covered": 0.5690958164642376,
+    "out_supported": 0.5569869576789992,
+    "full_edge_covered": 0.555927730410069,
+    "rule_px": 14820,
+    "texture_px": 25947,
+    "texture_ratio": 0.6076,
+    "out_edge_px": 18785,
+    "judge": "split: rule_geometry (Canny+Hough angle-snapped) only; material/monogram texture reported separately"
+  },
+  "recolorable": true,
+  "parametric": true,
+  "geometry": {
+    "keypoint_groups": [
+      "hex_cxcy",
+      "hex_R",
+      "front_box",
+      "side_box"
+    ],
+    "self_fit_deviation_px": 0.0,
+    "cross_param_max_deviation_px": 2.0,
+    "cross_param_runs": [
+      0.0,
+      2.0,
+      2.0
+    ],
+    "judge": "semantic keypoints + cross-Canny-parameter re-detection (self-fit alone would be circular)"
+  }
+}

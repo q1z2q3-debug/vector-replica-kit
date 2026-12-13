@@ -1,0 +1,86 @@
+{
+  "scope": "refined_paths",
+  "path_count": 2208,
+  "raw_path_count": 3806,
+  "path_reduction": 0.42,
+  "length": {
+    "min": 2.0,
+    "p10": 2.24,
+    "median_raw": 7.0,
+    "median_delivered": 19.38,
+    "max": 51.75,
+    "total": 41775.0
+  },
+  "support": {
+    "mean": 1.0,
+    "p01": 1.0,
+    "below_0.6": 0
+  },
+  "defects": {
+    "suspected_spurs": 0,
+    "spur_length_total_px": 0,
+    "very_short_paths": 1715,
+    "dangling_endpoints": 6755
+  },
+  "wire_width": {
+    "mean": 4.09,
+    "median": 2.0,
+    "top": [
+      [
+        2,
+        2693
+      ],
+      [
+        3,
+        1107
+      ],
+      [
+        1,
+        464
+      ],
+      [
+        4,
+        346
+      ],
+      [
+        5,
+        262
+      ],
+      [
+        6,
+        136
+      ]
+    ]
+  },
+  "jitter": {
+    "turn_per_px": 0.1463,
+    "ok": true
+  },
+  "fidelity": {
+    "chamfer": 0.845,
+    "bands": {
+      "view_1": 0.84,
+      "view_2": 0.852,
+      "view_3": 0.844
+    },
+    "worst_band": "view_2",
+    "coverage": {
+      "ref_covered": 0.9884,
+      "out_supported": 0.9997
+    },
+    "wire_pixels": {
+      "ref": 96733,
+      "out": 98266
+    },
+    "pixel_ratio": 1.016
+  },
+  "band_imbalance": 0.012,
+  "verdict": {
+    "chamfer_ok": true,
+    "coverage_ok": true,
+    "width_ok": true,
+    "spurs_ok": true,
+    "jitter_ok": true,
+    "editability_ok": true
+  }
+}

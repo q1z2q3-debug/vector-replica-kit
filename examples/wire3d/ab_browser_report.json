@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "html": "out/wire3d_ab/AB_拓扑线框可旋转3D.html",
+  "runtime": {
+    "mode": "3d",
+    "key": "kongxiang",
+    "three": "128",
+    "renderer": true,
+    "grid": true,
+    "bone": true,
+    "inner": true,
+    "tube": false,
+    "mesh": true,
+    "meshVisible": true,
+    "texLoaded": true,
+    "texW": 2024,
+    "verts": 1344,
+    "edges": 2640,
+    "singleVar": true,
+    "seam": 1.0258,
+    "seamClosed": true,
+    "uvH": 370
+  },
+  "toggles": {
+    "tex_off_visible": false,
+    "tex_on_visible": true,
+    "inner_off_present": false,
+    "inner_on_present": true,
+    "single_off_grid_present": false
+  },
+  "tube_case": {
+    "key": "bodhi",
+    "tube": true,
+    "cfg": true
+  },
+  "tube_toggled_off_present": false,
+  "gl_png_bytes": 366786,
+  "drag_changed_pixels": true,
+  "yaw_after_drag": 2.146,
+  "modes": {
+    "views": true,
+    "line": true,
+    "unwrap": true
+  },
+  "case_switch": "meiping",
+  "offline": {
+    "external_refs": 4,
+    "real_external": 0,
+    "ok": true,
+    "bad_examples": [],
+    "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+  },
+  "console_page_errors": [],
+  "judge": "chromium 实开：贴图/内壁/管件/单变量四层真实生效 + 纹带 2024px 内联解码 + 拖拽像素变化 + 四档切换 + 0 错误"
+}

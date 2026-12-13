@@ -1,0 +1,342 @@
+{
+  "version": "3.0",
+  "method": "form_grammar + bidirectional_ai_guidance",
+  "generation_count": 3,
+  "forms": {
+    "gen1_original": 8,
+    "gen2_ai_guided": 2,
+    "gen3_bidirectional": 1,
+    "total_new": 11
+  },
+  "dossiers": [
+    {
+      "key": "tianqiu",
+      "title": "云肩天球瓶",
+      "generation": 1,
+      "parent": null,
+      "params": {
+        "mouth_r": 0.16,
+        "mouth_style": "straight",
+        "neck_v": 0.26,
+        "shoulder_v": 0.38,
+        "shoulder_r": 0.26,
+        "belly_v": 0.62,
+        "belly_r": 0.335,
+        "waist": 0.0,
+        "foot_r": 0.18,
+        "foot_style": "recessed",
+        "facets": 0
+      },
+      "ai_guidance": "无 AI 指导（我的第一笔）",
+      "revision_count": 0,
+      "dossier_sha256": "1d1b2577aa7defbfff83a0239b0e8fd5a53aa339b84b44d812cd2c312d06fd49",
+      "declaration": "程序化原创形制（form_grammar 语法生成，非实测剖面）"
+    },
+    {
+      "key": "danliu",
+      "title": "六棱胆瓶",
+      "generation": 1,
+      "parent": null,
+      "params": {
+        "mouth_r": 0.12,
+        "mouth_style": "straight",
+        "neck_v": 0.2,
+        "shoulder_v": 0.36,
+        "shoulder_r": 0.22,
+        "belly_v": 0.6,
+        "belly_r": 0.285,
+        "waist": 0.0,
+        "foot_r": 0.16,
+        "foot_style": "straight",
+        "facets": 6
+      },
+      "ai_guidance": "无 AI 指导",
+      "revision_count": 0,
+      "dossier_sha256": "a46be20214f15f8ae5a577a07921020497f1cd8580d9475271bf3b5bb809e14e",
+      "declaration": "程序化原创形制（form_grammar 语法生成，非实测剖面）"
+    },
+    {
+      "key": "shuanggu",
+      "title": "双鼓收腰瓶",
+      "generation": 1,
+      "parent": null,
+      "params": {
+        "mouth_r": 0.16,
+        "mouth_style": "flared",
+        "neck_v": 0.12,
+        "shoulder_v": 0.28,
+        "shoulder_r": 0.3,
+        "belly_v": 0.46,
+        "belly_r": 0.32,
+        "waist": 0.105,
+        "foot_r": 0.18,
+        "foot_style": "splayed",
+        "facets": 0
+      },
+      "ai_guidance": "无 AI 指导",
+      "revision_count": 0,
+      "dossier_sha256": "e236c8557183a292cfd92c88db9a6cf183ce14a19fb894be005101b6f65500ef",
+      "declaration": "程序化原创形制（form_grammar 语法生成，非实测剖面）"
+    },
+    {
+      "key": "guanyin",
+      "title": "撇口观音瓶",
+      "generation": 1,
+      "parent": null,
+      "params": {
+        "mouth_r": 0.16,
+        "mouth_style": "flared",
+        "neck_v": 0.16,
+        "shoulder_v": 0.3,
+        "shoulder_r": 0.325,
+        "belly_v": 0.5,
+        "belly_r": 0.3,
+        "waist": 0.045,
+        "foot_r": 0.17,
+        "foot_style": "straight",
+        "facets": 0
+      },
+      "ai_guidance": "无 AI 指导",
+      "revision_count": 0,
+      "dossier_sha256": "1d33fbdae9f4fa9c8c71c7ce6991197e555dd236e98626dc868cb7b503834950",
+      "declaration": "程序化原创形制（form_grammar 语法生成，非实测剖面）"
+    },
+    {
+      "key": "suantou",
+      "title": "八方蒜头瓶",
+      "generation": 1,
+      "parent": null,
+      "params": {
+        "mouth_r": 0.205,
+        "mouth_style": "petal",
+        "neck_v": 0.13,
+        "shoulder_v": 0.3,
+        "shoulder_r": 0.29,
+        "belly_v": 0.55,
+        "belly_r": 0.315,
+        "waist": 0.0,
+        "foot_r": 0.19,
+        "foot_style": "straight",
+        "facets": 8
+      },
+      "ai_guidance": "无 AI 指导",
+      "revision_count": 0,
+      "dossier_sha256": "3c720dbc0cdb851b85a23821044a0543bf32a6dfffecd34360ae1f50ed62a7c8",
+      "declaration": "程序化原创形制（form_grammar 语法生成，非实测剖面）"
+    },
+    {
+      "key": "huagu",
+      "title": "束腰花觚",
+      "generation": 1,
+      "parent": null,
+      "params": {
+        "mouth_r": 0.27,
+        "mouth_style": "flared",
+        "neck_v": 0.22,
+        "shoulder_v": 0.3,
+        "shoulder_r": 0.24,
+        "belly_v": 0.52,
+        "belly_r": 0.245,
+        "waist": 0.12,
+        "foot_r": 0.245,
+        "foot_style": "splayed",
+        "facets": 8
+      },
+      "ai_guidance": "无 AI 指导",
+      "revision_count": 0,
+      "dossier_sha256": "9d1b8caeb84fbc1a6f1c6bb9f201a825b4dffcfd0431de586fdbdf7d6f14eb05",
+      "declaration": "程序化原创形制（form_grammar 语法生成，非实测剖面）"
+    },
+    {
+      "key": "ruijian",
+      "title": "直筒锐肩罐",
+      "generation": 1,
+      "parent": null,
+      "params": {
+        "mouth_r": 0.19,
+        "mouth_style": "straight",
+        "neck_v": 0.07,
+        "shoulder_v": 0.19,
+        "shoulder_r": 0.305,
+        "belly_v": 0.55,
+        "belly_r": 0.305,
+        "waist": 0.012,
+        "foot_r": 0.225,
+        "foot_style": "straight",
+        "facets": 0
+      },
+      "ai_guidance": "无 AI 指导",
+      "revision_count": 0,
+      "dossier_sha256": "c1e62d661d31c335801ad040f8e56a9792b7caa2be1fd2596512e9773cad97f7",
+      "declaration": "程序化原创形制（form_grammar 语法生成，非实测剖面）"
+    },
+    {
+      "key": "ganlan",
+      "title": "橄榄瓶",
+      "generation": 1,
+      "parent": null,
+      "params": {
+        "mouth_r": 0.115,
+        "mouth_style": "straight",
+        "neck_v": 0.18,
+        "shoulder_v": 0.34,
+        "shoulder_r": 0.225,
+        "belly_v": 0.52,
+        "belly_r": 0.3,
+        "waist": 0.055,
+        "foot_r": 0.145,
+        "foot_style": "straight",
+        "facets": 6
+      },
+      "ai_guidance": "无 AI 指导",
+      "revision_count": 0,
+      "dossier_sha256": "01bc194ae94ac896a3d96ecee9eb1c2afdaa48ee5e9b91a12c844d59b244ed9e",
+      "declaration": "程序化原创形制（form_grammar 语法生成，非实测剖面）"
+    },
+    {
+      "key": "huagu_g2",
+      "title": "束腰花觚 · 评议改良",
+      "generation": 2,
+      "parent": "huagu",
+      "params": {
+        "mouth_r": 0.1176,
+        "mouth_style": "straight",
+        "neck_v": 0.22,
+        "shoulder_v": 0.3587,
+        "shoulder_r": 0.24,
+        "belly_v": 0.54,
+        "belly_r": 0.245,
+        "waist": 0.0,
+        "foot_r": 0.1274,
+        "foot_style": "straight",
+        "facets": 8
+      },
+      "ai_guidance": "AI 形制评议（肩下移/口足收窄/收腰变浅）",
+      "revision_count": 1,
+      "dossier_sha256": "35e59590dbce4ec7e2535a771d3845ce3d8648b5d79d8561ab9feb9507c52865",
+      "declaration": "程序化原创 + AI 评议回写参数（生成推断，非实测）"
+    },
+    {
+      "key": "suantou_g2",
+      "title": "八方蒜头瓶 · 评议改良",
+      "generation": 2,
+      "parent": "suantou",
+      "params": {
+        "mouth_r": 0.1512,
+        "mouth_style": "straight",
+        "neck_v": 0.13,
+        "shoulder_v": 0.3587,
+        "shoulder_r": 0.29,
+        "belly_v": 0.54,
+        "belly_r": 0.315,
+        "waist": 0.0,
+        "foot_r": 0.1638,
+        "foot_style": "straight",
+        "facets": 8
+      },
+      "ai_guidance": "AI 形制评议（肩下移/口足收窄/收腰变浅）",
+      "revision_count": 1,
+      "dossier_sha256": "2ca304d774454631bf1ac4408767b0aa70cc0af3be4062839adcb11e7e6e4d42",
+      "declaration": "程序化原创 + AI 评议回写参数（生成推断，非实测）"
+    },
+    {
+      "key": "ai_guided_v3",
+      "generation": 3,
+      "parent": "form_grammar + AI评议规则",
+      "ai_guidance": "AI 按我写的 v2 prompt（数值约束）重画",
+      "revision_count": 2,
+      "profile_source": "逐行外轮廓 min(左,右) → 等 v 分箱中位 → 归一化 r/H",
+      "raw_contour_points": 1451
+    }
+  ],
+  "critique": {
+    "v_at_max": {
+      "mine": 0.4025,
+      "ai": 0.4612,
+      "delta": 0.0587
+    },
+    "mouth_over_max": {
+      "mine": 0.6072,
+      "ai": 0.477
+    },
+    "foot_over_max": {
+      "mine": 0.6118,
+      "ai": 0.5192
+    },
+    "waist_over_max": {
+      "mine": 0.0647,
+      "ai": 0.0027
+    },
+    "judge": "比值口径：评议图器形在格内留白，绝对 r/H 不可直接比；只比位置与相对比例，避免口径错配",
+    "ai_cells": 8,
+    "rules": {
+      "belly_v_target": 0.46,
+      "mouth_ratio_cap": 0.48,
+      "foot_ratio_cap": 0.52,
+      "waist_cap": 0.0,
+      "note": "这四条既回写我的语法参数，也原文注入给 AI 的 v2 prompt"
+    }
+  },
+  "prompt_evolution": [
+    {
+      "version": "v1",
+      "direction": "我 → AI",
+      "text": "评议我原创的 8 个形制谱系，按克制/肩下移/收窄口足重画（自由评议，无数值约束）",
+      "asset": "原创形制谱系_底图.png",
+      "ai_output": "AI评议_形制谱系.png",
+      "seed": 3
+    },
+    {
+      "version": "v2",
+      "direction": "我 → AI（注入我提炼的规则）",
+      "text": "严格按以下数值比例设计：器高归一 1；最大腹径位置 v≈0.46；口沿半径 ≤ 最大半径的 0.48；圈足半径 ≤ 0.52；肩位下移；收腰深度 ≤ 0.02；去掉夸张撇口与外撇足",
+      "asset": null,
+      "ai_output": "AI按我的约束_形制线稿.png",
+      "seed": 8,
+      "note": "这些数字是我从 v1 的评议图里量化出来的；v2 由我写给 AI"
+    }
+  ],
+  "bidirectional_proof": {
+    "direction_1": "AI 评议我的 8 形制 → 我量化出 4 条数值规则",
+    "direction_2": "我把 4 条规则原文写进 v2 prompt → AI 按我的规则画 → 我反推吸收",
+    "prompt_v2_is_mine": true,
+    "prompt_v2_numbers_from_critique": true,
+    "waist_tolerance_note": "评议实测收腰比 0.001；注入 prompt 时写「≤0.02」而非绝对 0，是我给的工程容差，不是测量值，如实记录不假装逐字照搬",
+    "note": "v2.8 只有「我改完再给 AI 看」；本轮显式把我提炼的规则注入 AI 生成约束，构成双向提升"
+  },
+  "provenance": {
+    "AI评议_形制谱系.png": {
+      "seed": 3,
+      "kind": "Image2Image(我的谱系底图)",
+      "url": "http://yb.woa.com/3i44dh0Wy9v",
+      "gen_id": "44ad567db13b",
+      "prompt": "评议 8 个原创形制：整体收得更克制、肩位下移、最大腹径偏下、收腰不深、口足收窄、去夸张撇口外撇足，保留 4×2 网格纯白黑线",
+      "role": "形制评议（gen2 依据）",
+      "sha256": "2a0dce95ad76c1665bfac17d01ab4b28808c901b4bebb5a06c75b906e16ec323",
+      "size": [
+        1808,
+        1296
+      ],
+      "frozen_on_disk": true,
+      "declaration": "生成推断（AI 形制意见，非实测器物）"
+    },
+    "AI按我的约束_形制线稿.png": {
+      "seed": 8,
+      "kind": "Text2Image(注入我的数值规则)",
+      "url": "http://yb.woa.com/KhPagVSsP9S",
+      "gen_id": "0f2e3eb7fb51",
+      "prompt": "严格按以下数值比例设计：器高归一 1；最大腹径位置 v≈0.46；口沿半径 ≤ 最大半径的 0.48；圈足半径 ≤ 0.52；肩位下移；收腰深度 ≤ 0.02；去掉夸张撇口与外撇足",
+      "role": "按我约束重画（gen3 依据，双向提升证据）",
+      "sha256": "941c437af33a60b9898f4de4bbaf6ae333cf586ccabc894a95c4fcf8dbd06ad3",
+      "size": [
+        1328,
+        1776
+      ],
+      "frozen_on_disk": true,
+      "declaration": "生成推断（AI 形制意见，非实测器物）"
+    }
+  },
+  "registry": "examples/v30/forms/registry_v30.json",
+  "registry_total_cases": 18,
+  "declaration": "形制由我参数化原创；AI 只作评议与按我规则重画；全部为生成推断，非实测剖面"
+}
