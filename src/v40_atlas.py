@@ -229,6 +229,7 @@ def index_page(groups: dict, uv: dict, rows: list) -> str:
 <header><div class="wrap"><h1>族谱矢量册 · 16 族</h1>
 <div class="sub">%d 器型 / %d 族 · 每族一个单文件零外链矢量三视册 · UV 弧长对照</div>
 <nav><a href="index.html">门户</a><a href="forms.html">77 器型谱</a>
+<a href="engineering.html">族谱工程图 · 矢量导出</a>
 <a href="decision_report.html">决策汇报</a><a href="%s">GitHub Pages</a></nav>
 </div></header><div class="wrap"><div class="grid">%s</div>
 <div class="note">全谱 UV 弧长Δ 范围 <b>%.5f – %.5f</b>（%d / %d 件有参数化剖面；

@@ -1,5 +1,5 @@
 {
-  "version": "4.1",
+  "version": "4.2",
   "role": "技能注册表：可被自指导引擎检索、组合、评分与扩展的能力单元",
   "contract": {
     "required_fields": [
@@ -651,6 +651,31 @@
         "clear3d 漏回收新对象"
       ],
       "verification": "18 项闸门 + 6 项单测 + chromium R 开关/拖拽/叠加像素断言",
+      "landed_asset": true
+    },
+    {
+      "id": "M17",
+      "name": "矢量工程图导出",
+      "kind": "meta",
+      "trigger": "把内联 SVG 册导出为可分发独立文件与工程图页链",
+      "solves": "逐族独立 SVG + 逐件三联三视与工程标注 + XML 合法性/sha/预算校核 + 索引导航",
+      "tools": [
+        "src/v42_export.py",
+        "src/verify_v42.py"
+      ],
+      "outputs": [
+        "16 张独立 SVG",
+        "engineering.html",
+        "21 项闸门"
+      ],
+      "failure_modes": [
+        "命名空间误判为外链",
+        "文案写字面 URL",
+        "口径差被抹平",
+        "叠加层另算归一",
+        "gitignore 未放行致主干缺件"
+      ],
+      "verification": "21 项闸门 + 7 项单测 + chromium 16 链接/SVG 实开 0 错误",
       "landed_asset": true
     }
   ]

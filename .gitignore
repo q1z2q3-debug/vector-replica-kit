@@ -18,3 +18,8 @@ snapshot.part*
 
 # v4.0 双轨 manifest 随主干进仓（仓库不含 out/）
 !examples/v40/*.manifest.json
+
+# v4.2 矢量工程图导出 + v41/v42 manifest 随主干进仓（B63）
+!docs/engineering/*.svg
+!examples/v41/*.manifest.json
+!examples/v42/*.manifest.json

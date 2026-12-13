@@ -1,0 +1,224 @@
+{
+  "version": "4.2",
+  "kind": "family_vector_export",
+  "families": 16,
+  "forms": 77,
+  "polylines": 815,
+  "pages": {
+    "AI 指导轨": {
+      "path": "docs/engineering/AI 指导轨.svg",
+      "href": "AI%20指导轨.svg",
+      "count": 2,
+      "bytes": 11766,
+      "sha256": "d7a2a0918b3e7decca55ee568e0e20fe4d5dd8755d328eed2f2383e53294bc7f",
+      "uv_min": 0.00863,
+      "uv_max": 0.00962,
+      "uv_na": [],
+      "geo": 0,
+      "polylines": 20
+    },
+    "创新轨 · gen4": {
+      "path": "docs/engineering/创新轨 · gen4.svg",
+      "href": "创新轨%20%C2%B7%20gen4.svg",
+      "count": 4,
+      "bytes": 22033,
+      "sha256": "a53b147c67e2e1d252c25bfa06ac93a0ed6ded9ed4f3000b2c7dee89035b1436",
+      "uv_min": 0.01779,
+      "uv_max": 0.13489,
+      "uv_na": [],
+      "geo": 0,
+      "polylines": 40
+    },
+    "创新轨 · gen5": {
+      "path": "docs/engineering/创新轨 · gen5.svg",
+      "href": "创新轨%20%C2%B7%20gen5.svg",
+      "count": 3,
+      "bytes": 16948,
+      "sha256": "d5ae3b6383ffda6daa6e576ac307eb0ca4ba9250ae81943e438f62313b11f4eb",
+      "uv_min": 0.04087,
+      "uv_max": 0.08047,
+      "uv_na": [],
+      "geo": 0,
+      "polylines": 30
+    },
+    "原创轨": {
+      "path": "docs/engineering/原创轨.svg",
+      "href": "原创轨.svg",
+      "count": 8,
+      "bytes": 42479,
+      "sha256": "1c4f21ce0ad800b4608fc3bf5bc2ac833a28fa663cbe8b60b314c8293343012b",
+      "uv_min": 0.00322,
+      "uv_max": 0.0204,
+      "uv_na": [],
+      "geo": 0,
+      "polylines": 80
+    },
+    "双向提升轨": {
+      "path": "docs/engineering/双向提升轨.svg",
+      "href": "双向提升轨.svg",
+      "count": 1,
+      "bytes": 6619,
+      "sha256": "c6a79afb044787cb619b6776f090ab60c96de44e80c7c0d2dcef0664d2cdc5d7",
+      "uv_min": 0.01899,
+      "uv_max": 0.01899,
+      "uv_na": [],
+      "geo": 0,
+      "polylines": 10
+    },
+    "器形轨": {
+      "path": "docs/engineering/器形轨.svg",
+      "href": "器形轨.svg",
+      "count": 3,
+      "bytes": 16484,
+      "sha256": "25d332d37f2e5da8fa11c0d66c0b677017b1482543248adda668d30bc01a6729",
+      "uv_min": 0.11124,
+      "uv_max": 0.19291,
+      "uv_na": [],
+      "geo": 0,
+      "polylines": 30
+    },
+    "壶类": {
+      "path": "docs/engineering/壶类.svg",
+      "href": "壶类.svg",
+      "count": 5,
+      "bytes": 27395,
+      "sha256": "31a71688190c711deafd250e09c874a32dbb5424e80f41bd3f7c673b59c79e9d",
+      "uv_min": 0.00719,
+      "uv_max": 0.02902,
+      "uv_na": [],
+      "geo": 0,
+      "polylines": 50
+    },
+    "尊觚类": {
+      "path": "docs/engineering/尊觚类.svg",
+      "href": "尊觚类.svg",
+      "count": 5,
+      "bytes": 30170,
+      "sha256": "a5d19f04411119f3c4d697d38dc6aca3d8af0b76e49d041e799a91e2e8d1bf55",
+      "uv_min": 0.01642,
+      "uv_max": 0.04618,
+      "uv_na": [],
+      "geo": 1,
+      "polylines": 59
+    },
+    "杂器类": {
+      "path": "docs/engineering/杂器类.svg",
+      "href": "杂器类.svg",
+      "count": 4,
+      "bytes": 24215,
+      "sha256": "e19be37f9bb7f98f6653337485d24648d24dc80bd991c5b21d4b9300fe46bc98",
+      "uv_min": 0.0001,
+      "uv_max": 0.02685,
+      "uv_na": [],
+      "geo": 1,
+      "polylines": 46
+    },
+    "棱器类": {
+      "path": "docs/engineering/棱器类.svg",
+      "href": "棱器类.svg",
+      "count": 5,
+      "bytes": 27206,
+      "sha256": "7c2a98df5e77f8193051d1ecb8646665fafa694835e2e62f05252813f3e4593d",
+      "uv_min": 0.003,
+      "uv_max": 0.04901,
+      "uv_na": [],
+      "geo": 0,
+      "polylines": 50
+    },
+    "瓶类": {
+      "path": "docs/engineering/瓶类.svg",
+      "href": "瓶类.svg",
+      "count": 19,
+      "bytes": 105563,
+      "sha256": "5effa554f4075e324b1f2c7a82036dfc2f67b34b0f4dadbcf3d4386db2c25b57",
+      "uv_min": 0.00946,
+      "uv_max": 0.04901,
+      "uv_na": [],
+      "geo": 2,
+      "polylines": 208
+    },
+    "瓶类 · 经典复核": {
+      "path": "docs/engineering/瓶类 · 经典复核.svg",
+      "href": "瓶类%20%C2%B7%20经典复核.svg",
+      "count": 2,
+      "bytes": 12853,
+      "sha256": "78b5e2a8d879ece78a519b5f43a4ffc135a0a1f9779e85b3df0a07061bef7307",
+      "uv_min": null,
+      "uv_max": null,
+      "uv_na": [
+        "gourd",
+        "meiping"
+      ],
+      "geo": 0,
+      "polylines": 20
+    },
+    "生成轨": {
+      "path": "docs/engineering/生成轨.svg",
+      "href": "生成轨.svg",
+      "count": 1,
+      "bytes": 6599,
+      "sha256": "a422220e7dc4be1926d51d32107a8b8822ba98d4e60cc0400698ff761564ba56",
+      "uv_min": 0.03237,
+      "uv_max": 0.03237,
+      "uv_na": [],
+      "geo": 0,
+      "polylines": 10
+    },
+    "碗杯盘类": {
+      "path": "docs/engineering/碗杯盘类.svg",
+      "href": "碗杯盘类.svg",
+      "count": 7,
+      "bytes": 41649,
+      "sha256": "680ab1283a88eec1632214f86166ad6ab731eaf76515c387256b988a18d3997f",
+      "uv_min": 0.00417,
+      "uv_max": 0.01528,
+      "uv_na": [],
+      "geo": 2,
+      "polylines": 82
+    },
+    "结构轨": {
+      "path": "docs/engineering/结构轨.svg",
+      "href": "结构轨.svg",
+      "count": 1,
+      "bytes": 6254,
+      "sha256": "440dd255fc4263a92295d63c30516b4b73ac3835cf8c651b212f22baf7daa806",
+      "uv_min": 0.23644,
+      "uv_max": 0.23644,
+      "uv_na": [],
+      "geo": 0,
+      "polylines": 10
+    },
+    "缸罐类": {
+      "path": "docs/engineering/缸罐类.svg",
+      "href": "缸罐类.svg",
+      "count": 7,
+      "bytes": 37804,
+      "sha256": "75bdee5fd29b2eb7e274bac00d61d9661dbfbd8345ed5f67b0d8e5e5997afe94",
+      "uv_min": 0.00636,
+      "uv_max": 0.02116,
+      "uv_na": [],
+      "geo": 0,
+      "polylines": 70
+    }
+  },
+  "index": "docs/engineering.html",
+  "index_bytes": 6539,
+  "uv_applicable": 75,
+  "uv_not_applicable": [
+    "meiping",
+    "gourd"
+  ],
+  "geometric_overlay": [
+    "dapan",
+    "huapen",
+    "lianzuo",
+    "pankou",
+    "zhantuo",
+    "zhichui"
+  ],
+  "offline": {
+    "external_refs": 0,
+    "ok": true
+  },
+  "declaration": "16 张独立 SVG 矢量工程图；三视同源投影；UV 弧长Δ 逐件记录不抹平、2 件实测剖面轨标不适用；构件环与外壳共用同一归一变换；导出物是独立矢量文件而非单文件 HTML，口径另立"
+}

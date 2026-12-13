@@ -1,5 +1,5 @@
 {
-  "version": "4.1",
+  "version": "4.2",
   "role": "自指导源：用户在本项目全程给出的业务指导，抽象为可复用原则与元认知算子",
   "note": "cue 为用户指导的语义摘要，非逐字转录；landed 指向本项目内已落地的资产。status=landed 表示已沉淀为代码/文档/硬约束，open 表示仍可作为下一轮自指导的候选方向。",
   "operators": [
@@ -671,6 +671,26 @@
       "decision_from": "用户「A」",
       "chosen": "A 构件上主 3D 页（推荐）",
       "note": "6 件 ring_edges 附加层进 30.52MB 单文件页；R 开关 / ⑲ 档 / U 键；18 项闸门全绿、6 项新单测；B58 指纹口径、B59 声明行丢 renderer"
+    },
+    {
+      "id": "G44",
+      "cue": "继续 A（族谱册工程化导出）",
+      "principle": "导出链要新立口径：独立矢量文件不是单文件零外链 HTML；XML 命名空间不是外链，校核器放行名单要与主链一致；文案里写字面 URL 同样会破坏零外链断言；UV 口径差与不适用例外跨产物逐件保留、不抹平；新增产物类型要同步检查 gitignore 放行链，否则主干缺文件、生成分支静默回退",
+      "operator": "O11_边界声明",
+      "landed": [
+        "src/v42_export.py",
+        "src/verify_v42.py",
+        "tests/test_v42.py",
+        "docs/engineering/",
+        "docs/engineering.html",
+        "examples/v42/export_manifest.json",
+        "out/v42/",
+        "docs/ITERATIONS.md#第38轮"
+      ],
+      "status": "landed",
+      "decision_from": "用户「继续 A」",
+      "chosen": "A 族谱册工程化导出（推荐）",
+      "note": "16 张独立 SVG / 77 件 / 815 polyline；21 项闸门、7 项单测；B61 命名空间误判、B62 文案字面、B63 gitignore 放行链滞后"
     }
   ]
 }

@@ -113,7 +113,8 @@ def state(root: str) -> dict:
 def _kit_version(root: str) -> str:
     """B35：版号从最新 manifest 读，不再硬编码 2.2。"""
     import json as _json
-    for rel in ("out/v41/v41.manifest.json", "examples/v41/v41.manifest.json",
+    for rel in ("out/v42/v42.manifest.json", "examples/v42/v42.manifest.json",
+                "out/v41/v41.manifest.json", "examples/v41/v41.manifest.json",
                 "out/v40/v40.manifest.json", "examples/v40/v40.manifest.json",
                 "out/v39/v39.manifest.json", "out/v38/v38.manifest.json", "out/v37/v37.manifest.json", "out/v36/v36.manifest.json",
                 "out/v35/v35.manifest.json", "out/v34/v34.manifest.json"):
@@ -128,6 +129,56 @@ def _kit_version(root: str) -> str:
 
 def options(s: dict) -> list:
     root = s["st"]["root"]
+    # v4.2：族谱册工程化导出落地后的新一轮三方案
+    m42 = json.loads(self_direct.read_text(root,
+        "out/v42/v42.manifest.json") or
+        self_direct.read_text(root, "examples/v42/v42.manifest.json") or "{}")
+    if m42.get("export", {}).get("pages"):
+        E = m42["export"]
+        return [
+          {"id":"optA","name":"A 构件环实测化（推荐）","tag":"推荐","rec":True,
+           "title":"6 件推断构件环升级到按形制规范锚点反推",
+           "score":0.91,
+           "desc":"当前环半径/抬升是参数化推断（1.00–1.18 / ±0.032H）。"
+                  "逐件按形制规范或实物三视取实测锚点，把推断结构升级为可证结构；"
+                  "替换后三处产物（台账 / 族谱册 / 主 3D 页）要同步复核 sha。",
+           "result":"v4.2 已实跑：<b>%d 张独立 SVG 矢量工程图</b>覆盖 %d 件、"
+                    "%d 条 polyline；逐件三联三视 + 展开比/画幅/棱数/UVΔ/接缝/caveat 标注；"
+                    "<b>21 项闸门全绿</b>、7 项新单测；chromium 实开 16 链接无缺失、"
+                    "含空格/· 链接可点、最大族 208 polylines / 18 赭色、0 console 错误。"
+                    "台账已逐件留 part / rings / vertices / edges / sha256 / "
+                    "shell_verts_sha256，具备替换锚点的单变量基础。"
+                    % (E["families"], E["forms"], E["polylines"]),
+           "risk":"代价：<b>没有实物三视或权威剖面数据就只能是「换一组推断」</b>，"
+                  "不伪造实测；外壳 verts 仍须逐点不变；不混入 1:1 复刻口径。",
+           "next":"来源确认 → 锚点替换 → 三处产物 sha 复核 → caveat 消项裁决"},
+          {"id":"optB","name":"B 工程图尺寸体系深化","tag":"工程化","rec":False,
+           "title":"逐族补尺寸线、剖面弧长刻度与打印版",
+           "score":0.84,
+           "desc":"在 16 张矢量工程图上补尺寸标注线、剖面弧长刻度与逐族打印版式，"
+                  "让工程图从「可读」走到「可量」。",
+           "result":"16 张 SVG 已合法独立（XML 头 / viewBox / 无脚本无外链）、"
+                    "77 件三视同源；UVΔ %.5f–%.5f 与 2 件不适用例外逐件并列。"
+                    % (min(p["uv_min"] for p in E["pages"].values()
+                           if p["uv_min"] is not None),
+                       max(p["uv_max"] for p in E["pages"].values()
+                           if p["uv_max"] is not None)),
+           "risk":"代价：尺寸线要新做一套标注几何，SVG 会继续涨；"
+                  "打印版不再是单文件零外链 HTML，口径要另立说明；"
+                  "不能写成「UV 已统一」的假升格。",
+           "next":"标注器 → 逐族校核 → Pages 导航接入"},
+          {"id":"optC","name":"C 冷存与第三批卷目口径收口","tag":"口径","rec":False,
+           "title":"D12 Releases 冷存实体 + 卷 21–30 第三批",
+           "score":0.76,
+           "desc":"两项本链按文档口径一直没硬做；"
+                  "要么按文档真建冷存分流，要么把「为什么不动」写成可查口径。",
+           "result":"D12 与卷 21–30 到 v4.2 仍<b>如实保留不升格</b>；"
+                    "本项目已有公开 Release v-coldstore-v40/v41/v42 与自举快照，"
+                    "但文档口径的站点级冷存与第三批卷目仍不动。",
+           "risk":"代价：按文档属于<b>本链不并入 / 站点级冷存</b>，"
+                  "强行做反而破坏口径一致性；不伪造实体。",
+           "next":"口径卡固化 → 平台能力确认 → 有则分流、无则明确不并入"},
+        ]
     # v4.1：A 构件上主 3D 页落地后的新一轮三方案
     m41 = json.loads(self_direct.read_text(root,
         "out/v41/v41.manifest.json") or
@@ -1138,13 +1189,32 @@ def build_html(root: str) -> str:
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>自指导推进 · 方案与成果汇报</title><style>%s</style></head><body>
 <h1>自指导推进 · 方案与成果汇报</h1>
-<div class="sub">v4.1 · 生成于 %s · 先出方案与成果，再由你选择 · 无外部依赖</div>
+<div class="sub">v4.2 · 生成于 %s · 先出方案与成果，再由你选择 · 无外部依赖</div>
 <div class="kpis">%s</div>
 
 <div class="note">
 <b>站点已上线</b>：q1z2q3-debug.github.io/vector-replica-kit —
 门户 / <a href="forms.html">77 器型谱</a> / <a href="families.html">16 族矢量册</a> / 本决策汇报，
 由 <code>tools/mkdocs_site.py</code> 与 <code>src/v40_atlas.py</code> 生成，零外链无 CDN。
+</div>
+
+<h2>继续 A · 族谱册工程化导出（v4.2）</h2>
+<div class="note">
+你说「<b>继续 A</b>」，把 v4.0 的 16 族内联 SVG 册导出成
+<b>16 张可分发的独立矢量工程图</b>：合法 SVG（XML 头 / xmlns / viewBox、
+无脚本无外链），逐件三联三视（正 / 侧 / 俯同源投影）＋工程标注行
+（展开比 / 画幅 / 棱数 / UV 弧长Δ / 接缝 / caveat），共
+<b>77 件 / 815 条 polyline / 426 KB</b>；<code>docs/engineering.html</code>
+索引与门户、族谱索引导航接入。
+<b>口径另立</b>：导出物是独立 .svg 文件、<b>不是单文件零外链 HTML</b>；
+UV 弧长Δ 与 meiping / gourd 两件实测剖面轨「不适用」逐件保留，
+<b>不抹平、不宣称 UV 已统一</b>；赭色构件环与外壳共用同一归一变换（B56 延续）。
+<b>21 项闸门全绿</b>、7 项新单测；chromium 实开 16 链接无缺失、
+含空格/· 链接真实点开、最大族 208 polylines / 18 赭色、0 console 错误。
+自查 <b>B61</b>：零外链自检把 SVG 的 XML 命名空间当成外链、
+16 族全判失败（B54 同族），改为命名空间放行后复跑；
+<b>B62</b> 决策页文案写命名空间字面同样破坏零外链断言，改纯文字描述。
+<b>如实边界</b>：构件环仍是推断结构、不混入 1:1 复刻，不宣称审美提升。
 </div>
 
 <h2>A · 构件环上主 3D 页（v4.1）</h2>
