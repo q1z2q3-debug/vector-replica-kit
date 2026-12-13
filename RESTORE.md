@@ -101,3 +101,12 @@ sha256 `8bd1d01a…`）切成 5 片 ≤90 MB，挂 **Release `v-coldstore-v43`**
 `out/v43/v43b.manifest.json` 读取）。`v-coldstore-v39/v40/v41/v42` 作为历史版本保留，
 不覆盖、不删除。v4.3 主 3D 页按冷存口径在快照内原路径可取回，不进 Pages 静态目录；
 16 张带尺寸带的 SVG 工程图与打印版索引随主干进仓、可直接访问。
+
+## 当前冷存已升到 v4.4
+
+完整自举快照 `vector-replica-kit_v44.zip`（391.80 MB / 1408 文件 /
+sha256 `d6638393…`）切成 5 片 ≤90 MB，挂 **Release `v-coldstore-v44`**；
+`SNAPSHOT.json` 已同步为 v4.4（46 条指导，`kit_version` 由
+`out/v44/v44.manifest.json` 读取）。`v-coldstore-v39/v40/v41/v42/v43` 作为历史版本保留，
+不覆盖、不删除。v4.4 的 30.54 MB 主 3D 页与浏览器实开报告按冷存口径在快照内
+原路径可取回，不进 Pages 静态目录；`docs/v44_dims.html` 是口径卡。
