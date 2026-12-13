@@ -28,7 +28,7 @@ table{border-collapse:collapse;width:100%%;font-size:11px;background:#fff}th,td{
 .stat b{font-size:19px;display:block;color:#3b6ea8}footer{font-size:10px;color:#6b7280;text-align:center;padding:14px}
 </style></head><body><header><div class="wrap"><h1>候选池闭合 · 33 件新器皿</h1>
 <div class="sub">vector-replica-kit v4.7 · 53 条候选池全消化 · 130 器型十组 · A 轨下游全谱对齐</div>
-<nav><a href="index.html">门户</a><a href="forms_v47.html">130 器型谱</a>
+<nav><a href="index.html">门户</a><a href="v47_spin.html"><b>★ 线上可旋转 3D</b></a><a href="forms_v47.html">130 器型谱</a>
 <a href="families_v47.html">16 族矢量册（130）</a>
 <a href="engineering_dims_v47.html">工程图（130）</a>
 <a href="v46_forms.html">v4.6 形制第三批</a>
@@ -42,7 +42,8 @@ table{border-collapse:collapse;width:100%%;font-size:11px;background:#fff}th,td{
 <b>主产物</b>：第十六次强校验派生把 130 件接进 47.76 MB 单文件零外链
 可旋转 3D 页（新增 ㉒ 候选池闭合档 / K 键 / 第 10 组）；
 ⑳ 尺寸档换 130 行台账，全部器型出真刻度，2 件实测轨标不适用。
-主页面按冷存口径不进 Pages 静态目录，完整页在 Release 快照内原路径可取回。</div>
+<b>线上可看</b>：<a href="v47_spin.html">v47_spin.html</a> 是同一页的
+Pages 托管副本（用户要求线上可见，v4.7 起口径变更，与 Release 冷存并存不覆盖）。</div>
 <h2>33 件形制档案（展开比 2πr/H、画幅按 2048/ratio）</h2>
 <div class="card" style="overflow-x:auto"><table><tr><th>#</th><th>器型</th><th>key</th><th>族</th>
 <th>展开比</th><th>画幅 px</th><th>形制</th><th>年代出处</th></tr>%s</table></div>

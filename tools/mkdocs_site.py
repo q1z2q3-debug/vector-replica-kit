@@ -123,6 +123,7 @@ def index_html(n: int, families: int) -> str:
 <a href="v45_audit.html">v4.5 大佬审核汇报</a>
 <a href="v46_forms.html">v4.6 形制第三批 20 件</a>
 <a href="v47_pool.html">v4.7 候选池闭合 33 件</a>
+<a href="v47_spin.html"><b>★ 线上可旋转 3D（130 器型）</b></a>
 <a href="forms_v47.html">130 器型谱</a>
 <a href="families_v47.html">16 族矢量册（130）</a>
 <a href="decision_report.html">自指导决策汇报</a>
@@ -141,6 +142,12 @@ def index_html(n: int, families: int) -> str:
 经三视图统一、傅里叶频域设计、红线描摹、审核闭环，到拓扑线框可旋转 3D、
 77 器型八组与全谱三视图尺寸体系。每一轮的盲点、判据、裁决与自我纠错
 都写成文件，<b>没沉淀成代码结构或硬约束的改进不算升级</b>。</p>
+<p style="font-size:13px;margin:6px 0"><b>线上旋转 3D</b>：
+<a href="v47_spin.html">v47_spin.html</a> 是 47.76 MB 单文件零外链可旋转主 3D 页的
+<b>Pages 托管副本</b>（130 器型十组、拖拽旋转、㉒ 候选池闭合档、⑳ 尺寸真刻度）。
+按用户「线上可以看到旋转图」的要求，v4.7 起把大页副本放进 Pages 静态目录，
+这属于<b>冷存口径的明确变更</b>：原页仍在 out/v47/，完整快照仍挂 Releases，
+两者并存不覆盖。首次打开需下载约 48 MB，手机流量与加载时间如实提醒。</p>
 <p style="font-size:13px;margin:6px 0">v4.7：候选池 <b>53 条全闭合</b>
 （v4.6 取 20 + 本轮 33）→ <b>130 器型十组 / 16 族</b>；
 A 轨一次性把全谱表 / 尺寸台账 / 16 族矢量册 / 16 张工程图 / 站点谱系页
