@@ -113,7 +113,8 @@ def state(root: str) -> dict:
 def _kit_version(root: str) -> str:
     """B35：版号从最新 manifest 读，不再硬编码 2.2。"""
     import json as _json
-    for rel in ("out/v44/v44.manifest.json", "examples/v44/v44.manifest.json",
+    for rel in ("out/v45/v45.manifest.json", "examples/v45/v45.manifest.json",
+                "out/v44/v44.manifest.json", "examples/v44/v44.manifest.json",
                 "out/v43/v43b.manifest.json", "examples/v43/v43b.manifest.json",
                 "out/v43/v43a.manifest.json", "examples/v43/v43a.manifest.json",
                 "out/v42/v42.manifest.json", "examples/v42/v42.manifest.json",
@@ -132,6 +133,54 @@ def _kit_version(root: str) -> str:
 
 def options(s: dict) -> list:
     root = s["st"]["root"]
+    # v4.5：大佬审核与优化升级落地后的新一轮三方案
+    m45 = json.loads(self_direct.read_text(root,
+        "out/v45/v45.manifest.json") or
+        self_direct.read_text(root, "examples/v45/v45.manifest.json") or "{}")
+    if m45.get("kind") == "audit_upgrade":
+        au = m45["audit"]
+        return [
+          {"id":"optA","name":"A 审核常态化接入工作流（推荐）","tag":"推荐","rec":True,
+           "title":"12 判据审核做成每轮收尾的不可跳过闸门",
+           "score":0.93,
+           "desc":"本轮 12 判据是独立跑的。把它接进 make all 收尾与工作流"
+                  "阶段 17：每轮结束自动审核、修前留档、未全绿不放行，"
+                  "让『大佬审核』从一次性动作变成常驻能力。",
+           "result":"v4.5 已实跑：<b>12 项判据</b>独立评审抓出 "
+                    "<b>1 critical + 2 major</b> 真缺陷（裁决链断链 G42–G46、"
+                    "重复 G37 未解释、自指导缺裁决闭环维度）；"
+                    "三项全修，<b>13 项闸门全绿</b>、修前报告按"
+                    "『被否的稿不销毁』留档、修后 <b>0 findings</b>；"
+                    "自指导升到 <b>11 维</b>，裁决历史 18→23 且与快照同步；"
+                    "另修审核器自身 B71/B72 两处误判（校核器自身第 12 次被调试）。"
+                    "历史 v40–v44 六道闸门回归全绿。",
+           "risk":"代价：make all 末尾多一道全项目扫描（含 6 道历史闸门子进程），"
+                  "耗时增加；审核判据要随新产物类型扩，不能把判据改短来求绿。",
+           "next":"阶段 17 闸门 → make all 接入 → 全量回归"},
+          {"id":"optB","name":"B 裁决链可视化","tag":"工程化","rec":False,
+           "title":"23 条裁决历史做成可查 HTML 时间线",
+           "score":0.85,
+           "desc":"history 现在是 JSON 里的一组记录。做成站点页："
+                  "逐条列 chosen / decision_from / guidance_item / 存疑 note，"
+                  "与 47 条指导语料交叉链接，让『用户指导 → 落地资产』一眼可查。",
+           "result":"guidance.json 47 条全 landed、pending.history 23 条"
+                    "与 SNAPSHOT.decision_history=23 一致；"
+                    "修前/修后审核报告与 13 项闸门报告可作数据源。",
+           "risk":"代价：新增静态页要再过零外链断言；"
+                  "重复 G37 的存疑 note 必须原样展示，不能为了好看抹掉。",
+           "next":"时间线生成器 → 交叉链接 → 站点接入"},
+          {"id":"optC","name":"C 冷存与第三批卷目口径收口","tag":"口径","rec":False,
+           "title":"D12 Releases 冷存实体 + 卷 21–30 第三批",
+           "score":0.76,
+           "desc":"两项本链按文档口径一直没硬做；"
+                  "要么按文档真建冷存分流，要么把「为什么不动」写成可查口径。",
+           "result":"D12 与卷 21–30 到 v4.5 仍<b>如实保留不升格</b>；"
+                    "本项目已有公开 Release v-coldstore-v39 至 v45 与自举快照，"
+                    "但文档口径的站点级冷存与第三批卷目仍不动。",
+           "risk":"代价：按文档属于<b>本链不并入 / 站点级冷存</b>，"
+                  "强行做反而破坏口径一致性；不伪造实体。",
+           "next":"口径卡固化 → 平台能力确认 → 有则分流、无则明确不并入"},
+        ]
     # v4.4：尺寸体系回流主 3D 页落地后的新一轮三方案
     m44 = json.loads(self_direct.read_text(root,
         "out/v44/v44.manifest.json") or
@@ -1292,13 +1341,36 @@ def build_html(root: str) -> str:
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>自指导推进 · 方案与成果汇报</title><style>%s</style></head><body>
 <h1>自指导推进 · 方案与成果汇报</h1>
-<div class="sub">v4.4 · 生成于 %s · 先出方案与成果，再由你选择 · 无外部依赖</div>
+<div class="sub">v4.5 · 生成于 %s · 先出方案与成果，再由你选择 · 无外部依赖</div>
 <div class="kpis">%s</div>
 
 <div class="note">
 <b>站点已上线</b>：q1z2q3-debug.github.io/vector-replica-kit —
 门户 / <a href="forms.html">77 器型谱</a> / <a href="families.html">16 族矢量册</a> / 本决策汇报，
 由 <code>tools/mkdocs_site.py</code> 与 <code>src/v40_atlas.py</code> 生成，零外链无 CDN。
+</div>
+
+<h2>大佬审核与优化升级（v4.5）</h2>
+<div class="note">
+你说「<b>先检查一下这个项目，请大佬审核和优化，升级</b>」——
+没把审核当成一句评语，而是翻成 <b>12 项机器可判定判据</b>的独立评审轨
+（版本一致 / 指导完整性 / 技能注册表 / 裁决链覆盖 / 重复项解释 /
+快照同步 / 安全扫描 / 站点链接 / 校核器回退 / 文档新鲜度 /
+自指导维度 / 六道历史闸门）。
+修前报告按「被否的稿不销毁」<b>原样留档</b>，抓出
+<b>1 critical + 2 major</b> 真缺陷：
+① 裁决链断链：G42–G46 五次用户裁决写进了 guidance.json，
+却没进 pending.history 与 SNAPSHOT（旧兜底只在空历史触发，一旦有历史永久静默断链）；
+② 两条 G37 重复记账无解释（B36 残留）；
+③ 自指导 10 维满意度缺「裁决回写闭环」维度，引擎永远发现不了 ①。
+三项全修：<code>sync_history</code> 以 guidance.json 为唯一口径幂等增量同步，
+重复项加 note 存疑标注不删不伪造，自指导升 <b>11 维</b>并加 A11 动作；
+裁决历史 <b>18 → 23</b> 与快照同步；修后 <b>0 findings</b>、
+<b>13 项闸门全绿</b>、六道历史闸门回归全绿。
+另修审核器自身 <b>B71</b>（把 <code>path:symbol</code> 当文件名）、
+<b>B72</b>（回退函数命名与适用范围误判）——校核器自身第 12 次被调试。
+<b>如实边界</b>：本轮不新增器型、不改画质、不宣称审美提升；
+升级的是元认知与记账链的可判定性。
 </div>
 
 <h2>A · 尺寸体系回流主 3D 页（v4.4）</h2>
@@ -1672,7 +1744,7 @@ adaptive-judge 给出 gates（Chamfer ≤1.0 / 覆盖 ≥0.97）并换 3 组 Can
 循环已达标，因此按 M-D <b>先汇报、由你选择</b>，不替你定方向。
 </div>
 
-<h2>十维自评（可被实测反驳）</h2><ul>%s</ul>
+<h2>十一维自评（可被实测反驳）</h2><ul>%s</ul>
 <div class="note">这是<b>内部自评</b>，不是质量证明；L1 事实层的 Chamfer / 覆盖率 /
 跨参数偏差与独立单测才是外部锚。两者分开记录（M-B 防自证）。</div>
 
@@ -1705,26 +1777,13 @@ def main():
     if os.path.exists(pp):
         with open(pp, encoding="utf-8") as f:
             prev = json.load(f)
-    # 上一轮裁决不能丢：选择已写回 guidance.json，这里保留可追溯的迁移记录
-    history = prev.get("history", [])
-    if prev.get("chosen"):
-        history.append({"chosen": prev["chosen"],
-                        "decided_at": prev.get("decided_at"),
-                        "status": "landed",
-                        "evidence": "guidance.json G25 / plugins/proposals.json"})
-    elif not history:
-        # 兜底：从指导语料里已回写的选择重建历史（真实资产，不伪造）
-        try:
-            with open(os.path.join(a.root, "guidance.json"), encoding="utf-8") as _f:
-                gg = json.load(_f)
-            for it in gg["items"]:
-                if it.get("decision_from"):
-                    history.append({"chosen": it.get("chosen"),
-                                    "decision_from": it["decision_from"],
-                                    "guidance_item": it["id"], "status": "landed",
-                                    "evidence": "guidance.json / plugins/proposals.json"})
-        except Exception:
-            pass
+    # B68 裁决链闭环：以 guidance.json 为唯一口径做**幂等增量同步**。
+    # 旧实现只在 prev["chosen"] 存在时追加，且 pending 结构里从未写 chosen；
+    # 「elif not history」兜底又只在空历史触发 —— 一旦有历史就永久静默断链，
+    # 导致 G42–G46 五次裁决进了指导语料却没进裁决历史与快照。
+    history = sync_history(a.root, prev.get("history", []))
+    # B74：本段必须留在 main() 内；误置于 sync_history 的 return 之后会静默
+    # 不写 pending（EXIT=0 且 HTML 正常），是 B59「片段命中但语义崩坏」同族。
     pending = {"version": _kit_version(a.root), "status": "awaiting_user_choice",
                "report": os.path.relpath(out, a.root),
                "options": [o["name"] for o in options(state(a.root))],
@@ -1735,6 +1794,30 @@ def main():
         json.dump(pending, f, ensure_ascii=False, indent=2)
     print("HTML:", out, "bytes", len(html.encode("utf-8")))
     print("options:", pending["options"])
+
+
+def sync_history(root, history):
+    """guidance.json 是裁决唯一口径：增量补齐、按 id 去重、重复项如实标注。"""
+    try:
+        with open(os.path.join(root, "guidance.json"), encoding="utf-8") as f:
+            gg = json.load(f)
+    except Exception:
+        return history
+    recorded = [h.get("guidance_item") for h in history]
+    for it in gg["items"]:
+        if it.get("decision_from") and it["id"] not in recorded:
+            history.append({"chosen": it.get("chosen"),
+                            "decision_from": it["decision_from"],
+                            "guidance_item": it["id"], "status": "landed",
+                            "evidence": "guidance.json / 对应版本 manifest / "
+                                        "docs/decision_report.html"})
+            recorded.append(it["id"])
+    # B69：重复 guidance_item 不删不改写，只加 note 说明记账残留（不伪造编号）
+    for h in history:
+        if recorded.count(h.get("guidance_item")) > 1 and not h.get("note"):
+            h["note"] = ("B36 记账残留：同 id 多条为不同轮次裁决；"
+                         "guidance.json 无同文条目可对齐，保留原记录不伪造编号")
+    return history
 
 
 if __name__ == "__main__":

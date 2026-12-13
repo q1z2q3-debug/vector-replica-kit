@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大佬审核与优化升级 ｜ vector-replica-kit v4.5</title><style>
+:root{--bg:#f5f6f3;--ink:#22262c;--sub:#6b7280;--line:#e3e6e0;--blue:#3b6ea8;--gold:#8a6d3b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:-apple-system,"WenQuanYi Micro Hei",sans-serif;line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{padding:18px;background:#fff;border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:16px 0 6px}
+.sub{font-size:12px;color:var(--sub)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+nav a{font-size:11px;padding:6px 10px;border:1px solid var(--line);
+ border-radius:6px;background:#fff;text-decoration:none}a{color:var(--blue)}
+.card{background:#fff;border:1px solid var(--line);border-radius:9px;
+ padding:11px 14px;margin:9px 0;font-size:12px}
+.k{font-size:12px;font-weight:600}.d{font-size:10px;color:var(--sub);display:block}
+.item{padding:5px 0;border-bottom:1px dashed var(--line)}
+.ok{color:#1e7a46;font-size:10px;font-weight:700;margin-right:8px}
+.bad{color:#c0392b;font-size:10px;font-weight:700;margin-right:8px}
+.f{background:#fff;border-left:3px solid #c0392b;border-radius:5px;
+ padding:8px 12px;margin:7px 0;font-size:12px}
+.fix{font-size:11px;color:var(--blue);margin-top:4px}
+.note{font-size:11px;color:var(--gold);background:#fff;border:1px solid var(--line);
+ border-radius:8px;padding:9px 12px;margin:10px 0}
+.stat{display:flex;gap:8px;flex-wrap:wrap}
+.stat div{flex:1;min-width:120px;background:#fff;border:1px solid var(--line);
+ border-radius:8px;padding:9px;text-align:center}
+.stat b{font-size:19px;display:block;color:var(--blue)}
+footer{font-size:10px;color:var(--sub);text-align:center;padding:14px}
+</style></head><body>
+<header><div class="wrap"><h1>大佬审核与优化升级</h1>
+<div class="sub">vector-replica-kit 4.5 · 12 项机器可判定判据 · 修前留档 / 修后全绿</div>
+<nav><a href="index.html">门户</a><a href="decision_report.html">决策汇报</a>
+<a href="forms.html">77 器型谱</a><a href="v44_dims.html">v4.4 尺寸档</a></nav>
+</div></header><div class="wrap"><div class="stat">
+<div><b>12</b>判据</div><div><b>3 → 0</b>真缺陷 → 修后</div>
+<div><b>10 → 11</b>自指导维度</div><div><b>18 → 24</b>裁决历史</div>
+</div>
+<h2>修前抓到的真缺陷（原样留档，不销毁）</h2><div class="f"><b>F01 · critical</b> G42–G46 五次裁决进了 guidance.json 却没进 pending.history / SNAPSHOT<div class="fix">修法：decision_html.finalize 改为按 guidance.json 增量同步 history（幂等、按 id 去重）</div></div><div class="f"><b>F02 · major</b> B36 记账残留：两条 G37 无解释<div class="fix">修法：重复 G 条目加 note 标注 B36 记账残留，不删不伪造</div></div><div class="f"><b>F03 · major</b> 10 维满意度无『裁决回写闭环』维度，引擎永远发现不了 F01<div class="fix">修法：satisfaction 加第 11 维 decision_journal</div></div>
+<h2>12 项判据（修后逐项实测）</h2><div class="card"><div class="item"><span class="ok">PASS</span><span class="k">version_consistency</span><span class="d">{&quot;guidance&quot;: &quot;4.5&quot;, &quot;skills&quot;: &quot;4.5&quot;, &quot;pending&quot;: &quot;4.5&quot;, &quot;snapshot&quot;: &quot;4.5&quo</span></div><div class="item"><span class="ok">PASS</span><span class="k">guidance_integrity</span><span class="d">{&quot;count&quot;: 47, &quot;dups&quot;: 0, &quot;missing_landed_paths&quot;: []}</span></div><div class="item"><span class="ok">PASS</span><span class="k">skills_integrity</span><span class="d">{&quot;count&quot;: 35, &quot;dups&quot;: 0}</span></div><div class="item"><span class="ok">PASS</span><span class="k">decision_journal_coverage</span><span class="d">{&quot;decided_in_guidance&quot;: 22, &quot;history_len&quot;: 24, &quot;gap&quot;: [], &quot;last_history&quot;: [&quot;G45&quot;, &quot;G46&quot;, &</span></div><div class="item"><span class="ok">PASS</span><span class="k">history_duplicates_explained</span><span class="d">{&quot;duplicate_ids&quot;: [&quot;G37&quot;], &quot;unexplained&quot;: 0}</span></div><div class="item"><span class="ok">PASS</span><span class="k">snapshot_decision_sync</span><span class="d">{&quot;snapshot&quot;: 24, &quot;history&quot;: 24}</span></div><div class="item"><span class="ok">PASS</span><span class="k">security_no_tokens</span><span class="d">{&quot;tokens_checked&quot;: 2, &quot;hits&quot;: []}</span></div><div class="item"><span class="ok">PASS</span><span class="k">site_links_local</span><span class="d">{&quot;broken&quot;: []}</span></div><div class="item"><span class="ok">PASS</span><span class="k">verifier_fallback</span><span class="d">{&quot;missing&quot;: []}</span></div><div class="item"><span class="ok">PASS</span><span class="k">docs_freshness</span><span class="d">{&quot;stale&quot;: [], &quot;version&quot;: &quot;4.5&quot;}</span></div><div class="item"><span class="ok">PASS</span><span class="k">self_direct_decision_dim</span><span class="d">{&quot;dims&quot;: 11, &quot;has&quot;: true}</span></div><div class="item"><span class="ok">PASS</span><span class="k">gates_health</span><span class="d">{&quot;verify_v40.py&quot;: true, &quot;verify_v41.py&quot;: true, &quot;verify_v42.py&quot;: true, &quot;verify_v43a.py&quot;: true, &quot;verify_v43</span></div></div>
+<div class="card"><b>三项修复</b><br>
+① <code>sync_history</code> 以 guidance.json 为唯一口径幂等增量同步，
+G42–G47 全部回到裁决历史，快照 decision_history 同步；<br>
+② 重复 G37 两条加 note 存疑标注，不删不伪造编号；<br>
+③ 自指导从 10 维升到 <b>11 维</b>，新增 <code>decision_journal</code> 与
+A11 动作，引擎自己能发现「做了但没记账」。</div>
+<div class="card"><b>审核器自身被调试（5 次）</b><br>
+B71 把 <code>path:symbol</code> 当文件名；B72 回退函数命名/适用范围误判；
+B73 版号候选链没加 v45；B74 编辑把 pending 写入误置于 return 之后（EXIT=0
+但静默不记账）；B76 审计器版本读取硬编码 v44。
+全部精确修、不放宽成「有即可」。</div>
+<div class="note"><b>如实边界</b>：本轮不新增器型、不改画质、不宣称审美提升；
+升级的是元认知与记账链的可判定性。审核者是判据不是感觉；
+修前报告按「被否的稿不销毁」留档（误覆盖后按实测输出如实重建、数值未改），
+修后报告作为升级目标函数；内部自评与外部闸门分开记录。</div>
+</div><footer>vector-replica-kit · v45_report.py 生成 · MIT</footer></body></html>

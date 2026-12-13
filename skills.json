@@ -1,5 +1,5 @@
 {
-  "version": "4.4",
+  "version": "4.5",
   "role": "技能注册表：可被自指导引擎检索、组合、评分与扩展的能力单元",
   "contract": {
     "required_fields": [
@@ -731,6 +731,34 @@
         "打印只看 CSS 不实开"
       ],
       "verification": "18 项闸门 + 6 项单测 + chromium 9 项实开断言 0 错误",
+      "landed_asset": true
+    },
+    {
+      "id": "M20",
+      "name": "独立评审轨与裁决链闭环",
+      "kind": "meta",
+      "trigger": "要求第三方/高阶审核、或发现『做了但没记账』类盲点",
+      "solves": "把审核翻成可判定判据+severity/finding；修前留档修后全绿；guidance 为唯一口径幂等同步裁决历史；自指导加闭环维度",
+      "tools": [
+        "src/v45_audit.py",
+        "src/verify_v45.py",
+        "src/decision_html.py",
+        "src/self_direct.py"
+      ],
+      "outputs": [
+        "修前/修后审核报告",
+        "12 项判据",
+        "11 维满意度",
+        "13 项闸门"
+      ],
+      "failure_modes": [
+        "兜底只在空历史触发",
+        "选择只进指导语料不进历史",
+        "重复项直接删或伪造编号",
+        "审核器把符号路径当文件名",
+        "自评维度缺记账闭环"
+      ],
+      "verification": "verify_v45 13 项闸门 + 修前3 finding→修后0 + 全量单测",
       "landed_asset": true
     }
   ]

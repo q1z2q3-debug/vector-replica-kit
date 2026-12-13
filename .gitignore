@@ -25,3 +25,4 @@ snapshot.part*
 !examples/v42/*.manifest.json
 !examples/v43/*.manifest.json
 !examples/v44/*.manifest.json
+!examples/v45/*.manifest.json

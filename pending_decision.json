@@ -1,10 +1,10 @@
 {
-  "version": "4.4",
+  "version": "4.5",
   "status": "awaiting_user_choice",
   "report": "docs/decision_report.html",
   "options": [
-    "A 实测源缺口清单化（推荐）",
-    "B ⑳ 档交互深化",
+    "A 审核常态化接入工作流（推荐）",
+    "B 裁决链可视化",
     "C 冷存与第三批卷目口径收口"
   ],
   "rule": "先出方案与成果 → HTML 汇报 → 用户选择 → 写回 guidance.json",
@@ -88,7 +88,8 @@
       "chosen": "跑，全力跑（A+B+C 全部推进，不挑一套）",
       "guidance_item": "G37",
       "status": "landed",
-      "evidence": "out/v34/v34.manifest.json / examples/v34/v34_browser_report.json / docs/decision_report.html"
+      "evidence": "out/v34/v34.manifest.json / examples/v34/v34_browser_report.json / docs/decision_report.html",
+      "note": "B36 记账残留：同 id 多条为不同轮次裁决；guidance.json 无同文条目可对齐，保留原记录不伪造编号"
     },
     {
       "chosen": "永久保存沙箱永久使用。继续进度",
@@ -100,7 +101,8 @@
       "chosen": "全部跑（按遗漏审计剩余项全落地）",
       "guidance_item": "G37",
       "status": "landed",
-      "evidence": "out/v36/v36.manifest.json / examples/v36/v36_browser_report.json / docs/decision_report.html"
+      "evidence": "out/v36/v36.manifest.json / examples/v36/v36_browser_report.json / docs/decision_report.html",
+      "note": "B36 记账残留：同 id 多条为不同轮次裁决；guidance.json 无同文条目可对齐，保留原记录不伪造编号"
     },
     {
       "chosen": "继续（自指导按推荐项收口非器型缺口）",
@@ -119,7 +121,49 @@
       "guidance_item": "G41",
       "status": "landed",
       "evidence": "out/v39/v39.manifest.json / examples/v39/v39_browser_report.json / docs/decision_report.html"
+    },
+    {
+      "chosen": "A 剩余 caveat 逐项几何化 + B 三视图深化：族谱矢量册",
+      "decision_from": "用户「继续推进AB」",
+      "guidance_item": "G42",
+      "status": "landed",
+      "evidence": "guidance.json / 对应版本 manifest / docs/decision_report.html"
+    },
+    {
+      "chosen": "A 构件上主 3D 页（推荐）",
+      "decision_from": "用户「A」",
+      "guidance_item": "G43",
+      "status": "landed",
+      "evidence": "guidance.json / 对应版本 manifest / docs/decision_report.html"
+    },
+    {
+      "chosen": "A 族谱册工程化导出（推荐）",
+      "decision_from": "用户「继续 A」",
+      "guidance_item": "G44",
+      "status": "landed",
+      "evidence": "guidance.json / 对应版本 manifest / docs/decision_report.html"
+    },
+    {
+      "chosen": "A 构件环实测化（推荐）+ B 工程图尺寸体系深化",
+      "decision_from": "用户「AB」",
+      "guidance_item": "G45",
+      "status": "landed",
+      "evidence": "guidance.json / 对应版本 manifest / docs/decision_report.html"
+    },
+    {
+      "chosen": "A 尺寸体系回流主 3D 页（推荐）",
+      "decision_from": "用户「A」",
+      "guidance_item": "G46",
+      "status": "landed",
+      "evidence": "guidance.json / 对应版本 manifest / docs/decision_report.html"
+    },
+    {
+      "chosen": "独立评审轨 12 判据 + 三项真缺陷修复 + 第 11 维自指导",
+      "decision_from": "用户「先检查一下这个项目，请大佬审核和优化，升级」",
+      "guidance_item": "G47",
+      "status": "landed",
+      "evidence": "guidance.json / 对应版本 manifest / docs/decision_report.html"
     }
   ],
-  "generated_at": "2026-12-13T19:55:23"
+  "generated_at": "2026-12-13T20:58:29"
 }

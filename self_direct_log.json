@@ -12,6 +12,7 @@
     "breakthrough_criterion": 1.0,
     "plugin_contract": 1.0,
     "test_effectiveness": 1.0,
+    "decision_journal": 1.0,
     "total": 1.0
   },
   "steps": [
@@ -344,14 +345,16 @@
     "status": "landed_by_user_choice",
     "chosen_plan": "A 落地提案（推荐）",
     "landed_at": "2026-12-12",
-    "breakthrough_reruns": 21,
+    "breakthrough_reruns": 23,
     "last_rerun_satisfaction": 1.0,
     "rerun_note": "已 landed 提案保留；新一轮提案需由决策闸门产生，不覆盖历史"
   },
   "external_check": {
     "unit_tests_passed": false,
     "unit_test_tail": [
-      "Command '['/opt/yb/runtimes/python/3.12/bin/python3', '-m', 'unittest', 'discover', '-s', 'tests']' timed out after 300 seconds"
+      "Ran 365 tests in 547.195s",
+      "",
+      "FAILED (failures=1)"
     ],
     "note": "自评满意度与实测分数分开记录，禁止互相替代"
   },
@@ -367,6 +370,7 @@
     "breakthrough_criterion": 1.0,
     "plugin_contract": 1.0,
     "test_effectiveness": 1.0,
+    "decision_journal": 1.0,
     "total": 1.0
   }
 }

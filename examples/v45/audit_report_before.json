@@ -1,0 +1,146 @@
+{
+  "version": "4.4",
+  "kind": "independent_audit",
+  "checks": {
+    "version_consistency": true,
+    "guidance_integrity": true,
+    "skills_integrity": true,
+    "decision_journal_coverage": false,
+    "history_duplicates_explained": false,
+    "snapshot_decision_sync": true,
+    "security_no_tokens": true,
+    "site_links_local": true,
+    "verifier_fallback": true,
+    "docs_freshness": true,
+    "self_direct_decision_dim": false,
+    "gates_health": true
+  },
+  "checks_n": 12,
+  "passed": false,
+  "failed": [
+    "decision_journal_coverage",
+    "history_duplicates_explained",
+    "self_direct_decision_dim"
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "check": "decision_journal_coverage",
+      "severity": "critical",
+      "evidence": {
+        "decided_in_guidance": 21,
+        "history_len": 18,
+        "gap": [
+          "G42",
+          "G43",
+          "G44",
+          "G45",
+          "G46"
+        ],
+        "last_history": [
+          "G39",
+          "G40",
+          "G41"
+        ]
+      },
+      "fix": "decision_html.finalize 改为按 guidance.json 增量同步 history（幂等、按 id 去重）",
+      "detail": "G42–G46 五次裁决进了 guidance.json 却没进 pending.history / SNAPSHOT"
+    },
+    {
+      "id": "F02",
+      "check": "history_duplicates_explained",
+      "severity": "major",
+      "evidence": {
+        "duplicate_ids": [
+          "G37"
+        ],
+        "unexplained": 2
+      },
+      "fix": "重复 G 条目加 note 标注 B36 记账残留，不删不伪造",
+      "detail": "B36 记账残留：两条 G37 无解释"
+    },
+    {
+      "id": "F03",
+      "check": "self_direct_decision_dim",
+      "severity": "major",
+      "evidence": {
+        "dims": 10,
+        "has": false
+      },
+      "fix": "satisfaction 加第 11 维 decision_journal",
+      "detail": "10 维满意度无『裁决回写闭环』维度，引擎永远发现不了 F01"
+    }
+  ],
+  "evidence": {
+    "version_consistency": {
+      "guidance": "4.4",
+      "skills": "4.4",
+      "pending": "4.4",
+      "snapshot": "4.4",
+      "manifest": "4.4"
+    },
+    "guidance_integrity": {
+      "count": 46,
+      "dups": 0,
+      "missing_landed_paths": []
+    },
+    "skills_integrity": {
+      "count": 35,
+      "dups": 0
+    },
+    "decision_journal_coverage": {
+      "decided_in_guidance": 21,
+      "history_len": 18,
+      "gap": [
+        "G42",
+        "G43",
+        "G44",
+        "G45",
+        "G46"
+      ],
+      "last_history": [
+        "G39",
+        "G40",
+        "G41"
+      ]
+    },
+    "history_duplicates_explained": {
+      "duplicate_ids": [
+        "G37"
+      ],
+      "unexplained": 2
+    },
+    "snapshot_decision_sync": {
+      "snapshot": 18,
+      "history": 18
+    },
+    "security_no_tokens": {
+      "tokens_checked": 2,
+      "hits": []
+    },
+    "site_links_local": {
+      "broken": []
+    },
+    "verifier_fallback": {
+      "missing": []
+    },
+    "docs_freshness": {
+      "stale": [],
+      "version": "4.4"
+    },
+    "self_direct_decision_dim": {
+      "dims": 10,
+      "has": false
+    },
+    "gates_health": {
+      "verify_v40.py": true,
+      "verify_v41.py": true,
+      "verify_v42.py": true,
+      "verify_v43a.py": true,
+      "verify_v43b.py": true,
+      "verify_v44.py": true
+    }
+  },
+  "declaration": "审核者是判据不是感觉；修前报告按『被否的稿不销毁』留档，修后报告作为升级目标函数；不宣称审美提升",
+  "archive_note": "修前首次运行实测留档；期间误跑 --before 曾被覆盖，按原始输出逐项还原，数值未改、不伪造。B71/B72/B76 为审核器自身后续修正。"
+}

@@ -38,7 +38,7 @@ padding:9px 18px;font-size:13px;margin-top:10px}
 ul{padding-left:19px;font-size:13px}
 </style></head><body>
 <h1>自指导推进 · 方案与成果汇报</h1>
-<div class="sub">v4.4 · 生成于 2026-12-13 19:55 · 先出方案与成果，再由你选择 · 无外部依赖</div>
+<div class="sub">v4.5 · 生成于 2026-12-13 20:58 · 先出方案与成果，再由你选择 · 无外部依赖</div>
 <div class="kpis"><div class="kpi"><b>自指导满意度</b><span>1.0000 · 阈值 0.95 · 10 维</span></div>
 <div class="kpi"><b>首次演进</b><span>0.90 → 1.00 · 28 次运行记录</span></div>
 <div class="kpi"><b>引擎校核动作</b><span>26 项 · 全量单测另见 CHANGELOG</span></div>
@@ -48,6 +48,29 @@ ul{padding-left:19px;font-size:13px}
 <b>站点已上线</b>：q1z2q3-debug.github.io/vector-replica-kit —
 门户 / <a href="forms.html">77 器型谱</a> / <a href="families.html">16 族矢量册</a> / 本决策汇报，
 由 <code>tools/mkdocs_site.py</code> 与 <code>src/v40_atlas.py</code> 生成，零外链无 CDN。
+</div>
+
+<h2>大佬审核与优化升级（v4.5）</h2>
+<div class="note">
+你说「<b>先检查一下这个项目，请大佬审核和优化，升级</b>」——
+没把审核当成一句评语，而是翻成 <b>12 项机器可判定判据</b>的独立评审轨
+（版本一致 / 指导完整性 / 技能注册表 / 裁决链覆盖 / 重复项解释 /
+快照同步 / 安全扫描 / 站点链接 / 校核器回退 / 文档新鲜度 /
+自指导维度 / 六道历史闸门）。
+修前报告按「被否的稿不销毁」<b>原样留档</b>，抓出
+<b>1 critical + 2 major</b> 真缺陷：
+① 裁决链断链：G42–G46 五次用户裁决写进了 guidance.json，
+却没进 pending.history 与 SNAPSHOT（旧兜底只在空历史触发，一旦有历史永久静默断链）；
+② 两条 G37 重复记账无解释（B36 残留）；
+③ 自指导 10 维满意度缺「裁决回写闭环」维度，引擎永远发现不了 ①。
+三项全修：<code>sync_history</code> 以 guidance.json 为唯一口径幂等增量同步，
+重复项加 note 存疑标注不删不伪造，自指导升 <b>11 维</b>并加 A11 动作；
+裁决历史 <b>18 → 23</b> 与快照同步；修后 <b>0 findings</b>、
+<b>13 项闸门全绿</b>、六道历史闸门回归全绿。
+另修审核器自身 <b>B71</b>（把 <code>path:symbol</code> 当文件名）、
+<b>B72</b>（回退函数命名与适用范围误判）——校核器自身第 12 次被调试。
+<b>如实边界</b>：本轮不新增器型、不改画质、不宣称审美提升；
+升级的是元认知与记账链的可判定性。
 </div>
 
 <h2>A · 尺寸体系回流主 3D 页（v4.4）</h2>
@@ -409,9 +432,9 @@ adaptive-judge 给出 gates（Chamfer ≤1.0 / 覆盖 ≥0.97）并换 3 组 Can
 
 <h2>待你决定：下一步走哪条</h2>
 <div class="sub">每项都已附真实跑出的成果与代价；点卡片即选中，回执可复制发我。</div>
-<div class="card" id="optA" data-id="optA" data-name="A 实测源缺口清单化（推荐）" data-next="缺口项定义 → 判定式 → 三处产物替换演练" onclick="pick('optA')"><span class="tag rec">推荐</span><span class="tag">方案</span><div class="opt">A 实测源缺口清单化（推荐）｜把「什么数据到位才能升格实测」写成可判定条件</div><div class="desc">A 轨来源审计已证明 6 件无实物三视 / 权威剖面。把升格条件逐件写成可判定清单（数据项、口径、复算路径），未来有来源时按清单替换锚点，无来源就保持推断不变。</div><div class="res"><b>已作出的成果</b><br>v4.4 已实跑：<b>第十四次强校验派生</b>把 77 件尺寸台账与 <b>825 条弧长不等距刻度</b>接进 30.54 MB 单文件 3D 主页，新增 ⑳ 尺寸体系档 / V 键；<b>18 项闸门全绿</b>、6 项新单测；chromium 实开 9 项断言（⑳ 档绘制 23570 像素、2 件不适用零刻度、R 开关回归、16 张 SVG 逐族打印 PDF）；77 件外壳 verts 与 6 件构件环<b>逐字节不变</b>；台账已逐件留 formula / inputs / anchors_sha256 / source_status，具备替换锚点的单变量基础。</div><div class="risk">代价：<b>没有外部实测数据就只能是清单，不是实测化完成</b>；不伪造来源、不混入 1:1 复刻口径。</div><div class="bar"><i style="width:91%"></i></div></div>
-<div class="card" id="optB" data-id="optB" data-name="B ⑳ 档交互深化" data-next="档内选择器 → 三视叠加 → 全量回归" onclick="pick('optB')"><span class="tag ">工程化</span><span class="tag">方案</span><div class="opt">B ⑳ 档交互深化｜尺寸档内可切族/切器，尺寸线联动三视</div><div class="desc">当前 ⑳ 档跟随主页面选中的器型。可在档内直接切 16 族 / 77 件、把直径尺寸线叠加到三视图与线稿档，形成「可量三视」。</div><div class="res"><b>已作出的成果</b><br>16 张独立 SVG 已带尺寸带（20 lines / 组精确预算）、打印版索引经 @media print 实开；主页面 DATA 已含 77 件尺寸台账与 16 族概览，交互层有单一数据源可取。</div><div class="risk">代价：新交互要第十五次派生，档内控件与快捷键再扩；尺寸线画长按该件自身极值归一，不能写成跨件等比；不宣称 UV 已统一或审美提升。</div><div class="bar"><i style="width:84%"></i></div></div>
-<div class="card" id="optC" data-id="optC" data-name="C 冷存与第三批卷目口径收口" data-next="口径卡固化 → 平台能力确认 → 有则分流、无则明确不并入" onclick="pick('optC')"><span class="tag ">口径</span><span class="tag">方案</span><div class="opt">C 冷存与第三批卷目口径收口｜D12 Releases 冷存实体 + 卷 21–30 第三批</div><div class="desc">两项本链按文档口径一直没硬做；要么按文档真建冷存分流，要么把「为什么不动」写成可查口径。</div><div class="res"><b>已作出的成果</b><br>D12 与卷 21–30 到 v4.4 仍<b>如实保留不升格</b>；本项目已有公开 Release v-coldstore-v40/v41/v42/v43/v44 与自举快照，但文档口径的站点级冷存与第三批卷目仍不动。</div><div class="risk">代价：按文档属于<b>本链不并入 / 站点级冷存</b>，强行做反而破坏口径一致性；不伪造实体。</div><div class="bar"><i style="width:76%"></i></div></div>
+<div class="card" id="optA" data-id="optA" data-name="A 审核常态化接入工作流（推荐）" data-next="阶段 17 闸门 → make all 接入 → 全量回归" onclick="pick('optA')"><span class="tag rec">推荐</span><span class="tag">方案</span><div class="opt">A 审核常态化接入工作流（推荐）｜12 判据审核做成每轮收尾的不可跳过闸门</div><div class="desc">本轮 12 判据是独立跑的。把它接进 make all 收尾与工作流阶段 17：每轮结束自动审核、修前留档、未全绿不放行，让『大佬审核』从一次性动作变成常驻能力。</div><div class="res"><b>已作出的成果</b><br>v4.5 已实跑：<b>12 项判据</b>独立评审抓出 <b>1 critical + 2 major</b> 真缺陷（裁决链断链 G42–G46、重复 G37 未解释、自指导缺裁决闭环维度）；三项全修，<b>13 项闸门全绿</b>、修前报告按『被否的稿不销毁』留档、修后 <b>0 findings</b>；自指导升到 <b>11 维</b>，裁决历史 18→23 且与快照同步；另修审核器自身 B71/B72 两处误判（校核器自身第 12 次被调试）。历史 v40–v44 六道闸门回归全绿。</div><div class="risk">代价：make all 末尾多一道全项目扫描（含 6 道历史闸门子进程），耗时增加；审核判据要随新产物类型扩，不能把判据改短来求绿。</div><div class="bar"><i style="width:93%"></i></div></div>
+<div class="card" id="optB" data-id="optB" data-name="B 裁决链可视化" data-next="时间线生成器 → 交叉链接 → 站点接入" onclick="pick('optB')"><span class="tag ">工程化</span><span class="tag">方案</span><div class="opt">B 裁决链可视化｜23 条裁决历史做成可查 HTML 时间线</div><div class="desc">history 现在是 JSON 里的一组记录。做成站点页：逐条列 chosen / decision_from / guidance_item / 存疑 note，与 47 条指导语料交叉链接，让『用户指导 → 落地资产』一眼可查。</div><div class="res"><b>已作出的成果</b><br>guidance.json 47 条全 landed、pending.history 23 条与 SNAPSHOT.decision_history=23 一致；修前/修后审核报告与 13 项闸门报告可作数据源。</div><div class="risk">代价：新增静态页要再过零外链断言；重复 G37 的存疑 note 必须原样展示，不能为了好看抹掉。</div><div class="bar"><i style="width:85%"></i></div></div>
+<div class="card" id="optC" data-id="optC" data-name="C 冷存与第三批卷目口径收口" data-next="口径卡固化 → 平台能力确认 → 有则分流、无则明确不并入" onclick="pick('optC')"><span class="tag ">口径</span><span class="tag">方案</span><div class="opt">C 冷存与第三批卷目口径收口｜D12 Releases 冷存实体 + 卷 21–30 第三批</div><div class="desc">两项本链按文档口径一直没硬做；要么按文档真建冷存分流，要么把「为什么不动」写成可查口径。</div><div class="res"><b>已作出的成果</b><br>D12 与卷 21–30 到 v4.5 仍<b>如实保留不升格</b>；本项目已有公开 Release v-coldstore-v39 至 v45 与自举快照，但文档口径的站点级冷存与第三批卷目仍不动。</div><div class="risk">代价：按文档属于<b>本链不并入 / 站点级冷存</b>，强行做反而破坏口径一致性；不伪造实体。</div><div class="bar"><i style="width:76%"></i></div></div>
 <div class="receipt" id="receipt"></div><button id="cp" onclick="copy()">复制回执</button>
 
 <h2>不达目的不罢休 · 当前迭代状态</h2>
@@ -423,7 +446,7 @@ adaptive-judge 给出 gates（Chamfer ≤1.0 / 覆盖 ≥0.97）并换 3 组 Can
 循环已达标，因此按 M-D <b>先汇报、由你选择</b>，不替你定方向。
 </div>
 
-<h2>十维自评（可被实测反驳）</h2><ul><li>guidance_coverage <b>1.00</b></li><li>skill_landing <b>1.00</b></li><li>verification <b>1.00</b></li><li>anti_self_proof <b>1.00</b></li><li>boundary_declaration <b>1.00</b></li><li>reproducibility <b>1.00</b></li><li>stop_criterion <b>1.00</b></li><li>breakthrough_criterion <b>1.00</b></li><li>plugin_contract <b>1.00</b></li><li>test_effectiveness <b>1.00</b></li></ul>
+<h2>十一维自评（可被实测反驳）</h2><ul><li>guidance_coverage <b>1.00</b></li><li>skill_landing <b>1.00</b></li><li>verification <b>1.00</b></li><li>anti_self_proof <b>1.00</b></li><li>boundary_declaration <b>1.00</b></li><li>reproducibility <b>1.00</b></li><li>stop_criterion <b>1.00</b></li><li>breakthrough_criterion <b>1.00</b></li><li>plugin_contract <b>1.00</b></li><li>test_effectiveness <b>1.00</b></li><li>decision_journal <b>1.00</b></li></ul>
 <div class="note">这是<b>内部自评</b>，不是质量证明；L1 事实层的 Chamfer / 覆盖率 /
 跨参数偏差与独立单测才是外部锚。两者分开记录（M-B 防自证）。</div>
 

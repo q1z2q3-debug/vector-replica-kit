@@ -1,0 +1,43 @@
+{
+  "version": "4.5",
+  "kind": "audit_upgrade",
+  "track": "independent_review",
+  "method": "12_check_audit + decision_journal_idempotent_sync + 11th_self_direct_dim",
+  "base": "v4.4 主 3D 页 / 裁决链 / 10 维自指导",
+  "audit": {
+    "before": "examples/v45/audit_report_before.json",
+    "after": "examples/v45/audit_report.json",
+    "checks_n": 12,
+    "findings": [
+      {
+        "id": "F01",
+        "severity": "critical",
+        "check": "decision_journal_coverage",
+        "detail": "G42–G46 五次裁决进了 guidance.json 却没进 pending.history / SNAPSHOT"
+      },
+      {
+        "id": "F02",
+        "severity": "major",
+        "check": "history_duplicates_explained",
+        "detail": "B36 记账残留：两条 G37 无解释"
+      },
+      {
+        "id": "F03",
+        "severity": "major",
+        "check": "self_direct_decision_dim",
+        "detail": "10 维满意度无『裁决回写闭环』维度，引擎永远发现不了 F01"
+      }
+    ],
+    "self_debug": [
+      "B71 landed 路径符号形式误判",
+      "B72 回退函数命名/适用范围误判"
+    ]
+  },
+  "fixes": [
+    "decision_html.sync_history 以 guidance.json 为唯一口径幂等增量同步",
+    "重复 G37 加 note 存疑标注，不删不伪造编号",
+    "self_direct 加第 11 维 decision_journal 与 A11_decision_journal 动作",
+    "verify_v45 硬门槛 + 修前报告留档"
+  ],
+  "declaration": "审核者是判据不是感觉；修前报告按『被否的稿不销毁』留档，修后报告作为升级目标函数；本轮不新增器型/画质，不宣称审美提升"
+}

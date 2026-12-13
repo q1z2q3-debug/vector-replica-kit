@@ -1,0 +1,87 @@
+{
+  "version": "4.5",
+  "kind": "independent_audit",
+  "checks": {
+    "version_consistency": true,
+    "guidance_integrity": true,
+    "skills_integrity": true,
+    "decision_journal_coverage": true,
+    "history_duplicates_explained": true,
+    "snapshot_decision_sync": true,
+    "security_no_tokens": true,
+    "site_links_local": true,
+    "verifier_fallback": true,
+    "docs_freshness": true,
+    "self_direct_decision_dim": true,
+    "gates_health": true
+  },
+  "checks_n": 12,
+  "passed": true,
+  "failed": [],
+  "findings": [],
+  "evidence": {
+    "version_consistency": {
+      "guidance": "4.5",
+      "skills": "4.5",
+      "pending": "4.5",
+      "snapshot": "4.5",
+      "manifest": "4.5"
+    },
+    "guidance_integrity": {
+      "count": 47,
+      "dups": 0,
+      "missing_landed_paths": []
+    },
+    "skills_integrity": {
+      "count": 35,
+      "dups": 0
+    },
+    "decision_journal_coverage": {
+      "decided_in_guidance": 22,
+      "history_len": 24,
+      "gap": [],
+      "last_history": [
+        "G45",
+        "G46",
+        "G47"
+      ]
+    },
+    "history_duplicates_explained": {
+      "duplicate_ids": [
+        "G37"
+      ],
+      "unexplained": 0
+    },
+    "snapshot_decision_sync": {
+      "snapshot": 24,
+      "history": 24
+    },
+    "security_no_tokens": {
+      "tokens_checked": 2,
+      "hits": []
+    },
+    "site_links_local": {
+      "broken": []
+    },
+    "verifier_fallback": {
+      "missing": []
+    },
+    "docs_freshness": {
+      "stale": [],
+      "version": "4.5"
+    },
+    "self_direct_decision_dim": {
+      "dims": 11,
+      "has": true
+    },
+    "gates_health": {
+      "verify_v40.py": true,
+      "verify_v41.py": true,
+      "verify_v42.py": true,
+      "verify_v43a.py": true,
+      "verify_v43b.py": true,
+      "verify_v44.py": true
+    }
+  },
+  "declaration": "审核者是判据不是感觉；修前报告按『被否的稿不销毁』留档，修后报告作为升级目标函数；不宣称审美提升"
+}

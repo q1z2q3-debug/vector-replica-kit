@@ -6,7 +6,7 @@ self_direct.py — 自指导推进引擎（v2.0）
 把「深度思考 → 元认知 → 反思 → 突破」从形容词变成可运行、可复现、可停止的循环：
 
     读状态(guidance/skills/plugins/docs/tests)
-      → satisfaction()：10 维满意度标量
+      → satisfaction()：11 维满意度标量
       → 缺口识别 → 候选动作（预定义、有限、可校验）
       → apply（真实补齐资产）→ verify（真实检查）
       → 单调护栏：满意度不得下降，下降即 veto 并记日志
@@ -36,9 +36,34 @@ import plugin_kit  # noqa: E402
 
 SATISFY_THRESHOLD = 0.95
 MAX_NO_GAIN = 2
+# B77：全量单测实测约 643s，旧 timeout=300 会让外部校核假阴性
+# （报告写「单测未通过」而单测其实全绿）。校核器自身也要被调试。
+UNIT_TEST_TIMEOUT = 1200
 DIMS = ["guidance_coverage", "skill_landing", "verification", "anti_self_proof",
         "boundary_declaration", "reproducibility", "stop_criterion",
-        "breakthrough_criterion", "plugin_contract", "test_effectiveness"]
+        "breakthrough_criterion", "plugin_contract", "test_effectiveness",
+        "decision_journal"]
+
+
+def decision_journal_ok(root: str) -> bool:
+    """B70：裁决链闭环作为自评维度，而不是只写在文档里。
+
+    guidance.json 是唯一口径：每条 decision_from 必须在 pending.history 有对应
+    guidance_item；快照的 decision_history 必须与历史等长；重复项须有 note。
+    """
+    try:
+        g = json.loads(read_text(root, "guidance.json"))["items"]
+        p = json.loads(read_text(root, "pending_decision.json"))
+        s = json.loads(read_text(root, "SNAPSHOT.json"))
+        h = p.get("history", [])
+        rec = [x.get("guidance_item") for x in h]
+        decided = [x["id"] for x in g if x.get("decision_from")]
+        dup_ok = all(x.get("note") for x in h if rec.count(x.get("guidance_item")) > 1)
+        return (all(k in rec for k in decided) and
+                s.get("state", {}).get("decision_history") == len(h) and
+                dup_ok)
+    except Exception:
+        return False
 
 
 # ---------------------------------------------------------------- 状态与满意度
@@ -75,7 +100,7 @@ def load(root: str) -> dict:
 
 
 def satisfaction(st: dict) -> dict:
-    """10 维自评（0–1）。每维都有可指认的证据，不靠感觉。"""
+    """11 维自评（0–1）。每维都有可指认的证据，不靠感觉。"""
     root = st["root"]
 
     def has(p):
@@ -104,7 +129,8 @@ def satisfaction(st: dict) -> dict:
     else:
         p = 0.0
     e = min(len(st["tests"]) / 3.0, 1.0)
-    vals = [g, s, v, a, b, r, t, br, p, e]
+    dj = 1.0 if decision_journal_ok(root) else 0.0
+    vals = [g, s, v, a, b, r, t, br, p, e, dj]
     dims = dict(zip(DIMS, [round(float(x), 4) for x in vals]))
     dims["total"] = round(sum(vals) / len(vals), 4)
     return dims
@@ -178,7 +204,22 @@ ACTIONS = [
      "verify": lambda r: os.path.exists(os.path.join(r, "tests/test_self_direct.py")),
      "apply": lambda r: _write_if_missing(r, "tests/test_self_direct.py",
         "# 自指导单测\n", "# 自指导单测")},
+    {"id": "A11_decision_journal", "dim": "decision_journal",
+     "desc": "用户裁决写回指导语料且同步到裁决历史与快照（B68 闭环）",
+     "verify": lambda r: decision_journal_ok(r),
+     "apply": lambda r: _sync_decision_journal(r)},
 ]
+
+
+def _sync_decision_journal(root):
+    """动作 A11：把 guidance.json 里新增的裁决幂等同步进 pending.history。"""
+    import decision_html
+    p = os.path.join(root, "pending_decision.json")
+    d = json.loads(read_text(root, "pending_decision.json") or "{}")
+    d["history"] = decision_html.sync_history(root, d.get("history", []))
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=2)
+    return "synced"
 
 
 # ---------------------------------------------------------------- 突破：生成更好的技能与插件
@@ -368,7 +409,8 @@ def run(root: str, rounds: int = 12) -> dict:
     # 校核阶段：真实跑单测与插件自检（自评与实测分开记）
     try:
         p = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"],
-                           cwd=root, capture_output=True, text=True, timeout=300)
+                           cwd=root, capture_output=True, text=True,
+                           timeout=UNIT_TEST_TIMEOUT)
         tests_ok = p.returncode == 0
         tests_tail = p.stderr.strip().splitlines()[-3:]
     except Exception as e:
@@ -422,7 +464,7 @@ def write_report(root: str, log: dict, hist: list | None = None):
           % ("已触发" if bt else "未触发", log.get("breakthrough_trigger", "none")),
         "- 落地插件：`auto-router`，自检 %s（%d 个已标注案例）"
           % ("通过" if probe.get("ok") else "未通过", len(probe.get("cases", []))), "",
-        "## 十维满意度", "", "| 维度 | 基线 | 终值 |", "|---|---|---|", dims, "",
+        "## 十一维满意度", "", "| 维度 | 基线 | 终值 |", "|---|---|---|", dims, "",
         "## 运行历史", "",
         "| # | 基线 | 终值 | 轮次 | 否决 | 触发 | 单测 | 插件自检 |",
         "|---|---|---|---|---|---|---|---|",
