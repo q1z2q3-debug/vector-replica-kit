@@ -193,3 +193,12 @@ sha256 `3bd365fc…`）切成 5 片 ≤90 MB，挂 **Release `v-coldstore-v42`**
 
 新一轮决策卡：**A 尺寸体系回流主 3D 页（推荐）/ B 实测源缺口清单化 /
 C 冷存与第三批卷目口径收口**。
+
+## 当前冷存已升到 v4.3
+
+完整自举快照 `vector-replica-kit_v43.zip`（385.12 MB / 1398 文件 /
+sha256 `8bd1d01a…`）切成 5 片 ≤90 MB，挂 **Release `v-coldstore-v43`**；
+`SNAPSHOT.json` 已同步为 v4.3（45 条指导，`kit_version` 由
+`out/v43/v43b.manifest.json` 读取）。`v-coldstore-v39/v40/v41/v42` 作为历史版本保留，
+不覆盖、不删除。v4.3 主 3D 页按冷存口径在快照内原路径可取回，不进 Pages 静态目录；
+16 张带尺寸带的 SVG 工程图与打印版索引随主干进仓、可直接访问。
