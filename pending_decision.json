@@ -1,10 +1,10 @@
 {
-  "version": "4.0",
+  "version": "4.1",
   "status": "awaiting_user_choice",
   "report": "docs/decision_report.html",
   "options": [
-    "A 构件上主 3D 页（推荐）",
-    "B 族谱册工程化导出",
+    "A 族谱册工程化导出（推荐）",
+    "B 构件环实测化",
     "C 冷存与第三批卷目口径收口"
   ],
   "rule": "先出方案与成果 → HTML 汇报 → 用户选择 → 写回 guidance.json",
@@ -121,5 +121,5 @@
       "evidence": "out/v39/v39.manifest.json / examples/v39/v39_browser_report.json / docs/decision_report.html"
     }
   ],
-  "generated_at": "2026-12-13T18:33:32"
+  "generated_at": "2026-12-13T18:51:02"
 }

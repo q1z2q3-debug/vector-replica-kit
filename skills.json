@@ -1,5 +1,5 @@
 {
-  "version": "4.0",
+  "version": "4.1",
   "role": "技能注册表：可被自指导引擎检索、组合、评分与扩展的能力单元",
   "contract": {
     "required_fields": [
@@ -626,6 +626,31 @@
         "成果只停在台账不回流站点"
       ],
       "verification": "外壳 77 件 sha256 复算一致；6 构件环闭合且三视同源；75+2 具名例外；赭色叠加数量逐页精确断言；11 项单测",
+      "landed_asset": true
+    },
+    {
+      "id": "M16",
+      "name": "主产物回流派生",
+      "kind": "meta",
+      "trigger": "成果只在台账/旁挂页，需接回用户点名的主产物",
+      "solves": "逐片段强校验派生 + 附加层写入 + 全量单变量指纹 + 浏览器语义实开",
+      "tools": [
+        "src/build_3d_page_v41.py",
+        "src/verify_v41.py"
+      ],
+      "outputs": [
+        "ring_edges 附加层",
+        "R 开关",
+        "⑲ 构件环档",
+        "18 项闸门"
+      ],
+      "failure_modes": [
+        "片段命中但语义崩坏",
+        "指纹只算子集却与全量台账比",
+        "改了 verts 违反单变量",
+        "clear3d 漏回收新对象"
+      ],
+      "verification": "18 项闸门 + 6 项单测 + chromium R 开关/拖拽/叠加像素断言",
       "landed_asset": true
     }
   ]

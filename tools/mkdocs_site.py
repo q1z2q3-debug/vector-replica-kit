@@ -116,6 +116,7 @@ def index_html(n: int, families: int) -> str:
 <nav>
 <a href="forms.html">器型谱 · 77 件</a>
 <a href="families.html">族谱矢量册 · 16 族</a>
+<a href="v41_main.html">v4.1 主 3D 页说明</a>
 <a href="decision_report.html">自指导决策汇报</a>
 <a href="{GITHUB}">GitHub 仓库</a>
 <a href="{RELEASE}">冷存 v-coldstore-v39</a>
@@ -132,6 +133,9 @@ def index_html(n: int, families: int) -> str:
 经三视图统一、傅里叶频域设计、红线描摹、审核闭环，到拓扑线框可旋转 3D、
 77 器型八组与全谱三视图尺寸体系。每一轮的盲点、判据、裁决与自我纠错
 都写成文件，<b>没沉淀成代码结构或硬约束的改进不算升级</b>。</p>
+<p style="font-size:13px;margin:6px 0">v4.1：A 已落地，6 组真实构件环以
+R 附加层进入 30.52 MB 单文件可旋转 3D 主页，77 件外壳 verts 逐点不变；
+18 项闸门全绿、chromium 实开 0 错误。</p>
 <p style="font-size:13px;margin:6px 0">v4.0 双轨：<b>A</b> 14 条非构件类 caveat 逐项裁决
 （6 件补真实环线构件、8 条由 UV 弧长口径闭合，外壳 verts 逐点不变）；
 <b>B</b> 16 族矢量三视册 + 77 件 UV 弧长对照。</p>

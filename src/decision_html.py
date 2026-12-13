@@ -113,7 +113,8 @@ def state(root: str) -> dict:
 def _kit_version(root: str) -> str:
     """B35：版号从最新 manifest 读，不再硬编码 2.2。"""
     import json as _json
-    for rel in ("out/v40/v40.manifest.json", "examples/v40/v40.manifest.json",
+    for rel in ("out/v41/v41.manifest.json", "examples/v41/v41.manifest.json",
+                "out/v40/v40.manifest.json", "examples/v40/v40.manifest.json",
                 "out/v39/v39.manifest.json", "out/v38/v38.manifest.json", "out/v37/v37.manifest.json", "out/v36/v36.manifest.json",
                 "out/v35/v35.manifest.json", "out/v34/v34.manifest.json"):
         p = os.path.join(root, rel)
@@ -127,6 +128,54 @@ def _kit_version(root: str) -> str:
 
 def options(s: dict) -> list:
     root = s["st"]["root"]
+    # v4.1：A 构件上主 3D 页落地后的新一轮三方案
+    m41 = json.loads(self_direct.read_text(root,
+        "out/v41/v41.manifest.json") or
+        self_direct.read_text(root, "examples/v41/v41.manifest.json") or "{}")
+    if m41.get("geometry") and m41["geometry"].get("count") == 6:
+        G = m41["geometry"]
+        return [
+          {"id":"optA","name":"A 族谱册工程化导出（推荐）","tag":"推荐","rec":True,
+           "title":"16 族册导出可分发的矢量页链与打印版",
+           "score":0.90,
+           "desc":"6 构件环已进主 3D 页，B20 回流闭环完成；"
+                  "接着把 16 族内联 SVG 册导出为可分发矢量文件与逐族工程图，"
+                  "UV 弧长Δ 与 2 件不适用例外仍逐件记录、不抹平。",
+           "result":"v4.1 已实跑：<b>第十三次强校验派生</b>把 %d 件构件环"
+                    "作为 ring_edges 附加层写进 30.52 MB 单文件主 3D 页；"
+                    "R 键 / ⑲ 档 / 三视线稿叠加真实生效；"
+                    "<b>77 件外壳 verts 与 v3.9 逐点一致</b>；"
+                    "<b>18 项闸门全绿</b>、chromium 实开 0 console 错误"
+                    "（R 开关使 ringObj 增减、拖拽 yaw 0.62→1.28、"
+                    "三视赭色像素 1191→0）。"
+                    % G["count"],
+           "risk":"代价：导出链要新做一套排版，包体继续涨；"
+                  "PDF 不再是单文件零外链 HTML，口径要另立说明；"
+                  "不能写成「UV 已统一」的假升格。",
+           "next":"导出器 → 逐族校核 → Pages 导航接入"},
+          {"id":"optB","name":"B 构件环实测化","tag":"工程化","rec":False,
+           "title":"6 件推断构件环升级到按实测剖面反推",
+           "score":0.83,
+           "desc":"当前环半径/抬升是参数化推断（1.00–1.18 / ±0.032H）。"
+                  "逐件按形制规范或实物三视取实测锚点，把推断结构升级为可证结构。",
+           "result":"台账已逐件留 part / rings / vertices / edges / sha256 / "
+                    "shell_verts_sha256，具备替换锚点的单变量基础；"
+                    "14 项 caveat 里 8 条口径类已由族谱册闭合。",
+           "risk":"代价：没有实物三视或权威剖面数据就只能是「换一组推断」，"
+                  "不伪造实测；不混入 1:1 复刻口径。",
+           "next":"来源确认 → 锚点替换 → sha 复核 → caveat 消项裁决"},
+          {"id":"optC","name":"C 冷存与第三批卷目口径收口","tag":"口径","rec":False,
+           "title":"D12 Releases 冷存实体 + 卷 21–30 第三批",
+           "score":0.76,
+           "desc":"两项本链按文档口径一直没硬做；"
+                  "要么按文档真建冷存分流，要么把「为什么不动」写成可查口径。",
+           "result":"D12 与卷 21–30 到 v4.1 仍<b>如实保留不升格</b>；"
+                    "本项目已有公开 Release v-coldstore-v40/v41 与自举快照，"
+                    "但文档口径的站点级冷存与第三批卷目仍不动。",
+           "risk":"代价：按文档属于<b>本链不并入 / 站点级冷存</b>，"
+                  "强行做反而破坏口径一致性；不伪造实体。",
+           "next":"口径卡固化 → 平台能力确认 → 有则分流、无则明确不并入"},
+        ]
     # v4.0：「继续推进AB」双轨落地后的新一轮三方案
     a40 = json.loads(self_direct.read_text(root,
         "out/v40/v40.manifest.json") or
@@ -1089,13 +1138,29 @@ def build_html(root: str) -> str:
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>自指导推进 · 方案与成果汇报</title><style>%s</style></head><body>
 <h1>自指导推进 · 方案与成果汇报</h1>
-<div class="sub">v4.0 · 生成于 %s · 先出方案与成果，再由你选择 · 无外部依赖</div>
+<div class="sub">v4.1 · 生成于 %s · 先出方案与成果，再由你选择 · 无外部依赖</div>
 <div class="kpis">%s</div>
 
 <div class="note">
 <b>站点已上线</b>：q1z2q3-debug.github.io/vector-replica-kit —
 门户 / <a href="forms.html">77 器型谱</a> / <a href="families.html">16 族矢量册</a> / 本决策汇报，
 由 <code>tools/mkdocs_site.py</code> 与 <code>src/v40_atlas.py</code> 生成，零外链无 CDN。
+</div>
+
+<h2>A · 构件环上主 3D 页（v4.1）</h2>
+<div class="note">
+你说「<b>A</b>」，按 B20 纪律（落地以用户点名的那个产物为裁判），
+把 v4.0 只停在台账与族谱册叠加层的 <b>6 组真实构件环</b>
+做<b>第十三次强校验派生</b>，真正接进 30.52 MB 单文件零外链 3D 主页：
+ring_edges 作为 case 附加层，<b>77 件外壳 verts 与 v3.9 逐点一致</b>；
+R 键 / 按钮开关在 3D 场景、三视图、线稿三处同步生效，clear3d 完整回收；
+新增 <b>⑲ 构件环档</b>（6 件 × 正/侧/俯）与 U 快捷键。
+<b>18 项闸门全绿</b>；chromium 实开：ringObj 随 R 增减、拖拽 yaw
+0.62→1.28、⑲ 档绘制 23031 像素、三视赭色像素 1191→0、<b>0 console 错误</b>。
+自查 <b>B58</b>（单变量指纹只算 6 件却与 77 件台账比 → 假失败）与
+<b>B59</b>（派生声明行漏掉 renderer/scene/camera，initGL 抛
+ReferenceError；静态片段命中不代表语义没崩），均已修并加断言。
+<b>如实边界</b>：构件环是推断结构、显式标注，不混入 1:1 复刻，不宣称审美提升。
 </div>
 
 <h2>继续推进 AB · 双轨独立落地（v4.0）</h2>
