@@ -1,0 +1,55 @@
+{
+  "version": "4.6",
+  "kind": "form_expansion",
+  "track": "third_batch_forms",
+  "method": "candidate_pool_audit + 15th_template_derivation",
+  "base": "v4.5 主 3D 页（77 器型 / 30.54 MB 单文件零外链）",
+  "done_this_round": [
+    "形制候选池审计：53 条 / 7 族（在册 77 件之外）",
+    "第三批补谱 20 件：逐件年代出处 / 形制特征 / 30 点剖面 / 2πr/H 展开比 / 零畸变画幅 / caveat / sha256",
+    "registry_v46：77 → 97 件九组，旧 77 件 profile 逐点不变",
+    "第十五次强校验派生：97 件进主 3D 页，新增 ㉑ 形制谱档 / J 键",
+    "initUI 组数组加 gap3；⑳ 档对新增件显示待扩、不伪造刻度",
+    "第五期 13 项闸门单独判定，不改写一~四期与 v40–v45 历史闸门"
+  ],
+  "forms": {
+    "count": 20,
+    "families": {
+      "壶类": 3,
+      "尊觚类": 2,
+      "杂器类": 1,
+      "棱器类": 2,
+      "瓶类": 5,
+      "碗杯盘类": 4,
+      "缸罐类": 3
+    },
+    "candidate_pool_n": 53,
+    "gate_checks": 13,
+    "gate_passed": true
+  },
+  "main_page": {
+    "path": "out/v46/继续_形制第三批_拓扑线框可旋转.html",
+    "bytes": 38801206,
+    "offline": {
+      "external_refs": 4,
+      "real_external": 0,
+      "ok": true,
+      "bad_examples": [],
+      "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+    },
+    "models": 97,
+    "groups": 9
+  },
+  "single_variable": {
+    "old_77_verts": true,
+    "anchored_rings": true,
+    "dims_ledger_77_rows_825_ticks": true,
+    "geom_rings_6": true
+  },
+  "downstream_pending": [
+    "尺寸台账 / ⑳ 尺寸档：仍 77 件 825 刻度，新增 20 件标「待扩」不伪造",
+    "16 族矢量册 / 工程图 SVG / 打印版索引：仍 77 件口径",
+    "全谱三视图与尺寸全表：仍 77 行"
+  ],
+  "declaration": "全部按年代器型规范参数化的生成推断剖面，非实测复原；附加构件只立回转主体并如实标注；棱器 cos(π/n) 差如实记录；下游尺寸台账/族谱册/工程图仍 77 件口径，不伪造同步；不宣称 UV 已统一，不宣称审美提升"
+}

@@ -1,5 +1,5 @@
 {
-  "version": "4.5",
+  "version": "4.6",
   "role": "技能注册表：可被自指导引擎检索、组合、评分与扩展的能力单元",
   "contract": {
     "required_fields": [
@@ -759,6 +759,33 @@
         "自评维度缺记账闭环"
       ],
       "verification": "verify_v45 13 项闸门 + 修前3 finding→修后0 + 全量单测",
+      "landed_asset": true
+    },
+    {
+      "id": "M21",
+      "name": "候选池审计与形制补谱",
+      "kind": "engineering",
+      "trigger": "要求列出还有哪些可推进、并继续新增一批器型/形制",
+      "solves": "候选池逐族审计→按出处/可回转/不冲突筛件→30点剖面与2πr/H展开比→第十五次强校验派生回流主3D页→单独期闸门",
+      "tools": [
+        "src/v46_forms.py",
+        "src/build_3d_page_v46.py",
+        "src/verify_v46.py"
+      ],
+      "outputs": [
+        "20 件形制档案",
+        "97 件 registry",
+        "37 MB 主3D页",
+        "22 项闸门"
+      ],
+      "failure_modes": [
+        "拍脑袋候选池数字判据",
+        "替换 cases 丢附加层",
+        "实测轨 2 件无 profile 被当成缺件",
+        "canvas 在视口外误判不可交互",
+        "把无环新件当有环件验收"
+      ],
+      "verification": "verify_v46 22 项闸门 + 8 项单测 + chromium 12 项实开断言",
       "landed_asset": true
     }
   ]
