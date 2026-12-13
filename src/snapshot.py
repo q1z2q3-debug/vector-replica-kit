@@ -93,6 +93,10 @@ def state_summary() -> dict:
         if cand.get("version"):
             m, src = cand, rel
             break
+    # B98：终校核再校核后，旧回退链会把 docs_recheck_counts 读回
+    # v3.4/3.5 的 18/4，docs_recheck_note 更是硬编码「v3.6 零待做」。
+    # 优先读 v4.7 终校核台账（唯一口径），回退链仅作历史兼容。
+    fin = load("examples/v47/docs_recheck_final.json", {}) or {}
     return {
         "guidance_version": g.get("version"),
         "guidance_count": len(g.get("items", [])),
@@ -102,7 +106,10 @@ def state_summary() -> dict:
         "manifest_source": src,
         # B39：v3.7 manifest 不改器型、没有 registry 字段，
         # 单读最新 manifest 会报 null → 逐代回退取器型总数。
-        "registry_total": next(
+        "registry_total": (
+            (((m.get("main_page") or {}).get("models"))
+             or ((m.get("downstream") or {}).get("table_rows")))
+            or next(
             ((((load(r, {}) or {}).get("registry") or {}).get("total"))
              for r in ("out/v47/v47.manifest.json",
                         "examples/v47/v47.manifest.json",
@@ -128,12 +135,16 @@ def state_summary() -> dict:
                        "out/v35/v35.manifest.json",
                        "out/v34/v34.manifest.json")
              if (((load(r, {}) or {}).get("registry") or {}).get("total"))),
-            None),
-        "docs_recheck_counts": (((m.get("docs_recheck") or {}).get("counts"))
+            None)),
+        "docs_recheck_counts": (fin.get("counts")
+                                or ((m.get("docs_recheck") or {}).get("counts"))
                                 or ((load("out/v35/v35.manifest.json", {}) or {})
                                     .get("docs_recheck") or {}).get("counts")
                                 or None),
-        "docs_recheck_note": "22 条口径终校核在 v3.5 完成，v3.6 未改口径（零待做）",
+        "docs_recheck_note": fin.get("declaration")
+                             or "22 条口径终校核在 v3.5 完成，v3.6 未改口径（零待做）",
+        "unit_tests_authoritative": (
+            (load("out/unit_tests_authoritative.json", {}) or {}).get("passed")),
         "declaration": "内部自评与机器校核分开记录；"
                        "满意度是内部自评，Chamfer/接缝比/浏览器验收才是外部锚",
     }

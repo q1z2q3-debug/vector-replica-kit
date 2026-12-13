@@ -2104,3 +2104,11 @@ D12 旧证据写「未挂 Releases v-coldstore-*」，而现实已有
 50. **证据会过期**：台账里一句「无 Releases 实体」当初是诚实的，
 几轮后就成了过时口径。终校核不是跑一次就完，
 要在状态增长后**带着新实体回去复核**，且只升有证据的半条。
+
+- **B98**：`snapshot.py::state_summary()` 的 `docs_recheck_note`
+  硬编码「v3.6 零待做」，`docs_recheck_counts` 走旧回退链读回 18/4，
+  `registry_total` 更停在 77 —— 一重出快照就把本轮结论抹掉。
+  改为优先读 `examples/v47/docs_recheck_final.json` 与 v47 manifest，
+  并新增 `unit_tests_authoritative` 字段；修后摘要为
+  **`registry_total 130 / 符合 19 / 部分符合 3 / 单测权威通过`**。
+  这是「状态摘要自身也要跟着状态长」的第一次显式修复。
