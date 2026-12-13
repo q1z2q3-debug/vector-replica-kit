@@ -142,6 +142,10 @@ def publish(tag: str) -> dict:
 
 def fetch(tag: str, out: str) -> dict:
     rel = req("GET", "/repos/%s/releases/tags/%s" % (REPO, tag))
+    # B52：本沙箱对 release-assets.githubusercontent.com 有出站策略，
+    # 资产重定向会返回 403 "No policy rule matched the request"。
+    # 这是环境网络策略，不是签名失效或权限问题；改用浏览器登录后下载，
+    # 或换到放行该域名的环境再跑 fetch。
     assets = {a["name"]: a for a in rel["assets"]}
     parts = sorted(k for k in assets if k.startswith("snapshot.part"))
     if not parts:
@@ -149,8 +153,16 @@ def fetch(tag: str, out: str) -> dict:
     h = hashlib.sha256()
     with open(out, "wb") as o:
         for n in parts:
-            b = req("GET", assets[n]["browser_download_url"],
-                    ctype="application/octet-stream")
+            try:
+                b = req("GET", assets[n]["browser_download_url"],
+                        ctype="application/octet-stream")
+            except urllib.error.HTTPError as e:
+                raise SystemExit(
+                    "取回 %s 失败 HTTP %d：本环境可能限制 "
+                    "release-assets.githubusercontent.com 出站（B52）。"
+                    "请在浏览器登录 GitHub 后从 Release 页面下载，"
+                    "或换到放行该域名的环境再跑 fetch。"
+                    % (n, e.code))
             if not isinstance(b, bytes):
                 b = json.dumps(b).encode()  # 不应发生
             h.update(b)

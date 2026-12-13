@@ -53,3 +53,17 @@ sha256 `cbbd0953…`）切成 5 片 ≤90 MB，挂在
 **Release `v-coldstore-v39`**；`COLDSTORE.json` 随片发布，含每片 sha256 与合并/恢复命令。
 `BOOTSTRAP.md` 是新会话的恢复入口，`tools/coldstore_release.py` 提供
 `split / publish / fetch` 三命令。分片目录 `.coldstore/` 已被 `.gitignore` 排除，不进仓。
+
+## 取回限制（B52，如实）
+
+Release **发布与清单核验成功**（6 个资源全在），但本沙箱执行
+`coldstore_release.py fetch` 时，资产重定向到
+`release-assets.githubusercontent.com` 被出站策略拒绝：
+`403 {"title":"Request denied","detail":"No policy rule matched the request"}`。
+这是**环境网络策略**，不是签名失效、不是 token 权限不足。
+
+因此新聊天/新环境取冷存包的可靠路径是：
+**浏览器登录 `q1z2q3-debug` → Release `v-coldstore-v39` → 下载 5 片**，
+或换到放行该域名的环境再跑 `fetch`。
+仓库主干（`SNAPSHOT.json` 1320 文件清单、`BOOTSTRAP.md`、源码与
+`make all`）不依赖该域名，任何环境 clone 即可「看到」完整状态与恢复指令。
