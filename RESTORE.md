@@ -17,10 +17,12 @@
 
 ```bash
 # 1) 校验快照身份与状态
-python3 src/snapshot.py check --zip vector-replica-kit_v35.zip
+python3 tools/coldstore_release.py fetch --tag v-coldstore-v39 \
+  --out vector-replica-kit_v39.zip
+python3 src/snapshot.py check --zip vector-replica-kit_v39.zip
 
 # 2) 解压并逐项校验 sha256
-python3 src/snapshot.py restore --zip vector-replica-kit_v35.zip --dest ./restored
+python3 src/snapshot.py restore --zip vector-replica-kit_v39.zip --dest ./restored
 # → restore passed，输出 RESTORE_REPORT.json
 
 # 3) 恢复全部校核与自指导
@@ -34,7 +36,7 @@ cd ./restored && make all && make self-direct
 ## 生成新快照
 
 ```bash
-make snapshot                      # 默认 /data/workspace/vector-replica-kit_v35.zip
+make snapshot                      # 完整自举快照（v39 为 371.45 MB / 1320 文件）
 python3 src/snapshot.py make --out /your/path/xxx.zip
 ```
 
@@ -51,6 +53,12 @@ python3 src/snapshot.py make --out /your/path/xxx.zip
 - 满意度是内部自评；Chamfer／覆盖／接缝比／跨参数偏差／浏览器验收才是外部锚
 - 提案不等于已落地，未过 health_check 前不算能力
 - 每次升级先跑 `make all` 再 `make snapshot`，让快照里的清单与真实产物一致
+
+## 新聊天入口
+
+`BOOTSTRAP.md` 是给**新会话**的最短恢复卡：状态一眼可见、冷存包取回命令、
+从空目录回到 `make all && make self-direct` 的完整路径。
+沙箱实例不永久，永久的是这份状态与仓库＋Release 冷存。
 
 ## 工作流位置
 

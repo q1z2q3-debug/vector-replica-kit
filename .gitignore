@@ -11,3 +11,7 @@ out/
 
 !examples/**/sample/*
 !examples/**/sample/
+
+# 冷存分片本地暂存，挂 Release 不进仓
+.coldstore/
+snapshot.part*

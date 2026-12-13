@@ -44,3 +44,12 @@
 - 全量单测 317 项 OK；chromium 双页实开 0 console 错误
 - 决策卡 `docs/decision_report.html` 待用户裁决：
   A 剩余 caveat 逐项几何化（推荐）/ B 族谱矢量册 / C 冷存与第三批卷目口径收口
+
+
+## 完整状态冷存（新聊天可见）
+
+完整自举快照 `vector-replica-kit_v39.zip`（371.45 MB / 1320 文件 /
+sha256 `cbbd0953…`）切成 5 片 ≤90 MB，挂在
+**Release `v-coldstore-v39`**；`COLDSTORE.json` 随片发布，含每片 sha256 与合并/恢复命令。
+`BOOTSTRAP.md` 是新会话的恢复入口，`tools/coldstore_release.py` 提供
+`split / publish / fetch` 三命令。分片目录 `.coldstore/` 已被 `.gitignore` 排除，不进仓。
