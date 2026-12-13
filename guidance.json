@@ -1,5 +1,5 @@
 {
-  "version": "4.3",
+  "version": "4.4",
   "role": "自指导源：用户在本项目全程给出的业务指导，抽象为可复用原则与元认知算子",
   "note": "cue 为用户指导的语义摘要，非逐字转录；landed 指向本项目内已落地的资产。status=landed 表示已沉淀为代码/文档/硬约束，open 表示仍可作为下一轮自指导的候选方向。",
   "operators": [
@@ -712,6 +712,25 @@
       "decision_from": "用户「AB」",
       "chosen": "A 构件环实测化（推荐）+ B 工程图尺寸体系深化",
       "note": "A 16 项 / B 17 项闸门、9 项单测；来源审计 measured=false；825 弧长不等距刻度；B64-B67 四处自查；外壳 77 件 verts 不变"
+    },
+    {
+      "id": "G46",
+      "cue": "A（把尺寸体系回流主 3D 页）",
+      "principle": "旁挂成果要按点名主产物回流，做第十四次强校验派生；新增档位要带完整三件套（DATA 视图/按钮与快捷键/绘制函数），缺片段即抛错；回流只加新字段，外壳 verts 与既有附加层逐字节不变必须全量复算；打印版要逐族用真实浏览器 emulate print 实开，不能只看 CSS 文本；静态闸门 + 染色体交互实开 + 打印实开三层缺一不可",
+      "operator": "O12_沉淀判据",
+      "landed": [
+        "src/build_3d_page_v44.py",
+        "src/verify_v44.py",
+        "src/verify_v44_browser.py",
+        "tests/test_v44.py",
+        "docs/v44_dims.html",
+        "out/v44/",
+        "docs/ITERATIONS.md#第40轮"
+      ],
+      "status": "landed",
+      "decision_from": "用户「A」",
+      "chosen": "A 尺寸体系回流主 3D 页（推荐）",
+      "note": "⑳ 档 / V 键 / 77 件尺寸台账 / 825 刻度；18 项闸门、6 项单测、chromium 9 项实开断言含 16 张 PDF；单变量双证"
     }
   ]
 }

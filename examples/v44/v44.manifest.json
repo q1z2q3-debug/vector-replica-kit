@@ -1,0 +1,41 @@
+{
+  "version": "4.4",
+  "track": "A",
+  "method": "fourteenth_template_derivation + dimension_catalog_mode",
+  "base": "v4.3 主 3D 页（32.00 MB 单文件零外链）+ v4.3 尺寸台账",
+  "done_this_round": [
+    "77 件尺寸台账作为 DATA.dims 挂进主页，逐件可复算",
+    "⑳ 尺寸体系档（V 键）：直径尺寸线 / 器高反推 / 不等距弧长刻度 / 16 族概览",
+    "打印版逐族实开：16 张 SVG + 打印索引 chromium @media print 复核",
+    "6 件 ring_edges 与锚点台账逐字节一致；77 件外壳 verts 与 v3.9 逐点一致",
+    "第十四次强校验派生：缺片段即抛错，zpage.fill 占位符强校验"
+  ],
+  "main_page": {
+    "path": "out/v44/继续_尺寸体系回流_拓扑线框可旋转.html",
+    "bytes": 32027733,
+    "offline": {
+      "external_refs": 4,
+      "real_external": 0,
+      "ok": true,
+      "bad_examples": [],
+      "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+    },
+    "models": 77
+  },
+  "dims": {
+    "count": 77,
+    "ticks_total": 825,
+    "na_keys": [
+      "gourd",
+      "meiping"
+    ],
+    "families": 16,
+    "cases_with_ticks": 75
+  },
+  "single_variable": {
+    "shell_verts": true,
+    "anchored_rings": true,
+    "ring_count": 6
+  },
+  "declaration": "尺寸体系是标注深化不改几何；尺寸线按该件自身极值归一、不跨件等比；弧长刻度不等距、2 件不适用逐件标注不伪造；不宣称 UV 已统一，不宣称审美提升"
+}

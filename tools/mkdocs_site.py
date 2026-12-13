@@ -119,6 +119,7 @@ def index_html(n: int, families: int) -> str:
 <a href="v41_main.html">v4.1 主 3D 页说明</a>
 <a href="engineering.html">族谱工程图 · 16 族 SVG</a>
 <a href="engineering_dims.html">打印版索引</a>
+<a href="v44_dims.html">v4.4 尺寸档说明</a>
 <a href="decision_report.html">自指导决策汇报</a>
 <a href="{GITHUB}">GitHub 仓库</a>
 <a href="{RELEASE}">冷存 v-coldstore-v39</a>
@@ -135,6 +136,10 @@ def index_html(n: int, families: int) -> str:
 经三视图统一、傅里叶频域设计、红线描摹、审核闭环，到拓扑线框可旋转 3D、
 77 器型八组与全谱三视图尺寸体系。每一轮的盲点、判据、裁决与自我纠错
 都写成文件，<b>没沉淀成代码结构或硬约束的改进不算升级</b>。</p>
+<p style="font-size:13px;margin:6px 0">v4.4：A 已落地，尺寸体系做第十四次
+强校验派生回流 30.54 MB 单文件主 3D 页，新增 ⑳ 尺寸体系档 / V 键；
+77 件尺寸台账与 825 条弧长不等距刻度进主页，外壳 verts 与构件环逐字节不变；
+16 张打印版逐族实开、18 项闸门全绿、chromium 0 错误。</p>
 <p style="font-size:13px;margin:6px 0">v4.3：AB 双轨独立落地 ——
 A 把 6 件构件环的全域常数锚点升级为逐件可证约束锚点（来源审计如实登记无实测源、不伪造），
 三处产物 sha 同步；B 在 16 张工程图上补直径尺寸线 / 器高反推 / 弧长不等距刻度与打印版索引。</p>

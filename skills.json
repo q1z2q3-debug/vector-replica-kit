@@ -1,5 +1,5 @@
 {
-  "version": "4.3",
+  "version": "4.4",
   "role": "技能注册表：可被自指导引擎检索、组合、评分与扩展的能力单元",
   "contract": {
     "required_fields": [
@@ -705,6 +705,32 @@
         "不适用件伪造刻度"
       ],
       "verification": "A 16 + B 17 项闸门、9 项单测、chromium 实开 0 错误",
+      "landed_asset": true
+    },
+    {
+      "id": "M19",
+      "name": "标注回流与打印实开",
+      "kind": "meta",
+      "trigger": "把可量标注从旁挂页接回点名主产物，并要求打印版复核",
+      "solves": "第十四次逐片段强校验派生 + DATA 视图 + ⑳ 档绘制 + chromium emulate print 逐族 PDF 实开",
+      "tools": [
+        "src/build_3d_page_v44.py",
+        "src/verify_v44.py",
+        "src/verify_v44_browser.py"
+      ],
+      "outputs": [
+        "⑳ 尺寸体系档",
+        "18 项闸门",
+        "9 项浏览器断言",
+        "16 张打印 PDF"
+      ],
+      "failure_modes": [
+        "片段命中但语义崩坏",
+        "只加档位不挂数据",
+        "回流改写既有附加层",
+        "打印只看 CSS 不实开"
+      ],
+      "verification": "18 项闸门 + 6 项单测 + chromium 9 项实开断言 0 错误",
       "landed_asset": true
     }
   ]

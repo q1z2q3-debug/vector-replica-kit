@@ -113,7 +113,8 @@ def state(root: str) -> dict:
 def _kit_version(root: str) -> str:
     """B35：版号从最新 manifest 读，不再硬编码 2.2。"""
     import json as _json
-    for rel in ("out/v43/v43b.manifest.json", "examples/v43/v43b.manifest.json",
+    for rel in ("out/v44/v44.manifest.json", "examples/v44/v44.manifest.json",
+                "out/v43/v43b.manifest.json", "examples/v43/v43b.manifest.json",
                 "out/v43/v43a.manifest.json", "examples/v43/v43a.manifest.json",
                 "out/v42/v42.manifest.json", "examples/v42/v42.manifest.json",
                 "out/v41/v41.manifest.json", "examples/v41/v41.manifest.json",
@@ -131,6 +132,55 @@ def _kit_version(root: str) -> str:
 
 def options(s: dict) -> list:
     root = s["st"]["root"]
+    # v4.4：尺寸体系回流主 3D 页落地后的新一轮三方案
+    m44 = json.loads(self_direct.read_text(root,
+        "out/v44/v44.manifest.json") or
+        self_direct.read_text(root, "examples/v44/v44.manifest.json") or "{}")
+    if m44.get("dims", {}).get("count") == 77:
+        G = m44["dims"]
+        return [
+          {"id":"optA","name":"A 实测源缺口清单化（推荐）","tag":"推荐","rec":True,
+           "title":"把「什么数据到位才能升格实测」写成可判定条件",
+           "score":0.91,
+           "desc":"A 轨来源审计已证明 6 件无实物三视 / 权威剖面。"
+                  "把升格条件逐件写成可判定清单（数据项、口径、复算路径），"
+                  "未来有来源时按清单替换锚点，无来源就保持推断不变。",
+           "result":"v4.4 已实跑：<b>第十四次强校验派生</b>把 %d 件尺寸台账"
+                    "与 <b>%d 条弧长不等距刻度</b>接进 30.54 MB 单文件 3D 主页，"
+                    "新增 ⑳ 尺寸体系档 / V 键；<b>18 项闸门全绿</b>、6 项新单测；"
+                    "chromium 实开 9 项断言（⑳ 档绘制 23570 像素、"
+                    "2 件不适用零刻度、R 开关回归、16 张 SVG 逐族打印 PDF）；"
+                    "77 件外壳 verts 与 6 件构件环<b>逐字节不变</b>；"
+                    "台账已逐件留 formula / inputs / anchors_sha256 / source_status，"
+                    "具备替换锚点的单变量基础。"
+                    % (G["count"], G["ticks_total"]),
+           "risk":"代价：<b>没有外部实测数据就只能是清单，不是实测化完成</b>；"
+                  "不伪造来源、不混入 1:1 复刻口径。",
+           "next":"缺口项定义 → 判定式 → 三处产物替换演练"},
+          {"id":"optB","name":"B ⑳ 档交互深化","tag":"工程化","rec":False,
+           "title":"尺寸档内可切族/切器，尺寸线联动三视",
+           "score":0.84,
+           "desc":"当前 ⑳ 档跟随主页面选中的器型。可在档内直接切 16 族 / 77 件、"
+                  "把直径尺寸线叠加到三视图与线稿档，形成「可量三视」。",
+           "result":"16 张独立 SVG 已带尺寸带（20 lines / 组精确预算）、"
+                    "打印版索引经 @media print 实开；主页面 DATA 已含 77 件"
+                    "尺寸台账与 16 族概览，交互层有单一数据源可取。",
+           "risk":"代价：新交互要第十五次派生，档内控件与快捷键再扩；"
+                  "尺寸线画长按该件自身极值归一，不能写成跨件等比；"
+                  "不宣称 UV 已统一或审美提升。",
+           "next":"档内选择器 → 三视叠加 → 全量回归"},
+          {"id":"optC","name":"C 冷存与第三批卷目口径收口","tag":"口径","rec":False,
+           "title":"D12 Releases 冷存实体 + 卷 21–30 第三批",
+           "score":0.76,
+           "desc":"两项本链按文档口径一直没硬做；"
+                  "要么按文档真建冷存分流，要么把「为什么不动」写成可查口径。",
+           "result":"D12 与卷 21–30 到 v4.4 仍<b>如实保留不升格</b>；"
+                    "本项目已有公开 Release v-coldstore-v40/v41/v42/v43/v44 与自举快照，"
+                    "但文档口径的站点级冷存与第三批卷目仍不动。",
+           "risk":"代价：按文档属于<b>本链不并入 / 站点级冷存</b>，"
+                  "强行做反而破坏口径一致性；不伪造实体。",
+           "next":"口径卡固化 → 平台能力确认 → 有则分流、无则明确不并入"},
+        ]
     # v4.3：AB 双轨落地后的新一轮三方案
     a43 = json.loads(self_direct.read_text(root,
         "out/v43/v43a.manifest.json") or
@@ -1242,13 +1292,29 @@ def build_html(root: str) -> str:
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>自指导推进 · 方案与成果汇报</title><style>%s</style></head><body>
 <h1>自指导推进 · 方案与成果汇报</h1>
-<div class="sub">v4.3 · 生成于 %s · 先出方案与成果，再由你选择 · 无外部依赖</div>
+<div class="sub">v4.4 · 生成于 %s · 先出方案与成果，再由你选择 · 无外部依赖</div>
 <div class="kpis">%s</div>
 
 <div class="note">
 <b>站点已上线</b>：q1z2q3-debug.github.io/vector-replica-kit —
 门户 / <a href="forms.html">77 器型谱</a> / <a href="families.html">16 族矢量册</a> / 本决策汇报，
 由 <code>tools/mkdocs_site.py</code> 与 <code>src/v40_atlas.py</code> 生成，零外链无 CDN。
+</div>
+
+<h2>A · 尺寸体系回流主 3D 页（v4.4）</h2>
+<div class="note">
+你说「<b>A</b>」，按 B20 纪律（落地以用户点名的那个产物为裁判），
+把 v4.3 B 轨只停在独立 SVG 工程图上的可量标注做<b>第十四次强校验派生</b>，
+真正接进 30.54 MB 单文件零外链可旋转 3D 主页：
+DATA 新增 77 件尺寸台账（直径 2·rmax / 器高反推 / 画幅 / 弧长不等距刻度 /
+2 件不适用），新增 <b>⑳ 尺寸体系档</b>与 V 键，按当前器型画直径尺寸线、
+器高反推竖标注、<b>不等距</b>弧长刻度条、16 族刻度概览与口径声明。
+<b>打印版逐族实开</b>：16 张 SVG 逐一 chromium emulate print 生成 PDF、
+打印索引 @media print 下 nav 隐藏，共 9 项浏览器断言全绿、0 console 错误。
+<b>18 项闸门全绿</b>、6 项新单测；77 件外壳 verts 与 6 件构件环
+<b>逐字节不变</b>（单变量机器可证），页面较 v4.3 仅 +25.9 KB。
+<b>如实边界</b>：尺寸体系是标注深化不改几何、不跨件等比、
+2 件不适用逐件标注不伪造；不宣称 UV 已统一，不宣称审美提升。
 </div>
 
 <h2>AB · 双轨独立落地（v4.3）</h2>

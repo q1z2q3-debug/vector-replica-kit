@@ -38,16 +38,32 @@ padding:9px 18px;font-size:13px;margin-top:10px}
 ul{padding-left:19px;font-size:13px}
 </style></head><body>
 <h1>自指导推进 · 方案与成果汇报</h1>
-<div class="sub">v4.3 · 生成于 2026-12-13 19:39 · 先出方案与成果，再由你选择 · 无外部依赖</div>
+<div class="sub">v4.4 · 生成于 2026-12-13 19:55 · 先出方案与成果，再由你选择 · 无外部依赖</div>
 <div class="kpis"><div class="kpi"><b>自指导满意度</b><span>1.0000 · 阈值 0.95 · 10 维</span></div>
 <div class="kpi"><b>首次演进</b><span>0.90 → 1.00 · 28 次运行记录</span></div>
-<div class="kpi"><b>引擎校核动作</b><span>25 项 · 全量单测另见 CHANGELOG</span></div>
+<div class="kpi"><b>引擎校核动作</b><span>26 项 · 全量单测另见 CHANGELOG</span></div>
 <div class="kpi"><b>插件自检</b><span>通过 · 2 个独立案例</span></div></div>
 
 <div class="note">
 <b>站点已上线</b>：q1z2q3-debug.github.io/vector-replica-kit —
 门户 / <a href="forms.html">77 器型谱</a> / <a href="families.html">16 族矢量册</a> / 本决策汇报，
 由 <code>tools/mkdocs_site.py</code> 与 <code>src/v40_atlas.py</code> 生成，零外链无 CDN。
+</div>
+
+<h2>A · 尺寸体系回流主 3D 页（v4.4）</h2>
+<div class="note">
+你说「<b>A</b>」，按 B20 纪律（落地以用户点名的那个产物为裁判），
+把 v4.3 B 轨只停在独立 SVG 工程图上的可量标注做<b>第十四次强校验派生</b>，
+真正接进 30.54 MB 单文件零外链可旋转 3D 主页：
+DATA 新增 77 件尺寸台账（直径 2·rmax / 器高反推 / 画幅 / 弧长不等距刻度 /
+2 件不适用），新增 <b>⑳ 尺寸体系档</b>与 V 键，按当前器型画直径尺寸线、
+器高反推竖标注、<b>不等距</b>弧长刻度条、16 族刻度概览与口径声明。
+<b>打印版逐族实开</b>：16 张 SVG 逐一 chromium emulate print 生成 PDF、
+打印索引 @media print 下 nav 隐藏，共 9 项浏览器断言全绿、0 console 错误。
+<b>18 项闸门全绿</b>、6 项新单测；77 件外壳 verts 与 6 件构件环
+<b>逐字节不变</b>（单变量机器可证），页面较 v4.3 仅 +25.9 KB。
+<b>如实边界</b>：尺寸体系是标注深化不改几何、不跨件等比、
+2 件不适用逐件标注不伪造；不宣称 UV 已统一，不宣称审美提升。
 </div>
 
 <h2>AB · 双轨独立落地（v4.3）</h2>
@@ -393,9 +409,9 @@ adaptive-judge 给出 gates（Chamfer ≤1.0 / 覆盖 ≥0.97）并换 3 组 Can
 
 <h2>待你决定：下一步走哪条</h2>
 <div class="sub">每项都已附真实跑出的成果与代价；点卡片即选中，回执可复制发我。</div>
-<div class="card" id="optA" data-id="optA" data-name="A 尺寸体系回流主 3D 页（推荐）" data-next="尺寸档派生 → 打印版实开 → 全量回归" onclick="pick('optA')"><span class="tag rec">推荐</span><span class="tag">方案</span><div class="opt">A 尺寸体系回流主 3D 页（推荐）｜可量尺寸标注做成 ⑳ 档进主页面 + 打印版逐族实开</div><div class="desc">按 B20 纪律（落地以用户点名的主产物为裁判），把 v4.3 B 轨的直径尺寸线 / 器高反推 / 弧长不等距刻度回流到 30.52 MB 单文件 3D 主页，新增 ⑳ 尺寸档；16 张打印版用 chromium @media print 逐族实开复核。</div><div class="res"><b>已作出的成果</b><br>v4.3 已实跑：<b>A</b> 6 件锚点升级为逐件可证约束（公式/输入/sha 落盘，来源审计如实登记<b>无实测源、不伪造</b>，三处产物 sha 同步、外壳 77 件 verts 逐点不变）；<b>B</b> 77 件尺寸台账、825 条弧长不等距刻度、16 张 SVG 尺寸带与打印版索引；A 16 项 + B 17 项闸门全绿、9 项新单测、chromium 实开 0 错误。</div><div class="risk">代价：主页面第十四次派生链长、强校验严格；尺寸线画长按该件自身极值归一，不能写成跨件等比；打印口径须另立说明，不能宣称 UV 已统一或审美提升。</div><div class="bar"><i style="width:92%"></i></div></div>
-<div class="card" id="optB" data-id="optB" data-name="B 实测源缺口清单化" data-next="缺口项定义 → 判定式 → 三处产物替换演练" onclick="pick('optB')"><span class="tag ">口径</span><span class="tag">方案</span><div class="opt">B 实测源缺口清单化｜把「什么数据到位才能升格实测」写成可判定条件</div><div class="desc">A 轨来源审计已证明 6 件无实物三视 / 权威剖面。把升格条件逐件写成可判定清单（数据项、口径、复算路径），未来有来源时按清单替换锚点，无来源就保持推断不变。</div><div class="res"><b>已作出的成果</b><br>v4.3 台账逐件留 formula / inputs / anchors_sha256 / shell_verts_sha256 / source_status，具备替换锚点的单变量基础；《制器尚象》门户已登记为方法范例而非实测源。</div><div class="risk">代价：<b>没有外部实测数据就只能是清单，不是实测化完成</b>；不伪造来源、不混入 1:1 复刻口径。</div><div class="bar"><i style="width:83%"></i></div></div>
-<div class="card" id="optC" data-id="optC" data-name="C 冷存与第三批卷目口径收口" data-next="口径卡固化 → 平台能力确认 → 有则分流、无则明确不并入" onclick="pick('optC')"><span class="tag ">口径</span><span class="tag">方案</span><div class="opt">C 冷存与第三批卷目口径收口｜D12 Releases 冷存实体 + 卷 21–30 第三批</div><div class="desc">两项本链按文档口径一直没硬做；要么按文档真建冷存分流，要么把「为什么不动」写成可查口径。</div><div class="res"><b>已作出的成果</b><br>D12 与卷 21–30 到 v4.3 仍<b>如实保留不升格</b>；本项目已有公开 Release v-coldstore-v40/v41/v42/v43 与自举快照，但文档口径的站点级冷存与第三批卷目仍不动。</div><div class="risk">代价：按文档属于<b>本链不并入 / 站点级冷存</b>，强行做反而破坏口径一致性；不伪造实体。</div><div class="bar"><i style="width:76%"></i></div></div>
+<div class="card" id="optA" data-id="optA" data-name="A 实测源缺口清单化（推荐）" data-next="缺口项定义 → 判定式 → 三处产物替换演练" onclick="pick('optA')"><span class="tag rec">推荐</span><span class="tag">方案</span><div class="opt">A 实测源缺口清单化（推荐）｜把「什么数据到位才能升格实测」写成可判定条件</div><div class="desc">A 轨来源审计已证明 6 件无实物三视 / 权威剖面。把升格条件逐件写成可判定清单（数据项、口径、复算路径），未来有来源时按清单替换锚点，无来源就保持推断不变。</div><div class="res"><b>已作出的成果</b><br>v4.4 已实跑：<b>第十四次强校验派生</b>把 77 件尺寸台账与 <b>825 条弧长不等距刻度</b>接进 30.54 MB 单文件 3D 主页，新增 ⑳ 尺寸体系档 / V 键；<b>18 项闸门全绿</b>、6 项新单测；chromium 实开 9 项断言（⑳ 档绘制 23570 像素、2 件不适用零刻度、R 开关回归、16 张 SVG 逐族打印 PDF）；77 件外壳 verts 与 6 件构件环<b>逐字节不变</b>；台账已逐件留 formula / inputs / anchors_sha256 / source_status，具备替换锚点的单变量基础。</div><div class="risk">代价：<b>没有外部实测数据就只能是清单，不是实测化完成</b>；不伪造来源、不混入 1:1 复刻口径。</div><div class="bar"><i style="width:91%"></i></div></div>
+<div class="card" id="optB" data-id="optB" data-name="B ⑳ 档交互深化" data-next="档内选择器 → 三视叠加 → 全量回归" onclick="pick('optB')"><span class="tag ">工程化</span><span class="tag">方案</span><div class="opt">B ⑳ 档交互深化｜尺寸档内可切族/切器，尺寸线联动三视</div><div class="desc">当前 ⑳ 档跟随主页面选中的器型。可在档内直接切 16 族 / 77 件、把直径尺寸线叠加到三视图与线稿档，形成「可量三视」。</div><div class="res"><b>已作出的成果</b><br>16 张独立 SVG 已带尺寸带（20 lines / 组精确预算）、打印版索引经 @media print 实开；主页面 DATA 已含 77 件尺寸台账与 16 族概览，交互层有单一数据源可取。</div><div class="risk">代价：新交互要第十五次派生，档内控件与快捷键再扩；尺寸线画长按该件自身极值归一，不能写成跨件等比；不宣称 UV 已统一或审美提升。</div><div class="bar"><i style="width:84%"></i></div></div>
+<div class="card" id="optC" data-id="optC" data-name="C 冷存与第三批卷目口径收口" data-next="口径卡固化 → 平台能力确认 → 有则分流、无则明确不并入" onclick="pick('optC')"><span class="tag ">口径</span><span class="tag">方案</span><div class="opt">C 冷存与第三批卷目口径收口｜D12 Releases 冷存实体 + 卷 21–30 第三批</div><div class="desc">两项本链按文档口径一直没硬做；要么按文档真建冷存分流，要么把「为什么不动」写成可查口径。</div><div class="res"><b>已作出的成果</b><br>D12 与卷 21–30 到 v4.4 仍<b>如实保留不升格</b>；本项目已有公开 Release v-coldstore-v40/v41/v42/v43/v44 与自举快照，但文档口径的站点级冷存与第三批卷目仍不动。</div><div class="risk">代价：按文档属于<b>本链不并入 / 站点级冷存</b>，强行做反而破坏口径一致性；不伪造实体。</div><div class="bar"><i style="width:76%"></i></div></div>
 <div class="receipt" id="receipt"></div><button id="cp" onclick="copy()">复制回执</button>
 
 <h2>不达目的不罢休 · 当前迭代状态</h2>

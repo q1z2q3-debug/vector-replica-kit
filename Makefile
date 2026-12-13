@@ -4,7 +4,7 @@ DEER_REF ?= /data/inputs/CMP_20261210145217614_ea497b5a.jpeg
 HEX_REF ?= /data/inputs/CMP_20261212022356497_fb9a9354.png
 TEAPOT := examples/teapot/config.json
 
-.PHONY: demo clean verify test teapot compare diagnose report trace audit refine redraw deer fourier structure wire3d verify-3d self-direct decision workflow-plugins ab verify-ab ai verify-ai creative verify-creative fusion verify-fusion v40 verify-v40 v41 verify-v41 v42 verify-v42 v43 verify-v43 v30 verify-v30 v31 verify-v31 v32 verify-v32 v33 verify-v33 v34 verify-v34 v35 verify-v35 snapshot restore all
+.PHONY: demo clean verify test teapot compare diagnose report trace audit refine redraw deer fourier structure wire3d verify-3d self-direct decision workflow-plugins ab verify-ab ai verify-ai creative verify-creative fusion verify-fusion v40 verify-v40 v41 verify-v41 v42 verify-v42 v43 verify-v43 v44 verify-v44 v30 verify-v30 v31 verify-v31 v32 verify-v32 v33 verify-v33 v34 verify-v34 v35 verify-v35 snapshot restore all
 
 demo:
 	python3 src/build.py --config $(CONFIG) --out out/demo
@@ -95,6 +95,16 @@ fusion:
 
 verify-fusion:
 	python3 src/verify_fusion.py --shots out/fusion/shots
+
+v44:
+	python3 src/build_3d_page_v44.py
+	python3 src/verify_v44.py
+	python3 src/verify_v44_browser.py
+	python3 tools/mkdocs_site.py
+
+verify-v44:
+	python3 src/verify_v44.py
+	python3 src/verify_v44_browser.py
 
 v43:
 	python3 src/v43a_anchors.py
@@ -235,4 +245,4 @@ fourier:
 	    --config examples/teapot/fourier_config.json --out out/fourier_v17 --rounds 14
 	python3 src/verify.py --out out/fourier_FINAL/fourier_synth --config examples/teapot/fourier_final_config.json
 
-all: demo clean verify teapot trace audit refine redraw fourier structure wire3d ab ai creative fusion v30 v31 v32 v33 v34 v35 v36 v37 v38 v39 v40 v41 v42 v43 self-direct workflow-plugins test decision
+all: demo clean verify teapot trace audit refine redraw fourier structure wire3d ab ai creative fusion v30 v31 v32 v33 v34 v35 v36 v37 v38 v39 v40 v41 v42 v43 v44 self-direct workflow-plugins test decision
