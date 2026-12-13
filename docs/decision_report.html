@@ -38,16 +38,40 @@ padding:9px 18px;font-size:13px;margin-top:10px}
 ul{padding-left:19px;font-size:13px}
 </style></head><body>
 <h1>自指导推进 · 方案与成果汇报</h1>
-<div class="sub">v4.6 · 生成于 2026-12-13 22:00 · 先出方案与成果，再由你选择 · 无外部依赖</div>
+<div class="sub">v4.7 · 生成于 2026-12-13 23:15 · 先出方案与成果，再由你选择 · 无外部依赖</div>
 <div class="kpis"><div class="kpi"><b>自指导满意度</b><span>0.9091 · 阈值 0.95 · 10 维</span></div>
 <div class="kpi"><b>首次演进</b><span>0.90 → 1.00 · 30 次运行记录</span></div>
-<div class="kpi"><b>引擎校核动作</b><span>28 项 · 全量单测另见 CHANGELOG</span></div>
+<div class="kpi"><b>引擎校核动作</b><span>29 项 · 全量单测另见 CHANGELOG</span></div>
 <div class="kpi"><b>插件自检</b><span>通过 · 2 个独立案例</span></div></div>
 
 <div class="note">
 <b>站点已上线</b>：q1z2q3-debug.github.io/vector-replica-kit —
 门户 / <a href="forms.html">77 器型谱</a> / <a href="families.html">16 族矢量册</a> / 本决策汇报，
 由 <code>tools/mkdocs_site.py</code> 与 <code>src/v40_atlas.py</code> 生成，零外链无 CDN。
+</div>
+
+<h2>候选池闭合 + A 轨下游对齐（v4.7）</h2>
+<div class="note">
+你说「<b>A 继续推进候选</b>」——把决策卡 A 与候选池合并跑：
+先把剩余 <b>33 条</b>全部落地（瓶 6 / 缸罐 4 / 尊觚 4 / 壶 4 /
+碗杯盘 6 / 棱器 3 / 杂器 6），<b>53 条候选池全消化</b>；
+再把下游深度体系<b>一次性对齐到 130 件</b>，不做两遍 97 件中间口径：
+<b>130 行全谱三视图表 / 130 行尺寸台账 / 1408 条弧长不等距刻度 /
+16 族矢量册 / 16 张独立工程图 SVG / 130 件站点谱系页</b>。
+第十六次强校验派生把 130 件接进 <b>47.76 MB 单文件可旋转主 3D 页</b>，
+新增 ㉒ 候选池闭合档 / K 键 / 第 10 组；⑳ 尺寸档换成新台账，
+<b>全部器型出真刻度</b>（2 件实测轨标不适用），
+fallback 从「待扩」改成显式台账缺件报错，不掩盖真缺陷。
+验收：<b>32 项闸门全绿</b>、11 项新单测、chromium <b>14 项实开断言</b>
+（130 个器型按钮、10 组头、㉒ 档 37112 像素、12 件逐切、
+拖拽 yaw 0.62→1.58、R 开关回归）、0 console 错误；八道历史闸门回归全绿。
+本轮自查 7 处：B86 缺 caveat、B87 top.rings 是点列非 dict、
+B88 全谱表口径漂移、B89 ratio 须用未 round 的 rmax、
+B90 把冷存不进仓误判成被改写、B91 verifier 加载器命名约定、
+B92 历史闸门版本链。
+<b>如实边界</b>：历史下游文件与 v4.6 发布态逐字节一致、不改写旧判据；
+全部生成推断剖面非实测；非回转器（扁壶 / 瓷枕 / 绣墩 / 爵杯等）
+只立回转主体并逐件标 caveat；不宣称 UV 已统一，不宣称审美提升。
 </div>
 
 <h2>形制第三批 · 20 件新器皿（v4.6）</h2>
@@ -453,9 +477,9 @@ adaptive-judge 给出 gates（Chamfer ≤1.0 / 覆盖 ≥0.97）并换 3 组 Can
 
 <h2>待你决定：下一步走哪条</h2>
 <div class="sub">每项都已附真实跑出的成果与代价；点卡片即选中，回执可复制发我。</div>
-<div class="card" id="optA" data-id="optA" data-name="A 新 20 件下游体系对齐（推荐）" data-next="扩全谱表 → 扩刻度与 SVG → ⑳ 档去 fallback → 新期闸门" onclick="pick('optA')"><span class="tag rec">推荐</span><span class="tag">方案</span><div class="opt">A 新 20 件下游体系对齐（推荐）｜把 20 件补进尺寸台账 / 族谱册 / 工程图 / 全谱三视图</div><div class="desc">本轮如实留了 3 条待扩：尺寸台账仍 77 行 825 刻度、16 族矢量册与工程图 SVG 仍 77 件、全谱三视图全表仍 77 行。按同口径扩到 97 件，并让 ⑳ 档对新件出真刻度而非「待扩」。</div><div class="res"><b>已作出的成果</b><br>v4.6 已实跑：<b>形制候选池 53 条 / 7 族审计</b> → 筛出 <b>20 件</b>（瓶5 缸罐3 尊觚2 壶3 碗杯盘4 棱器2 杂器1），逐件年代出处 / 30 点剖面 / 2πr/H 展开比 / 零畸变画幅 / sha256；<b>registry_v46 77→97 件九组</b>；<b>第十五次强校验派生</b>把 97 件接进 37.00 MB 单文件主 3D 页，新增 ㉑ 形制谱档 / J 键；<b>22 项闸门全绿</b>、8 项新单测、chromium <b>12 项实开断言</b>（97 按钮 / ㉑ 档 45052 像素 / 8 件逐切 / ⑳ 档 fallback / 拖拽 yaw 0.62→1.58 / R 回归）、0 console 错误；<b>旧 77 件 verts、6 件构件环、77 行尺寸台账逐字节不变</b>；七道历史闸门回归全绿。</div><div class="risk">代价：尺寸台账一旦扩到 97 行，v4.4/v4.5 的历史闸门（硬断言 77 行 / 825 刻度）会失效；需按「单独新期闸门、不改写历史」口径另立 v4.7，不能顺手放宽旧判据求绿。扩增后主页面还要第十六次派生。</div><div class="bar"><i style="width:93%"></i></div></div>
-<div class="card" id="optB" data-id="optB" data-name="B 审核常态化接入工作流" data-next="阶段 17 闸门 → make all 接入 → 全量回归" onclick="pick('optB')"><span class="tag ">工程化</span><span class="tag">方案</span><div class="opt">B 审核常态化接入工作流｜12 判据审核做成每轮收尾的不可跳过闸门</div><div class="desc">v4.5 的审核轨仍是独立跑的。把它接进 make all 收尾与工作流阶段 17：每轮结束自动审核、修前留档、未全绿不放行。</div><div class="res"><b>已作出的成果</b><br>v4.5 已实跑 12 判据抓出 1 critical + 2 major，修后 0 findings / 13 项闸门全绿；本轮 22 项闸门与 12 项浏览器实开断言再次证明判据可用。</div><div class="risk">代价：make all 末尾多一道全项目扫描（含 7 道历史闸门子进程），耗时增加；判据要随产物类型扩，不能改短求绿。</div><div class="bar"><i style="width:88%"></i></div></div>
-<div class="card" id="optC" data-id="optC" data-name="C 裁决链可视化" data-next="时间线生成器 → 交叉链接 → 站点接入" onclick="pick('optC')"><span class="tag ">口径</span><span class="tag">方案</span><div class="opt">C 裁决链可视化｜24+ 条裁决历史做成可查 HTML 时间线</div><div class="desc">history 现在是 JSON 里的一组记录。做成站点页：逐条列 chosen / decision_from / guidance_item / 存疑 note，与 48 条指导语料交叉链接。</div><div class="res"><b>已作出的成果</b><br>guidance.json 48 条全 landed、pending.history 与SNAPSHOT.decision_history 一致；修前/修后审核报告可作数据源。</div><div class="risk">代价：新增静态页要再过零外链断言；重复 G37 的存疑 note 必须原样展示，不能抹掉。</div><div class="bar"><i style="width:80%"></i></div></div>
+<div class="card" id="optA" data-id="optA" data-name="A 审核常态化接入工作流（推荐）" data-next="阶段 17 闸门 → make all 接入 → 全量回归" onclick="pick('optA')"><span class="tag rec">推荐</span><span class="tag">方案</span><div class="opt">A 审核常态化接入工作流（推荐）｜12 判据审核做成每轮收尾的不可跳过闸门</div><div class="desc">v4.5 的审核轨至今仍是独立跑的。把它接进 make all 收尾与工作流阶段 17：每轮结束自动审核、修前留档、未全绿不放行；本轮 32 项闸门与 14 项浏览器实开断言已证明判据可复用。</div><div class="res"><b>已作出的成果</b><br>v4.7 已实跑：<b>候选池 53 条全闭合</b>（v4.6 取 20 + 本轮 33），<b>130 器型十组 / 16 族</b>；A 轨一次性把全谱表、尺寸台账、16 族矢量册、16 张工程图 SVG、站点谱系页对齐到 <b>130 件 / 1408 刻度</b>；第十六次强校验派生把 130 件接进 <b>47.76 MB 单文件主 3D 页</b>，新增 ㉒ 档 / K 键，⑳ 档对全部器型出真刻度（2 件实测轨标不适用）；<b>32 项闸门全绿</b>、11 项新单测、chromium <b>14 项实开断言</b>（130 按钮 / 10 组头 / ㉒ 档 37112 像素 / 12 件逐切 / 拖拽 yaw 0.62→1.58 / R 回归）、0 console 错误；<b>旧 97 件 verts 与 6 件构件环逐字节不变，历史下游文件与 git HEAD 逐字节一致</b>；八道历史闸门回归全绿。</div><div class="risk">代价：make all 末尾多一道全项目扫描（含 8 道历史闸门子进程），耗时增加；判据要随产物类型扩，不能改短求绿。</div><div class="bar"><i style="width:93%"></i></div></div>
+<div class="card" id="optB" data-id="optB" data-name="B 130 件工程图册深化" data-next="打印分档 → 口径差带 → 预算重算" onclick="pick('optB')"><span class="tag ">工程化</span><span class="tag">方案</span><div class="opt">B 130 件工程图册深化｜16 张 SVG 补逐件打印分档与尺寸公差带</div><div class="desc">本轮 16 张工程图已含逐件三联三视与 4 行标注。下一步补 1:1 打印分档、棱器 cos(π/n) 投影差带、极浅器 UV 弧长口径差带。</div><div class="res"><b>已作出的成果</b><br>130 件 / 390 条 polyline / 16 张合法独立 SVG，打印索引与 @media print 口径已上线。</div><div class="risk">代价：SVG 体积与 polyline 预算会增长；2 件实测轨不适用必须继续显式标注，不能补造刻度带。</div><div class="bar"><i style="width:86%"></i></div></div>
+<div class="card" id="optC" data-id="optC" data-name="C 新候选池再开一轮" data-next="新维度审计 → 判据预审 → 再开批次" onclick="pick('optC')"><span class="tag ">形制</span><span class="tag">方案</span><div class="opt">C 新候选池再开一轮｜53 条闭合后，按新维度再列一批候选</div><div class="desc">本轮把 v4.6 的 53 条候选池全部做完了。若要继续推形制，须先做新一轮候选池审计（按朝代 / 窑口 / 器用分族），不能拿旧池里已做的件重复计数。</div><div class="res"><b>已作出的成果</b><br>130 件十组、16 族、候选池 closed=true；推荐 A 先把审核常态化，避免继续扩规模而校核仍旁挂。</div><div class="risk">代价：新一轮候选池会再触发第十六次以上派生，主页面已达 47.76 MB，零外链单文件体积需重新评估；不承诺新池一定能通过出处/可回转判据。</div><div class="bar"><i style="width:78%"></i></div></div>
 <div class="receipt" id="receipt"></div><button id="cp" onclick="copy()">复制回执</button>
 
 <h2>不达目的不罢休 · 当前迭代状态</h2>

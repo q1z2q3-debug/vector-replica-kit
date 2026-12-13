@@ -1,0 +1,93 @@
+{
+  "version": "4.7",
+  "kind": "downstream_alignment",
+  "track": "A_新20件下游体系对齐 + 候选池闭合",
+  "base": "registry_v47（130 件十组，候选池 53 条全消化）",
+  "done": [
+    "全谱三视图与尺寸全表：77 → 130 行（v39 同源投影口径）",
+    "尺寸台账：77 行 825 刻度 → 130 行 / 1408 刻度",
+    "16 族矢量册：130 件三联 SVG 三视（新版独立目录）",
+    "16 张独立工程图 SVG：390 条 polyline / 130 件工程标注",
+    "站点 130 件可搜索谱系页（按 16 族 / 10 组双筛）",
+    "历史 77 件口径的下游文件与页面全部原样保留，不改写"
+  ],
+  "table": {
+    "count": 130,
+    "bytes": 2344198,
+    "sha256": "bc338ddc881740a3fab580ebfea7280acd2af37e167e168a4b9b2d763d1fb00a",
+    "old_77_triview_drift": []
+  },
+  "dims": {
+    "count": 130,
+    "na_keys": [
+      "gourd",
+      "meiping"
+    ],
+    "ticks_total": 1408
+  },
+  "families": {
+    "count": 16,
+    "counts": {
+      "AI 指导轨": 2,
+      "创新轨 · gen4": 4,
+      "创新轨 · gen5": 3,
+      "原创轨": 8,
+      "双向提升轨": 1,
+      "器形轨": 3,
+      "壶类": 12,
+      "尊觚类": 11,
+      "杂器类": 11,
+      "棱器类": 10,
+      "瓶类": 30,
+      "瓶类 · 经典复核": 2,
+      "生成轨": 1,
+      "碗杯盘类": 17,
+      "结构轨": 1,
+      "缸罐类": 14
+    },
+    "pages": [
+      "docs/families_v47/AI 指导轨.html",
+      "docs/families_v47/创新轨 · gen4.html",
+      "docs/families_v47/创新轨 · gen5.html",
+      "docs/families_v47/原创轨.html",
+      "docs/families_v47/双向提升轨.html",
+      "docs/families_v47/器形轨.html",
+      "docs/families_v47/壶类.html",
+      "docs/families_v47/尊觚类.html",
+      "docs/families_v47/杂器类.html",
+      "docs/families_v47/棱器类.html",
+      "docs/families_v47/瓶类.html",
+      "docs/families_v47/瓶类 · 经典复核.html",
+      "docs/families_v47/生成轨.html",
+      "docs/families_v47/碗杯盘类.html",
+      "docs/families_v47/结构轨.html",
+      "docs/families_v47/缸罐类.html"
+    ],
+    "svgs": [
+      "docs/engineering_v47/AI 指导轨.svg",
+      "docs/engineering_v47/创新轨 · gen4.svg",
+      "docs/engineering_v47/创新轨 · gen5.svg",
+      "docs/engineering_v47/原创轨.svg",
+      "docs/engineering_v47/双向提升轨.svg",
+      "docs/engineering_v47/器形轨.svg",
+      "docs/engineering_v47/壶类.svg",
+      "docs/engineering_v47/尊觚类.svg",
+      "docs/engineering_v47/杂器类.svg",
+      "docs/engineering_v47/棱器类.svg",
+      "docs/engineering_v47/瓶类.svg",
+      "docs/engineering_v47/瓶类 · 经典复核.svg",
+      "docs/engineering_v47/生成轨.svg",
+      "docs/engineering_v47/碗杯盘类.svg",
+      "docs/engineering_v47/结构轨.svg",
+      "docs/engineering_v47/缸罐类.svg"
+    ],
+    "svg_polylines": 390
+  },
+  "pages": [
+    "docs/families_v47.html",
+    "docs/engineering_dims_v47.html",
+    "docs/forms_v47.html"
+  ],
+  "history_untouched": true,
+  "declaration": "历史文件不改写、旧判据不放宽；三视同源 verts 极值投影；2 件实测剖面轨标不适用不伪造刻度；生成推断剖面非实测复原；不宣称 UV 已统一，不宣称审美提升"
+}

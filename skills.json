@@ -1,5 +1,5 @@
 {
-  "version": "4.6",
+  "version": "4.7",
   "role": "技能注册表：可被自指导引擎检索、组合、评分与扩展的能力单元",
   "contract": {
     "required_fields": [
@@ -786,6 +786,38 @@
         "把无环新件当有环件验收"
       ],
       "verification": "verify_v46 22 项闸门 + 8 项单测 + chromium 12 项实开断言",
+      "landed_asset": true
+    },
+    {
+      "id": "M22",
+      "name": "候选池闭合与下游全谱对齐",
+      "kind": "engineering",
+      "trigger": "决策卡A与继续推进候选合并、要求把新增器型的下游体系一并补齐",
+      "solves": "候选池剩余条目全落地→单独期闸门→新建 v47 版全谱表/尺寸台账/16族矢量册/16张工程图/站点谱系页→第十六次强校验派生回流主3D页→⑳档出真刻度→历史文件与闸门一律不动",
+      "tools": [
+        "src/v47_forms.py",
+        "src/v47_downstream.py",
+        "src/build_3d_page_v47.py",
+        "src/verify_v47.py"
+      ],
+      "outputs": [
+        "33 件形制档案",
+        "130 件 registry 十组",
+        "130 行全谱表",
+        "1408 刻度尺寸台账",
+        "47.76 MB 主3D页",
+        "32 项闸门"
+      ],
+      "failure_modes": [
+        "缺 caveat 未过判据",
+        "top.rings 是点列却按 dict 读",
+        "全谱表复刻口径不准致旧77行漂移",
+        "ratio 用已 round 的 rmax",
+        "把冷存不进仓误判成被改写",
+        "审核器 verifier 命名约定未遵守",
+        "替换 cases 丢附加层"
+      ],
+      "verification": "verify_v47 32 项闸门 + 11 项单测 + chromium 14 项实开断言",
       "landed_asset": true
     }
   ]

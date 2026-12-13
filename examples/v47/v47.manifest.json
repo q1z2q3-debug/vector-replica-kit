@@ -1,0 +1,66 @@
+{
+  "version": "4.7",
+  "kind": "candidate_pool_closed_downstream_aligned",
+  "track": "A_继续推进候选",
+  "method": "pool_closure + downstream_alignment + 16th_template_derivation",
+  "base": "v4.6 主 3D 页（97 器型 / 37.00 MB 单文件零外链）",
+  "done_this_round": [
+    "候选池剩余 33 条全部落地，53 条全消化（20+33）",
+    "registry_v47：97 → 130 件十组，旧 97 件 profile 逐点不变",
+    "A 轨下游体系一次性对齐：130 行全谱表 / 130 行尺寸台账 / 1408 刻度 / 16 族矢量册 / 16 张工程图 SVG / 130 件站点谱系页",
+    "第十六次强校验派生：130 件进主 3D 页，新增 ㉒ 档 / K 键 / 第 10 组",
+    "⑳ 尺寸档换 130 行新台账，全部器型出真刻度，fallback 改为显式台账缺件报错，不再用「待扩」掩盖",
+    "第六期 14 项闸门单独判定，历史下游文件与一~五期闸门一律不改写"
+  ],
+  "pool": {
+    "total": 53,
+    "v46": 20,
+    "v47": 33,
+    "closed": true
+  },
+  "forms": {
+    "count": 33,
+    "families": {
+      "壶类": 4,
+      "尊觚类": 4,
+      "杂器类": 6,
+      "棱器类": 3,
+      "瓶类": 6,
+      "碗杯盘类": 6,
+      "缸罐类": 4
+    },
+    "gate_checks": 14,
+    "gate_passed": true
+  },
+  "downstream": {
+    "table_rows": 130,
+    "dims_rows": 130,
+    "ticks": 1408,
+    "families": 16,
+    "na_keys": [
+      "gourd",
+      "meiping"
+    ],
+    "old_77_drift": []
+  },
+  "main_page": {
+    "path": "out/v47/继续_候选池闭合_拓扑线框可旋转.html",
+    "bytes": 50077935,
+    "offline": {
+      "external_refs": 4,
+      "real_external": 0,
+      "ok": true,
+      "bad_examples": [],
+      "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+    },
+    "models": 130,
+    "groups": 10
+  },
+  "single_variable": {
+    "old_97_verts": true,
+    "anchored_rings": true,
+    "geom_rings_6": true,
+    "history_files_untouched": true
+  },
+  "declaration": "全部按年代器型规范参数化的生成推断剖面，非实测复原；附加构件与非回转特征只立回转主体并逐件标 caveat；棱器 cos(π/n) 差与极浅器 UV 弧长口径差如实记录；历史下游文件不改写、旧判据不放宽；不宣称 UV 已统一，不宣称审美提升"
+}

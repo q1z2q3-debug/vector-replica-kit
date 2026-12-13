@@ -6,12 +6,12 @@
   "file_count": 1408,
   "total_bytes": 1004137626,
   "state": {
-    "guidance_version": "4.5",
-    "guidance_count": 47,
-    "decision_history": 24,
+    "guidance_version": "4.7",
+    "guidance_count": 49,
+    "decision_history": 26,
     "pending_status": "awaiting_user_choice",
-    "kit_version": "4.5",
-    "manifest_source": "out/v45/v45.manifest.json",
+    "kit_version": "4.7",
+    "manifest_source": "out/v47/v47.manifest.json",
     "registry_total": 77,
     "docs_recheck_counts": {
       "符合": 18,

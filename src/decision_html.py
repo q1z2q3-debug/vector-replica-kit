@@ -113,7 +113,8 @@ def state(root: str) -> dict:
 def _kit_version(root: str) -> str:
     """B35：版号从最新 manifest 读，不再硬编码 2.2。"""
     import json as _json
-    for rel in ("out/v46/v46.manifest.json", "examples/v46/v46.manifest.json",
+    for rel in ("out/v47/v47.manifest.json", "examples/v47/v47.manifest.json",
+                        "out/v46/v46.manifest.json", "examples/v46/v46.manifest.json",
                 "out/v45/v45.manifest.json", "examples/v45/v45.manifest.json",
                 "out/v44/v44.manifest.json", "examples/v44/v44.manifest.json",
                 "out/v43/v43b.manifest.json", "examples/v43/v43b.manifest.json",
@@ -134,6 +135,56 @@ def _kit_version(root: str) -> str:
 
 def options(s: dict) -> list:
     root = s["st"]["root"]
+    # v4.7：候选池闭合 + A 轨下游对齐后的新一轮三方案
+    m47 = json.loads(self_direct.read_text(root,
+        "out/v47/v47.manifest.json") or
+        self_direct.read_text(root, "examples/v47/v47.manifest.json") or "{}")
+    if m47.get("kind") == "candidate_pool_closed_downstream_aligned":
+        return [
+          {"id":"optA","name":"A 审核常态化接入工作流（推荐）","tag":"推荐","rec":True,
+           "title":"12 判据审核做成每轮收尾的不可跳过闸门",
+           "score":0.93,
+           "desc":"v4.5 的审核轨至今仍是独立跑的。把它接进 make all 收尾与"
+                  "工作流阶段 17：每轮结束自动审核、修前留档、未全绿不放行；"
+                  "本轮 32 项闸门与 14 项浏览器实开断言已证明判据可复用。",
+           "result":"v4.7 已实跑：<b>候选池 53 条全闭合</b>（v4.6 取 20 + 本轮 33），"
+                    "<b>130 器型十组 / 16 族</b>；A 轨一次性把全谱表、尺寸台账、"
+                    "16 族矢量册、16 张工程图 SVG、站点谱系页对齐到 <b>130 件 / "
+                    "1408 刻度</b>；第十六次强校验派生把 130 件接进 "
+                    "<b>47.76 MB 单文件主 3D 页</b>，新增 ㉒ 档 / K 键，"
+                    "⑳ 档对全部器型出真刻度（2 件实测轨标不适用）；"
+                    "<b>32 项闸门全绿</b>、11 项新单测、chromium <b>14 项实开断言</b>"
+                    "（130 按钮 / 10 组头 / ㉒ 档 37112 像素 / 12 件逐切 / "
+                    "拖拽 yaw 0.62→1.58 / R 回归）、0 console 错误；"
+                    "<b>旧 97 件 verts 与 6 件构件环逐字节不变，"
+                    "历史下游文件与 git HEAD 逐字节一致</b>；八道历史闸门回归全绿。",
+           "risk":"代价：make all 末尾多一道全项目扫描（含 8 道历史闸门子进程），"
+                  "耗时增加；判据要随产物类型扩，不能改短求绿。",
+           "next":"阶段 17 闸门 → make all 接入 → 全量回归"},
+          {"id":"optB","name":"B 130 件工程图册深化","tag":"工程化","rec":False,
+           "title":"16 张 SVG 补逐件打印分档与尺寸公差带",
+           "score":0.86,
+           "desc":"本轮 16 张工程图已含逐件三联三视与 4 行标注。"
+                  "下一步补 1:1 打印分档、棱器 cos(π/n) 投影差带、"
+                  "极浅器 UV 弧长口径差带。",
+           "result":"130 件 / 390 条 polyline / 16 张合法独立 SVG，"
+                    "打印索引与 @media print 口径已上线。",
+           "risk":"代价：SVG 体积与 polyline 预算会增长；"
+                  "2 件实测轨不适用必须继续显式标注，不能补造刻度带。",
+           "next":"打印分档 → 口径差带 → 预算重算"},
+          {"id":"optC","name":"C 新候选池再开一轮","tag":"形制","rec":False,
+           "title":"53 条闭合后，按新维度再列一批候选",
+           "score":0.78,
+           "desc":"本轮把 v4.6 的 53 条候选池全部做完了。"
+                  "若要继续推形制，须先做新一轮候选池审计（按朝代 / 窑口 / "
+                  "器用分族），不能拿旧池里已做的件重复计数。",
+           "result":"130 件十组、16 族、候选池 closed=true；"
+                    "推荐 A 先把审核常态化，避免继续扩规模而校核仍旁挂。",
+           "risk":"代价：新一轮候选池会再触发第十六次以上派生，"
+                  "主页面已达 47.76 MB，零外链单文件体积需重新评估；"
+                  "不承诺新池一定能通过出处/可回转判据。",
+           "next":"新维度审计 → 判据预审 → 再开批次"},
+        ]
     # v4.6：形制第三批 20 件落地后的新一轮三方案
     m46 = json.loads(self_direct.read_text(root,
         "out/v46/v46.manifest.json") or
@@ -1392,13 +1443,37 @@ def build_html(root: str) -> str:
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>自指导推进 · 方案与成果汇报</title><style>%s</style></head><body>
 <h1>自指导推进 · 方案与成果汇报</h1>
-<div class="sub">v4.6 · 生成于 %s · 先出方案与成果，再由你选择 · 无外部依赖</div>
+<div class="sub">v4.7 · 生成于 %s · 先出方案与成果，再由你选择 · 无外部依赖</div>
 <div class="kpis">%s</div>
 
 <div class="note">
 <b>站点已上线</b>：q1z2q3-debug.github.io/vector-replica-kit —
 门户 / <a href="forms.html">77 器型谱</a> / <a href="families.html">16 族矢量册</a> / 本决策汇报，
 由 <code>tools/mkdocs_site.py</code> 与 <code>src/v40_atlas.py</code> 生成，零外链无 CDN。
+</div>
+
+<h2>候选池闭合 + A 轨下游对齐（v4.7）</h2>
+<div class="note">
+你说「<b>A 继续推进候选</b>」——把决策卡 A 与候选池合并跑：
+先把剩余 <b>33 条</b>全部落地（瓶 6 / 缸罐 4 / 尊觚 4 / 壶 4 /
+碗杯盘 6 / 棱器 3 / 杂器 6），<b>53 条候选池全消化</b>；
+再把下游深度体系<b>一次性对齐到 130 件</b>，不做两遍 97 件中间口径：
+<b>130 行全谱三视图表 / 130 行尺寸台账 / 1408 条弧长不等距刻度 /
+16 族矢量册 / 16 张独立工程图 SVG / 130 件站点谱系页</b>。
+第十六次强校验派生把 130 件接进 <b>47.76 MB 单文件可旋转主 3D 页</b>，
+新增 ㉒ 候选池闭合档 / K 键 / 第 10 组；⑳ 尺寸档换成新台账，
+<b>全部器型出真刻度</b>（2 件实测轨标不适用），
+fallback 从「待扩」改成显式台账缺件报错，不掩盖真缺陷。
+验收：<b>32 项闸门全绿</b>、11 项新单测、chromium <b>14 项实开断言</b>
+（130 个器型按钮、10 组头、㉒ 档 37112 像素、12 件逐切、
+拖拽 yaw 0.62→1.58、R 开关回归）、0 console 错误；八道历史闸门回归全绿。
+本轮自查 7 处：B86 缺 caveat、B87 top.rings 是点列非 dict、
+B88 全谱表口径漂移、B89 ratio 须用未 round 的 rmax、
+B90 把冷存不进仓误判成被改写、B91 verifier 加载器命名约定、
+B92 历史闸门版本链。
+<b>如实边界</b>：历史下游文件与 v4.6 发布态逐字节一致、不改写旧判据；
+全部生成推断剖面非实测；非回转器（扁壶 / 瓷枕 / 绣墩 / 爵杯等）
+只立回转主体并逐件标 caveat；不宣称 UV 已统一，不宣称审美提升。
 </div>
 
 <h2>形制第三批 · 20 件新器皿（v4.6）</h2>

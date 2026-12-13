@@ -1,5 +1,5 @@
 {
-  "version": "4.6",
+  "version": "4.7",
   "role": "自指导源：用户在本项目全程给出的业务指导，抽象为可复用原则与元认知算子",
   "note": "cue 为用户指导的语义摘要，非逐字转录；landed 指向本项目内已落地的资产。status=landed 表示已沉淀为代码/文档/硬约束，open 表示仍可作为下一轮自指导的候选方向。",
   "operators": [
@@ -771,6 +771,29 @@
       "decision_from": "用户「继续推20个新器皿」",
       "chosen": "形制第三批补谱 20 件 / 7 族 / 候选池 53 条 / 97 器型九组",
       "note": "B80 候选池判据误设、B81 替换 cases 丢附加层、B82 75+2 例外、B83 版式带偏验收器、B84 隐含前提"
+    },
+    {
+      "id": "G49",
+      "cue": "A继续推进候选",
+      "principle": "决策卡 A 与『继续推进候选』合并时，先把候选池剩余条目全部落地，再把下游深度体系**一次性对齐到最终总数**，避免做两遍中间口径；历史下游文件与历史闸门一律不改写，对齐产出独立新版体系，不靠放宽旧判据求绿；新页的 fallback 要从『待扩』升级为显式缺件报错，不掩盖真缺陷；尺寸台账对全部器型出真刻度，2 件实测轨标不适用；候选池闭合必须可判定（逐族列全 + 已落地集合覆盖）",
+      "operator": "O5_减法",
+      "landed": [
+        "src/v47_forms.py",
+        "src/v47_downstream.py",
+        "src/build_3d_page_v47.py",
+        "src/verify_v47.py",
+        "src/verify_v47_browser.py",
+        "tests/test_v47.py",
+        "examples/v47/",
+        "docs/families_v47/",
+        "docs/engineering_v47/",
+        "out/v47/",
+        "docs/ITERATIONS.md#第43轮"
+      ],
+      "status": "landed",
+      "decision_from": "用户「A继续推进候选」",
+      "chosen": "A 新20件下游体系对齐 + 候选池剩余33条全部落地（53条闭合）",
+      "note": "B86 缺 caveat / B87 top.rings 结构 / B88 全谱口径漂移 / B89 ratio 用未round rmax / B90 把不进仓误判成改写 / B91 verifier 加载器命名约定 / B92 历史闸门版本链"
     }
   ]
 }

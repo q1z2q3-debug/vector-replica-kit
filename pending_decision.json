@@ -1,11 +1,11 @@
 {
-  "version": "4.6",
+  "version": "4.7",
   "status": "awaiting_user_choice",
   "report": "docs/decision_report.html",
   "options": [
-    "A 新 20 件下游体系对齐（推荐）",
-    "B 审核常态化接入工作流",
-    "C 裁决链可视化"
+    "A 审核常态化接入工作流（推荐）",
+    "B 130 件工程图册深化",
+    "C 新候选池再开一轮"
   ],
   "rule": "先出方案与成果 → HTML 汇报 → 用户选择 → 写回 guidance.json",
   "history": [
@@ -170,7 +170,14 @@
       "guidance_item": "G48",
       "status": "landed",
       "evidence": "guidance.json / 对应版本 manifest / docs/decision_report.html"
+    },
+    {
+      "chosen": "A 新20件下游体系对齐 + 候选池剩余33条全部落地（53条闭合）",
+      "decision_from": "用户「A继续推进候选」",
+      "guidance_item": "G49",
+      "status": "landed",
+      "evidence": "guidance.json / 对应版本 manifest / docs/decision_report.html"
     }
   ],
-  "generated_at": "2026-12-13T22:00:15"
+  "generated_at": "2026-12-13T23:15:57"
 }
