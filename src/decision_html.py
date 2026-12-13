@@ -113,7 +113,8 @@ def state(root: str) -> dict:
 def _kit_version(root: str) -> str:
     """B35：版号从最新 manifest 读，不再硬编码 2.2。"""
     import json as _json
-    for rel in ("out/v39/v39.manifest.json", "out/v38/v38.manifest.json", "out/v37/v37.manifest.json", "out/v36/v36.manifest.json",
+    for rel in ("out/v40/v40.manifest.json", "examples/v40/v40.manifest.json",
+                "out/v39/v39.manifest.json", "out/v38/v38.manifest.json", "out/v37/v37.manifest.json", "out/v36/v36.manifest.json",
                 "out/v35/v35.manifest.json", "out/v34/v34.manifest.json"):
         p = os.path.join(root, rel)
         if os.path.exists(p):
@@ -126,6 +127,60 @@ def _kit_version(root: str) -> str:
 
 def options(s: dict) -> list:
     root = s["st"]["root"]
+    # v4.0：「继续推进AB」双轨落地后的新一轮三方案
+    a40 = json.loads(self_direct.read_text(root,
+        "out/v40/v40.manifest.json") or
+        self_direct.read_text(root, "examples/v40/v40.manifest.json") or "{}")
+    b40 = json.loads(self_direct.read_text(root,
+        "out/v40/v40_atlas.manifest.json") or
+        self_direct.read_text(root, "examples/v40/v40_atlas.manifest.json") or "{}")
+    if a40.get("counts") and b40.get("families"):
+        c, u = a40["counts"], b40
+        return [
+          {"id":"optA","name":"A 构件上主 3D 页（推荐）","tag":"推荐","rec":True,
+           "title":"把 6 件真实构件环接进可旋转 3D 主页面",
+           "score":0.93,
+           "desc":"v4.0 的 6 组构件环目前是台账 + 族谱册赭色叠加层，"
+                  "尚未进 31 MB 单文件 3D 页。按 B20 纪律（落地以用户点名的"
+                  "那个产物为裁判）做第十三次强校验派生，"
+                  "仍守外壳 verts 逐点不变、构件只作附加层。",
+           "result":"v4.0 双轨已实跑：<b>%d 项 caveat 逐项裁决</b>"
+                    "（%d 几何 / %d 口径）、77 件外壳 sha256 逐点一致、"
+                    "<b>%d 族矢量册</b> / 77 件三联 SVG、"
+                    "UV 弧长Δ %s（%d 件适用 + 2 件实测剖面轨例外）；"
+                    "<b>19 项闸门全绿</b>，零外链站点已上线。"
+                    % (c["target_non_part"], c["geometric"], c["criterion"],
+                       u["families"], u["uv_delta_range"], u["uv_applicable"]),
+           "risk":"代价：31 MB 主页面派生链长、强校验严格，"
+                  "一次改错会波及 77 器型；构件是推断结构，"
+                  "显式标注、不混入 1:1 复刻，不宣称审美提升。",
+           "next":"构件层接入 → 第十三次强校验 → 浏览器实开 → 全量回归"},
+          {"id":"optB","name":"B 族谱册工程化导出","tag":"工程化","rec":False,
+           "title":"16 族册导出 PDF / 独立矢量页链",
+           "score":0.84,
+           "desc":"把已上线的 16 族内联 SVG 册再导出为可分发的"
+                  "矢量文件与逐族工程图，补弧长 UV 对照的可打印版；"
+                  "口径差仍逐件记录、不抹平。",
+           "result":"16 族页零外链、每页 SVG 数等于该族件数、"
+                    "构件叠加层与外壳共用同一归一变换（B56）；"
+                    "索引含 %d / 77 件弧长Δ 与 2 件不适用例外。"
+                    % u["uv_applicable"],
+           "risk":"代价：导出链要新做一套排版，包体继续涨；"
+                  "PDF 不再是单文件零外链 HTML，口径要另立说明，"
+                  "不能写成「UV 已统一」的假升格。",
+           "next":"导出器 → 逐族校核 → Pages 导航接入"},
+          {"id":"optC","name":"C 冷存与第三批卷目口径收口","tag":"口径","rec":False,
+           "title":"D12 Releases 冷存实体 + 卷 21–30 第三批",
+           "score":0.76,
+           "desc":"两项本链按文档口径一直没硬做；"
+                  "要么按文档真建冷存分流，要么把「为什么不动」写成可查口径。",
+           "result":"D12 与卷 21–30 到 v4.0 仍<b>如实保留不升格</b>；"
+                    "本项目已有公开 Release v-coldstore-v39 与本轮 v40 冷存分片，"
+                    "但文档口径的站点级冷存与第三批卷目仍不动。",
+           "risk":"代价：按文档属于<b>本链不并入 / 站点级冷存</b>，"
+                  "强行做反而破坏口径一致性；不伪造实体。",
+           "next":"口径卡固化 → 平台能力确认 → 有则分流、无则明确不并入"},
+        ]
     # v3.9：「继续」落地后的新一轮三方案
     m9 = json.loads(self_direct.read_text(root,
         "out/v39/v39.manifest.json") or "{}")
@@ -1034,8 +1089,33 @@ def build_html(root: str) -> str:
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>自指导推进 · 方案与成果汇报</title><style>%s</style></head><body>
 <h1>自指导推进 · 方案与成果汇报</h1>
-<div class="sub">v3.9 · 生成于 %s · 先出方案与成果，再由你选择 · 无外部依赖</div>
+<div class="sub">v4.0 · 生成于 %s · 先出方案与成果，再由你选择 · 无外部依赖</div>
 <div class="kpis">%s</div>
+
+<div class="note">
+<b>站点已上线</b>：q1z2q3-debug.github.io/vector-replica-kit —
+门户 / <a href="forms.html">77 器型谱</a> / <a href="families.html">16 族矢量册</a> / 本决策汇报，
+由 <code>tools/mkdocs_site.py</code> 与 <code>src/v40_atlas.py</code> 生成，零外链无 CDN。
+</div>
+
+<h2>继续推进 AB · 双轨独立落地（v4.0）</h2>
+<div class="note">
+你说「<b>继续推进AB</b>」，两套方案<b>独立落地、不折中合并</b>。
+<b>A 剩余 caveat 逐项几何化</b>：22 条 caveat 中 v3.8 已补 8 件，
+剩 <b>14 项</b>逐项裁决 —— <b>6 件</b>补真实环线构件
+（盘口外翻 2 / 折沿 2 / 连座台面 1 / 中心承圈 1），
+<b>8 条</b>是口径类，由 UV 弧长对照与族谱册闭合，<b>不硬造几何</b>；
+77 件外壳 verts sha256 逐点复算一致，单变量原则从口号变成机器可证。
+<b>B 族谱矢量册</b>：16 族单文件零外链页、77 件三联 SVG 三视、
+UV 弧长Δ 0.0001–0.23644（75 件适用；meiping / gourd 两件实测剖面轨
+无参数化 profile，<b>如实登记不适用、不伪造 Δ</b>）。
+A 的 6 组构件环以赭色叠加回流族谱册，避免成果旁挂；
+<b>19 项闸门全绿</b>，11 项新单测，站点导航与册页已上线。
+本轮抓出 <b>B55</b>（全谱默认套参数化剖面，实测轨漏 2 件）与
+<b>B56</b>（叠加层各算一套归一、与外壳不同源），均已修并加断言。
+<b>如实边界</b>：构件环目前是台账 + 族谱册叠加层，<b>尚未进 31 MB 主 3D 页</b>，
+列为下一轮推荐项 A；弧长口径差只记录，不宣称 UV 已统一。
+</div>
 
 <h2>继续 · 全谱三视图与尺寸体系（v3.9）</h2>
 <div class="note">

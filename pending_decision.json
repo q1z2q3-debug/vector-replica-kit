@@ -1,10 +1,10 @@
 {
-  "version": "3.9",
+  "version": "4.0",
   "status": "awaiting_user_choice",
   "report": "docs/decision_report.html",
   "options": [
-    "A 剩余 caveat 逐项几何化（推荐）",
-    "B 三视图深化：族谱矢量册",
+    "A 构件上主 3D 页（推荐）",
+    "B 族谱册工程化导出",
     "C 冷存与第三批卷目口径收口"
   ],
   "rule": "先出方案与成果 → HTML 汇报 → 用户选择 → 写回 guidance.json",
@@ -121,5 +121,5 @@
       "evidence": "out/v39/v39.manifest.json / examples/v39/v39_browser_report.json / docs/decision_report.html"
     }
   ],
-  "generated_at": "2026-12-13T12:51:45"
+  "generated_at": "2026-12-13T18:33:32"
 }

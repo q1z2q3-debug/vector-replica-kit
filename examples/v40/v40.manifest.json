@@ -1,0 +1,15 @@
+{
+  "version": "4.0",
+  "track": "A",
+  "ledger": "examples/v40/geometry_ledger.json",
+  "ledger_bytes": 76851,
+  "counts": {
+    "caveat_total": 22,
+    "already_parted": 8,
+    "target_non_part": 14,
+    "geometric": 6,
+    "criterion": 8
+  },
+  "shell_fp_count": 77,
+  "declaration": "6 件补真实环线构件、外壳 verts 逐点不变；8 条为口径类，由方案 B 的 UV 弧长对照与族谱册闭合，不硬造几何；判据区间一个数没动"
+}

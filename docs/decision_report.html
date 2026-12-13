@@ -38,16 +38,35 @@ padding:9px 18px;font-size:13px;margin-top:10px}
 ul{padding-left:19px;font-size:13px}
 </style></head><body>
 <h1>自指导推进 · 方案与成果汇报</h1>
-<div class="sub">v3.9 · 生成于 2026-12-13 12:51 · 先出方案与成果，再由你选择 · 无外部依赖</div>
+<div class="sub">v4.0 · 生成于 2026-12-13 18:33 · 先出方案与成果，再由你选择 · 无外部依赖</div>
 <div class="kpis"><div class="kpi"><b>自指导满意度</b><span>1.0000 · 阈值 0.95 · 10 维</span></div>
 <div class="kpi"><b>首次演进</b><span>0.90 → 1.00 · 28 次运行记录</span></div>
-<div class="kpi"><b>引擎校核动作</b><span>21 项 · 全量单测另见 CHANGELOG</span></div>
+<div class="kpi"><b>引擎校核动作</b><span>22 项 · 全量单测另见 CHANGELOG</span></div>
 <div class="kpi"><b>插件自检</b><span>通过 · 2 个独立案例</span></div></div>
 
 <div class="note">
-<b>站点已上线</b>：<a href="https://q1z2q3-debug.github.io/vector-replica-kit/">https://q1z2q3-debug.github.io/vector-replica-kit/</a> —
-门户 / <a href="forms.html">77 器型谱</a> / 本决策汇报，由
-<code>tools/mkdocs_site.py</code> 生成，零外链无 CDN。
+<b>站点已上线</b>：q1z2q3-debug.github.io/vector-replica-kit —
+门户 / <a href="forms.html">77 器型谱</a> / <a href="families.html">16 族矢量册</a> / 本决策汇报，
+由 <code>tools/mkdocs_site.py</code> 与 <code>src/v40_atlas.py</code> 生成，零外链无 CDN。
+</div>
+
+<h2>继续推进 AB · 双轨独立落地（v4.0）</h2>
+<div class="note">
+你说「<b>继续推进AB</b>」，两套方案<b>独立落地、不折中合并</b>。
+<b>A 剩余 caveat 逐项几何化</b>：22 条 caveat 中 v3.8 已补 8 件，
+剩 <b>14 项</b>逐项裁决 —— <b>6 件</b>补真实环线构件
+（盘口外翻 2 / 折沿 2 / 连座台面 1 / 中心承圈 1），
+<b>8 条</b>是口径类，由 UV 弧长对照与族谱册闭合，<b>不硬造几何</b>；
+77 件外壳 verts sha256 逐点复算一致，单变量原则从口号变成机器可证。
+<b>B 族谱矢量册</b>：16 族单文件零外链页、77 件三联 SVG 三视、
+UV 弧长Δ 0.0001–0.23644（75 件适用；meiping / gourd 两件实测剖面轨
+无参数化 profile，<b>如实登记不适用、不伪造 Δ</b>）。
+A 的 6 组构件环以赭色叠加回流族谱册，避免成果旁挂；
+<b>19 项闸门全绿</b>，11 项新单测，站点导航与册页已上线。
+本轮抓出 <b>B55</b>（全谱默认套参数化剖面，实测轨漏 2 件）与
+<b>B56</b>（叠加层各算一套归一、与外壳不同源），均已修并加断言。
+<b>如实边界</b>：构件环目前是台账 + 族谱册叠加层，<b>尚未进 31 MB 主 3D 页</b>，
+列为下一轮推荐项 A；弧长口径差只记录，不宣称 UV 已统一。
 </div>
 
 <h2>继续 · 全谱三视图与尺寸体系（v3.9）</h2>
@@ -312,9 +331,9 @@ adaptive-judge 给出 gates（Chamfer ≤1.0 / 覆盖 ≥0.97）并换 3 组 Can
 
 <h2>待你决定：下一步走哪条</h2>
 <div class="sub">每项都已附真实跑出的成果与代价；点卡片即选中，回执可复制发我。</div>
-<div class="card" id="optA" data-id="optA" data-name="A 剩余 caveat 逐项几何化（推荐）" data-next="分类表 → 边界裁决 → 逐件几何 → 三视复核" onclick="pick('optA')"><span class="tag rec">推荐</span><span class="tag">方案</span><div class="opt">A 剩余 caveat 逐项几何化（推荐）｜把 14 件非构件类近似升级为真实几何</div><div class="desc">盘口外翻、折沿、连座台面、中心承圈这几类v3.8 如实保留的近似，按器型规范逐件补环线/口沿构件；UV 弧长参数化与 cos(π/n) 则是口径差，不改几何、只写清。全谱三视图正好提供逐件正视/侧视/俯视的校核底图。</div><div class="res"><b>已作出的成果</b><br>v3.9 全谱体系已齐：<b>77 行全表 × 11 列</b>、77 件正/侧/俯同源投影、六期 <b>14 项闸门全绿</b>；展开比 [1.0449, 5.4632]、画幅 [375, 1960]；3 件历史宽口器超严格界如实登记例外；独立图册翻页/搜索/族筛选/全表 chromium 实开通过。</div><div class="risk">代价：每件都可能动到剖面或环线，与「外壳 verts 逐字节不变」的单变量口径会冲突，必须先定「哪些算新增层、哪些算改主体」的边界；不做无证据的口径抹平、不新增器型。</div><div class="bar"><i style="width:92%"></i></div></div>
-<div class="card" id="optB" data-id="optB" data-name="B 三视图深化：族谱矢量册" data-next="族分组 → SVG 投影器 → 弧长对照表 → 分册实开" onclick="pick('optB')"><span class="tag ">工程化</span><span class="tag">方案</span><div class="opt">B 三视图深化：族谱矢量册｜按 16 族导出矢量三视册 + UV 弧长对照</div><div class="desc">把 77 件三视按族分册导出为内联 SVG 矢量页，并为敞口浅器补 UV 弧长参数化对照表——展开比 2πr/H 与弧长口径差逐件并列，不抹平。</div><div class="res"><b>已作出的成果</b><br>三视内核现成（同一 verts 极值投影）；16 族 / 8 组统计、caveat 台账、构件数都在全表里；图册已有 6 canvas 真实绘制的像素分布断言（B46）。</div><div class="risk">代价：SVG 分册要重做一套投影与排版，包体会涨；弧长参数化是口径说明而非几何改造，不能写成「UV 已修好」的假升格。</div><div class="bar"><i style="width:85%"></i></div></div>
-<div class="card" id="optC" data-id="optC" data-name="C 冷存与第三批卷目口径收口" data-next="口径卡固化 → 平台能力确认 → 有则分流、无则明确不并入" onclick="pick('optC')"><span class="tag ">口径</span><span class="tag">方案</span><div class="opt">C 冷存与第三批卷目口径收口｜D12 Releases 冷存实体 + 卷 21–30 第三批</div><div class="desc">两项本链按文档口径一直没硬做：GB 级母本 / Releases v-coldstore-* 冷存实体；卷 21–30 第三批（文档写明「另存未并入本链」）。要么按文档真建冷存分流，要么把「为什么不动」写成可查口径。</div><div class="res"><b>已作出的成果</b><br>D12 与卷 21–30 在 v3.7/v3.8/v3.9 <b>如实保留不升格</b>；30 卷原卷按原路径冷存在 examples/v34/assets/scrolls/，主页面只内联缩略、不撑大单页。</div><div class="risk">代价：这两项按文档属于<b>本链不并入 / 站点级冷存</b>，强行做反而破坏口径一致性；不伪造 Releases 实体。</div><div class="bar"><i style="width:76%"></i></div></div>
+<div class="card" id="optA" data-id="optA" data-name="A 构件上主 3D 页（推荐）" data-next="构件层接入 → 第十三次强校验 → 浏览器实开 → 全量回归" onclick="pick('optA')"><span class="tag rec">推荐</span><span class="tag">方案</span><div class="opt">A 构件上主 3D 页（推荐）｜把 6 件真实构件环接进可旋转 3D 主页面</div><div class="desc">v4.0 的 6 组构件环目前是台账 + 族谱册赭色叠加层，尚未进 31 MB 单文件 3D 页。按 B20 纪律（落地以用户点名的那个产物为裁判）做第十三次强校验派生，仍守外壳 verts 逐点不变、构件只作附加层。</div><div class="res"><b>已作出的成果</b><br>v4.0 双轨已实跑：<b>14 项 caveat 逐项裁决</b>（6 几何 / 8 口径）、77 件外壳 sha256 逐点一致、<b>16 族矢量册</b> / 77 件三联 SVG、UV 弧长Δ [0.0001, 0.23644]（75 件适用 + 2 件实测剖面轨例外）；<b>19 项闸门全绿</b>，零外链站点已上线。</div><div class="risk">代价：31 MB 主页面派生链长、强校验严格，一次改错会波及 77 器型；构件是推断结构，显式标注、不混入 1:1 复刻，不宣称审美提升。</div><div class="bar"><i style="width:93%"></i></div></div>
+<div class="card" id="optB" data-id="optB" data-name="B 族谱册工程化导出" data-next="导出器 → 逐族校核 → Pages 导航接入" onclick="pick('optB')"><span class="tag ">工程化</span><span class="tag">方案</span><div class="opt">B 族谱册工程化导出｜16 族册导出 PDF / 独立矢量页链</div><div class="desc">把已上线的 16 族内联 SVG 册再导出为可分发的矢量文件与逐族工程图，补弧长 UV 对照的可打印版；口径差仍逐件记录、不抹平。</div><div class="res"><b>已作出的成果</b><br>16 族页零外链、每页 SVG 数等于该族件数、构件叠加层与外壳共用同一归一变换（B56）；索引含 75 / 77 件弧长Δ 与 2 件不适用例外。</div><div class="risk">代价：导出链要新做一套排版，包体继续涨；PDF 不再是单文件零外链 HTML，口径要另立说明，不能写成「UV 已统一」的假升格。</div><div class="bar"><i style="width:84%"></i></div></div>
+<div class="card" id="optC" data-id="optC" data-name="C 冷存与第三批卷目口径收口" data-next="口径卡固化 → 平台能力确认 → 有则分流、无则明确不并入" onclick="pick('optC')"><span class="tag ">口径</span><span class="tag">方案</span><div class="opt">C 冷存与第三批卷目口径收口｜D12 Releases 冷存实体 + 卷 21–30 第三批</div><div class="desc">两项本链按文档口径一直没硬做；要么按文档真建冷存分流，要么把「为什么不动」写成可查口径。</div><div class="res"><b>已作出的成果</b><br>D12 与卷 21–30 到 v4.0 仍<b>如实保留不升格</b>；本项目已有公开 Release v-coldstore-v39 与本轮 v40 冷存分片，但文档口径的站点级冷存与第三批卷目仍不动。</div><div class="risk">代价：按文档属于<b>本链不并入 / 站点级冷存</b>，强行做反而破坏口径一致性；不伪造实体。</div><div class="bar"><i style="width:76%"></i></div></div>
 <div class="receipt" id="receipt"></div><button id="cp" onclick="copy()">复制回执</button>
 
 <h2>不达目的不罢休 · 当前迭代状态</h2>

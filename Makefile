@@ -4,7 +4,7 @@ DEER_REF ?= /data/inputs/CMP_20261210145217614_ea497b5a.jpeg
 HEX_REF ?= /data/inputs/CMP_20261212022356497_fb9a9354.png
 TEAPOT := examples/teapot/config.json
 
-.PHONY: demo clean verify test teapot compare diagnose report trace audit refine redraw deer fourier structure wire3d verify-3d self-direct decision workflow-plugins ab verify-ab ai verify-ai creative verify-creative fusion verify-fusion v30 verify-v30 v31 verify-v31 v32 verify-v32 v33 verify-v33 v34 verify-v34 v35 verify-v35 snapshot restore all
+.PHONY: demo clean verify test teapot compare diagnose report trace audit refine redraw deer fourier structure wire3d verify-3d self-direct decision workflow-plugins ab verify-ab ai verify-ai creative verify-creative fusion verify-fusion v40 verify-v40 v30 verify-v30 v31 verify-v31 v32 verify-v32 v33 verify-v33 v34 verify-v34 v35 verify-v35 snapshot restore all
 
 demo:
 	python3 src/build.py --config $(CONFIG) --out out/demo
@@ -95,6 +95,17 @@ fusion:
 
 verify-fusion:
 	python3 src/verify_fusion.py --shots out/fusion/shots
+
+v40:
+	python3 src/v40.py
+	python3 src/v40_atlas.py
+	python3 tools/mkdocs_site.py
+	cp out/v40/v40.manifest.json examples/v40/v40.manifest.json
+	cp out/v40/v40_atlas.manifest.json examples/v40/v40_atlas.manifest.json
+	python3 src/verify_v40.py
+
+verify-v40:
+	python3 src/verify_v40.py
 
 v30:
 	python3 src/v30_loop.py
@@ -195,4 +206,4 @@ fourier:
 	    --config examples/teapot/fourier_config.json --out out/fourier_v17 --rounds 14
 	python3 src/verify.py --out out/fourier_FINAL/fourier_synth --config examples/teapot/fourier_final_config.json
 
-all: demo clean verify teapot trace audit refine redraw fourier structure wire3d ab ai creative fusion v30 v31 v32 v33 v34 v35 v36 v37 v38 v39 self-direct workflow-plugins test decision
+all: demo clean verify teapot trace audit refine redraw fourier structure wire3d ab ai creative fusion v30 v31 v32 v33 v34 v35 v36 v37 v38 v39 v40 self-direct workflow-plugins test decision

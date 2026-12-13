@@ -1,5 +1,5 @@
 {
-  "version": "2.2",
+  "version": "4.0",
   "role": "技能注册表：可被自指导引擎检索、组合、评分与扩展的能力单元",
   "contract": {
     "required_fields": [
@@ -600,6 +600,32 @@
         "插件名与核心模块同名"
       ],
       "verification": "health_check 5 条已知 cue 映射正确算子且候选文件真实存在",
+      "landed_asset": true
+    },
+    {
+      "id": "M15",
+      "name": "逐项裁决与口径闭合",
+      "kind": "meta",
+      "trigger": "遗留 caveat / 近似清单要收口，且同时推进多方案",
+      "solves": "把清单先分成「缺几何」与「口径差」两类：前者补真实附加层并用外壳指纹证明单变量，后者用可量化对照表闭合；多轨独立验收、成果回流主产物",
+      "tools": [
+        "src/v40.py",
+        "src/v40_atlas.py",
+        "src/verify_v40.py"
+      ],
+      "outputs": [
+        "geometry_ledger.json",
+        "uv_arc.json",
+        "16 族矢量册",
+        "19 项闸门"
+      ],
+      "failure_modes": [
+        "把口径差涂成已完成",
+        "实测轨无 profile 却伪造 Δ",
+        "叠加层各算一套归一",
+        "成果只停在台账不回流站点"
+      ],
+      "verification": "外壳 77 件 sha256 复算一致；6 构件环闭合且三视同源；75+2 具名例外；赭色叠加数量逐页精确断言；11 项单测",
       "landed_asset": true
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "version": "3.9",
+  "version": "4.0",
   "role": "自指导源：用户在本项目全程给出的业务指导，抽象为可复用原则与元认知算子",
   "note": "cue 为用户指导的语义摘要，非逐字转录；landed 指向本项目内已落地的资产。status=landed 表示已沉淀为代码/文档/硬约束，open 表示仍可作为下一轮自指导的候选方向。",
   "operators": [
@@ -630,6 +630,29 @@
       "decision_from": "用户「继续」",
       "chosen": "A 全谱三视图与尺寸体系：77 件正侧俯同源 + 尺寸全表 + 独立图册页",
       "note": "沿 B36/B44 教训从 max(id)+1 分配、operator 复用已登记 O15；六期 14 项闸门；B45 台账口径分叉 / B46 投影未居中 / B47 总览固定缩放溢出"
+    },
+    {
+      "id": "G42",
+      "cue": "继续推进AB（同时选中两套方案）",
+      "principle": "多方案同时选中＝各自独立落地、各自校核，不折中合并；caveat 要先分「缺几何」与「口径差」两类，缺几何的补真实环线附加层、口径差的由 UV 弧长对照闭合，不硬造几何；外壳 verts 逐点不变须复算证明；成果必须回流用户点名的可访问主产物，不能只停在 JSON 台账；实测剖面轨没有参数化 profile 就标不适用、不伪造 Δ；叠加层必须与外壳共用同一归一变换",
+      "operator": "O6_口径统一",
+      "landed": [
+        "src/v40.py",
+        "src/v40_atlas.py",
+        "src/verify_v40.py",
+        "tests/test_v40.py",
+        "examples/v40/geometry_ledger.json",
+        "examples/v40/uv_arc.json",
+        "docs/families.html",
+        "docs/families/",
+        "tools/mkdocs_site.py",
+        "out/v40/",
+        "docs/ITERATIONS.md#第36轮"
+      ],
+      "status": "landed",
+      "decision_from": "用户「继续推进AB」",
+      "chosen": "A 剩余 caveat 逐项几何化 + B 三视图深化：族谱矢量册",
+      "note": "14 项逐项裁决＝6 几何 + 8 口径；16 族册 77 件三联 SVG；UVΔ 0.0001–0.23644、75 适用 + 2 具名例外；19 项闸门全绿；B55 实测剖面轨例外、B56 叠加归一；构件环尚未进 31MB 主 3D 页，如实列为下一轮 A"
     }
   ]
 }

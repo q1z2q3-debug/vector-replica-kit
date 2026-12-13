@@ -1,0 +1,128 @@
+{
+  "version": "4.0",
+  "track": "B",
+  "families": 16,
+  "pages": {
+    "AI 指导轨": {
+      "path": "docs/families/AI 指导轨.html",
+      "bytes": 11065,
+      "count": 2,
+      "sha256": "5940c3e42d15cd637adc1ec4b7e5ce4a30d3bfcb4d6bdc2277eb53bc69d2ad35"
+    },
+    "创新轨 · gen4": {
+      "path": "docs/families/创新轨 · gen4.html",
+      "bytes": 19546,
+      "count": 4,
+      "sha256": "55a4a4a26f48492f966fe84195f9e3d6b22a2e89ee87ec9e1c56855eb0680d2b"
+    },
+    "创新轨 · gen5": {
+      "path": "docs/families/创新轨 · gen5.html",
+      "bytes": 15382,
+      "count": 3,
+      "sha256": "282c37c16bbf9e75ac221dec4168eb0eda8275b8f3c2ca051cb8284888a1688a"
+    },
+    "原创轨": {
+      "path": "docs/families/原创轨.html",
+      "bytes": 36177,
+      "count": 8,
+      "sha256": "2222f3ec519fe4b9eda6032e4544ac2ccde404779210343dc7c27bd2a769b067"
+    },
+    "双向提升轨": {
+      "path": "docs/families/双向提升轨.html",
+      "bytes": 6917,
+      "count": 1,
+      "sha256": "11b8c06fa93904f7976cb6e634b761c325ef449c13bdfc3818868d132943ba80"
+    },
+    "器形轨": {
+      "path": "docs/families/器形轨.html",
+      "bytes": 14898,
+      "count": 3,
+      "sha256": "8924813564b0c63a6b78afd69395945c9b597e809d7a8ee44adbdd6d7dab5887"
+    },
+    "壶类": {
+      "path": "docs/families/壶类.html",
+      "bytes": 23979,
+      "count": 5,
+      "sha256": "97b03eaddccd11680c77d203e75559fb252dcd3fe622b9f6418751eb7c8c4e19"
+    },
+    "尊觚类": {
+      "path": "docs/families/尊觚类.html",
+      "bytes": 26358,
+      "count": 5,
+      "sha256": "f454d977ff945aeee7e37d564a8be64e1974684924ce9722cd4a6dd7e5560da4"
+    },
+    "杂器类": {
+      "path": "docs/families/杂器类.html",
+      "bytes": 21335,
+      "count": 4,
+      "sha256": "38d2b4993daa8d210433cb8af6fb4365e3384d77d3e3f5d5c25f0a54135d1eea"
+    },
+    "棱器类": {
+      "path": "docs/families/棱器类.html",
+      "bytes": 23728,
+      "count": 5,
+      "sha256": "c885a516fad7ab628beb363283bb0d6e86a1662b7eaa67a2731780d27cd3e87c"
+    },
+    "瓶类": {
+      "path": "docs/families/瓶类.html",
+      "bytes": 88677,
+      "count": 19,
+      "sha256": "9fe6e39fd28bd2b96dab2ae4015296e3a88e3e8ef2d867eabbc7f56406bf2362"
+    },
+    "瓶类 · 经典复核": {
+      "path": "docs/families/瓶类 · 经典复核.html",
+      "bytes": 12153,
+      "count": 2,
+      "sha256": "2277850dc00fba53152daa32d3d01db0909c56ed7105692f83054d065efe3d1d"
+    },
+    "生成轨": {
+      "path": "docs/families/生成轨.html",
+      "bytes": 6918,
+      "count": 1,
+      "sha256": "ee54c2494b81c795221b934459818ff80849e67782b46f69bb52bc249181ae30"
+    },
+    "碗杯盘类": {
+      "path": "docs/families/碗杯盘类.html",
+      "bytes": 35814,
+      "count": 7,
+      "sha256": "b6200c14dfada87df5f4c1e6ff148e5549019a43920de88f5fbc90361b265e25"
+    },
+    "结构轨": {
+      "path": "docs/families/结构轨.html",
+      "bytes": 6574,
+      "count": 1,
+      "sha256": "01cb587b04971c85231b150eb9c1f9aa6c822c499cd0a819bf2fda1c42547e55"
+    },
+    "缸罐类": {
+      "path": "docs/families/缸罐类.html",
+      "bytes": 32446,
+      "count": 7,
+      "sha256": "0568a2d163918ef2afec6211fa380ca0c270942ee0bbcf74182390619405c8db"
+    }
+  },
+  "index_bytes": 5900,
+  "uv_json": "examples/v40/uv_arc.json",
+  "uv_count": 77,
+  "uv_applicable": 75,
+  "uv_not_applicable": [
+    "meiping",
+    "gourd"
+  ],
+  "uv_delta_range": [
+    0.0001,
+    0.23644
+  ],
+  "offline": {
+    "external_refs": 0,
+    "ok": true
+  },
+  "geometric_overlay": [
+    "dapan",
+    "huapen",
+    "lianzuo",
+    "pankou",
+    "zhantuo",
+    "zhichui"
+  ],
+  "declaration": "16 族单文件矢量三视册；UV 弧长Δ 逐件记录不抹平；6 件方案 A 构件环以赭色叠加回流站点；零外链无 CDN"
+}

@@ -83,25 +83,23 @@ License **MIT**（仓库内含 `LICENSE`）。匿名 GET 仓库首页返回 200�
 `/data/inputs/pypi.txt` 的明文凭证从未进过任何仓库或快照，
 但曾进入对话 —— 仍建议轮换三个 token。
 
-## GitHub Pages 站点（已上线）
+## v4.0 · 继续推进 AB（站点与主干同步）
 
-**https://q1z2q3-debug.github.io/vector-replica-kit/** ｜ 源 `main /docs`，build_type `legacy`，
-最新构建 `status: built`（API 核验）。
+用户「继续推进AB」双轨独立落地，已同步到本仓库与 Pages：
 
-- `index.html`：门户，6 个状态数字、10 条导航、口径如实说明
-- `forms.html`：**77 器型谱**，数据直取 `examples/v36/forms/registry_v36.json`，
-  可搜索 / 按 8 组与 16 族筛选，逐件展开比与零畸变画幅
-- `decision_report.html`：自指导决策汇报，可点选复制回执
-- `.nojekyll`：禁用 Jekyll，避免下划线文件与 md 被处理
+- **A**：22 条 caveat → 已补 8 → **14 项逐项裁决**：6 件真实环线构件
+  （盘口外翻 2 / 折沿 2 / 连座台面 1 / 中心承圈 1）+ 8 条口径闭合；
+  77 件外壳 verts sha256 逐点一致
+- **B**：**16 族单文件矢量三视册**（`docs/families/`）、77 件三联 SVG、
+  UV 弧长Δ 0.0001–0.23644（75 适用 + `meiping`/`gourd` 2 件实测剖面轨不适用）
+- A 的 6 组构件环以赭色叠加回流 B 的族谱册；`docs/families.html` 索引、
+  门户导航、新一轮决策汇报已上线
+- `verify_v40` **19 项闸门全绿**、`tests/test_v40.py` 11 项、
+  chromium 7 页实开 0 console 错误
+- 修 **B55**（全谱默认套参数化剖面）/ **B56**（叠加层归一不同源）/
+  **B57**（站点条 https 字面破坏零外链断言）
+- **如实边界**：构件环尚未进 31 MB 主 3D 页，列为下一轮推荐项 A；
+  弧长口径差只记录，不宣称 UV 已统一
 
-由 `tools/mkdocs_site.py` 生成（站点由脚本生成、谱系由 registry 生成，
-沿用参考站做法），**零外链、无 CDN**；chromium 本地实开两页、
-搜索「僧帽」命中 1 件、碗杯盘族筛出 7 件、0 console 错误。
-
-**B53 谱系分组交错**：registry 按轮次追加、组是交错的，
-首版渲染出 10 个小标题 / 8 组；改按「组序 → key」排序后为 8 个，标题唯一。
-
-**B54 环境域名策略**（B52 同族）：本沙箱直连
-`q1z2q3-debug.github.io` 返回 403 `No policy rule matched the request`，
-连参考站同样 403 —— 是出站策略，不是 Pages 没起来。
-改用独立取回通道核验：门户 / 器型谱 / 决策汇报三页内容均正确在线。
+新一轮决策卡：**A 构件上主 3D 页（推荐）/ B 族谱册工程化导出 /
+C 冷存与第三批卷目口径收口**。

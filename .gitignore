@@ -15,3 +15,6 @@ out/
 # 冷存分片本地暂存，挂 Release 不进仓
 .coldstore/
 snapshot.part*
+
+# v4.0 双轨 manifest 随主干进仓（仓库不含 out/）
+!examples/v40/*.manifest.json
