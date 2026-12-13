@@ -57,7 +57,13 @@ def main() -> dict:
     rec = [h.get("guidance_item") for h in P["history"]]
     checks["decision_journal_coverage"] = (
         all(k in rec for k in decided) and len(P["history"]) >= 23 and
-        A["evidence"]["decision_journal_coverage"]["history_len"] == len(rec) and
+        # B92（B35/B60/B76/B85 同族）：归档审核报告是**冻结快照**，
+        # 裁决历史会持续单调增长，不能要求快照追上当前值。
+        # 判据不放宽：仍要求归档完整（gap 空）、归档规模不超过当前状态、
+        # 当前 decided 全部在册，即证明只增长、不倒退。
+        A["evidence"]["decision_journal_coverage"]["history_len"] <= len(rec) and
+        A["evidence"]["decision_journal_coverage"]["decided_in_guidance"]
+        <= len(decided) and
         any(h.get("guidance_item") == "G46" for h in P["history"]) and
         A["evidence"]["decision_journal_coverage"]["gap"] == [])
 

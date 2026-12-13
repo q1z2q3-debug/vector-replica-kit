@@ -426,6 +426,12 @@ def build() -> dict:
     os.makedirs(EX47, exist_ok=True)
     os.makedirs(FAMDIR, exist_ok=True)
     os.makedirs(ENGDIR, exist_ok=True)
+    # B94：口径修正后族名会变（8 族 → 16 族），旧族的页/SVG 会成孤儿文件；
+    # 生成器必须清场，校核器也要断言目录与 manifest 文件集一致。
+    for _d, _ext in ((FAMDIR, ".html"), (ENGDIR, ".svg")):
+        for _f in os.listdir(_d):
+            if _f.endswith(_ext):
+                os.remove(os.path.join(_d, _f))
     t = build_table()
     dl, U = build_dims_uv()
     rows = json.load(open(TABLE47, encoding="utf-8"))["rows"]

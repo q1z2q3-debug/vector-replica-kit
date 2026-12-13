@@ -198,6 +198,12 @@ def main() -> dict:
         all(os.path.exists(os.path.join(ROOT, p))
             for p in DMAN["families"]["pages"] + DMAN["families"]["svgs"]) and
         all(os.path.exists(os.path.join(ROOT, p)) for p in DMAN["pages"]))
+    # B94：目录文件集必须恰好等于 manifest 列举的集合，防孤儿产物漏检
+    checks["no_orphan_artifacts"] = (
+        set(os.listdir(os.path.join(ROOT, "docs/families_v47"))) ==
+        {os.path.basename(p) for p in DMAN["families"]["pages"]} and
+        set(os.listdir(os.path.join(ROOT, "docs/engineering_v47"))) ==
+        {os.path.basename(p) for p in DMAN["families"]["svgs"]})
     checks["svg_legal"] = all(
         (lambda s: s.startswith('<?xml version="1.0"') and
          'xmlns="http://www.w3.org/2000/svg"' in s and
