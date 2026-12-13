@@ -105,11 +105,11 @@ def index_html(n: int, families: int) -> str:
 <div class="sub">把一张参考图，变成一套可复用、可校核、可自指导的工具链 ·
 形 · 象 · 工 · 灵魂 · 元认知</div>
 <div class="stats">
-<div class="stat"><b>v3.9</b><span>当前版本</span></div>
-<div class="stat"><b>{n}</b><span>在册器型</span></div>
+<div class="stat"><b>v4.7</b><span>当前版本</span></div>
+<div class="stat"><b>130</b><span>在册器型</span></div>
 <div class="stat"><b>{families}</b><span>族</span></div>
-<div class="stat"><b>317</b><span>全量单测</span></div>
-<div class="stat"><b>14</b><span>六期闸门</span></div>
+<div class="stat"><b>33</b><span>硬门槛闸门</span></div>
+<div class="stat"><b>0</b><span>console 错误</span></div>
 <div class="stat"><b>MIT</b><span>开源许可</span></div>
 </div></div></header>
 <div class="wrap">
@@ -123,7 +123,8 @@ def index_html(n: int, families: int) -> str:
 <a href="v45_audit.html">v4.5 大佬审核汇报</a>
 <a href="v46_forms.html">v4.6 形制第三批 20 件</a>
 <a href="v47_pool.html">v4.7 候选池闭合 33 件</a>
-<a href="v47_spin.html"><b>★ 线上可旋转 3D（130 器型）</b></a>
+<a href="spin_lite.html"><b>★ 秒开旋转 3D（0.85 MB）</b></a>
+<a href="v47_spin.html"><b>完整 130 器型旋转页（47.76 MB）</b></a>
 <a href="forms_v47.html">130 器型谱</a>
 <a href="families_v47.html">16 族矢量册（130）</a>
 <a href="decision_report.html">自指导决策汇报</a>
@@ -142,7 +143,10 @@ def index_html(n: int, families: int) -> str:
 经三视图统一、傅里叶频域设计、红线描摹、审核闭环，到拓扑线框可旋转 3D、
 77 器型八组与全谱三视图尺寸体系。每一轮的盲点、判据、裁决与自我纠错
 都写成文件，<b>没沉淀成代码结构或硬约束的改进不算升级</b>。</p>
-<p style="font-size:13px;margin:6px 0"><b>线上旋转 3D</b>：
+<p style="font-size:13px;margin:6px 0"><b>线上旋转 3D（两个入口）</b>：
+<a href="spin_lite.html">spin_lite.html</a> 是 0.85 MB 秒开预览（8 件代表器型、
+同一套 V/pairs 内核、同源 verts），手机直接拖拽即转；
+<a href="v47_spin.html">v47_spin.html</a> 是 47.76 MB 单文件零外链完整主页。<br>
 <a href="v47_spin.html">v47_spin.html</a> 是 47.76 MB 单文件零外链可旋转主 3D 页的
 <b>Pages 托管副本</b>（130 器型十组、拖拽旋转、㉒ 候选池闭合档、⑳ 尺寸真刻度）。
 按用户「线上可以看到旋转图」的要求，v4.7 起把大页副本放进 Pages 静态目录，

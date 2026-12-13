@@ -1,0 +1,67 @@
+{
+  "version": "4.7",
+  "kind": "online_spin_lite",
+  "source": "out/v47 主 3D 页 DATA.cases（同源 verts，不改写一个点）",
+  "cases": [
+    {
+      "key": "meiping",
+      "title": "梅瓶 · 35 点剖面",
+      "family": "瓶类 · 经典复核",
+      "facets": 0
+    },
+    {
+      "key": "yuhuchun",
+      "title": "玉壶春瓶 · 撇口垂腹",
+      "family": "瓶类",
+      "facets": 0
+    },
+    {
+      "key": "bafang_meiping",
+      "title": "八方梅瓶",
+      "family": "棱器类",
+      "facets": 8
+    },
+    {
+      "key": "kuikoupan",
+      "title": "葵口棱盘",
+      "family": "棱器类",
+      "facets": 12
+    },
+    {
+      "key": "baofu",
+      "title": "包袱瓶",
+      "family": "瓶类",
+      "facets": 0
+    },
+    {
+      "key": "zhuanxin",
+      "title": "转心瓶",
+      "family": "瓶类",
+      "facets": 0
+    },
+    {
+      "key": "xiudun",
+      "title": "绣墩",
+      "family": "杂器类",
+      "facets": 0
+    },
+    {
+      "key": "ai_nebula_vase",
+      "title": "AI 生成式器型 · 星棱六瓣瓶",
+      "family": "生成轨",
+      "facets": 6
+    }
+  ],
+  "path": "docs/spin_lite.html",
+  "bytes": 889916,
+  "offline": {
+    "external_refs": 4,
+    "real_external": 0,
+    "ok": true,
+    "bad_examples": [],
+    "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+  },
+  "url": "https://q1z2q3-debug.github.io/vector-replica-kit/spin_lite.html",
+  "full_page": "v47_spin.html",
+  "declaration": "同源轻量预览，零外链断网可开；生成推断剖面非实测复原；不宣称 UV 已统一，不宣称审美提升"
+}
