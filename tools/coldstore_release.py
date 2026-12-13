@@ -126,6 +126,10 @@ def publish(tag: str) -> dict:
         b = open(os.path.join(WORK, p["name"]), "rb").read()
         r = req("POST", up + "?name=" + p["name"], raw=b,
                 ctype="application/octet-stream")
+        # 上传端 Content-Type 是 octet-stream，但**响应**是 JSON；
+        # req() 按请求 ctype 返回 bytes，这里必须显式解析（B51）。
+        if isinstance(r, bytes):
+            r = json.loads(r)
         done.append({"name": r["name"], "size": r["size"]})
         print("uploaded", r["name"], r["size"])
     meta["tag"] = tag
