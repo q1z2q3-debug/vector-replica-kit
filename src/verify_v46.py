@@ -17,7 +17,8 @@ import v46_forms               # noqa: E402
 def _m(*cands):
     for c in cands:
         if os.path.exists(c):
-            return json.load(open(c, encoding="utf-8"))
+            with open(c, encoding="utf-8") as f:
+                return json.load(f)
     raise SystemExit("缺 manifest: " + str(cands))
 
 
@@ -42,10 +43,13 @@ def _data(p):
 def main() -> dict:
     D, h = _data(PAGE)
     D44, _ = _data(P44)
-    R36 = json.load(open(REG36, encoding="utf-8"))["cases"]
-    R46 = json.load(open(REG46, encoding="utf-8"))["cases"]
-    L = json.load(open(LED43, encoding="utf-8"))
-    dos = json.load(open(DOSSIER, encoding="utf-8"))
+    def _j(p):
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    R36 = _j(REG36)["cases"]
+    R46 = _j(REG46)["cases"]
+    L = _j(LED43)
+    dos = _j(DOSSIER)
     anchors = {x["key"]: x["ring_edges"] for x in L["items"]}
     fs = v46_forms.all_forms()
     gate = v46_forms.gap3_gate(fs)

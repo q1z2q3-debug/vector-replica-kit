@@ -26,7 +26,11 @@ class TestPoolClosed(unittest.TestCase):
     def test_hard_gate(self):
         r = verify_v47.main()
         self.assertTrue(r["passed"], r["failed"])
-        self.assertEqual(r["checks_n"], 32)
+        # B96：B94 补 no_orphan_artifacts 后闸门为 33 项；单测以 verify
+        # 实际 checks 集合为唯一口径，不再写死旧数导致状态增长即假失败。
+        self.assertEqual(r["checks_n"], len(r["checks"]))
+        self.assertGreaterEqual(r["checks_n"], 33)
+        self.assertTrue(r["checks"]["no_orphan_artifacts"])
 
     def test_33_forms_and_pool_closed(self):
         fs = v47_forms.all_forms()

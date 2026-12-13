@@ -328,3 +328,15 @@ https://q1z2q3-debug.github.io/vector-replica-kit/v47_spin.html
 - 门户与口径卡加入口，文案如实提醒首次加载约 48 MB、手机流量
 - 这是**明确的口径变更**（原惯例「大页不进 Pages」被用户指令覆盖），
   已写进 `docs/ITERATIONS.md` 第 44 轮与规律 49
+
+## v4.7 收尾（完成未完成的）
+
+- 全量 `make all` **EXIT=0**；权威单测 `Ran 384 tests in 1366.262s / OK`
+  （`out/unit_tests_authoritative.json` 带 tests/ 指纹，self-direct 与 make test 复用）
+- 修 B96（闸门 32→33 导致单测假失败）、B97（双重跑超时与 1200s 假阴性），
+  清 7 处裸 open 的 ResourceWarning
+- 贴回《制器尚象》全文后做 22 条终校核再校核：
+  **D12 部分符合 → 符合**（仅冷存 Release 半条，有 7 个真实实体才升格；
+  GB 级母本规模不适用仍如实标注）→ `符合 19 / 部分符合 3`，零待做
+- 线上：spin_lite.html（0.85 MB 秒开旋转）、v47_spin.html（47.76 MB 完整 130 器型）
+  均已进 Pages；冷存 `v-coldstore-v47` 6 资源在线

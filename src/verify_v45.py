@@ -18,7 +18,8 @@ import decision_html           # noqa: E402
 def _m(*cands):
     for c in cands:
         if os.path.exists(c):
-            return json.load(open(c, encoding="utf-8"))
+            with open(c, encoding="utf-8") as f:
+                return json.load(f)
     raise SystemExit("缺 manifest: " + str(cands))
 
 
@@ -29,6 +30,11 @@ AFTER = os.path.join(ROOT, "examples/v45/audit_report.json")
 PENDING = os.path.join(ROOT, "pending_decision.json")
 GUID = os.path.join(ROOT, "guidance.json")
 SNAP = os.path.join(ROOT, "SNAPSHOT.json")
+
+
+def skills_ver() -> str:
+    with open(os.path.join(ROOT, "skills.json"), encoding="utf-8") as f:
+        return json.load(f)["version"]
 
 
 def main() -> dict:
@@ -98,13 +104,17 @@ def main() -> dict:
         self_direct.decision_journal_ok(ROOT) and
         dims["decision_journal"] == 1.0 and
         set(dims) - {"total"} == set(self_direct.DIMS))
-    rep = open(os.path.join(ROOT, "docs/SELF_DIRECT_REPORT.md"),
-               encoding="utf-8").read() if os.path.exists(
-                   os.path.join(ROOT, "docs/SELF_DIRECT_REPORT.md")) else ""
+    rep_path = os.path.join(ROOT, "docs/SELF_DIRECT_REPORT.md")
+    if os.path.exists(rep_path):
+        with open(rep_path, encoding="utf-8") as f:
+            rep = f.read()
+    else:
+        rep = ""
     checks["report_11_dims"] = "十一维满意度" in rep
 
     # ---- 7. 自身误判已修（B71/B72）----
-    src = open(os.path.join(ROOT, "src/v45_audit.py"), encoding="utf-8").read()
+    with open(os.path.join(ROOT, "src/v45_audit.py"), encoding="utf-8") as f:
+        src = f.read()
     checks["auditor_self_debug"] = (
         "B71" in src and "B72" in src and
         "path:symbol" in src and "def _manifest" in src)
@@ -113,8 +123,7 @@ def main() -> dict:
     checks["version_consistency"] = (
         MAN["version"] == "4.5" and
         G["version"] == CUR and
-        json.load(open(os.path.join(ROOT, "skills.json"),
-                       encoding="utf-8"))["version"] == CUR and
+        skills_ver() == CUR and
         P["version"] == CUR)
 
     # ---- 9. 升级不破坏历史产物 ----

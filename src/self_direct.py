@@ -38,7 +38,10 @@ SATISFY_THRESHOLD = 0.95
 MAX_NO_GAIN = 2
 # B77：全量单测实测约 643s，旧 timeout=300 会让外部校核假阴性
 # （报告写「单测未通过」而单测其实全绿）。校核器自身也要被调试。
-UNIT_TEST_TIMEOUT = 1200
+# B97：v4.7 实测 1313s，1200 再次不够；且 make all 内双重跑超上限。
+# 阈值提到 1800，并优先复用 unit_authoritative.py 的真实报告（带 tests/ 指纹），
+# 指纹不符或未通过一律回退真实 subprocess，绝不凭空写 true。
+UNIT_TEST_TIMEOUT = 1800
 DIMS = ["guidance_coverage", "skill_landing", "verification", "anti_self_proof",
         "boundary_declaration", "reproducibility", "stop_criterion",
         "breakthrough_criterion", "plugin_contract", "test_effectiveness",
@@ -407,17 +410,30 @@ def run(root: str, rounds: int = 12) -> dict:
         if cur["total"] >= SATISFY_THRESHOLD and no_gain >= MAX_NO_GAIN:
             break
     # 校核阶段：真实跑单测与插件自检（自评与实测分开记）
+    source = "subprocess"
+    rep = None
     try:
-        p = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"],
-                           cwd=root, capture_output=True, text=True,
-                           timeout=UNIT_TEST_TIMEOUT)
-        tests_ok = p.returncode == 0
-        tests_tail = p.stderr.strip().splitlines()[-3:]
-    except Exception as e:
-        tests_ok, tests_tail = False, [str(e)]
+        import unit_authoritative
+        rep = unit_authoritative.fresh_report()
+    except Exception:
+        rep = None
+    if rep:
+        tests_ok, tests_tail, source = True, rep["tail"][-3:], "authoritative_report"
+    else:
+        try:
+            p = subprocess.run([sys.executable, "-m", "unittest",
+                                "discover", "-s", "tests"],
+                               cwd=root, capture_output=True, text=True,
+                               timeout=UNIT_TEST_TIMEOUT)
+            tests_ok = p.returncode == 0
+            tests_tail = p.stderr.strip().splitlines()[-3:]
+        except Exception as e:
+            tests_ok, tests_tail = False, [str(e)]
     log["external_check"] = {"unit_tests_passed": tests_ok,
                              "unit_test_tail": tests_tail,
-                             "note": "自评满意度与实测分数分开记录，禁止互相替代"}
+                             "source": source,
+                             "note": ("自评满意度与实测分数分开记录，禁止互相替代；"
+                                      "authoritative_report 仅复用带指纹的真实结果")}
     # 突破：达标后不空转；未达标但连续无改进时，也用突破去补结构性缺口
     # （例如插件契约维度为空，正需要生成一个真实插件才能补齐）。
     trigger = "satisfied" if prev >= SATISFY_THRESHOLD else (

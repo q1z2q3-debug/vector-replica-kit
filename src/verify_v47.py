@@ -20,7 +20,8 @@ import v47_downstream as ds  # noqa: E402
 def _m(*cands):
     for c in cands:
         if os.path.exists(c):
-            return json.load(open(c, encoding="utf-8"))
+            with open(c, encoding="utf-8") as f:
+                return json.load(f)
     raise SystemExit("缺 JSON: " + str(cands))
 
 
@@ -92,7 +93,9 @@ def history_untouched() -> tuple:
         if not os.path.exists(lp):
             bad.append(rel + " (本地缺失)")
             continue
-        if _sha(g.stdout) != _sha(open(lp, "rb").read()):
+        with open(lp, "rb") as f:
+            local = f.read()
+        if _sha(g.stdout) != _sha(local):
             bad.append(rel)
     return (not bad), bad
 

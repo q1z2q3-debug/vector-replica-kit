@@ -2066,3 +2066,41 @@ https://q1z2q3-debug.github.io/vector-replica-kit/v47_spin.html
 49. **冷存惯例不是不可改的教条**：当用户要的是「线上能看到」，
 把大页副本放进 Pages 是正确路由；但要**显式记为口径变更**，
 不能一边宣称「不进 Pages」一边悄悄塞进去。
+
+### 第 45 轮 · 完成未完成的（用户贴回《制器尚象》全文 + 等回归收尾）
+
+**指令**：「等待完成再说」→「完成未完成的」。两件欠账同时收口：
+① 上一轮 `make all` 因硬超时没拿到 `EXIT=0`；
+② 贴回的参考站全文要求把文档口径里未完成 / 过时的条目复核到底。
+
+**① 全量回归真跑完，但先抓出三处自身缺陷**
+- 权威全量单测 `Ran 384 tests in 1313.142s` → **FAILED (failures=1)**：
+  `test_v47.test_hard_gate` 写死 `checks_n == 32`，而 B94 补的
+  `no_orphan_artifacts` 让闸门变成 33 项。**状态增长导致单测假失败**（B96），
+  改为以 verify 实际 checks 集合为唯一口径 + 下限 33 + 单查孤儿项，不再写死旧数。
+- **B97**：`make all` 里 self_direct 与 make test 各跑一次全量单测，
+  双重跑超单次执行上限；self_direct 内 `UNIT_TEST_TIMEOUT=1200`
+  又小于实测 1313s，造成「单测其实全绿却记未通过」的假阴性（B77 同族复发）。
+  新增 `src/unit_authoritative.py`：全量单测只跑一次，落带 `tests/` 指纹的
+  真实报告；`self_direct` 与 `make test` 复用同一份（指纹不符或未通过一律
+  回退真实 subprocess，timeout=1800），Makefile 加 `unit-authoritative` 前置。
+  **绝不凭空写 true**。
+- 顺手清掉 verify_v45/46/47 共 7 处裸 `open` 的 ResourceWarning
+  （校核器自身第 8 次被调试）。
+
+**结果**：优化后 `make all` **EXIT=0**；权威单测
+`Ran 384 tests in 1366.262s / OK`，报告复用两次均通过指纹校验。
+
+**② 22 条文档口径终校核再校核**
+D12 旧证据写「未挂 Releases v-coldstore-*」，而现实已有
+`v-coldstore-v39..v47` **7 个真实 Release、各 6 个资源**。
+按 B29「有真实产物才升格」，把 **D12 从部分符合 → 符合**，
+但只升「挂 Releases v-coldstore-*」这半条：
+**GB 级母本本链规模没触及，仍如实标不适用**，不伪装完整复刻。
+计数 `符合 18 / 部分符合 4` → **`符合 19 / 部分符合 3`**，零待做。
+卷 21–30 第三批按文档「另存未并入」口径不动，不算遗漏。
+台账落 `examples/v47/docs_recheck_final.json`，SNAPSHOT state 同步。
+
+50. **证据会过期**：台账里一句「无 Releases 实体」当初是诚实的，
+几轮后就成了过时口径。终校核不是跑一次就完，
+要在状态增长后**带着新实体回去复核**，且只升有证据的半条。
