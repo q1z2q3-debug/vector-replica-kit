@@ -78,7 +78,9 @@ def state_summary() -> dict:
     # B34 状态摘要滞后：硬编码读 v35，v3.6 落地后仍报 kit_version 3.5 / 53 器型。
     # 改为按最新 manifest 优先、逐代回退。
     m, src = {}, None
-    for rel in ("out/v39/v39.manifest.json", "out/v38/v38.manifest.json", "out/v37/v37.manifest.json", "out/v36/v36.manifest.json", "out/v35/v35.manifest.json",
+    for rel in ("out/v41/v41.manifest.json", "out/v40/v40.manifest.json",
+                "examples/v40/v40.manifest.json",
+                "out/v39/v39.manifest.json", "out/v38/v38.manifest.json", "out/v37/v37.manifest.json", "out/v36/v36.manifest.json", "out/v35/v35.manifest.json",
                 "out/v34/v34.manifest.json"):
         cand = load(rel, {}) or {}
         if cand.get("version"):
@@ -95,7 +97,10 @@ def state_summary() -> dict:
         # 单读最新 manifest 会报 null → 逐代回退取器型总数。
         "registry_total": next(
             ((((load(r, {}) or {}).get("registry") or {}).get("total"))
-             for r in ("out/v39/v39.manifest.json",
+             for r in ("out/v41/v41.manifest.json",
+                       "out/v40/v40.manifest.json",
+                       "examples/v40/v40.manifest.json",
+                       "out/v39/v39.manifest.json",
                        "out/v38/v38.manifest.json",
                        "out/v37/v37.manifest.json",
                        "out/v36/v36.manifest.json",

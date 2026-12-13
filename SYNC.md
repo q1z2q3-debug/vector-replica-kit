@@ -135,3 +135,12 @@ sha256 `a06b4605…`）切成 5 片 ≤90 MB，挂在
 
 新一轮决策卡：**A 族谱册工程化导出（推荐）/ B 构件环实测化 /
 C 冷存与第三批卷目口径收口**。
+
+## 当前冷存已升到 v4.1
+
+完整自举快照 `vector-replica-kit_v41.zip`（378.22 MB / 1361 文件 /
+sha256 `3953a0a0…`）切成 5 片 ≤90 MB，挂 **Release `v-coldstore-v41`**；
+`SNAPSHOT.json` 已同步为 v4.1（43 条指导，`kit_version` 由
+`out/v41/v41.manifest.json` 读取，修 B60 状态摘要滞后）。
+`v-coldstore-v39/v40` 作为历史版本保留，不覆盖、不删除。
+v4.1 的 30.52 MB 主 3D 页按冷存口径在快照内原路径可取回，不进 Pages 静态目录。
