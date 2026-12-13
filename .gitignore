@@ -28,3 +28,4 @@ snapshot.part*
 !examples/v45/*.manifest.json
 !examples/v46/*.manifest.json
 !examples/v47/*.manifest.json
+!docs/engineering_v47/*.svg
