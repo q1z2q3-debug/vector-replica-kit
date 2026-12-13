@@ -162,3 +162,11 @@ v4.1 的 30.52 MB 主 3D 页按冷存口径在快照内原路径可取回，不�
 
 新一轮决策卡：**A 构件环实测化（推荐）/ B 工程图尺寸体系深化 /
 C 冷存与第三批卷目口径收口**。
+
+## 当前冷存已升到 v4.2
+
+完整自举快照 `vector-replica-kit_v42.zip`（378.39 MB / 1384 文件 /
+sha256 `3bd365fc…`）切成 5 片 ≤90 MB，挂 **Release `v-coldstore-v42`**；
+`SNAPSHOT.json` 已同步为 v4.2（44 条指导，`kit_version` 由
+`out/v42/v42.manifest.json` 读取）。`v-coldstore-v39/v40/v41` 作为历史版本保留，
+不覆盖、不删除。v4.2 的 16 张独立 SVG 工程图随主干进仓、可直接访问。
