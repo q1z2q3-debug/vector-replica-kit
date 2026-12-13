@@ -16,11 +16,22 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 import v40                  # noqa: E402
 import v43a_anchors as a43  # noqa: E402
 
+def _m(*cands):
+    """仓库主干按冷存口径不含 out/，manifest 回退 examples/。"""
+    for c in cands:
+        if os.path.exists(c):
+            return json.load(open(c, encoding="utf-8"))
+    raise SystemExit("缺 manifest: " + str(cands))
+
+
 LED = os.path.join(ROOT, "examples/v43/anchors_ledger.json")
 LED40 = os.path.join(ROOT, "examples/v40/geometry_ledger.json")
-MANA = os.path.join(ROOT, "out/v43/v43a.manifest.json")
-MAN3D = os.path.join(ROOT, "out/v43/v43_main3d.manifest.json")
-ATLAS_MAN = os.path.join(ROOT, "out/v40/v40_atlas.manifest.json")
+MANA = _m(os.path.join(ROOT, "out/v43/v43a.manifest.json"),
+          os.path.join(ROOT, "examples/v43/v43a.manifest.json"))
+MAN3D = _m(os.path.join(ROOT, "out/v43/v43_main3d.manifest.json"),
+           os.path.join(ROOT, "examples/v43/v43_main3d.manifest.json"))
+ATLAS_MAN = _m(os.path.join(ROOT, "out/v40/v40_atlas.manifest.json"),
+               os.path.join(ROOT, "examples/v40/v40_atlas.manifest.json"))
 EXPORT_MAN = os.path.join(ROOT, "examples/v42/export_manifest.json")
 
 
@@ -33,9 +44,7 @@ def _sha(b) -> str:
 def main() -> dict:
     L = json.load(open(LED, encoding="utf-8"))
     L40 = json.load(open(LED40, encoding="utf-8"))
-    A = json.load(open(MANA, encoding="utf-8"))
-    M3 = json.load(open(MAN3D, encoding="utf-8"))
-    AT = json.load(open(ATLAS_MAN, encoding="utf-8"))
+    A, M3, AT = MANA, MAN3D, ATLAS_MAN
     EX = json.load(open(EXPORT_MAN, encoding="utf-8"))
     geo40 = {x["key"]: x["geometry"] for x in L40["items"]
              if x["disposition"] == "geometric"}

@@ -15,12 +15,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 import v43b_dims as d43     # noqa: E402
 
+def _m(*cands):
+    for c in cands:
+        if os.path.exists(c):
+            return json.load(open(c, encoding="utf-8"))
+    raise SystemExit("缺 manifest: " + str(cands))
+
+
 DIMS = os.path.join(ROOT, "examples/v43/dims_ledger.json")
 PRINT = os.path.join(ROOT, "docs/engineering_dims.html")
 IDX = os.path.join(ROOT, "docs/engineering.html")
 PORTAL = os.path.join(ROOT, "docs/index.html")
 EXMAN = os.path.join(ROOT, "examples/v42/export_manifest.json")
-MAN = os.path.join(ROOT, "out/v43/v43b.manifest.json")
+MAN = _m(os.path.join(ROOT, "out/v43/v43b.manifest.json"),
+         os.path.join(ROOT, "examples/v43/v43b.manifest.json"))
 TABLE = os.path.join(ROOT, "examples/v39/全谱三视图与尺寸全表.json")
 
 
@@ -30,7 +38,7 @@ def _sha(b: bytes) -> str:
 
 def main() -> dict:
     D = json.load(open(DIMS, encoding="utf-8"))
-    M = json.load(open(MAN, encoding="utf-8"))
+    M = MAN
     EX = json.load(open(EXMAN, encoding="utf-8"))
     T = {r["key"]: r for r in
          json.load(open(TABLE, encoding="utf-8"))["rows"]}
