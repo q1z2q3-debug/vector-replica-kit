@@ -4,6 +4,11 @@
 > 新会话里把仓库地址发出来（或直接说「按 BOOTSTRAP 恢复」），
 > 助手读本文件即可从空目录回到 v3.9 完整可运行状态。
 
+## 一眼可见（无需 clone）
+
+**站点：https://q1z2q3-debug.github.io/vector-replica-kit/**
+门户有状态数字，器型谱 77 件可搜索，决策汇报可点选。
+
 ## 如实口径
 
 **沙箱实例由平台管理，我不能承诺某个运行环境永远在线。**
@@ -79,3 +84,26 @@ License **MIT**（仓库内含 `LICENSE`）。匿名 GET 仓库首页返回 200�
 
 `/data/inputs/pypi.txt` 的明文凭证从未进过任何仓库或快照，
 但曾进入对话 —— 仍建议轮换三个 token。
+
+## GitHub Pages 站点（已上线）
+
+**https://q1z2q3-debug.github.io/vector-replica-kit/** ｜ 源 `main /docs`，build_type `legacy`，
+最新构建 `status: built`（API 核验）。
+
+- `index.html`：门户，6 个状态数字、10 条导航、口径如实说明
+- `forms.html`：**77 器型谱**，数据直取 `examples/v36/forms/registry_v36.json`，
+  可搜索 / 按 8 组与 16 族筛选，逐件展开比与零畸变画幅
+- `decision_report.html`：自指导决策汇报，可点选复制回执
+- `.nojekyll`：禁用 Jekyll，避免下划线文件与 md 被处理
+
+由 `tools/mkdocs_site.py` 生成（站点由脚本生成、谱系由 registry 生成，
+沿用参考站做法），**零外链、无 CDN**；chromium 本地实开两页、
+搜索「僧帽」命中 1 件、碗杯盘族筛出 7 件、0 console 错误。
+
+**B53 谱系分组交错**：registry 按轮次追加、组是交错的，
+首版渲染出 10 个小标题 / 8 组；改按「组序 → key」排序后为 8 个，标题唯一。
+
+**B54 环境域名策略**（B52 同族）：本沙箱直连
+`q1z2q3-debug.github.io` 返回 403 `No policy rule matched the request`，
+连参考站同样 403 —— 是出站策略，不是 Pages 没起来。
+改用独立取回通道核验：门户 / 器型谱 / 决策汇报三页内容均正确在线。
