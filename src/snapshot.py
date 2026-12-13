@@ -26,7 +26,11 @@ import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EXCLUDE_DIRS = {"__pycache__", ".git", ".pytest_cache", ".mypy_cache"}
+EXCLUDE_DIRS = {"__pycache__", ".git", ".pytest_cache", ".mypy_cache",
+                # B99：冷存分片是快照自身切出来的派生分发产物，
+                # 重出快照时若纳入会形成自引用膨胀（418M 分片再进包，
+                # zip 一路涨到 800M+）。分发放 Release、不进自举快照。
+                ".coldstore"}
 EXCLUDE_SUFFIX = (".pyc", ".pyo", ".log", ".tmp", ".swp")
 # 快照产物自身不进包（防止自引用）
 EXCLUDE_FILES = {"SNAPSHOT.json"}
