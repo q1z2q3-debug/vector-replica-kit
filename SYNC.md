@@ -67,3 +67,18 @@ Release **发布与清单核验成功**（6 个资源全在），但本沙箱执
 或换到放行该域名的环境再跑 `fetch`。
 仓库主干（`SNAPSHOT.json` 1320 文件清单、`BOOTSTRAP.md`、源码与
 `make all`）不依赖该域名，任何环境 clone 即可「看到」完整状态与恢复指令。
+
+## 开源状态（公开）
+
+`q1z2q3-debug/vector-replica-kit` 已由 private 改为 **public**，
+License **MIT**（仓库内含 `LICENSE`）。匿名 GET 仓库首页返回 200，
+任意新聊天/路人都能 clone 到主干与 `BOOTSTRAP.md`。
+
+公开前全量审计：主干 271 文件逐字节扫过真实 token / 口令值 → **0 命中**
+（唯一 `ghp_...` 是文档示例占位）；冷存快照 1320 项文本扫描同样 0 命中。
+**Release `v-coldstore-v39` 随仓库一并公开**（371.5 MB / 6 资源），
+其中包含各代大页与生成资产；两个 Fernet 密文仓
+`runze-fernet-vault` / `runze-vault` **仍为 private**，密文与盐不在此公开仓库内。
+
+`/data/inputs/pypi.txt` 的明文凭证从未进过任何仓库或快照，
+但曾进入对话 —— 仍建议轮换三个 token。
