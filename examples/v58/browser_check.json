@@ -1,0 +1,32 @@
+{
+  "kind": "deer_lod_browser_check",
+  "passed": true,
+  "checks": {
+    "title": true,
+    "seven_inline_images_decoded": true,
+    "reading_visible": true,
+    "inline_model_matches_case": true,
+    "adaptive_seg_present": true,
+    "group_buttons": 7,
+    "stage_in_viewport": true,
+    "cut_layer_pixels": {
+      "c1": 6054,
+      "c2": 8113,
+      "c3": 8990,
+      "c4": 10841
+    },
+    "cut_layers_all_visible": true,
+    "cut_restore_pixels": 0,
+    "cut_restore_ok": true,
+    "antler_group_found": true,
+    "group_toggle_pixels": 9319,
+    "group_toggle_changed": true,
+    "group_restore_ok": true,
+    "drag_pixels": 42424,
+    "drag_pixels_changed": true,
+    "buttons_toggled": true,
+    "console_errors": [],
+    "zero_console_errors": true
+  },
+  "note": "自适应 R/S 内联模型与 case 逐点一致 + 四档切割层真实像素差 + 组开关 + 拖拽 + scrollIntoView 视口断言"
+}

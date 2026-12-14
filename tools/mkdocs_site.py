@@ -134,6 +134,7 @@ def index_html(n: int, families: int) -> str:
 <a href="shouchi_topology.html"><b>手持弧型磨砂 · 拓扑三档</b></a>
 <a href="deer_parts.html"><b>分开回旋体 · 卡通鹿 19 部件</b></a>
 <a href="deer_skeleton.html"><b>骨架固定到位 · 修剪 · 对照原图</b></a>
+<a href="deer_lod.html"><b>自适应颗粒度骨架 · 切割变形</b></a>
 <a href="independent.html"><b>独立件轨 · INDEP-01</b></a>
 <a href="engineering_v51_print.html"><b>打印校核册 v5.2</b></a>
 <a href="forms_v47.html">130 器型谱</a>
@@ -170,6 +171,11 @@ def index_html(n: int, families: int) -> str:
 灰椭圆按草图补成 <b>逐点 z=sqrt(r(y)²−x²) 真贴曲面的贴附 patch（不是挖孔）</b>、
 双杯并置为同一份 verts 的两个实例；各自 sha256 可复算，
 外壳 verts 一字不动，八件器物其余槽位留空不虚构。</p>
+<p style="font-size:13px;margin:6px 0"><b>自适应颗粒度与切割变形（第 56 轮）</b>：
+按拓扑线图的三种网格语言（近方四边网／对角剖分／等深环弧面片），
+把 19 件一律 30×48 升级成<a href="deer_lod.html">逐件自适应 rows×seg</a>；
+判据先声明后跑，<b>63600 顶点</b>（基线 27360）、窗内切中 <b>3590</b>，
+四档切割层可切，白组轮廓 MAE 14.999 px 与 v57 持平。</p>
 <p style="font-size:13px;margin:6px 0"><b>骨架锚定与修剪（第 55 轮）</b>：
 19 部件装配参数改由三视图量测反推的<a href="deer_skeleton.html">固定锚点表</a>驱动，
 大件剖面用原图局部窗逐行半宽修剪，受限坐标下降对照原图精修后锁死；

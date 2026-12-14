@@ -1,0 +1,69 @@
+{
+  "kind": "silhouette_fit_check_adaptive",
+  "reference": "front.png 白/蓝主体逐 5px 行半宽（分通道同口径）",
+  "program": "19 部件自适应 verts 正投影逐 5px 行半宽",
+  "white": {
+    "rows_compared": 119,
+    "mae_px": 14.999,
+    "max_err_px": 201.142,
+    "over_contour_rows": 91,
+    "over_contour_sample": [
+      225,
+      240,
+      255,
+      265,
+      280,
+      285,
+      290,
+      295,
+      300,
+      305,
+      310,
+      315
+    ]
+  },
+  "blue": {
+    "rows_compared": 66,
+    "mae_px": 22.888,
+    "max_err_px": 146.504,
+    "over_contour_rows": 38,
+    "over_contour_sample": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+    ]
+  },
+  "mae_px": 14.999,
+  "mae_blue_px": 22.888,
+  "max_err_px": 201.142,
+  "over_contour_rows": 91,
+  "over_contour_sample": [
+    225,
+    240,
+    255,
+    265,
+    280,
+    285,
+    290,
+    295,
+    300,
+    305,
+    310,
+    315
+  ],
+  "rows_compared": 119,
+  "v57_mae_px": 14.945,
+  "delta_vs_v57_px": -0.054,
+  "monotone_granularity": true,
+  "not_regressive": true,
+  "note": "B134 粒度升级不应让轮廓变差：下限锁 v57 基线 30×48、细化只增不减；与 v57 同口径对比；误差含剖面离散化、刚体倾角与环向采样，不伪造吻合"
+}

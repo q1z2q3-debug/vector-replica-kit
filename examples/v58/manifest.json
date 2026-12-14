@@ -1,0 +1,223 @@
+{
+  "version": "5.8",
+  "kind": "adaptive_granularity_cut_deform",
+  "track": "第 56 轮 · 按拓扑线图升级骨架 + 回旋体切割变形 + 颗粒度细化",
+  "reading": "三张拓扑线图给了三种网格语言：四边经纬网（格子近方）、三角剖分网（同一顶点集对角剖分）、同心等深环与贴附弧面片。上一轮 19 件一律 30×48 是统一粒度；本轮把它升级成**逐件自适应颗粒度**：剖面行数由局部窗行半宽的插值 MAE 决定，环向列数由「环向弧长间距 ≈ 剖面行间距」的近方网格目标决定，并用弦高误差兜底。随后在每件 (v,θ) 网格上按椭圆窗做**回旋体切割变形**：窗内顶点沿半径等深内凹，派生等深环、对角剖分与贴附弧面片三层；窗内切中顶点数就是该件「需要多少颗粒度细化」的直接答案。",
+  "topology_sources": [
+    "v55 拓扑线图 A：四边经纬网（近方网格）→ seg 判据",
+    "v55 拓扑线图 B：三角剖分（同一顶点集对角剖分）→ 窗内切割",
+    "v55 拓扑线图 C：同心等深环 + 贴附弧面片 → 等深内凹与弧面片"
+  ],
+  "plan": {
+    "path": "examples/v58/lod_plan.json",
+    "sha256": "d0b26a9a8d60fd10a87acbb9dad423322c3dcd9365b11334cd33f84e63deda79",
+    "criteria": {
+      "rows_candidates": [
+        30,
+        40,
+        60,
+        80,
+        120,
+        160
+      ],
+      "profile_tol_px": 2.0,
+      "seg_min": 48,
+      "seg_max": 192,
+      "chord_tol": 0.6,
+      "square_tol": 0.35,
+      "monotone_floor": {
+        "rows": 30,
+        "seg": 48,
+        "reason": "v57 基线，细化只增不减（B134）"
+      },
+      "near_square_source": "v55 拓扑线图 A 四边经纬网 / 文档「回纹方格」",
+      "tri_source": "v55 拓扑线图 B 同一顶点集对角剖分",
+      "iso_patch_source": "v55 拓扑线图 C 同心等深环 + 贴附弧面片"
+    },
+    "totals": {
+      "vertices": 63600,
+      "coords": 190800,
+      "v57_vertices": 27360,
+      "rows_range": [
+        30,
+        30
+      ],
+      "seg_range": [
+        48,
+        192
+      ],
+      "rows_distinct": [
+        30
+      ],
+      "seg_distinct": [
+        48,
+        72,
+        80,
+        84,
+        104,
+        108,
+        116,
+        152,
+        156,
+        188,
+        192
+      ],
+      "near_square_count": 18
+    }
+  },
+  "case": {
+    "path": "examples/v58/case.json",
+    "sha256": "db8beaaa8badc09440b205179ade5d0e3b9015257c5166ea3b94cfdd4f2bd138",
+    "parts": 19,
+    "invariants": {
+      "unwrap_range": [
+        1.0322,
+        6.3834
+      ],
+      "seam_local_range": [
+        1.0,
+        1.0
+      ],
+      "seam_world_range": [
+        1.0,
+        1.0
+      ],
+      "rigid_transform_only": true,
+      "endpoints_nonzero": true,
+      "anchors_unchanged": true
+    }
+  },
+  "fit_check": {
+    "path": "examples/v58/fit_check.json",
+    "kind": "silhouette_fit_check_adaptive",
+    "reference": "front.png 白/蓝主体逐 5px 行半宽（分通道同口径）",
+    "program": "19 部件自适应 verts 正投影逐 5px 行半宽",
+    "white": {
+      "rows_compared": 119,
+      "mae_px": 14.999,
+      "max_err_px": 201.142,
+      "over_contour_rows": 91,
+      "over_contour_sample": [
+        225,
+        240,
+        255,
+        265,
+        280,
+        285,
+        290,
+        295,
+        300,
+        305,
+        310,
+        315
+      ]
+    },
+    "blue": {
+      "rows_compared": 66,
+      "mae_px": 22.888,
+      "max_err_px": 146.504,
+      "over_contour_rows": 38,
+      "over_contour_sample": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60
+      ]
+    },
+    "mae_px": 14.999,
+    "mae_blue_px": 22.888,
+    "max_err_px": 201.142,
+    "over_contour_rows": 91,
+    "over_contour_sample": [
+      225,
+      240,
+      255,
+      265,
+      280,
+      285,
+      290,
+      295,
+      300,
+      305,
+      310,
+      315
+    ],
+    "rows_compared": 119,
+    "v57_mae_px": 14.945,
+    "delta_vs_v57_px": -0.054,
+    "monotone_granularity": true,
+    "not_regressive": true,
+    "note": "B134 粒度升级不应让轮廓变差：下限锁 v57 基线 30×48、细化只增不减；与 v57 同口径对比；误差含剖面离散化、刚体倾角与环向采样，不伪造吻合"
+  },
+  "cut_totals": {
+    "cut_vertices": 3590,
+    "iso_edges": 3648,
+    "tri_edges": 4490,
+    "patch_edges": 15200,
+    "window": {
+      "theta0": 0.62,
+      "a": 0.62,
+      "v0": 0.53,
+      "b": 0.19,
+      "q_levels": [
+        0.16,
+        0.32,
+        0.48,
+        0.64,
+        0.8,
+        0.96
+      ],
+      "dmax": 13.08
+    },
+    "note": "切割层为派生表现层，不回写外壳 verts、不进几何判据"
+  },
+  "products": {
+    "page": {
+      "path": "docs/deer_lod.html",
+      "bytes": 12015592,
+      "offline": {
+        "external_refs": 4,
+        "real_external": 0,
+        "ok": true,
+        "bad_examples": [],
+        "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+      }
+    },
+    "overlay": {
+      "path": "docs/deer_lod/overlay.svg",
+      "bytes": 8950,
+      "sha256": "9d904fd85769b0825acf91c3bba91cd11d0375182130b23bf0cd245cb1b802ba"
+    },
+    "granularity": {
+      "path": "docs/deer_lod/granularity.svg",
+      "bytes": 14513,
+      "sha256": "c82cff9325504b0b629a16a37278ee15deccee4d7c9721b894c9c0f31d40664e"
+    },
+    "triview_svg": {
+      "path": "docs/deer_lod/triview.svg",
+      "bytes": 3268461,
+      "sha256": "0dc8120257e519869651c61971424fb1976f8537b93034d47b841b7d33e61f97"
+    },
+    "parts_sheet": {
+      "path": "docs/deer_lod/parts_sheet.svg",
+      "bytes": 3038004,
+      "sha256": "8d583a389361b338a2a5c20dc555ef379caee22847d9f467786f8987769b4166"
+    }
+  },
+  "non_revolved_features": [
+    "额上蓝色水滴、眉眼、腮红、嘴、鼻（正视图）——五官为象层叠加，不进回转几何",
+    "腹部蓝色点斑与泪滴、臂上圆形臂章、背部斑（背视/侧视）——装饰不进几何",
+    "白色描边与黑色轮廓线、头身衔接处的尖角下颌——轮廓风格不参数化",
+    "鹿角的真实弯钩曲率、耳尖的叶形收尖——由多段回转体逼近，非精确曲面"
+  ],
+  "registry_130_untouched": true,
+  "declaration": "逐件自适应 rows/seg 由 lod_plan 判据决定；刚体变换口径与锚点表沿用 v57、锚点 sha256 不变；切割变形为派生表现层，不回写外壳 verts、不进展开比/接缝比/三视一致性；总装三视与角度册同源投影；象层不进几何；不并入 130 registry；拓扑线图只证象不立规；冻结图保留平台标记作证、展示层同色遮罩；全部生成推断、非实测非真迹、不宣称审美提升"
+}

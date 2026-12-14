@@ -986,6 +986,29 @@
         "Makefile#skeleton",
         "docs/ITERATIONS.md"
       ]
+    },
+    {
+      "id": "G60",
+      "cue": "颗粒度细化 / 拓扑线图 / 自适应 rows seg / 切割变形",
+      "principle": "统一粒度是拍脑袋：颗粒度要由判据回答，先声明后跑。剖面行数 rows 由局部窗行半宽的线性插值 MAE 决定（取满足容差的最小候选），环向列数 seg 由「环向弧长间距≈剖面行间距」的近方网格目标决定，并以弦高误差兜底；逐件落盘误差曲线、间距比、顶点数与理由；瓶颈在哪一维就细化哪一维，已达标的一维如实登记不硬造加细；细化必须单调不退化，下限锁在既有基线，否则正多边形列数下降会让轮廓极值收缩、MAE 反升（B134）；切割变形按椭圆窗切中顶点、沿半径等深内凹，派生等深环/对角剖分/贴附弧面片三层，窗内切中顶点数即「需要多少颗粒度」的答案；切割层是派生表现层，不回写外壳、不进展开比/接缝比/三视一致性；自适应 R/S 要贯穿 3D 与三视投影，不能一处改一处仍硬编码；锚点表与刚体变换口径不动、锚点哈希逐件复核",
+      "operator": "O3_判据有效性",
+      "status": "landed",
+      "landed": [
+        "src/deer_lod.py",
+        "src/verify_v58_browser.py",
+        "examples/v58/lod_plan.json",
+        "examples/v58/case.json",
+        "examples/v58/fit_check.json",
+        "examples/v58/manifest.json",
+        "docs/deer_lod.html",
+        "docs/deer_lod/granularity.svg",
+        "docs/deer_lod/overlay.svg",
+        "docs/deer_lod/triview.svg",
+        "docs/deer_lod/parts_sheet.svg",
+        "tests/test_v58.py",
+        "Makefile#lod",
+        "docs/ITERATIONS.md"
+      ]
     }
   ]
 }

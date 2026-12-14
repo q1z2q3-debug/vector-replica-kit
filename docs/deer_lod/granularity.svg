@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 752" width="900" height="752">
+<rect width="900" height="752" fill="#ffffff"/>
+<text x="12" y="22" font-size="14" fill="#22262c" font-family="sans-serif">逐件自适应颗粒度谱（判据先声明后跑）</text>
+<text x="12" y="42" font-size="10" fill="#6b7280" font-family="sans-serif">rows：行半宽插值 MAE ≤ 2.0 px 的最小候选 · seg：近方网格 arc/row≈1，弦高 ≤ 0.60</text>
+<text x="12" y="58" font-size="10" fill="#6b7280" font-family="sans-serif">赭＝rows／蓝＝seg／绿＝窗内切中顶点数（归一到各自最大值）</text>
+<rect x="4" y="80" width="292" height="90" fill="none" stroke="#e3e6e0"/>
+<text x="10" y="94" font-size="10" fill="#22262c" font-family="sans-serif">head · 30×104 · 3120 顶点</text>
+<rect x="10" y="104" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="104" width="210" height="9" fill="#b07a45" opacity=".85"/>
+<rect x="10" y="121" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="121" width="113" height="9" fill="#3b6ea8" opacity=".85"/>
+<rect x="10" y="138" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="138" width="112" height="9" fill="#4f8a5b" opacity=".85"/>
+<text x="10" y="162" font-size="9" fill="#6b7280" font-family="sans-serif">MAE 1.25px · arc/row 0.98 · 切中 176</text>
+<rect x="304" y="80" width="292" height="90" fill="none" stroke="#e3e6e0"/>
+<text x="310" y="94" font-size="10" fill="#22262c" font-family="sans-serif">body · 30×156 · 4680 顶点</text>
+<rect x="310" y="104" width="210" height="9" fill="#eef1ec"/>
+<rect x="310" y="104" width="210" height="9" fill="#b07a45" opacity=".85"/>
+<rect x="310" y="121" width="210" height="9" fill="#eef1ec"/>
+<rect x="310" y="121" width="170" height="9" fill="#3b6ea8" opacity=".85"/>
+<rect x="310" y="138" width="210" height="9" fill="#eef1ec"/>
+<rect x="310" y="138" width="168" height="9" fill="#4f8a5b" opacity=".85"/>
+<text x="310" y="162" font-size="9" fill="#6b7280" font-family="sans-serif">MAE 0.33px · arc/row 1.00 · 切中 263</text>
+<rect x="604" y="80" width="292" height="90" fill="none" stroke="#e3e6e0"/>
+<text x="610" y="94" font-size="10" fill="#22262c" font-family="sans-serif">arm_L · 30×48 · 1440 顶点</text>
+<rect x="610" y="104" width="210" height="9" fill="#eef1ec"/>
+<rect x="610" y="104" width="210" height="9" fill="#b07a45" opacity=".85"/>
+<rect x="610" y="121" width="210" height="9" fill="#eef1ec"/>
+<rect x="610" y="121" width="52" height="9" fill="#3b6ea8" opacity=".85"/>
+<rect x="610" y="138" width="210" height="9" fill="#eef1ec"/>
+<rect x="610" y="138" width="51" height="9" fill="#4f8a5b" opacity=".85"/>
+<text x="610" y="162" font-size="9" fill="#6b7280" font-family="sans-serif">MAE 0.43px · arc/row 0.65 · 切中 81</text>
+<rect x="4" y="176" width="292" height="90" fill="none" stroke="#e3e6e0"/>
+<text x="10" y="190" font-size="10" fill="#22262c" font-family="sans-serif">arm_R · 30×48 · 1440 顶点</text>
+<rect x="10" y="200" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="200" width="210" height="9" fill="#b07a45" opacity=".85"/>
+<rect x="10" y="217" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="217" width="52" height="9" fill="#3b6ea8" opacity=".85"/>
+<rect x="10" y="234" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="234" width="51" height="9" fill="#4f8a5b" opacity=".85"/>
+<text x="10" y="258" font-size="9" fill="#6b7280" font-family="sans-serif">MAE 0.38px · arc/row 0.68 · 切中 81</text>
+<rect x="304" y="176" width="292" height="90" fill="none" stroke="#e3e6e0"/>
+<text x="310" y="190" font-size="10" fill="#22262c" font-family="sans-serif">leg_L · 30×72 · 2160 顶点</text>
+<rect x="310" y="200" width="210" height="9" fill="#eef1ec"/>
+<rect x="310" y="200" width="210" height="9" fill="#b07a45" opacity=".85"/>
+<rect x="310" y="217" width="210" height="9" fill="#eef1ec"/>
+<rect x="310" y="217" width="78" height="9" fill="#3b6ea8" opacity=".85"/>
+<rect x="310" y="234" width="210" height="9" fill="#eef1ec"/>
+<rect x="310" y="234" width="77" height="9" fill="#4f8a5b" opacity=".85"/>
+<text x="310" y="258" font-size="9" fill="#6b7280" font-family="sans-serif">MAE 0.46px · arc/row 0.98 · 切中 121</text>
+<rect x="604" y="176" width="292" height="90" fill="none" stroke="#e3e6e0"/>
+<text x="610" y="190" font-size="10" fill="#22262c" font-family="sans-serif">leg_R · 30×80 · 2400 顶点</text>
+<rect x="610" y="200" width="210" height="9" fill="#eef1ec"/>
+<rect x="610" y="200" width="210" height="9" fill="#b07a45" opacity=".85"/>
+<rect x="610" y="217" width="210" height="9" fill="#eef1ec"/>
+<rect x="610" y="217" width="87" height="9" fill="#3b6ea8" opacity=".85"/>
+<rect x="610" y="234" width="210" height="9" fill="#eef1ec"/>
+<rect x="610" y="234" width="86" height="9" fill="#4f8a5b" opacity=".85"/>
+<text x="610" y="258" font-size="9" fill="#6b7280" font-family="sans-serif">MAE 0.49px · arc/row 0.98 · 切中 135</text>
+<rect x="4" y="272" width="292" height="90" fill="none" stroke="#e3e6e0"/>
+<text x="10" y="286" font-size="10" fill="#22262c" font-family="sans-serif">foot_L · 30×152 · 4560 顶点</text>
+<rect x="10" y="296" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="296" width="210" height="9" fill="#b07a45" opacity=".85"/>
+<rect x="10" y="313" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="313" width="166" height="9" fill="#3b6ea8" opacity=".85"/>
+<rect x="10" y="330" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="330" width="165" height="9" fill="#4f8a5b" opacity=".85"/>
+<text x="10" y="354" font-size="9" fill="#6b7280" font-family="sans-serif">MAE 0.12px · arc/row 0.99 · 切中 259</text>
+<rect x="304" y="272" width="292" height="90" fill="none" stroke="#e3e6e0"/>
+<text x="310" y="286" font-size="10" fill="#22262c" font-family="sans-serif">foot_R · 30×152 · 4560 顶点</text>
+<rect x="310" y="296" width="210" height="9" fill="#eef1ec"/>
+<rect x="310" y="296" width="210" height="9" fill="#b07a45" opacity=".85"/>
+<rect x="310" y="313" width="210" height="9" fill="#eef1ec"/>
+<rect x="310" y="313" width="166" height="9" fill="#3b6ea8" opacity=".85"/>
+<rect x="310" y="330" width="210" height="9" fill="#eef1ec"/>
+<rect x="310" y="330" width="165" height="9" fill="#4f8a5b" opacity=".85"/>
+<text x="310" y="354" font-size="9" fill="#6b7280" font-family="sans-serif">MAE 0.12px · arc/row 0.99 · 切中 259</text>
+<rect x="604" y="272" width="292" height="90" fill="none" stroke="#e3e6e0"/>
+<text x="610" y="286" font-size="10" fill="#22262c" font-family="sans-serif">ear_L · 30×104 · 3120 顶点</text>
+<rect x="610" y="296" width="210" height="9" fill="#eef1ec"/>
+<rect x="610" y="296" width="210" height="9" fill="#b07a45" opacity=".85"/>
+<rect x="610" y="313" width="210" height="9" fill="#eef1ec"/>
+<rect x="610" y="313" width="113" height="9" fill="#3b6ea8" opacity=".85"/>
+<rect x="610" y="330" width="210" height="9" fill="#eef1ec"/>
+<rect x="610" y="330" width="112" height="9" fill="#4f8a5b" opacity=".85"/>
+<text x="610" y="354" font-size="9" fill="#6b7280" font-family="sans-serif">MAE 0.43px · arc/row 1.01 · 切中 176</text>
+<rect x="4" y="368" width="292" height="90" fill="none" stroke="#e3e6e0"/>
+<text x="10" y="382" font-size="10" fill="#22262c" font-family="sans-serif">ear_R · 30×108 · 3240 顶点</text>
+<rect x="10" y="392" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="392" width="210" height="9" fill="#b07a45" opacity=".85"/>
+<rect x="10" y="409" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="409" width="118" height="9" fill="#3b6ea8" opacity=".85"/>
+<rect x="10" y="426" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="426" width="117" height="9" fill="#4f8a5b" opacity=".85"/>
+<text x="10" y="450" font-size="9" fill="#6b7280" font-family="sans-serif">MAE 0.23px · arc/row 1.01 · 切中 183</text>
+<rect x="304" y="368" width="292" height="90" fill="none" stroke="#e3e6e0"/>
+<text x="310" y="382" font-size="10" fill="#22262c" font-family="sans-serif">antler_L_1 · 30×188 · 5640 顶点</text>
+<rect x="310" y="392" width="210" height="9" fill="#eef1ec"/>
+<rect x="310" y="392" width="210" height="9" fill="#b07a45" opacity=".85"/>
+<rect x="310" y="409" width="210" height="9" fill="#eef1ec"/>
+<rect x="310" y="409" width="205" height="9" fill="#3b6ea8" opacity=".85"/>
+<rect x="310" y="426" width="210" height="9" fill="#eef1ec"/>
+<rect x="310" y="426" width="204" height="9" fill="#4f8a5b" opacity=".85"/>
+<text x="310" y="450" font-size="9" fill="#6b7280" font-family="sans-serif">MAE 0.17px · arc/row 1.00 · 切中 319</text>
+<rect x="604" y="368" width="292" height="90" fill="none" stroke="#e3e6e0"/>
+<text x="610" y="382" font-size="10" fill="#22262c" font-family="sans-serif">antler_L_2 · 30×116 · 3480 顶点</text>
+<rect x="610" y="392" width="210" height="9" fill="#eef1ec"/>
+<rect x="610" y="392" width="210" height="9" fill="#b07a45" opacity=".85"/>
+<rect x="610" y="409" width="210" height="9" fill="#eef1ec"/>
+<rect x="610" y="409" width="126" height="9" fill="#3b6ea8" opacity=".85"/>
+<rect x="610" y="426" width="210" height="9" fill="#eef1ec"/>
+<rect x="610" y="426" width="125" height="9" fill="#4f8a5b" opacity=".85"/>
+<text x="610" y="450" font-size="9" fill="#6b7280" font-family="sans-serif">MAE 0.50px · arc/row 1.00 · 切中 196</text>
+<rect x="4" y="464" width="292" height="90" fill="none" stroke="#e3e6e0"/>
+<text x="10" y="478" font-size="10" fill="#22262c" font-family="sans-serif">antler_L_3 · 30×104 · 3120 顶点</text>
+<rect x="10" y="488" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="488" width="210" height="9" fill="#b07a45" opacity=".85"/>
+<rect x="10" y="505" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="505" width="113" height="9" fill="#3b6ea8" opacity=".85"/>
+<rect x="10" y="522" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="522" width="112" height="9" fill="#4f8a5b" opacity=".85"/>
+<text x="10" y="546" font-size="9" fill="#6b7280" font-family="sans-serif">MAE 0.11px · arc/row 1.00 · 切中 176</text>
+<rect x="304" y="464" width="292" height="90" fill="none" stroke="#e3e6e0"/>
+<text x="310" y="478" font-size="10" fill="#22262c" font-family="sans-serif">antler_L_branch · 30×84 · 2520 顶点</text>
+<rect x="310" y="488" width="210" height="9" fill="#eef1ec"/>
+<rect x="310" y="488" width="210" height="9" fill="#b07a45" opacity=".85"/>
+<rect x="310" y="505" width="210" height="9" fill="#eef1ec"/>
+<rect x="310" y="505" width="91" height="9" fill="#3b6ea8" opacity=".85"/>
+<rect x="310" y="522" width="210" height="9" fill="#eef1ec"/>
+<rect x="310" y="522" width="90" height="9" fill="#4f8a5b" opacity=".85"/>
+<text x="310" y="546" font-size="9" fill="#6b7280" font-family="sans-serif">MAE 0.05px · arc/row 1.01 · 切中 141</text>
+<rect x="604" y="464" width="292" height="90" fill="none" stroke="#e3e6e0"/>
+<text x="610" y="478" font-size="10" fill="#22262c" font-family="sans-serif">antler_R_1 · 30×192 · 5760 顶点</text>
+<rect x="610" y="488" width="210" height="9" fill="#eef1ec"/>
+<rect x="610" y="488" width="210" height="9" fill="#b07a45" opacity=".85"/>
+<rect x="610" y="505" width="210" height="9" fill="#eef1ec"/>
+<rect x="610" y="505" width="210" height="9" fill="#3b6ea8" opacity=".85"/>
+<rect x="610" y="522" width="210" height="9" fill="#eef1ec"/>
+<rect x="610" y="522" width="210" height="9" fill="#4f8a5b" opacity=".85"/>
+<text x="610" y="546" font-size="9" fill="#6b7280" font-family="sans-serif">MAE 0.16px · arc/row 1.00 · 切中 328</text>
+<rect x="4" y="560" width="292" height="90" fill="none" stroke="#e3e6e0"/>
+<text x="10" y="574" font-size="10" fill="#22262c" font-family="sans-serif">antler_R_2 · 30×116 · 3480 顶点</text>
+<rect x="10" y="584" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="584" width="210" height="9" fill="#b07a45" opacity=".85"/>
+<rect x="10" y="601" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="601" width="126" height="9" fill="#3b6ea8" opacity=".85"/>
+<rect x="10" y="618" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="618" width="125" height="9" fill="#4f8a5b" opacity=".85"/>
+<text x="10" y="642" font-size="9" fill="#6b7280" font-family="sans-serif">MAE 0.52px · arc/row 1.00 · 切中 196</text>
+<rect x="304" y="560" width="292" height="90" fill="none" stroke="#e3e6e0"/>
+<text x="310" y="574" font-size="10" fill="#22262c" font-family="sans-serif">antler_R_3 · 30×104 · 3120 顶点</text>
+<rect x="310" y="584" width="210" height="9" fill="#eef1ec"/>
+<rect x="310" y="584" width="210" height="9" fill="#b07a45" opacity=".85"/>
+<rect x="310" y="601" width="210" height="9" fill="#eef1ec"/>
+<rect x="310" y="601" width="113" height="9" fill="#3b6ea8" opacity=".85"/>
+<rect x="310" y="618" width="210" height="9" fill="#eef1ec"/>
+<rect x="310" y="618" width="112" height="9" fill="#4f8a5b" opacity=".85"/>
+<text x="310" y="642" font-size="9" fill="#6b7280" font-family="sans-serif">MAE 0.14px · arc/row 1.00 · 切中 176</text>
+<rect x="604" y="560" width="292" height="90" fill="none" stroke="#e3e6e0"/>
+<text x="610" y="574" font-size="10" fill="#22262c" font-family="sans-serif">antler_R_branch · 30×84 · 2520 顶点</text>
+<rect x="610" y="584" width="210" height="9" fill="#eef1ec"/>
+<rect x="610" y="584" width="210" height="9" fill="#b07a45" opacity=".85"/>
+<rect x="610" y="601" width="210" height="9" fill="#eef1ec"/>
+<rect x="610" y="601" width="91" height="9" fill="#3b6ea8" opacity=".85"/>
+<rect x="610" y="618" width="210" height="9" fill="#eef1ec"/>
+<rect x="610" y="618" width="90" height="9" fill="#4f8a5b" opacity=".85"/>
+<text x="610" y="642" font-size="9" fill="#6b7280" font-family="sans-serif">MAE 0.05px · arc/row 1.00 · 切中 141</text>
+<rect x="4" y="656" width="292" height="90" fill="none" stroke="#e3e6e0"/>
+<text x="10" y="670" font-size="10" fill="#22262c" font-family="sans-serif">tail · 30×108 · 3240 顶点</text>
+<rect x="10" y="680" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="680" width="210" height="9" fill="#b07a45" opacity=".85"/>
+<rect x="10" y="697" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="697" width="118" height="9" fill="#3b6ea8" opacity=".85"/>
+<rect x="10" y="714" width="210" height="9" fill="#eef1ec"/>
+<rect x="10" y="714" width="117" height="9" fill="#4f8a5b" opacity=".85"/>
+<text x="10" y="738" font-size="9" fill="#6b7280" font-family="sans-serif">MAE 0.00px · arc/row 1.02 · 切中 183</text>
+</svg>

@@ -46,3 +46,6 @@ snapshot.part*
 
 # 第 55 轮骨架锚定：对照图与三张 SVG 随主干进仓
 !docs/deer_skeleton/*.svg
+
+# 第 56 轮自适应颗粒度：颗粒度谱与四张 SVG 随主干进仓
+!docs/deer_lod/*.svg

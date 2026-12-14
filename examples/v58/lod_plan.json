@@ -1,0 +1,936 @@
+{
+  "version": "5.8",
+  "kind": "adaptive_granularity_plan",
+  "skeleton": "examples/v57/skeleton.json（锚点唯一口径，本表不改锚点）",
+  "declaration": "判据先声明后跑：rows 由局部窗行半宽插值 MAE 决定，seg 由近方网格 arc_pitch≈row_pitch 决定并以弦高兜底；拓扑线图只证象不立规，颗粒度是读数不是审美选择",
+  "criteria": {
+    "rows_candidates": [
+      30,
+      40,
+      60,
+      80,
+      120,
+      160
+    ],
+    "profile_tol_px": 2.0,
+    "seg_min": 48,
+    "seg_max": 192,
+    "chord_tol": 0.6,
+    "square_tol": 0.35,
+    "monotone_floor": {
+      "rows": 30,
+      "seg": 48,
+      "reason": "v57 基线，细化只增不减（B134）"
+    },
+    "near_square_source": "v55 拓扑线图 A 四边经纬网 / 文档「回纹方格」",
+    "tri_source": "v55 拓扑线图 B 同一顶点集对角剖分",
+    "iso_patch_source": "v55 拓扑线图 C 同心等深环 + 贴附弧面片"
+  },
+  "part_count": 19,
+  "parts": [
+    {
+      "key": "head",
+      "name": "头",
+      "group": "头",
+      "rows": 30,
+      "seg": 104,
+      "vertices": 3120,
+      "coords": 9360,
+      "profile_mae_px": 1.245,
+      "profile_tol_px": 2.0,
+      "profile_curve": [
+        {
+          "rows": 30,
+          "mae_px": 1.245
+        },
+        {
+          "rows": 40,
+          "mae_px": 0.839
+        },
+        {
+          "rows": 60,
+          "mae_px": 0.582
+        },
+        {
+          "rows": 80,
+          "mae_px": 0.283
+        },
+        {
+          "rows": 120,
+          "mae_px": 0.303
+        },
+        {
+          "rows": 160,
+          "mae_px": 0.177
+        }
+      ],
+      "H_part": 401.8,
+      "r_world": 217.94,
+      "row_pitch": 13.393,
+      "arc_pitch": 13.167,
+      "aspect_arc_over_row": 0.983,
+      "chord_err": 0.0994,
+      "chord_tol": 0.6,
+      "near_square": true,
+      "reason": "rows：局部窗行半宽插值 MAE 1.245 px ≤ 2.0 的最小候选；seg：近方网格 arc/row=0.983，弦高 0.0994 ≤ 0.60，4 的倍数且钳在 [48,192]"
+    },
+    {
+      "key": "body",
+      "name": "身",
+      "group": "身",
+      "rows": 30,
+      "seg": 156,
+      "vertices": 4680,
+      "coords": 14040,
+      "profile_mae_px": 0.327,
+      "profile_tol_px": 2.0,
+      "profile_curve": [
+        {
+          "rows": 30,
+          "mae_px": 0.327
+        },
+        {
+          "rows": 40,
+          "mae_px": 0.075
+        },
+        {
+          "rows": 60,
+          "mae_px": 0.201
+        },
+        {
+          "rows": 80,
+          "mae_px": 0.065
+        },
+        {
+          "rows": 120,
+          "mae_px": 0.065
+        },
+        {
+          "rows": 160,
+          "mae_px": 0.054
+        }
+      ],
+      "H_part": 210.42,
+      "r_world": 174.85,
+      "row_pitch": 7.014,
+      "arc_pitch": 7.042,
+      "aspect_arc_over_row": 1.004,
+      "chord_err": 0.0355,
+      "chord_tol": 0.6,
+      "near_square": true,
+      "reason": "rows：局部窗行半宽插值 MAE 0.327 px ≤ 2.0 的最小候选；seg：近方网格 arc/row=1.004，弦高 0.0355 ≤ 0.60，4 的倍数且钳在 [48,192]"
+    },
+    {
+      "key": "arm_L",
+      "name": "arm_L",
+      "group": "四肢",
+      "rows": 30,
+      "seg": 48,
+      "vertices": 1440,
+      "coords": 4320,
+      "profile_mae_px": 0.43,
+      "profile_tol_px": 2.0,
+      "profile_curve": [
+        {
+          "rows": 30,
+          "mae_px": 0.43
+        },
+        {
+          "rows": 40,
+          "mae_px": 0.198
+        },
+        {
+          "rows": 60,
+          "mae_px": 0.158
+        },
+        {
+          "rows": 80,
+          "mae_px": 0.167
+        },
+        {
+          "rows": 120,
+          "mae_px": 0.106
+        },
+        {
+          "rows": 160,
+          "mae_px": 0.053
+        }
+      ],
+      "H_part": 210.42,
+      "r_world": 34.57,
+      "row_pitch": 7.014,
+      "arc_pitch": 4.525,
+      "aspect_arc_over_row": 0.645,
+      "chord_err": 0.074,
+      "chord_tol": 0.6,
+      "near_square": false,
+      "reason": "rows：局部窗行半宽插值 MAE 0.430 px ≤ 2.0 的最小候选；seg：近方网格 arc/row=0.645，弦高 0.0740 ≤ 0.60，4 的倍数且钳在 [48,192]"
+    },
+    {
+      "key": "arm_R",
+      "name": "arm_R",
+      "group": "四肢",
+      "rows": 30,
+      "seg": 48,
+      "vertices": 1440,
+      "coords": 4320,
+      "profile_mae_px": 0.379,
+      "profile_tol_px": 2.0,
+      "profile_curve": [
+        {
+          "rows": 30,
+          "mae_px": 0.379
+        },
+        {
+          "rows": 40,
+          "mae_px": 0.162
+        },
+        {
+          "rows": 60,
+          "mae_px": 0.146
+        },
+        {
+          "rows": 80,
+          "mae_px": 0.138
+        },
+        {
+          "rows": 120,
+          "mae_px": 0.094
+        },
+        {
+          "rows": 160,
+          "mae_px": 0.044
+        }
+      ],
+      "H_part": 216.43,
+      "r_world": 37.58,
+      "row_pitch": 7.214,
+      "arc_pitch": 4.919,
+      "aspect_arc_over_row": 0.682,
+      "chord_err": 0.0805,
+      "chord_tol": 0.6,
+      "near_square": true,
+      "reason": "rows：局部窗行半宽插值 MAE 0.379 px ≤ 2.0 的最小候选；seg：近方网格 arc/row=0.682，弦高 0.0805 ≤ 0.60，4 的倍数且钳在 [48,192]"
+    },
+    {
+      "key": "leg_L",
+      "name": "leg_L",
+      "group": "四肢",
+      "rows": 30,
+      "seg": 72,
+      "vertices": 2160,
+      "coords": 6480,
+      "profile_mae_px": 0.458,
+      "profile_tol_px": 2.0,
+      "profile_curve": [
+        {
+          "rows": 30,
+          "mae_px": 0.458
+        },
+        {
+          "rows": 40,
+          "mae_px": 0.294
+        },
+        {
+          "rows": 60,
+          "mae_px": 0.145
+        },
+        {
+          "rows": 80,
+          "mae_px": 0.105
+        },
+        {
+          "rows": 120,
+          "mae_px": 0.114
+        },
+        {
+          "rows": 160,
+          "mae_px": 0.07
+        }
+      ],
+      "H_part": 148.3,
+      "r_world": 55.61,
+      "row_pitch": 4.943,
+      "arc_pitch": 4.853,
+      "aspect_arc_over_row": 0.982,
+      "chord_err": 0.0529,
+      "chord_tol": 0.6,
+      "near_square": true,
+      "reason": "rows：局部窗行半宽插值 MAE 0.458 px ≤ 2.0 的最小候选；seg：近方网格 arc/row=0.982，弦高 0.0529 ≤ 0.60，4 的倍数且钳在 [48,192]"
+    },
+    {
+      "key": "leg_R",
+      "name": "leg_R",
+      "group": "四肢",
+      "rows": 30,
+      "seg": 80,
+      "vertices": 2400,
+      "coords": 7200,
+      "profile_mae_px": 0.491,
+      "profile_tol_px": 2.0,
+      "profile_curve": [
+        {
+          "rows": 30,
+          "mae_px": 0.491
+        },
+        {
+          "rows": 40,
+          "mae_px": 0.352
+        },
+        {
+          "rows": 60,
+          "mae_px": 0.153
+        },
+        {
+          "rows": 80,
+          "mae_px": 0.138
+        },
+        {
+          "rows": 120,
+          "mae_px": 0.138
+        },
+        {
+          "rows": 160,
+          "mae_px": 0.085
+        }
+      ],
+      "H_part": 148.3,
+      "r_world": 61.62,
+      "row_pitch": 4.943,
+      "arc_pitch": 4.84,
+      "aspect_arc_over_row": 0.979,
+      "chord_err": 0.0475,
+      "chord_tol": 0.6,
+      "near_square": true,
+      "reason": "rows：局部窗行半宽插值 MAE 0.491 px ≤ 2.0 的最小候选；seg：近方网格 arc/row=0.979，弦高 0.0475 ≤ 0.60，4 的倍数且钳在 [48,192]"
+    },
+    {
+      "key": "foot_L",
+      "name": "foot_L",
+      "group": "脚",
+      "rows": 30,
+      "seg": 152,
+      "vertices": 4560,
+      "coords": 13680,
+      "profile_mae_px": 0.115,
+      "profile_tol_px": 2.0,
+      "profile_curve": [
+        {
+          "rows": 30,
+          "mae_px": 0.115
+        },
+        {
+          "rows": 40,
+          "mae_px": 0.108
+        },
+        {
+          "rows": 60,
+          "mae_px": 0.076
+        },
+        {
+          "rows": 80,
+          "mae_px": 0.042
+        },
+        {
+          "rows": 120,
+          "mae_px": 0.041
+        },
+        {
+          "rows": 160,
+          "mae_px": 0.036
+        }
+      ],
+      "H_part": 37.07,
+      "r_world": 29.56,
+      "row_pitch": 1.236,
+      "arc_pitch": 1.222,
+      "aspect_arc_over_row": 0.989,
+      "chord_err": 0.0063,
+      "chord_tol": 0.6,
+      "near_square": true,
+      "reason": "rows：局部窗行半宽插值 MAE 0.115 px ≤ 2.0 的最小候选；seg：近方网格 arc/row=0.989，弦高 0.0063 ≤ 0.60，4 的倍数且钳在 [48,192]"
+    },
+    {
+      "key": "foot_R",
+      "name": "foot_R",
+      "group": "脚",
+      "rows": 30,
+      "seg": 152,
+      "vertices": 4560,
+      "coords": 13680,
+      "profile_mae_px": 0.12,
+      "profile_tol_px": 2.0,
+      "profile_curve": [
+        {
+          "rows": 30,
+          "mae_px": 0.12
+        },
+        {
+          "rows": 40,
+          "mae_px": 0.11
+        },
+        {
+          "rows": 60,
+          "mae_px": 0.079
+        },
+        {
+          "rows": 80,
+          "mae_px": 0.044
+        },
+        {
+          "rows": 120,
+          "mae_px": 0.041
+        },
+        {
+          "rows": 160,
+          "mae_px": 0.038
+        }
+      ],
+      "H_part": 37.07,
+      "r_world": 29.56,
+      "row_pitch": 1.236,
+      "arc_pitch": 1.222,
+      "aspect_arc_over_row": 0.989,
+      "chord_err": 0.0063,
+      "chord_tol": 0.6,
+      "near_square": true,
+      "reason": "rows：局部窗行半宽插值 MAE 0.120 px ≤ 2.0 的最小候选；seg：近方网格 arc/row=0.989，弦高 0.0063 ≤ 0.60，4 的倍数且钳在 [48,192]"
+    },
+    {
+      "key": "ear_L",
+      "name": "ear_L",
+      "group": "耳",
+      "rows": 30,
+      "seg": 104,
+      "vertices": 3120,
+      "coords": 9360,
+      "profile_mae_px": 0.43,
+      "profile_tol_px": 2.0,
+      "profile_curve": [
+        {
+          "rows": 30,
+          "mae_px": 0.43
+        },
+        {
+          "rows": 40,
+          "mae_px": 0.209
+        },
+        {
+          "rows": 60,
+          "mae_px": 0.179
+        },
+        {
+          "rows": 80,
+          "mae_px": 0.155
+        },
+        {
+          "rows": 120,
+          "mae_px": 0.123
+        },
+        {
+          "rows": 160,
+          "mae_px": 0.094
+        }
+      ],
+      "H_part": 117.23,
+      "r_world": 65.63,
+      "row_pitch": 3.908,
+      "arc_pitch": 3.965,
+      "aspect_arc_over_row": 1.015,
+      "chord_err": 0.0299,
+      "chord_tol": 0.6,
+      "near_square": true,
+      "reason": "rows：局部窗行半宽插值 MAE 0.430 px ≤ 2.0 的最小候选；seg：近方网格 arc/row=1.015，弦高 0.0299 ≤ 0.60，4 的倍数且钳在 [48,192]"
+    },
+    {
+      "key": "ear_R",
+      "name": "ear_R",
+      "group": "耳",
+      "rows": 30,
+      "seg": 108,
+      "vertices": 3240,
+      "coords": 9720,
+      "profile_mae_px": 0.225,
+      "profile_tol_px": 2.0,
+      "profile_curve": [
+        {
+          "rows": 30,
+          "mae_px": 0.225
+        },
+        {
+          "rows": 40,
+          "mae_px": 0.176
+        },
+        {
+          "rows": 60,
+          "mae_px": 0.119
+        },
+        {
+          "rows": 80,
+          "mae_px": 0.097
+        },
+        {
+          "rows": 120,
+          "mae_px": 0.052
+        },
+        {
+          "rows": 160,
+          "mae_px": 0.045
+        }
+      ],
+      "H_part": 118.24,
+      "r_world": 68.14,
+      "row_pitch": 3.941,
+      "arc_pitch": 3.964,
+      "aspect_arc_over_row": 1.006,
+      "chord_err": 0.0288,
+      "chord_tol": 0.6,
+      "near_square": true,
+      "reason": "rows：局部窗行半宽插值 MAE 0.225 px ≤ 2.0 的最小候选；seg：近方网格 arc/row=1.006，弦高 0.0288 ≤ 0.60，4 的倍数且钳在 [48,192]"
+    },
+    {
+      "key": "antler_L_1",
+      "name": "角L·主干下段",
+      "group": "鹿角",
+      "rows": 30,
+      "seg": 188,
+      "vertices": 5640,
+      "coords": 16920,
+      "profile_mae_px": 0.167,
+      "profile_tol_px": 2.0,
+      "profile_curve": [
+        {
+          "rows": 30,
+          "mae_px": 0.167
+        },
+        {
+          "rows": 40,
+          "mae_px": 0.139
+        },
+        {
+          "rows": 60,
+          "mae_px": 0.11
+        },
+        {
+          "rows": 80,
+          "mae_px": 0.071
+        },
+        {
+          "rows": 120,
+          "mae_px": 0.041
+        },
+        {
+          "rows": 160,
+          "mae_px": 0.03
+        }
+      ],
+      "H_part": 94.19,
+      "r_world": 94.19,
+      "row_pitch": 3.14,
+      "arc_pitch": 3.148,
+      "aspect_arc_over_row": 1.003,
+      "chord_err": 0.0132,
+      "chord_tol": 0.6,
+      "near_square": true,
+      "reason": "rows：局部窗行半宽插值 MAE 0.167 px ≤ 2.0 的最小候选；seg：近方网格 arc/row=1.003，弦高 0.0132 ≤ 0.60，4 的倍数且钳在 [48,192]"
+    },
+    {
+      "key": "antler_L_2",
+      "name": "角L·主干中段",
+      "group": "鹿角",
+      "rows": 30,
+      "seg": 116,
+      "vertices": 3480,
+      "coords": 10440,
+      "profile_mae_px": 0.501,
+      "profile_tol_px": 2.0,
+      "profile_curve": [
+        {
+          "rows": 30,
+          "mae_px": 0.501
+        },
+        {
+          "rows": 40,
+          "mae_px": 0.314
+        },
+        {
+          "rows": 60,
+          "mae_px": 0.167
+        },
+        {
+          "rows": 80,
+          "mae_px": 0.21
+        },
+        {
+          "rows": 120,
+          "mae_px": 0.15
+        },
+        {
+          "rows": 160,
+          "mae_px": 0.107
+        }
+      ],
+      "H_part": 95.19,
+      "r_world": 58.62,
+      "row_pitch": 3.173,
+      "arc_pitch": 3.175,
+      "aspect_arc_over_row": 1.001,
+      "chord_err": 0.0215,
+      "chord_tol": 0.6,
+      "near_square": true,
+      "reason": "rows：局部窗行半宽插值 MAE 0.501 px ≤ 2.0 的最小候选；seg：近方网格 arc/row=1.001，弦高 0.0215 ≤ 0.60，4 的倍数且钳在 [48,192]"
+    },
+    {
+      "key": "antler_L_3",
+      "name": "角L·主干上段",
+      "group": "鹿角",
+      "rows": 30,
+      "seg": 104,
+      "vertices": 3120,
+      "coords": 9360,
+      "profile_mae_px": 0.109,
+      "profile_tol_px": 2.0,
+      "profile_curve": [
+        {
+          "rows": 30,
+          "mae_px": 0.109
+        },
+        {
+          "rows": 40,
+          "mae_px": 0.054
+        },
+        {
+          "rows": 60,
+          "mae_px": 0.036
+        },
+        {
+          "rows": 80,
+          "mae_px": 0.027
+        },
+        {
+          "rows": 120,
+          "mae_px": 0.018
+        },
+        {
+          "rows": 160,
+          "mae_px": 0.013
+        }
+      ],
+      "H_part": 95.19,
+      "r_world": 52.61,
+      "row_pitch": 3.173,
+      "arc_pitch": 3.178,
+      "aspect_arc_over_row": 1.002,
+      "chord_err": 0.024,
+      "chord_tol": 0.6,
+      "near_square": true,
+      "reason": "rows：局部窗行半宽插值 MAE 0.109 px ≤ 2.0 的最小候选；seg：近方网格 arc/row=1.002，弦高 0.0240 ≤ 0.60，4 的倍数且钳在 [48,192]"
+    },
+    {
+      "key": "antler_L_branch",
+      "name": "角L·侧叉",
+      "group": "鹿角",
+      "rows": 30,
+      "seg": 84,
+      "vertices": 2520,
+      "coords": 7560,
+      "profile_mae_px": 0.05,
+      "profile_tol_px": 2.0,
+      "profile_curve": [
+        {
+          "rows": 30,
+          "mae_px": 0.05
+        },
+        {
+          "rows": 40,
+          "mae_px": 0.045
+        },
+        {
+          "rows": 60,
+          "mae_px": 0.025
+        },
+        {
+          "rows": 80,
+          "mae_px": 0.018
+        },
+        {
+          "rows": 120,
+          "mae_px": 0.015
+        },
+        {
+          "rows": 160,
+          "mae_px": 0.009
+        }
+      ],
+      "H_part": 80.16,
+      "r_world": 36.07,
+      "row_pitch": 2.672,
+      "arc_pitch": 2.698,
+      "aspect_arc_over_row": 1.01,
+      "chord_err": 0.0252,
+      "chord_tol": 0.6,
+      "near_square": true,
+      "reason": "rows：局部窗行半宽插值 MAE 0.050 px ≤ 2.0 的最小候选；seg：近方网格 arc/row=1.010，弦高 0.0252 ≤ 0.60，4 的倍数且钳在 [48,192]"
+    },
+    {
+      "key": "antler_R_1",
+      "name": "角R·主干下段",
+      "group": "鹿角",
+      "rows": 30,
+      "seg": 192,
+      "vertices": 5760,
+      "coords": 17280,
+      "profile_mae_px": 0.161,
+      "profile_tol_px": 2.0,
+      "profile_curve": [
+        {
+          "rows": 30,
+          "mae_px": 0.161
+        },
+        {
+          "rows": 40,
+          "mae_px": 0.11
+        },
+        {
+          "rows": 60,
+          "mae_px": 0.09
+        },
+        {
+          "rows": 80,
+          "mae_px": 0.067
+        },
+        {
+          "rows": 120,
+          "mae_px": 0.032
+        },
+        {
+          "rows": 160,
+          "mae_px": 0.029
+        }
+      ],
+      "H_part": 94.19,
+      "r_world": 95.69,
+      "row_pitch": 3.14,
+      "arc_pitch": 3.131,
+      "aspect_arc_over_row": 0.997,
+      "chord_err": 0.0128,
+      "chord_tol": 0.6,
+      "near_square": true,
+      "reason": "rows：局部窗行半宽插值 MAE 0.161 px ≤ 2.0 的最小候选；seg：近方网格 arc/row=0.997，弦高 0.0128 ≤ 0.60，4 的倍数且钳在 [48,192]"
+    },
+    {
+      "key": "antler_R_2",
+      "name": "角R·主干中段",
+      "group": "鹿角",
+      "rows": 30,
+      "seg": 116,
+      "vertices": 3480,
+      "coords": 10440,
+      "profile_mae_px": 0.521,
+      "profile_tol_px": 2.0,
+      "profile_curve": [
+        {
+          "rows": 30,
+          "mae_px": 0.521
+        },
+        {
+          "rows": 40,
+          "mae_px": 0.317
+        },
+        {
+          "rows": 60,
+          "mae_px": 0.164
+        },
+        {
+          "rows": 80,
+          "mae_px": 0.211
+        },
+        {
+          "rows": 120,
+          "mae_px": 0.153
+        },
+        {
+          "rows": 160,
+          "mae_px": 0.109
+        }
+      ],
+      "H_part": 95.19,
+      "r_world": 58.62,
+      "row_pitch": 3.173,
+      "arc_pitch": 3.175,
+      "aspect_arc_over_row": 1.001,
+      "chord_err": 0.0215,
+      "chord_tol": 0.6,
+      "near_square": true,
+      "reason": "rows：局部窗行半宽插值 MAE 0.521 px ≤ 2.0 的最小候选；seg：近方网格 arc/row=1.001，弦高 0.0215 ≤ 0.60，4 的倍数且钳在 [48,192]"
+    },
+    {
+      "key": "antler_R_3",
+      "name": "角R·主干上段",
+      "group": "鹿角",
+      "rows": 30,
+      "seg": 104,
+      "vertices": 3120,
+      "coords": 9360,
+      "profile_mae_px": 0.142,
+      "profile_tol_px": 2.0,
+      "profile_curve": [
+        {
+          "rows": 30,
+          "mae_px": 0.142
+        },
+        {
+          "rows": 40,
+          "mae_px": 0.085
+        },
+        {
+          "rows": 60,
+          "mae_px": 0.056
+        },
+        {
+          "rows": 80,
+          "mae_px": 0.042
+        },
+        {
+          "rows": 120,
+          "mae_px": 0.028
+        },
+        {
+          "rows": 160,
+          "mae_px": 0.021
+        }
+      ],
+      "H_part": 94.19,
+      "r_world": 52.1,
+      "row_pitch": 3.14,
+      "arc_pitch": 3.148,
+      "aspect_arc_over_row": 1.003,
+      "chord_err": 0.0238,
+      "chord_tol": 0.6,
+      "near_square": true,
+      "reason": "rows：局部窗行半宽插值 MAE 0.142 px ≤ 2.0 的最小候选；seg：近方网格 arc/row=1.003，弦高 0.0238 ≤ 0.60，4 的倍数且钳在 [48,192]"
+    },
+    {
+      "key": "antler_R_branch",
+      "name": "角R·侧叉",
+      "group": "鹿角",
+      "rows": 30,
+      "seg": 84,
+      "vertices": 2520,
+      "coords": 7560,
+      "profile_mae_px": 0.049,
+      "profile_tol_px": 2.0,
+      "profile_curve": [
+        {
+          "rows": 30,
+          "mae_px": 0.049
+        },
+        {
+          "rows": 40,
+          "mae_px": 0.036
+        },
+        {
+          "rows": 60,
+          "mae_px": 0.024
+        },
+        {
+          "rows": 80,
+          "mae_px": 0.018
+        },
+        {
+          "rows": 120,
+          "mae_px": 0.012
+        },
+        {
+          "rows": 160,
+          "mae_px": 0.009
+        }
+      ],
+      "H_part": 80.16,
+      "r_world": 35.57,
+      "row_pitch": 2.672,
+      "arc_pitch": 2.661,
+      "aspect_arc_over_row": 0.996,
+      "chord_err": 0.0249,
+      "chord_tol": 0.6,
+      "near_square": true,
+      "reason": "rows：局部窗行半宽插值 MAE 0.049 px ≤ 2.0 的最小候选；seg：近方网格 arc/row=0.996，弦高 0.0249 ≤ 0.60，4 的倍数且钳在 [48,192]"
+    },
+    {
+      "key": "tail",
+      "name": "尾",
+      "group": "杂",
+      "rows": 30,
+      "seg": 108,
+      "vertices": 3240,
+      "coords": 9720,
+      "profile_mae_px": 0.0,
+      "profile_tol_px": 2.0,
+      "profile_curve": [
+        {
+          "rows": 30,
+          "mae_px": 0.0
+        },
+        {
+          "rows": 40,
+          "mae_px": 0.0
+        },
+        {
+          "rows": 60,
+          "mae_px": 0.0
+        },
+        {
+          "rows": 80,
+          "mae_px": 0.0
+        },
+        {
+          "rows": 120,
+          "mae_px": 0.0
+        },
+        {
+          "rows": 160,
+          "mae_px": 0.0
+        }
+      ],
+      "H_part": 60.12,
+      "r_world": 35.07,
+      "row_pitch": 2.004,
+      "arc_pitch": 2.04,
+      "aspect_arc_over_row": 1.018,
+      "chord_err": 0.0148,
+      "chord_tol": 0.6,
+      "near_square": true,
+      "reason": "rows：局部窗行半宽插值 MAE 0.000 px ≤ 2.0 的最小候选；seg：近方网格 arc/row=1.018，弦高 0.0148 ≤ 0.60，4 的倍数且钳在 [48,192]"
+    }
+  ],
+  "totals": {
+    "vertices": 63600,
+    "coords": 190800,
+    "v57_vertices": 27360,
+    "rows_range": [
+      30,
+      30
+    ],
+    "seg_range": [
+      48,
+      192
+    ],
+    "rows_distinct": [
+      30
+    ],
+    "seg_distinct": [
+      48,
+      72,
+      80,
+      84,
+      104,
+      108,
+      116,
+      152,
+      156,
+      188,
+      192
+    ],
+    "near_square_count": 18
+  }
+}

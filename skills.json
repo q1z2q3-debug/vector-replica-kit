@@ -1020,6 +1020,26 @@
       ],
       "landed_asset": "src/deer_skeleton.py",
       "verification": "tests/test_v57.py + make skeleton"
+    },
+    {
+      "id": "M33",
+      "name": "自适应颗粒度与回旋体切割变形",
+      "kind": "meta",
+      "trigger": "颗粒度细化 / 自适应 rows seg / 拓扑线图升级骨架 / 切割变形",
+      "solves": "deer_lod.py 用 MAE 决定 rows、近方网格+弦高决定 seg，19 件自适应 R/S（seg 11 档、27360→63600 顶点）；椭圆窗切中 3590 顶点做等深内凹，派生等深环/三角剖分/弧面片三层",
+      "tools": [
+        "src/deer_lod.py",
+        "src/verify_v58_browser.py"
+      ],
+      "outputs": [
+        "docs/deer_lod.html",
+        "docs/deer_lod/granularity.svg",
+        "examples/v58/lod_plan.json",
+        "examples/v58/case.json",
+        "examples/v58/fit_check.json"
+      ],
+      "landed_asset": "src/deer_lod.py",
+      "verification": "tests/test_v58.py + make lod"
     }
   ]
 }
