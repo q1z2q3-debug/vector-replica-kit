@@ -1060,6 +1060,26 @@
       ],
       "landed_asset": "src/deer_refine.py",
       "verification": "tests/test_v59.py + make refine-design"
+    },
+    {
+      "id": "M35",
+      "name": "纹饰谱上器与弧长UV贴附",
+      "kind": "meta",
+      "trigger": "纹饰谱上器 / 六层叙事 / 弧长UV / 展开比画幅高",
+      "solves": "deer_pattern.py 逐件按自身器高反算展开比与零畸变画幅高、v_arc 弧长参数、六层单元数整除 seg、近方格子与回纹上颈判据，3264 单元 / 17860 线段贴附曲面外侧不回写几何",
+      "tools": [
+        "src/deer_pattern.py",
+        "src/verify_v60_browser.py"
+      ],
+      "outputs": [
+        "docs/deer_pattern.html",
+        "docs/deer_pattern/scroll.svg",
+        "docs/deer_pattern/triview.svg",
+        "examples/v60/pattern_plan.json",
+        "examples/v60/case.json"
+      ],
+      "landed_asset": "src/deer_pattern.py",
+      "verification": "tests/test_v60.py + make pattern-vessel"
     }
   ]
 }

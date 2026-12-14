@@ -1,0 +1,115 @@
+{
+  "version": "6.0",
+  "kind": "pattern_upvessel",
+  "track": "第 58 轮 · 纹饰谱上器（六层弧长 UV 绕到 19 件设计态）",
+  "reading": "贴回的门户写的不是一张画，是上器链路：六层叙事绕成整圈、按剖面半径反算画幅高、弧长 UV、回纹按带高反推间距并按整宽回算单元数、回纹不上窄颈、接缝比实测 1 附近才算闭合。上一轮 4 张 AI 成器图只是象层；本轮把这套口径规模化接到v59 的 19 件设计态上：逐件复算展开比与零畸变画幅高、v_arc 弧长参数化、单元数整除该件 seg 保证整圈相位、窄颈跳过回纹、六层纹饰线贴附在曲面外侧而不回写几何。",
+  "plan": {
+    "path": "examples/v60/pattern_plan.json",
+    "sha256": "f356151f4e6b0b787bbd72079eab44c62d7523e04e6e2cbcc6161b5e44597237",
+    "criteria": {
+      "ref_width_px": 2048,
+      "bands": [
+        {
+          "name": "口沿回纹",
+          "a": 0.0,
+          "b": 0.075
+        },
+        {
+          "name": "肩部蕉叶",
+          "a": 0.075,
+          "b": 0.2
+        },
+        {
+          "name": "如意云肩",
+          "a": 0.2,
+          "b": 0.32
+        },
+        {
+          "name": "腹部主纹",
+          "a": 0.32,
+          "b": 0.74
+        },
+        {
+          "name": "变形莲瓣",
+          "a": 0.74,
+          "b": 0.87
+        },
+        {
+          "name": "海水江崖足",
+          "a": 0.87,
+          "b": 1.0
+        }
+      ],
+      "square_tol": 0.35,
+      "neck_ratio_min": 0.16666666666666666,
+      "unit_rule": "按带高反推间距 → 整宽回算单元数；必须整除该件 seg",
+      "height_rule": "H_px = W / unwrap，unwrap=2π·max(r/H_part)按该件自身器高归一（B141 修正世界尺度）",
+      "v_rule": "弧长参数 v_arc，非等 v 采样",
+      "seam_rule": "首末列差 ÷ 邻列中位差，1 附近即闭合",
+      "offset": 1.006,
+      "declaration": "判据先声明后跑；纹饰贴附层不回写几何"
+    },
+    "totals": {
+      "unwrap_range": [
+        1.0322,
+        6.3623
+      ],
+      "height_range": [
+        322,
+        1984
+      ],
+      "active_units": 3264,
+      "huiwen_skipped": 0,
+      "near_square_bands": 109,
+      "all_units_divide_seg": true,
+      "seam_all_closed": true
+    }
+  },
+  "case": {
+    "path": "examples/v60/case.json",
+    "sha256": "bc6cad9701a5f64323187961bea3ce14ad791bd4cb1062663bf3445b37f7672c",
+    "parts": 19,
+    "totals": {
+      "design_vertices": 127200,
+      "active_units": 3264,
+      "pattern_segments": 17860,
+      "huiwen_skipped": 0,
+      "near_square_bands": 109
+    },
+    "invariants": {
+      "design_verts_identical_to_v59": true,
+      "seam_all_closed": true,
+      "all_units_divide_seg": true,
+      "pattern_is_attached_not_geometry": true
+    }
+  },
+  "products": {
+    "page": {
+      "path": "docs/deer_pattern.html",
+      "bytes": 8760646,
+      "offline": {
+        "external_refs": 4,
+        "real_external": 0,
+        "ok": true,
+        "bad_examples": [],
+        "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+      }
+    },
+    "scroll": {
+      "path": "docs/deer_pattern/scroll.svg",
+      "bytes": 28036
+    },
+    "triview": {
+      "path": "docs/deer_pattern/triview.svg",
+      "bytes": 3286129
+    }
+  },
+  "non_revolved_features": [
+    "额上蓝色水滴、眉眼、腮红、嘴、鼻（正视图）——五官为象层叠加，不进回转几何",
+    "腹部蓝色点斑与泪滴、臂上圆形臂章、背部斑（背视/侧视）——装饰不进几何",
+    "白色描边与黑色轮廓线、头身衔接处的尖角下颌——轮廓风格不参数化",
+    "鹿角的真实弯钩曲率、耳尖的叶形收尖——由多段回转体逼近，非精确曲面"
+  ],
+  "registry_130_untouched": true,
+  "declaration": "纹饰为贴附参数化线条，非 UV 贴图文件、不回写几何；程序化母本非 30 卷青花真迹；接缝比沿用仓库口径实测；设计态 verts 与 v59 逐点一致、锚点口径不动；象层不进几何；不并入 130 registry；冻结图保留平台标记作证、展示层同色遮罩；全部生成推断、非实测非真迹、不宣称审美提升"
+}

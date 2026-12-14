@@ -52,3 +52,6 @@ snapshot.part*
 
 # 第 57 轮细化设计：对照图与四张 SVG 随主干进仓
 !docs/deer_refine/*.svg
+
+# 第 58 轮纹饰谱上器：展开长卷与三视 SVG 随主干进仓
+!docs/deer_pattern/*.svg

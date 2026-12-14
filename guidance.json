@@ -1032,6 +1032,26 @@
         "Makefile#refine-design",
         "docs/ITERATIONS.md"
       ]
+    },
+    {
+      "id": "G62",
+      "cue": "纹饰谱上器 / 六层弧长UV / 单元数整除seg / 回纹不上颈",
+      "principle": "贴回文档给的是口径不是画：要把链路规模化到已有设计态，而不是再出一张象层图。展开比按该件自身器高归一（2π·max(r/H_part)），画幅高 H_px=W/展开比 零畸变；v 用弧长参数非等 v 采样；六层单元数由带高反推间距→整宽回算单元数，且必须整除该件 seg才保证整圈相位闭合；近方格子判据 |单元宽/带高−1| ≤ 0.35 先声明后跑；回纹不上窄颈以口沿/肩部半径比 < 1/6 触发，未触发如实登记不硬造；纹饰是贴附参数化线条，不是 UV 贴图文件、不回写几何，设计态 verts 与设计台账逐点一致作单变量对照；世界 rmax 乘过 scale 后不能再除全局 H（B141 尺度陷阱），倾斜件的世界 y 范围不等于局部器高、近似读数不进判据（B143），真复算交给内核 unwrap_ratio；校核器禁写恒真断言（B142）",
+      "operator": "O3_判据有效性",
+      "status": "landed",
+      "landed": [
+        "src/deer_pattern.py",
+        "src/verify_v60_browser.py",
+        "examples/v60/pattern_plan.json",
+        "examples/v60/case.json",
+        "examples/v60/manifest.json",
+        "docs/deer_pattern.html",
+        "docs/deer_pattern/scroll.svg",
+        "docs/deer_pattern/triview.svg",
+        "tests/test_v60.py",
+        "Makefile#pattern-vessel",
+        "docs/ITERATIONS.md"
+      ]
     }
   ]
 }

@@ -136,6 +136,7 @@ def index_html(n: int, families: int) -> str:
 <a href="deer_skeleton.html"><b>骨架固定到位 · 修剪 · 对照原图</b></a>
 <a href="deer_lod.html"><b>自适应颗粒度骨架 · 切割变形</b></a>
 <a href="deer_refine.html"><b>细化来设计 · 实体化切割</b></a>
+<a href="deer_pattern.html"><b>纹饰谱上器 · 六层弧长 UV</b></a>
 <a href="independent.html"><b>独立件轨 · INDEP-01</b></a>
 <a href="engineering_v51_print.html"><b>打印校核册 v5.2</b></a>
 <a href="forms_v47.html">130 器型谱</a>
@@ -172,6 +173,11 @@ def index_html(n: int, families: int) -> str:
 灰椭圆按草图补成 <b>逐点 z=sqrt(r(y)²−x²) 真贴曲面的贴附 patch（不是挖孔）</b>、
 双杯并置为同一份 verts 的两个实例；各自 sha256 可复算，
 外壳 verts 一字不动，八件器物其余槽位留空不虚构。</p>
+<p style="font-size:13px;margin:6px 0"><b>纹饰谱上器（第 58 轮）</b>：
+把《制器尚象》门户的六层叙事口径规模化接到 19 件设计态——
+<a href="deer_pattern.html">逐件反算展开比与零畸变画幅高</a>、弧长 UV、
+单元数整除 seg 保证整圈相位、近方格子 109/114 带、回纹不上窄颈判据，
+<b>3264 单元 / 17860 纹饰线段</b>贴附在曲面外侧而不回写几何。</p>
 <p style="font-size:13px;margin:6px 0"><b>细化来设计（第 57 轮）</b>：
 剖面 v 维按曲率非均匀加行（30→60）、内凹<b>直接写进设计态 verts</b>
 成实体化切割变形、等深环由切中数加密到 12 条；
