@@ -1052,6 +1052,28 @@
         "Makefile#pattern-vessel",
         "docs/ITERATIONS.md"
       ]
+    },
+    {
+      "id": "G63",
+      "cue": "一型六相 / 单变量材质层 / 锁定项逐条点名 / 四阶段证据链 / 象层兑现",
+      "principle": "学到的口径要真用到手上项目，不是再出一张象层图。材质另立一层：只换材质与装饰，视角光线写死同一后缀，几何数据只存一份、六相仅是色相表；不说「形没漂」，要逐件点名 sha256/展开比/接缝/水密/锚点/行数/seg；渲染图证象、线框图证形没漂，两层分文件存、六款线框共用同一张校正版三视。案例轨四阶段（取证→判形→上纹→成器）每步留证据文件、口径、裁决与实时 sha256，哈希随文件变不写死旧值。兑现标「待做」的象层时，锚点必须由原图 RGB 阈值真实量测：相对窗按该件 bbox 归一、语义通道优先（≥8 px）、不足才三通道兜底，逐窗落命中数；「0 命中」先怀疑尺子错而不是断言原图无内容（B144）。贴附象层沿用 (v_arc, θ) 参数空间，不回写几何、不进任何判据；真实曲率/叶形如实登记为多段回转体逼近，不伪造精确曲面。校核六相时像素计数只证「变了」，要补平均 RGB 色差证「变成六种」（B145）",
+      "operator": "O3_判据有效性",
+      "status": "landed",
+      "landed": [
+        "src/deer_upgrade.py",
+        "src/verify_v61_browser.py",
+        "examples/v61/case.json",
+        "examples/v61/locks.json",
+        "examples/v61/stages.json",
+        "examples/v61/xiang_anchors.json",
+        "examples/v61/manifest.json",
+        "docs/deer_upgrade.html",
+        "docs/deer_upgrade/materials.svg",
+        "docs/deer_upgrade/triview.svg",
+        "tests/test_v61.py",
+        "Makefile#design-upgrade",
+        "docs/ITERATIONS.md"
+      ]
     }
   ]
 }

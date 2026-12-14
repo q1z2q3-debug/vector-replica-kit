@@ -1080,6 +1080,27 @@
       ],
       "landed_asset": "src/deer_pattern.py",
       "verification": "tests/test_v60.py + make pattern-vessel"
+    },
+    {
+      "id": "M36",
+      "name": "一型六相与单变量设计治理",
+      "kind": "meta",
+      "trigger": "一型六相 / 材质另立一层 / 锁定项逐条点名 / 四阶段证据链",
+      "solves": "deer_upgrade.py 六相材质层共用同一份 19 件 verts、7 项锁定逐件点名、四阶段 13 份实时 sha、象层锚点 RGB 阈值量测后贴附不回写几何",
+      "tools": [
+        "src/deer_upgrade.py",
+        "src/verify_v61_browser.py"
+      ],
+      "outputs": [
+        "docs/deer_upgrade.html",
+        "docs/deer_upgrade/materials.svg",
+        "docs/deer_upgrade/triview.svg",
+        "examples/v61/locks.json",
+        "examples/v61/stages.json",
+        "examples/v61/xiang_anchors.json"
+      ],
+      "landed_asset": "src/deer_upgrade.py",
+      "verification": "tests/test_v61.py + make design-upgrade"
     }
   ]
 }

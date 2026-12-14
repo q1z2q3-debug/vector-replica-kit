@@ -1,0 +1,82 @@
+{
+  "version": "6.1",
+  "kind": "design_upgrade_six_phases",
+  "track": "第 59 轮 · 鹿项目设计升级（一型六相 + 象层兑现 + 四阶段）",
+  "reading": "前五轮把 19 件分体回旋体从拆分、骨架锁死、颗粒度、实体化切割推到六层弧长 UV，但门户里最硬的两条还没落到鹿项目：一型六相的单变量原则（只换材质与装饰、视角光线写死、锁定项逐条点名、渲染图证象线框图证形没漂两层分开存），以及案例轨的四阶段证据链。本轮把这两条接上，同时兑现 NONREVOLVED 里一直标「象层叠加待做」的前三类：锚点由原图 RGB 阈值在骨架口径下真实量测，落到 (v_arc, θ) 参数空间贴附而不回写几何；第四类真实曲率/叶形如实登记为多段回转体逼近，不伪造。",
+  "phases": [
+    "素白瓷",
+    "青花",
+    "釉里红",
+    "汝窑开片",
+    "描金",
+    "几何彩陶"
+  ],
+  "view_suffix": "yaw0.35_pitch0.12_light_fixed",
+  "anchors": {
+    "path": "examples/v61/xiang_anchors.json",
+    "total": 11,
+    "pixels": 14909,
+    "sha256": "e05fab7d1e78f493c8308dae6dff1c82901cadd5c9f241bc422f0a52d3eedd1f"
+  },
+  "locks": {
+    "path": "examples/v61/locks.json",
+    "fields": [
+      "sha256_verts",
+      "unwrap_ratio",
+      "seam_ratio",
+      "watertight",
+      "center",
+      "rows_design",
+      "seg"
+    ],
+    "parts": 19,
+    "all_match_v59": true,
+    "sha256": "3fc766ed6ffad27c07ea9de3e347935c10ddb71a13ea2167ef3f1426995d53d4"
+  },
+  "stages": {
+    "path": "examples/v61/stages.json",
+    "count": 4,
+    "evidence_sha256": 13
+  },
+  "case": {
+    "path": "examples/v61/case.json",
+    "parts": 19,
+    "totals": {
+      "design_vertices": 127200,
+      "phases": 6,
+      "xiang_anchors": 11,
+      "xiang_segments": 176,
+      "xiang_pixels_measured": 14909
+    },
+    "sha256": "abfa43e1a5755ea3f822d79fa17d7d78e438ba0c54ff6f56b4081d2bfd5af31c"
+  },
+  "products": {
+    "page": {
+      "path": "docs/deer_upgrade.html",
+      "bytes": 8767887,
+      "offline": {
+        "external_refs": 4,
+        "real_external": 0,
+        "ok": true,
+        "bad_examples": [],
+        "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+      }
+    },
+    "materials": {
+      "path": "docs/deer_upgrade/materials.svg",
+      "bytes": 22972
+    },
+    "triview": {
+      "path": "docs/deer_upgrade/triview.svg",
+      "bytes": 3286172
+    }
+  },
+  "non_revolved_features": [
+    "额上蓝色水滴、眉眼、腮红、嘴、鼻（正视图）——五官为象层叠加，不进回转几何",
+    "腹部蓝色点斑与泪滴、臂上圆形臂章、背部斑（背视/侧视）——装饰不进几何",
+    "白色描边与黑色轮廓线、头身衔接处的尖角下颌——轮廓风格不参数化",
+    "鹿角的真实弯钩曲率、耳尖的叶形收尖——由多段回转体逼近，非精确曲面"
+  ],
+  "registry_130_untouched": true,
+  "declaration": "六相材质层只换色相与装饰、视角光线写死同一后缀；几何取自同一份设计态 verts，逐件 sha256 锁定；象层锚点由 RGB 阈值粗量测后贴附，不回写几何；渲染象层与线框形层分文件存；不并入 130 registry；程序化色相非 30 卷真迹；粗量测非逐点实测复原；不宣称审美提升"
+}

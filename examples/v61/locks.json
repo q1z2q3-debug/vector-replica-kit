@@ -1,0 +1,303 @@
+{
+  "kind": "single_variable_locks",
+  "principle": "锁定项逐条点名（不说『壶型不变』）；六相只换材质与装饰，视角光线写死同一后缀",
+  "view_suffix": "yaw0.35_pitch0.12_light_fixed",
+  "fields": [
+    "sha256_verts",
+    "unwrap_ratio",
+    "seam_ratio",
+    "watertight",
+    "center",
+    "rows_design",
+    "seg"
+  ],
+  "parts": [
+    {
+      "key": "head",
+      "sha256_verts": "4b143a5eeaf5ecbba789b938cb68c3c488602a5b1955bcd6779095ef0947d452",
+      "unwrap_ratio": 3.408,
+      "seam_ratio": 1.0,
+      "watertight": true,
+      "center": [
+        -1.0,
+        71.14,
+        0.0
+      ],
+      "rows_design": 60,
+      "seg": 104,
+      "sha256_matches_v59": true
+    },
+    {
+      "key": "body",
+      "sha256_verts": "7b95df59bc2c4e36108d943bc257780abe7058200cf4540be094b1702c1a4619",
+      "unwrap_ratio": 5.221,
+      "seam_ratio": 1.0,
+      "watertight": true,
+      "center": [
+        2.0,
+        -219.94,
+        0.0
+      ],
+      "rows_design": 60,
+      "seg": 156,
+      "sha256_matches_v59": true
+    },
+    {
+      "key": "arm_L",
+      "sha256_verts": "ef14b1fb4a31bdef49c5540a6ffb3563afc7c1d90d046dd56589728db81ca346",
+      "unwrap_ratio": 1.0322,
+      "seam_ratio": 1.0,
+      "watertight": true,
+      "center": [
+        -138.28,
+        -244.99,
+        0.0
+      ],
+      "rows_design": 60,
+      "seg": 48,
+      "sha256_matches_v59": true
+    },
+    {
+      "key": "arm_R",
+      "sha256_verts": "b986c6c41a7d4b7e6927974d9718a111cb6ce9c18332903d549b6c9851ab2158",
+      "unwrap_ratio": 1.0908,
+      "seam_ratio": 1.0,
+      "watertight": true,
+      "center": [
+        139.28,
+        -241.98,
+        0.0
+      ],
+      "rows_design": 60,
+      "seg": 48,
+      "sha256_matches_v59": true
+    },
+    {
+      "key": "leg_L",
+      "sha256_verts": "89fafee6b6117a6fd4fc8d8ff17bfdd6b7ebabeb77c4461b0472029d9ae466c8",
+      "unwrap_ratio": 2.3562,
+      "seam_ratio": 1.0,
+      "watertight": true,
+      "center": [
+        -59.12,
+        -394.29,
+        0.0
+      ],
+      "rows_design": 60,
+      "seg": 72,
+      "sha256_matches_v59": true
+    },
+    {
+      "key": "leg_R",
+      "sha256_verts": "6e8cd26c1771d9f5c06724eb4f98c350d87a788f160f947073c1b5e6f60fbf50",
+      "unwrap_ratio": 2.6109,
+      "seam_ratio": 1.0,
+      "watertight": true,
+      "center": [
+        63.13,
+        -394.29,
+        0.0
+      ],
+      "rows_design": 60,
+      "seg": 80,
+      "sha256_matches_v59": true
+    },
+    {
+      "key": "foot_L",
+      "sha256_verts": "9fb0ebaac097e41977e244f47a15121b058f6bef96a61637c4f08c396bf9a5b6",
+      "unwrap_ratio": 5.009,
+      "seam_ratio": 1.0,
+      "watertight": true,
+      "center": [
+        -38.08,
+        -485.97,
+        0.0
+      ],
+      "rows_design": 60,
+      "seg": 152,
+      "sha256_matches_v59": true
+    },
+    {
+      "key": "foot_R",
+      "sha256_verts": "80a7b14f52698fe605dcc53acc7ddd19e8ab137fcb2799c0980eb9c283c51a71",
+      "unwrap_ratio": 5.009,
+      "seam_ratio": 1.0,
+      "watertight": true,
+      "center": [
+        61.12,
+        -485.97,
+        0.0
+      ],
+      "rows_design": 60,
+      "seg": 152,
+      "sha256_matches_v59": true
+    },
+    {
+      "key": "ear_L",
+      "sha256_verts": "055d8320da6ca1a7cbd69e3f92af7978cc33e8be87bae0009a919dd22f7b2077",
+      "unwrap_ratio": 3.5175,
+      "seam_ratio": 1.0,
+      "watertight": true,
+      "center": [
+        -210.42,
+        154.31,
+        0.0
+      ],
+      "rows_design": 60,
+      "seg": 104,
+      "sha256_matches_v59": true
+    },
+    {
+      "key": "ear_R",
+      "sha256_verts": "ec053d938f09687b2326dd7d511d8badd780e74f60d1de57704765a72427dd28",
+      "unwrap_ratio": 3.6208,
+      "seam_ratio": 1.0,
+      "watertight": true,
+      "center": [
+        209.92,
+        154.81,
+        0.0
+      ],
+      "rows_design": 60,
+      "seg": 108,
+      "sha256_matches_v59": true
+    },
+    {
+      "key": "antler_L_1",
+      "sha256_verts": "71c3f98ae7d4251bf2956fc3eb64158c9a4f7a0a66da54604bc5c60992378248",
+      "unwrap_ratio": 6.2529,
+      "seam_ratio": 1.0,
+      "watertight": true,
+      "center": [
+        -92.69,
+        269.04,
+        0.0
+      ],
+      "rows_design": 60,
+      "seg": 188,
+      "sha256_matches_v59": true
+    },
+    {
+      "key": "antler_L_2",
+      "sha256_verts": "84252efd2651ef98800a9eae88bd457b0c81ca61529ce54f989f4d162fafebdc",
+      "unwrap_ratio": 3.8691,
+      "seam_ratio": 1.0,
+      "watertight": true,
+      "center": [
+        -132.26,
+        358.72,
+        0.0
+      ],
+      "rows_design": 60,
+      "seg": 116,
+      "sha256_matches_v59": true
+    },
+    {
+      "key": "antler_L_3",
+      "sha256_verts": "9364c0360a532313adb831810d762a8b8e980c18e594e7f3925d746cb6655610",
+      "unwrap_ratio": 3.4703,
+      "seam_ratio": 1.0,
+      "watertight": true,
+      "center": [
+        -130.26,
+        448.9,
+        0.0
+      ],
+      "rows_design": 60,
+      "seg": 104,
+      "sha256_matches_v59": true
+    },
+    {
+      "key": "antler_L_branch",
+      "sha256_verts": "181213eb36bceea4262ba66e4c51e7012eba41c5ea339830fab2e1364f1428fb",
+      "unwrap_ratio": 2.8274,
+      "seam_ratio": 1.0,
+      "watertight": true,
+      "center": [
+        -154.81,
+        316.13,
+        0.0
+      ],
+      "rows_design": 60,
+      "seg": 84,
+      "sha256_matches_v59": true
+    },
+    {
+      "key": "antler_R_1",
+      "sha256_verts": "6eca32ceee276a2629ac90a1d8c4eb89141a914e78b3c4cdc2432545e3edf973",
+      "unwrap_ratio": 6.3623,
+      "seam_ratio": 1.0,
+      "watertight": true,
+      "center": [
+        95.19,
+        269.04,
+        0.0
+      ],
+      "rows_design": 60,
+      "seg": 192,
+      "sha256_matches_v59": true
+    },
+    {
+      "key": "antler_R_2",
+      "sha256_verts": "1b298af0471f9c97311dc5903d71738889a4dd2a02ad5a740de13f82c754b420",
+      "unwrap_ratio": 3.8691,
+      "seam_ratio": 1.0,
+      "watertight": true,
+      "center": [
+        136.27,
+        358.72,
+        0.0
+      ],
+      "rows_design": 60,
+      "seg": 116,
+      "sha256_matches_v59": true
+    },
+    {
+      "key": "antler_R_3",
+      "sha256_verts": "dbafd10c744b8e4074b8dc2f7854a4c2efc471a42845c2509bb60bd4d5e30458",
+      "unwrap_ratio": 3.4743,
+      "seam_ratio": 1.0,
+      "watertight": true,
+      "center": [
+        134.77,
+        448.4,
+        0.0
+      ],
+      "rows_design": 60,
+      "seg": 104,
+      "sha256_matches_v59": true
+    },
+    {
+      "key": "antler_R_branch",
+      "sha256_verts": "d72c62b1e8065a98c13702bae12ba75bb374e14b005f5c150a990e3a1c0c5cc6",
+      "unwrap_ratio": 2.7882,
+      "seam_ratio": 1.0,
+      "watertight": true,
+      "center": [
+        159.32,
+        316.13,
+        0.0
+      ],
+      "rows_design": 60,
+      "seg": 84,
+      "sha256_matches_v59": true
+    },
+    {
+      "key": "tail",
+      "sha256_verts": "284d4d2131a72e7b9bfe76e8906e2eba1678a6a1a971a13fd8adc42921be3b2a",
+      "unwrap_ratio": 3.6652,
+      "seam_ratio": 1.0,
+      "watertight": true,
+      "center": [
+        0.0,
+        -290.58,
+        -150.0
+      ],
+      "rows_design": 60,
+      "seg": 108,
+      "sha256_matches_v59": true
+    }
+  ],
+  "declared_invariant": "六相切换前后 locks 集合完全相同",
+  "all_match_v59": true
+}

@@ -1,0 +1,317 @@
+{
+  "kind": "xiang_anchor_measurements",
+  "image": "examples/v56/view_front.jpg",
+  "caliber": "骨架口径 616×1014（measurements.json 同口径）",
+  "thresholds": {
+    "blue": "B>R+28 & B>G+12 & B>105",
+    "dark": "R,G<95 & B<110",
+    "pink": "R>G+22 & R>B+14 & R>135"
+  },
+  "windows": [
+    {
+      "key": "head",
+      "kind": "额上蓝色水滴",
+      "rel": [
+        0.32,
+        0.0,
+        0.68,
+        0.3
+      ],
+      "hint": "blue",
+      "n": 1,
+      "box_abs_px": [
+        228,
+        229,
+        385,
+        349
+      ],
+      "channel_hits": {
+        "blue": 1536,
+        "dark": 644,
+        "pink": 0
+      },
+      "channel_selected": "blue",
+      "channel_hint_was": "blue",
+      "channel_adaptive_used": false,
+      "measured_pixels": 1536,
+      "centers_found": 1,
+      "anchors": [
+        {
+          "px": [
+            309.9,
+            327.9
+          ],
+          "hits": 1536,
+          "v_arc": 0.2466,
+          "theta_deg": 0.76,
+          "rule": "y→v_arc 线性归一；asin((x−cx)/half_w)→正面半圈 θ"
+        }
+      ],
+      "source": "view_front.jpg resize→(616,1014)，RGB 阈值分色",
+      "note": "相对窗按该件 bbox_px 归一；语义 hint 命中 ≥8 优先、不足才取三通道最多者兜底；粗量测读数非逐点实测复原；命中为 0 时该窗不产贴附相"
+    },
+    {
+      "key": "head",
+      "kind": "眉眼",
+      "rel": [
+        0.12,
+        0.24,
+        0.88,
+        0.56
+      ],
+      "hint": "dark",
+      "n": 2,
+      "box_abs_px": [
+        142,
+        325,
+        471,
+        453
+      ],
+      "channel_hits": {
+        "blue": 4556,
+        "dark": 4368,
+        "pink": 15
+      },
+      "channel_selected": "dark",
+      "channel_hint_was": "dark",
+      "channel_adaptive_used": false,
+      "measured_pixels": 4368,
+      "centers_found": 2,
+      "anchors": [
+        {
+          "px": [
+            199.1,
+            433.7
+          ],
+          "hits": 2162,
+          "v_arc": 0.5105,
+          "theta_deg": -29.74,
+          "rule": "y→v_arc 线性归一；asin((x−cx)/half_w)→正面半圈 θ"
+        },
+        {
+          "px": [
+            418.7,
+            434.2
+          ],
+          "hits": 2206,
+          "v_arc": 0.5117,
+          "theta_deg": 30.9,
+          "rule": "y→v_arc 线性归一；asin((x−cx)/half_w)→正面半圈 θ"
+        }
+      ],
+      "source": "view_front.jpg resize→(616,1014)，RGB 阈值分色",
+      "note": "相对窗按该件 bbox_px 归一；语义 hint 命中 ≥8 优先、不足才取三通道最多者兜底；粗量测读数非逐点实测复原；命中为 0 时该窗不产贴附相"
+    },
+    {
+      "key": "head",
+      "kind": "腮红",
+      "rel": [
+        0.04,
+        0.34,
+        0.96,
+        0.72
+      ],
+      "hint": "pink",
+      "n": 2,
+      "box_abs_px": [
+        107,
+        365,
+        506,
+        517
+      ],
+      "channel_hits": {
+        "blue": 4764,
+        "dark": 10550,
+        "pink": 105
+      },
+      "channel_selected": "pink",
+      "channel_hint_was": "pink",
+      "channel_adaptive_used": false,
+      "measured_pixels": 105,
+      "centers_found": 2,
+      "anchors": [
+        {
+          "px": [
+            196.4,
+            473.7
+          ],
+          "hits": 43,
+          "v_arc": 0.6102,
+          "theta_deg": -30.56,
+          "rule": "y→v_arc 线性归一；asin((x−cx)/half_w)→正面半圈 θ"
+        },
+        {
+          "px": [
+            413.1,
+            484.4
+          ],
+          "hits": 62,
+          "v_arc": 0.6369,
+          "theta_deg": 29.2,
+          "rule": "y→v_arc 线性归一；asin((x−cx)/half_w)→正面半圈 θ"
+        }
+      ],
+      "source": "view_front.jpg resize→(616,1014)，RGB 阈值分色",
+      "note": "相对窗按该件 bbox_px 归一；语义 hint 命中 ≥8 优先、不足才取三通道最多者兜底；粗量测读数非逐点实测复原；命中为 0 时该窗不产贴附相"
+    },
+    {
+      "key": "head",
+      "kind": "嘴鼻",
+      "rel": [
+        0.28,
+        0.52,
+        0.72,
+        0.92
+      ],
+      "hint": "dark",
+      "n": 1,
+      "box_abs_px": [
+        211,
+        437,
+        402,
+        597
+      ],
+      "channel_hits": {
+        "blue": 793,
+        "dark": 5354,
+        "pink": 592
+      },
+      "channel_selected": "dark",
+      "channel_hint_was": "dark",
+      "channel_adaptive_used": false,
+      "measured_pixels": 5354,
+      "centers_found": 1,
+      "anchors": [
+        {
+          "px": [
+            299.4,
+            494.0
+          ],
+          "hits": 5354,
+          "v_arc": 0.6608,
+          "theta_deg": -2.0,
+          "rule": "y→v_arc 线性归一；asin((x−cx)/half_w)→正面半圈 θ"
+        }
+      ],
+      "source": "view_front.jpg resize→(616,1014)，RGB 阈值分色",
+      "note": "相对窗按该件 bbox_px 归一；语义 hint 命中 ≥8 优先、不足才取三通道最多者兜底；粗量测读数非逐点实测复原；命中为 0 时该窗不产贴附相"
+    },
+    {
+      "key": "body",
+      "kind": "腹部点斑与泪滴",
+      "rel": [
+        0.1,
+        0.2,
+        0.9,
+        0.88
+      ],
+      "hint": "dark",
+      "n": 7,
+      "box_abs_px": [
+        170,
+        656,
+        449,
+        798
+      ],
+      "channel_hits": {
+        "blue": 0,
+        "dark": 1685,
+        "pink": 83
+      },
+      "channel_selected": "dark",
+      "channel_hint_was": "dark",
+      "channel_adaptive_used": false,
+      "measured_pixels": 1685,
+      "centers_found": 4,
+      "anchors": [
+        {
+          "px": [
+            186.3,
+            711.0
+          ],
+          "hits": 689,
+          "v_arc": 0.4263,
+          "theta_deg": -45.14,
+          "rule": "y→v_arc 线性归一；asin((x−cx)/half_w)→正面半圈 θ"
+        },
+        {
+          "px": [
+            218.9,
+            704.2
+          ],
+          "hits": 183,
+          "v_arc": 0.3905,
+          "theta_deg": -31.47,
+          "rule": "y→v_arc 线性归一；asin((x−cx)/half_w)→正面半圈 θ"
+        },
+        {
+          "px": [
+            400.0,
+            702.0
+          ],
+          "hits": 178,
+          "v_arc": 0.3789,
+          "theta_deg": 31.05,
+          "rule": "y→v_arc 线性归一；asin((x−cx)/half_w)→正面半圈 θ"
+        },
+        {
+          "px": [
+            431.5,
+            716.2
+          ],
+          "hits": 635,
+          "v_arc": 0.4537,
+          "theta_deg": 44.13,
+          "rule": "y→v_arc 线性归一；asin((x−cx)/half_w)→正面半圈 θ"
+        }
+      ],
+      "source": "view_front.jpg resize→(616,1014)，RGB 阈值分色",
+      "note": "相对窗按该件 bbox_px 归一；语义 hint 命中 ≥8 优先、不足才取三通道最多者兜底；粗量测读数非逐点实测复原；命中为 0 时该窗不产贴附相"
+    },
+    {
+      "key": "arm_L",
+      "kind": "臂上圆形臂章",
+      "rel": [
+        0.05,
+        0.2,
+        0.95,
+        0.8
+      ],
+      "hint": "blue",
+      "n": 1,
+      "box_abs_px": [
+        139,
+        681,
+        200,
+        807
+      ],
+      "channel_hits": {
+        "blue": 0,
+        "dark": 1861,
+        "pink": 30
+      },
+      "channel_selected": "dark",
+      "channel_hint_was": "blue",
+      "channel_adaptive_used": true,
+      "measured_pixels": 1861,
+      "centers_found": 1,
+      "anchors": [
+        {
+          "px": [
+            155.4,
+            720.7
+          ],
+          "hits": 1861,
+          "v_arc": 0.4142,
+          "theta_deg": -25.04,
+          "rule": "y→v_arc 线性归一；asin((x−cx)/half_w)→正面半圈 θ"
+        }
+      ],
+      "source": "view_front.jpg resize→(616,1014)，RGB 阈值分色",
+      "note": "相对窗按该件 bbox_px 归一；语义 hint 命中 ≥8 优先、不足才取三通道最多者兜底；粗量测读数非逐点实测复原；命中为 0 时该窗不产贴附相"
+    }
+  ],
+  "total_anchors": 11,
+  "total_pixels": 14909,
+  "not_geometric": "鹿角的真实弯钩曲率、耳尖的叶形收尖——由多段回转体逼近，非精确曲面"
+}

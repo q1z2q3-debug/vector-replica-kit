@@ -1,0 +1,73 @@
+{
+  "kind": "case_track_four_stages",
+  "source": "《制器尚象》案例轨：取证、判形、上纹、成器，每一步的裁决与证据都留在工程目录",
+  "stages": [
+    {
+      "stage": 1,
+      "name": "取证",
+      "rule": "原图三视 RGB 阈值分白/蓝主体，逐 5px 行半宽；象层分色量测",
+      "evidence": [
+        "examples/v56/measurements.json",
+        "examples/v57/skeleton.json#row_width_front",
+        "examples/v61/xiang_anchors.json"
+      ],
+      "sha256": {
+        "examples/v56/measurements.json": "22f6db016d97d408731685c41914da3349c59fedc4f99a3c46534cb63042d32a",
+        "examples/v57/skeleton.json#row_width_front": "c42674c0a9598980da8b1571c011d19b1f33863bec804255fbd774d7712b0e89",
+        "examples/v61/xiang_anchors.json": "e05fab7d1e78f493c8308dae6dff1c82901cadd5c9f241bc422f0a52d3eedd1f"
+      },
+      "verdict": "粗量测读数为口径非逐点实测复原；命中 0 的窗不产贴附相"
+    },
+    {
+      "stage": 2,
+      "name": "判形",
+      "rule": "19 件骨架固定锚点 + 局部窗行半宽修剪 + 曲率加权非均匀剖面",
+      "evidence": [
+        "examples/v57/skeleton.json",
+        "examples/v59/refine_plan.json",
+        "examples/v59/case.json"
+      ],
+      "sha256": {
+        "examples/v57/skeleton.json": "c42674c0a9598980da8b1571c011d19b1f33863bec804255fbd774d7712b0e89",
+        "examples/v59/refine_plan.json": "958a84837af2b81e2bcb11e320af577fe539ef92d9b219db9ba0cf26e7af9b52",
+        "examples/v59/case.json": "770d43b7f872ba63b9ea44360b86683fc97c71c133f6a86b508db7c6b0bfb872"
+      },
+      "verdict": "剖面 30→60 行单调细化；曲率 MAE ≤ 均匀，4 件如实退回均匀加行"
+    },
+    {
+      "stage": 3,
+      "name": "上纹",
+      "rule": "六层叙事按弧长 UV 绕整圈；单元数整除 seg；近方格子与回纹上颈判据",
+      "evidence": [
+        "examples/v60/pattern_plan.json",
+        "examples/v60/case.json",
+        "docs/deer_pattern/scroll.svg"
+      ],
+      "sha256": {
+        "examples/v60/pattern_plan.json": "f356151f4e6b0b787bbd72079eab44c62d7523e04e6e2cbcc6161b5e44597237",
+        "examples/v60/case.json": "bc6cad9701a5f64323187961bea3ce14ad791bd4cb1062663bf3445b37f7672c",
+        "docs/deer_pattern/scroll.svg": "8df486e704f63db011dee386b15a885835d66d07f50fc97ccf294a6bc5080e81"
+      },
+      "verdict": "3264 单元 / 17860 线段贴附曲面外侧，不回写几何"
+    },
+    {
+      "stage": 4,
+      "name": "成器",
+      "rule": "实体化切割 + 端盖闭合 + 一型六相材质层 + 单变量锁定项",
+      "evidence": [
+        "examples/v61/case.json",
+        "examples/v61/locks.json",
+        "docs/deer_upgrade/materials.svg",
+        "docs/deer_upgrade/triview.svg"
+      ],
+      "sha256": {
+        "examples/v61/case.json": "abfa43e1a5755ea3f822d79fa17d7d78e438ba0c54ff6f56b4081d2bfd5af31c",
+        "examples/v61/locks.json": "3fc766ed6ffad27c07ea9de3e347935c10ddb71a13ea2167ef3f1426995d53d4",
+        "docs/deer_upgrade/materials.svg": "3ef609f023d0edec18a48a79f32b98994625ecff016e9a61f0e8b8231cdbd3e9",
+        "docs/deer_upgrade/triview.svg": "28b53bdad88d18b5d19cfa75d5de5fa54fa3f1109d7033870f4d1e2ecba383ad"
+      },
+      "verdict": "渲染象层与线框形层分开存；19/19 水密、接缝 1.0000"
+    }
+  ],
+  "stage_count": 4
+}

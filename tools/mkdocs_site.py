@@ -137,6 +137,7 @@ def index_html(n: int, families: int) -> str:
 <a href="deer_lod.html"><b>自适应颗粒度骨架 · 切割变形</b></a>
 <a href="deer_refine.html"><b>细化来设计 · 实体化切割</b></a>
 <a href="deer_pattern.html"><b>纹饰谱上器 · 六层弧长 UV</b></a>
+<a href="deer_upgrade.html"><b>设计升级 · 一型六相</b></a>
 <a href="independent.html"><b>独立件轨 · INDEP-01</b></a>
 <a href="engineering_v51_print.html"><b>打印校核册 v5.2</b></a>
 <a href="forms_v47.html">130 器型谱</a>
@@ -173,6 +174,12 @@ def index_html(n: int, families: int) -> str:
 灰椭圆按草图补成 <b>逐点 z=sqrt(r(y)²−x²) 真贴曲面的贴附 patch（不是挖孔）</b>、
 双杯并置为同一份 verts 的两个实例；各自 sha256 可复算，
 外壳 verts 一字不动，八件器物其余槽位留空不虚构。</p>
+<p style="font-size:13px;margin:6px 0"><b>设计升级（第 59 轮）</b>：
+把门户「方法与边界」真正用到 19 件设计态——
+<a href="deer_upgrade.html">一型六相单变量</a>（只换材质与装饰、
+视角光线写死同一后缀）、<b>7 项锁定逐件点名</b>、
+四阶段证据链、象层锚点由 RGB 阈值真实量测后贴附不回写几何；
+四档 × 六相可切、M 键换相。</p>
 <p style="font-size:13px;margin:6px 0"><b>纹饰谱上器（第 58 轮）</b>：
 把《制器尚象》门户的六层叙事口径规模化接到 19 件设计态——
 <a href="deer_pattern.html">逐件反算展开比与零畸变画幅高</a>、弧长 UV、

@@ -1,0 +1,56 @@
+{
+  "kind": "deer_upgrade_browser_check",
+  "passed": true,
+  "checks": {
+    "title": true,
+    "inline_images_decoded": true,
+    "reading_visible": true,
+    "six_phase_buttons": 6,
+    "four_doc_buttons": 4,
+    "lock_rows": 20,
+    "stage_rows": 5,
+    "inline_model_parts": true,
+    "inline_six_phases": true,
+    "single_variable_structure": true,
+    "inline_pattern_matches_case": true,
+    "inline_xiang_matches_case": true,
+    "phase_only_colors": true,
+    "group_buttons": 7,
+    "stage_in_viewport": true,
+    "doc_pixels": {
+      "d1": 19489,
+      "d2": 26918,
+      "d3": 27019
+    },
+    "four_docs_visible": true,
+    "phase_pixels": {
+      "P1": 38678,
+      "P2": 38678,
+      "P3": 38678,
+      "P4": 38678,
+      "P5": 38678
+    },
+    "phase_mean_color_diff": {
+      "P1": 4.4193,
+      "P2": 3.3824,
+      "P3": 1.6426,
+      "P4": 3.4278,
+      "P5": 3.0056
+    },
+    "six_phases_visible": true,
+    "six_phases_are_distinct": true,
+    "m_key_switches_phase": true,
+    "doc_restore_pixels": 0,
+    "doc_restore_ok": true,
+    "antler_group_found": true,
+    "group_toggle_pixels": 10088,
+    "group_toggle_changed": true,
+    "group_restore_ok": true,
+    "drag_pixels": 40373,
+    "drag_pixels_changed": true,
+    "buttons_toggled": true,
+    "console_errors": [],
+    "zero_console_errors": true
+  },
+  "note": "四档 × 六相真实像素差 + M 键 + 单变量结构断言（几何一份、phases 仅色相）+ 组开关 + 拖拽"
+}
