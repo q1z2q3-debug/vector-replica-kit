@@ -41,13 +41,13 @@ P = {
     "knob_r": 0.440, "y_knob_c": 8.020,
     # 挂钩耳
     "ear_x": 4.380, "ear_w": 0.860, "ear_y0": 6.300, "ear_y1": 7.74,
-    "ear_t": 0.800, "ear_top_r": 0.400, "ear_hole_w": 0.000, "ear_hole_h": 0.000, "ear_hole_y": 7.05,
+    "ear_t": 0.800, "ear_top_r": 0.400, "ear_hole_w": 0.000, "ear_hole_h": 0.000, "ear_hole_y": 6.900,
     "ear_foot_w": 0.980, "ear_foot_t": 0.620, "ear_foot_h": 0.300,
-    "hook_R": 0.780, "hook_r": 0.150, "hook_rz": 0.295, "hook_sq": 0.920, "hook_cusp": 0.40, "hook_rise": 0.10, "hook_cusp_pow": 3.0,
+    "hook_R": 0.780, "hook_r": 0.150, "hook_rz": 0.295, "hook_sq": 0.920, "hook_cusp": 0.220, "hook_rise": 0.10, "hook_cusp_pow": 3.0,
     "eye_R": 0.360, "eye_r": 0.250,
     # 提梁
     "bail_leg_x": 3.980, "bail_head_cy": 9.350,
-    "bail_foot_x": 3.980, "bail_foot_y": 7.700, "bail_knee_h": 0.480,
+    "bail_foot_x": 3.980, "bail_foot_y": 7.660, "bail_knee_h": 0.480,
     "bail_R": 4.630, "bail_cy": 8.926, "bail_cx": 0.10, "bail_r": 0.300, "bail_r_end": 0.158,
     "bail_apex": 13.553,
     # 缠绳
