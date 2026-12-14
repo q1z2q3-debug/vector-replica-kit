@@ -73,6 +73,8 @@ def main():
            "spout_IoU": round(iou, 4),
            "row_dev_right_px": dev,
            "mae_right_px": round(float(np.mean([abs(v) for _, v in dev])) if dev else 0, 2)}
+    json.dump({"iou": round(out["spout_IoU"], 4), "mae": round(out["mae_right_px"], 2)},
+              open(os.path.join(ROOT, "out", "bore", "spout_iou.json"), "w", encoding="utf-8"))
     print(json.dumps(out, ensure_ascii=False))
     return out
 

@@ -145,16 +145,23 @@ def sweep(path: Sequence[Sequence[float]], radius: float, seg: int = 12,
         tx, ty, tz = b[0] - a[0], b[1] - a[1], b[2] - a[2]
         L = math.sqrt(tx * tx + ty * ty + tz * tz) or 1.0
         T = (tx / L, ty / L, tz / L)
-        # 参考向量：与 T 不平行的全局轴
-        ref = (0.0, 1.0, 0.0) if abs(T[1]) < 0.9 else (1.0, 0.0, 0.0)
-        N = (T[1] * ref[2] - T[2] * ref[1], T[2] * ref[0] - T[0] * ref[2], T[0] * ref[1] - T[1] * ref[0])
-        LN = math.sqrt(sum(c * c for c in N)) or 1.0
-        N = (N[0] / LN, N[1] / LN, N[2] / LN)
-        B = (T[1] * N[2] - T[2] * N[1], T[2] * N[0] - T[0] * N[2], T[0] * N[1] - T[1] * N[0])
+        # 旋转最小化标架（真平行输运）：把上一环的法线投影到本次法平面再归一。
+        # 旧写法按 |T[1]|<0.9 在 (0,1,0)/(1,0,0) 之间切参考轴，切线趋竖直时会整环滚 90°，
+        # 管子被拧出内非法线 —— 提梁贴耳那段发黑就是这个。
+        N = None
         if prev_n is not None:
-            # 平行输运：翻转以保证不扭
-            if sum(N[k] * prev_n[k] for k in range(3)) < 0:
-                N = (-N[0], -N[1], -N[2])
+            d = sum(prev_n[k] * T[k] for k in range(3))
+            cand = (prev_n[0] - T[0] * d, prev_n[1] - T[1] * d, prev_n[2] - T[2] * d)
+            LC = math.sqrt(sum(c * c for c in cand))
+            if LC > 1e-6:
+                N = (cand[0] / LC, cand[1] / LC, cand[2] / LC)
+        if N is None:
+            ref = (0.0, 1.0, 0.0) if abs(T[1]) < 0.9 else (1.0, 0.0, 0.0)
+            N = (T[1] * ref[2] - T[2] * ref[1], T[2] * ref[0] - T[0] * ref[2],
+                 T[0] * ref[1] - T[1] * ref[0])
+            LN = math.sqrt(sum(c * c for c in N)) or 1.0
+            N = (N[0] / LN, N[1] / LN, N[2] / LN)
+        B = (T[1] * N[2] - T[2] * N[1], T[2] * N[0] - T[0] * N[2], T[0] * N[1] - T[1] * N[0])
         prev_n = N
         r = radius if radii is None else radii[i]
         ring = []

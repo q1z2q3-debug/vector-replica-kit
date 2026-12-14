@@ -27,7 +27,10 @@ def main():
                     scale=FC.UPX, center=(0.0, 6.8), smooth=True)
     m = np.asarray(img.convert("L")) < 225
     got, _ = FC.norm_model(m)
-    print("%.4f" % FC.iou(ref, got))
+    v = FC.iou(ref, got)
+    json.dump({"iou": round(v, 4)},
+              open(os.path.join(ROOT, "out", "bore", "front_iou.json"), "w", encoding="utf-8"))
+    print("%.4f" % v)
 
 
 if __name__ == "__main__":

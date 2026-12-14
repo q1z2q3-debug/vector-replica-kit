@@ -103,6 +103,33 @@ DATA.groups.forEach((g, gi) => {
   const m = new THREE.Mesh(geo, mat); m.userData.gi = gi; m.userData.cat = g.cat;
   grp.add(m); meshes.push(m);
 });
+// 印面铭文：canvas 贴片 —— 几何做不出五字阴文，碑形边框线与「般若自在燒」在这里落
+(function(){
+  const P = DATA.seal, D = P.d;
+  const cv = document.createElement('canvas');
+  cv.width = 512; cv.height = 1536;
+  const c = cv.getContext('2d');
+  const w = 512, h = 1536;
+  c.strokeStyle = 'rgba(64,60,54,0.90)'; c.lineWidth = 7;
+  c.beginPath();
+  c.moveTo(24, h-24); c.lineTo(24, w/2-24);
+  c.arc(w/2, w/2-24, w/2 - 24, Math.PI, 0);
+  c.lineTo(w-24, h-24); c.closePath(); c.stroke();
+  const txt = '\u822c\u82e5\u81ea\u5728\u71d2';
+  c.fillStyle = 'rgba(44,42,38,0.94)';
+  c.font = '600 142px "Songti SC","SimSun","Noto Serif CJK SC",serif';
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  const n = txt.length, top = 300, bot = h - 190, step = (bot - top) / n;
+  for (let i = 0; i < n; i++) c.fillText(txt[i], w/2, top + step*(i+0.5));
+  const tex = new THREE.CanvasTexture(cv);
+  const g2 = new THREE.PlaneGeometry(P.w*0.995, P.h*0.995);
+  const m2 = new THREE.MeshStandardMaterial({map: tex, transparent: true, roughness: 0.96,
+    metalness: 0.0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3});
+  const plane = new THREE.Mesh(g2, m2);
+  plane.position.set(P.x, P.y, D/2 + 0.0215);
+  plane.userData.gi = -1; plane.userData.cat = '\u5370';
+  grp.add(plane); meshes.push(plane);
+})();
 // 包围盒 → 相机
 const bb = new THREE.Box3().setFromObject(grp);
 const ctr = bb.getCenter(new THREE.Vector3());
@@ -208,14 +235,18 @@ def main():
         ["体宽 / 深", f'{geo.get("body_w", 10.0):.3f} / {geo.get("body_d", 9.109):.3f}'],
         ["身高（至檐口）", f'{geo.get("body_h", 6.176):.3f}'],
         ["平台高 / 宽", f'7.542 / {geo.get("plat_w", 5.252):.3f}'],
-        ["盖 φ", "4.307"], ["钮 φ / 心高", "1.050 / 8.150"],
-        ["耳心 / 板", "±4.430 / 0.92×1.40"],
+        ["盖（圆角方）", "4.88 × 4.45"], ["钮 φ / 心高", "0.880 / 8.020"],
+        ["耳心 / 板", "±4.380 / 0.80×1.18"],
         ["梁 R / 杆 φ", "4.630 / 0.50"],
         ["绳圈 / 螺距", "23 / 0.284"],
         ["流轴 / 露长", "36° / 2.337"],
         ["总高", "13.634"],
     ]
-    data = json.dumps({"groups": groups, "table": table}, ensure_ascii=False, separators=(",", ":"))
+    P = model.get("params", {})
+    seal = {"x": P.get("seal_x", -2.206), "y": P.get("seal_y", 3.761),
+            "w": P.get("seal_w", 1.050), "h": P.get("seal_h", 3.067),
+            "d": P.get("W", 10.0) * P.get("ratio_dz", 0.911)}
+    data = json.dumps({"groups": groups, "table": table, "seal": seal}, ensure_ascii=False, separators=(",", ":"))
     three = open(THREE, encoding="utf-8").read()
     html = (TPL.replace("__TITLE__", "般若自在燒壺 · 提梁方圓版 —— 实体复刻")
                .replace("__SUB__", "制器尚象 · 矢量复刻工具链（vector-replica-kit）· 单文件零外链 · "

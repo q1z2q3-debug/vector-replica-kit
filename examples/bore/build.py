@@ -34,11 +34,11 @@ P = {
     # 屋面（直坡 30°，收到平台）
     "y_platform": 7.552, "a_platform": 2.520, "roof_k": 1.00, "roof_n": 20,
     # 盖
-    "lid_r": 2.080, "y_lid_top": 7.615, "y_lid_face": 7.615, "y_lid_bot": 7.480,
+    "lid_r": 2.440, "y_lid_top": 7.615, "y_lid_face": 7.615, "y_lid_bot": 7.480,
     "lid_step_r": 1.900,
     # 短颈 + 球钮
     "neck_r": 0.200, "y_neck_top": 7.660,
-    "knob_r": 0.680, "y_knob_c": 8.055,
+    "knob_r": 0.440, "y_knob_c": 8.020,
     # 挂钩耳
     "ear_x": 4.380, "ear_w": 0.800, "ear_y0": 6.300, "ear_y1": 7.300,
     "ear_t": 0.600, "ear_top_r": 0.300, "ear_hole_w": 0.000, "ear_hole_h": 0.000, "ear_hole_y": 6.90,
@@ -175,17 +175,27 @@ def build_body():
 
 
 def build_lid():
-    """薄圆盖：面近平、极浅起拱，边缘一圈薄立边+小倒角（读数：盘缘 φ4.92、板厚 0.10、盖面 7.66）。"""
-    t = P["y_lid_face"]
-    b = P["y_lid_bot"]
-    R = P["lid_r"]
-    # 盖面：内圈 r1.15 一道台阶（俯视可见的合盖环）→ 外圈厚唇（带槽）→ 立边
-    prof = [(0.00, t + 0.026), (0.70, t + 0.024), (1.38, t + 0.020),
-            (1.44, t + 0.006), (1.52, t + 0.002), (R - 0.16, t + 0.001),
-            (R - 0.11, t - 0.006), (R - 0.04, t - 0.018),
-            (R, t - 0.040), (R + 0.014, t - 0.060), (R - 0.02, b + 0.010),
-            (R - 0.08, b), (0.00, b)]
-    return P3.lathe(prof, SEG)
+    """盖：**圆角方盘**（与身筒同一 plan 口径），不是圆盘 —— 参考俯视里盖缘跟着方器走。
+    剖面：立边 → 微拱面 → 内圈一道合盖台阶。"""
+    t, b, R = P["y_lid_face"], P["y_lid_bot"], P["lid_r"]
+    dz = P["ratio_dz"]
+    def pl(a, k=0.0):
+        return plan(a, a * dz, fk=k)
+    secs = [(b,             pl(R - 0.12)),
+            (b + 0.028,     pl(R)),
+            (t - 0.030,     pl(R)),
+            (t - 0.004,     pl(R - 0.026)),
+            (t + 0.010,     pl(R - 0.026)),
+            (t + 0.020,     pl(R - 0.052)),
+            (t + 0.026,     pl(R - 0.105)),
+            (t + 0.028,     pl(R - 0.150))]
+    V1, F1 = P3.loft_y(secs, cap_bottom=True, cap_top=False)
+    # 合盖台阶：面上再叠一片小一号的圆角方板
+    s2 = [(t + 0.026, pl(R * 0.615)), (t + 0.040, pl(R * 0.600)),
+          (t + 0.044, pl(R * 0.585))]
+    V2, F2 = P3.loft_y(s2, cap_bottom=False, cap_top=True)
+    P3.add_all(V1, F1, V2, F2)
+    return V1, F1
 
 
 def build_lid_seam():
@@ -583,15 +593,39 @@ def build_spout():
     return V, F
 
 
+def stele(cx, cy, w, h, t=0.0, n_arc=18):
+    """碑形轮廓（圆顶方底），向内偏移 t。参数化固定，便于多环缝合。"""
+    r = w / 2 - t
+    yb = cy - h / 2 + t
+    yt = cy + h / 2 - (w / 2)
+    pts = [(cx + r, yb), (cx + r, yt)]
+    for i in range(1, n_arc + 1):                 # 半圆顶：0° → 180°
+        a = math.pi * i / n_arc
+        pts.append((cx + r * math.cos(a), yt + r * math.sin(a)))
+    pts.append((cx - r, yb))
+    return pts
+
+
 def build_seal():
-    z = -P["W"] * P["ratio_dz"] / 2
-    outer, inner = [], []
-    n = 48
+    """印面：**碑形实心面板**（圆顶方底）浅凸一圈倒角。
+    参考是碑形阴刻边框 + 「般若自在燒」一列竖排；无 CSG 刻不出阴文，
+    故几何只做面板本体，铭文与边框线由页面的 canvas 贴片落（OBJ 里无字，已在文档记明）。"""
+    z0 = P["W"] * P["ratio_dz"] / 2           # +z 是正视机位看得见的那一面（原先放在 -z，正视看不到）
+    cx, cy, w, h = P["seal_x"], P["seal_y"], P["seal_w"], P["seal_h"]
+    A = stele(cx, cy, w, h, 0.000)
+    B = stele(cx, cy, w, h, 0.030)
+    n = len(A)
+    V = [(x, y, z0 + 0.006) for (x, y) in A] + [(x, y, z0 + 0.020) for (x, y) in B]
+    F = []
     for i in range(n):
-        a = 2 * math.pi * i / n
-        outer.append((P["seal_x"] + P["seal_w"] / 2 * math.cos(a), P["seal_y"] + P["seal_h"] / 2 * math.sin(a)))
-        inner.append((P["seal_x"] + P["seal_w"] / 2 * 0.90 * math.cos(a), P["seal_y"] + P["seal_h"] / 2 * 0.90 * math.sin(a)))
-    return ring_plate(outer, inner, z - 0.045, z + 0.020)
+        j = (i + 1) % n
+        F.append((i, j, n + j)); F.append((i, n + j, n + i))
+    c = len(V)
+    V.append((cx, cy, z0 + 0.020))
+    for i in range(n):
+        j = (i + 1) % n
+        F.append((n + i, n + j, c))
+    return orient(V, F)
 
 
 def build_rivets():
@@ -623,7 +657,7 @@ def build():
     groups.append(("绳", *build_rope(), "#8a7358"))
     groups.append(("绳箍", *build_collar(), "#7d6748"))
     groups.append(("流", *build_spout(), "#cdc4b6"))
-    groups.append(("印", *build_seal(), "#b7ad9e"))
+    groups.append(("印", *build_seal(), "#b6ab98"))
     for V, F in build_rivets():
         groups.append(("钉", V, F, "#c8bfb0"))
     return [(n, *orient(v, f), c) for (n, v, f, c) in groups]
