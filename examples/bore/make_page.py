@@ -12,6 +12,7 @@ examples/bore/make_page.py — 出「单文件 · 零外链 · 断网可开」�
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import sys
@@ -230,19 +231,27 @@ def main():
             "V": [[round(c, 4) for c in v] for v in g["V"]],
             "F": [list(f) for f in g["F"]],
         })
-    geo = model.get("geo", {})
-    table = [
-        ["体宽 / 深", f'{geo.get("body_w", 10.0):.3f} / {geo.get("body_d", 9.109):.3f}'],
-        ["身高（至檐口）", f'{geo.get("body_h", 6.176):.3f}'],
-        ["平台高 / 宽", f'7.542 / {geo.get("plat_w", 5.252):.3f}'],
-        ["盖（圆角方）", "4.88 × 4.45"], ["钮 φ / 心高", "0.880 / 8.020"],
-        ["耳心 / 板", "±4.380 / 0.80×1.18"],
-        ["梁 R / 杆 φ", "4.630 / 0.50"],
-        ["绳圈 / 螺距", "23 / 0.284"],
-        ["流轴 / 露长", "36° / 2.337"],
-        ["总高", "13.634"],
-    ]
+    # 比例表一律从 params 现算，禁止硬编码 —— 几何一改，表必须跟着改
     P = model.get("params", {})
+    def g_(k, d):
+        return P.get(k, d)
+    W_ = g_("W", 10.0)
+    turns = g_("rope_len", 8.5) / g_("rope_pitch", 0.2835)
+    _ang = math.radians(g_("sp_ang", 36.0))
+    prot = (g_("sp_tip_x", 6.52) - W_ / 2) / math.cos(_ang)
+    tot_h = g_("bail_head_cy", 9.35) + g_("bail_leg_x", 3.98) + g_("bail_r", 0.30)
+    table = [
+        ["体宽 / 深", f'{W_:.3f} / {W_ * g_("ratio_dz", 0.911):.3f}'],
+        ["身高（至檐口）", f'{g_("y_eave", 6.176):.3f}'],
+        ["平台高 / 宽", f'{g_("y_platform", 7.552):.3f} / {2 * g_("a_platform", 2.52):.3f}'],
+        ["盖（圆盘 φ）", f'{2 * g_("lid_r", 2.06):.3f} · 台阶 φ{2 * g_("lid_step_r", 1.42):.3f}'],
+        ["钮 φ / 心高", f'{2 * g_("knob_r", 0.44):.3f} / {g_("y_knob_c", 8.02):.3f}'],
+        ["耳心 / 柱厚", f'±{g_("ear_x", 4.38):.3f} / {g_("ear_t", 0.80):.2f}'],
+        ["提梁", f'拱门 腿±{g_("bail_leg_x", 3.98):.2f} · 杆 φ{2 * g_("bail_r", 0.30):.2f}'],
+        ["绳圈 / 螺距", f'{turns:.0f} / {g_("rope_pitch", 0.2835):.3f}'],
+        ["流轴 / 露长", f'{g_("sp_ang", 36.0):.0f}° / {prot:.3f}'],
+        ["总高（含梁）", f'{tot_h:.3f}'],
+    ]
     seal = {"x": P.get("seal_x", -2.206), "y": P.get("seal_y", 3.761),
             "w": P.get("seal_w", 1.050), "h": P.get("seal_h", 3.067),
             "d": P.get("W", 10.0) * P.get("ratio_dz", 0.911)}
