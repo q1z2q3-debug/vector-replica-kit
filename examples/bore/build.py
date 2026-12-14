@@ -552,7 +552,7 @@ def build_spout():
     root_x = wall_x - 0.030                      # 内埋 0.03，交界处天然连续
     root_y = tip_y - math.tan(ang) * (tip_x - wall_x)
     hy, hz = 1.00, 0.60                        # 根部截面：竖 2.30 / 深 1.10（俯视量得参考根部仅 1.05U 深）
-    py, pz = 0.36, 0.42                        # 端口截面（俯视：参考端口是个圆垫，非窄椭圆）
+    py, pz = 0.33, 0.39                        # 端口截面（俯视：参考端口是个圆垫，非窄椭圆）
     fy, fz = 1.240, 1.020                        # 根裙外扩（参考里嘴根是「长进肩壁」的喇叭）
     ux, uy = -math.sin(ang), math.cos(ang)
     # 根环：泪滴形，逐点落到体表 —— 上缘齐檐（与肩面相切），下缘拖出长裙（凹曲蹼）
@@ -585,18 +585,30 @@ def build_spout():
     def ring(scale, off):
         return [((tip_x + px_ * y + P["sp_pull"]) + nrm[0] * off, (tip_y + py_ * y) + nrm[1] * off, z)
                 for (y, z) in P3.rounded_sq_ring(py * scale, pz * scale, 44, 1.6)]
-    B2 = ring(1.160, 0.010)             # 端口薄唇：只比流口宽一丁点，收在扇面里不出头
-    B3 = ring(0.720, -0.012)               # 喉口（唇内缘 → 斜面收进去）
+    # 参考的端口是「平切面 + 大半径倒圆」：外缘不倒薄唇、孔也小，所以看着是厚口不是刀口。
+    # 旧版 1.160 薄唇 + 0.720 大孔，唇宽 0.44 而只抬 0.01 —— 一张纸片，正视必然成刀。
+    B2 = ring(1.000, 0.000)             # 端口外缘：与扇面同尺寸，不外扩（不留唇边）
+    B2b = ring(0.945, 0.030)            # 倒圆第一环
+    B2c = ring(0.830, 0.085)            # 倒圆第二环（口面外沿）
+    B3 = ring(0.800, 0.090)             # 口面（平，微退，避免与外沿共面）
     b2 = len(V)
     for pt in B2: V.append(pt)
     r2 = list(range(b2, b2 + 44))
-    P3.quad_strip(V, F, rings[-1], r2)                     # 端口外壁 → 唇外沿
+    P3.quad_strip(V, F, rings[-1], r2)                     # 端口外壁 → 外缘
+    b2b = len(V)
+    for pt in B2b: V.append(pt)
+    r2b = list(range(b2b, b2b + 44))
+    P3.quad_strip(V, F, r2, r2b)                           # 倒圆 ①
+    b2c = len(V)
+    for pt in B2c: V.append(pt)
+    r2c = list(range(b2c, b2c + 44))
+    P3.quad_strip(V, F, r2b, r2c)                          # 倒圆 ②
     b3 = len(V)
     for pt in B3: V.append(pt)
     r3 = list(range(b3, b3 + 44))
-    P3.quad_strip(V, F, r2, r3)                            # 唇顶斜面（口面）
+    P3.quad_strip(V, F, r2c, r3)                           # 口面（平切面，窄环）
     # 流道：喉口 → 下潜 → 收口腔底
-    D = ring(0.640, -0.52)
+    D = ring(0.520, -0.62)
     b4 = len(V)
     for pt in D: V.append(pt)
     r4 = list(range(b4, b4 + 44))
