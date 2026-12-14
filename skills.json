@@ -979,6 +979,27 @@
       ],
       "landed_asset": "src/shouchi_topology.py",
       "verification": "tests/test_v55.py + make topology"
+    },
+    {
+      "id": "M31",
+      "name": "角色分体回旋体设计",
+      "kind": "meta",
+      "trigger": "分开回旋体 / 头身四肢 / 鹿角分叉 / 角色三视拆件",
+      "solves": "deer_parts.py 由正/背/侧三视粗量测拆成 19 个独立回转体（独立剖面/局部轴/刚体变换），双轴倾角多段串出鹿角弯钩，总装三视 + 19 张部件角度册同源投影，7 组开关 3D 单文件页；刚体变换下展开比与接缝比不变",
+      "tools": [
+        "src/deer_parts.py",
+        "src/verify_v56_browser.py"
+      ],
+      "outputs": [
+        "docs/deer_parts.html",
+        "docs/deer_parts/triview.svg",
+        "docs/deer_parts/parts_sheet.svg",
+        "examples/v56/case.json",
+        "examples/v56/manifest.json",
+        "examples/v56/measurements.json"
+      ],
+      "landed_asset": "src/deer_parts.py",
+      "verification": "tests/test_v56.py + make deer-parts"
     }
   ]
 }

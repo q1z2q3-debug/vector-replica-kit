@@ -944,6 +944,26 @@
         "Makefile#topology",
         "docs/ITERATIONS.md"
       ]
+    },
+    {
+      "id": "G58",
+      "cue": "分开回旋体 / 头身四肢 / 耳朵鹿角脚 / 角色拆件",
+      "principle": "角色不做一整只回转体，而拆成各自独立的回转体部件：每份独立 30 点剖面 × 48 环向列，经 wire3d.revolve_vertices 复算，两端半径故意不收零保证闭合可定向与接缝比≈1；变换只用刚体+各向同性缩放（含 z/x 双轴倾角），因此展开比 2πrmax 与接缝比变换前后不变，逐部件断言；分叉特征（鹿角）用多段短回转体串接逼近，不伪造单根弯管；总装三视与部件角度册都由同一份 verts 抽稀同源投影，轻量投影映射须与 wire3d.project_triview 一致并抽样断言；五官/斑点/描边列为象层叠加待做、不进几何；三视粗量测（外接框+逐行宽）落盘作比例来源，推断与实测分开标注；不并入既有 registry，不宣称审美提升",
+      "operator": "O3_判据有效性",
+      "status": "landed",
+      "landed": [
+        "src/deer_parts.py",
+        "src/verify_v56_browser.py",
+        "examples/v56/case.json",
+        "examples/v56/manifest.json",
+        "examples/v56/measurements.json",
+        "docs/deer_parts.html",
+        "docs/deer_parts/triview.svg",
+        "docs/deer_parts/parts_sheet.svg",
+        "tests/test_v56.py",
+        "Makefile#deer-parts",
+        "docs/ITERATIONS.md"
+      ]
     }
   ]
 }

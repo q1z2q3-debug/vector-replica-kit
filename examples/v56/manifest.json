@@ -1,0 +1,778 @@
+{
+  "version": "5.6",
+  "kind": "separate_solids_of_revolution",
+  "track": "第 54 轮 · 把角色拆成分开回旋体（头/身/四肢/耳/鹿角/脚）",
+  "reading": "三视图粗量测：白主体 y229–967（高 738 px）、头最大宽 418 px、躯干宽 348 px、蓝色部件自 y5（角顶）到 y1003（脚底）。按总高 998 px → 世界 1000 归一，拆成 19 个独立回转体：头 1 / 身 1 / 四肢 4 / 耳 2 / 脚 2 / 鹿角 8（主干 3 段×2 + 侧叉 2）/ 尾 1。每个部件自带 30 点剖面、48 环向列、局部轴与刚体变换；鹿角分叉用多段短回转体串接，不是一根弯管。",
+  "measurements": {
+    "path": "examples/v56/measurements.json",
+    "method": "RGB 阈值分白/蓝主体，外接框 + 逐 20px 行宽",
+    "px_to_world": 1.002004
+  },
+  "references": [
+    {
+      "id": "front",
+      "frozen": "examples/v56/frozen/front.png",
+      "display": "examples/v56/view_front.jpg",
+      "frozen_sha256": "24fee55720924a0bab75fb264537f0af03fa68b3edc5205ea8df1a325457c624"
+    },
+    {
+      "id": "back",
+      "frozen": "examples/v56/frozen/back.png",
+      "display": "examples/v56/view_back.jpg",
+      "frozen_sha256": "59e2f5de77d8b7232d2cf14cb99684af9cf0958bae5c8de6d8018a8e1fe68a94"
+    },
+    {
+      "id": "side",
+      "frozen": "examples/v56/frozen/side.png",
+      "display": "examples/v56/view_side.jpg",
+      "frozen_sha256": "f845ca56966663df8249a922d58bd14312f12110ecbf01cda9f1a853e0b9e85a"
+    }
+  ],
+  "kernel": "wire3d.revolve_vertices（与 130 器型同一内核）",
+  "rows": 30,
+  "seg": 48,
+  "part_count": 19,
+  "groups": [
+    "头",
+    "身",
+    "四肢",
+    "耳",
+    "鹿角",
+    "脚",
+    "杂"
+  ],
+  "parts": [
+    {
+      "key": "head",
+      "name": "头",
+      "group": "头",
+      "color": "#e9e6d8",
+      "H_part": 391,
+      "r_max_norm": 0.5345,
+      "center": [
+        0.0,
+        75.15,
+        0.0
+      ],
+      "tilt_z_deg": 0.0,
+      "tilt_x_deg": 0.0,
+      "yaw_y_deg": 0.0,
+      "scale": 0.391,
+      "shape": "capsule",
+      "rows": 30,
+      "seg": 48,
+      "unwrap_ratio": 3.3559,
+      "seam_local": {
+        "first_last_col_diff": 302.2085,
+        "median_neighbor_col_diff": 302.2085,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "seam_world": {
+        "first_last_col_diff": 118.1635,
+        "median_neighbor_col_diff": 118.1635,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "sha256_verts": "dccdb035225f0fe03a607b1afd298217fb7aeb3f861abc55a6fa566d23c32a2b"
+    },
+    {
+      "key": "body",
+      "name": "身",
+      "group": "身",
+      "color": "#e9e6d8",
+      "H_part": 230,
+      "r_max_norm": 0.7565,
+      "center": [
+        0.0,
+        -230.46,
+        0.0
+      ],
+      "tilt_z_deg": 0.0,
+      "tilt_x_deg": 0.0,
+      "yaw_y_deg": 0.0,
+      "scale": 0.23,
+      "shape": "capsule",
+      "rows": 30,
+      "seg": 48,
+      "unwrap_ratio": 4.7498,
+      "seam_local": {
+        "first_last_col_diff": 427.7283,
+        "median_neighbor_col_diff": 427.7283,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "seam_world": {
+        "first_last_col_diff": 98.3775,
+        "median_neighbor_col_diff": 98.3775,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "sha256_verts": "ec090c2c774e1cfc86332c64082a41441c65d8fdc362f06e961a0ca5a874f2bd"
+    },
+    {
+      "key": "arm_L",
+      "name": "臂L",
+      "group": "四肢",
+      "color": "#e9e6d8",
+      "H_part": 205,
+      "r_max_norm": 0.1707,
+      "center": [
+        -148.3,
+        -235.47,
+        0.0
+      ],
+      "tilt_z_deg": -8,
+      "tilt_x_deg": 0.0,
+      "yaw_y_deg": 0.0,
+      "scale": 0.205,
+      "shape": "capsule",
+      "rows": 30,
+      "seg": 48,
+      "unwrap_ratio": 1.0718,
+      "seam_local": {
+        "first_last_col_diff": 96.5145,
+        "median_neighbor_col_diff": 96.5145,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "seam_world": {
+        "first_last_col_diff": 19.7855,
+        "median_neighbor_col_diff": 19.7855,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "sha256_verts": "90d9fc0026dfe6b00ac47f3c11463a5c54ba83e39b0e7592b01d5eeda599c09b"
+    },
+    {
+      "key": "leg_L",
+      "name": "腿L",
+      "group": "四肢",
+      "color": "#e9e6d8",
+      "H_part": 150,
+      "r_max_norm": 0.3667,
+      "center": [
+        -58.12,
+        -395.79,
+        0.0
+      ],
+      "tilt_z_deg": 0.0,
+      "tilt_x_deg": 0.0,
+      "yaw_y_deg": 0.0,
+      "scale": 0.15,
+      "shape": "capsule",
+      "rows": 30,
+      "seg": 48,
+      "unwrap_ratio": 2.3024,
+      "seam_local": {
+        "first_last_col_diff": 207.3337,
+        "median_neighbor_col_diff": 207.3337,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "seam_world": {
+        "first_last_col_diff": 31.1,
+        "median_neighbor_col_diff": 31.1,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "sha256_verts": "32b88ecd635bc1f7227ca65ad996e6c469433c55861d8eb19d377083451563b8"
+    },
+    {
+      "key": "foot_L",
+      "name": "脚L",
+      "group": "脚",
+      "color": "#1f8fd8",
+      "H_part": 48,
+      "r_max_norm": 0.7292,
+      "center": [
+        -58.12,
+        -480.96,
+        0.0
+      ],
+      "tilt_z_deg": 0.0,
+      "tilt_x_deg": 0.0,
+      "yaw_y_deg": 0.0,
+      "scale": 0.048,
+      "shape": "capsule",
+      "rows": 30,
+      "seg": 48,
+      "unwrap_ratio": 4.5784,
+      "seam_local": {
+        "first_last_col_diff": 412.2926,
+        "median_neighbor_col_diff": 412.2926,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "seam_world": {
+        "first_last_col_diff": 19.79,
+        "median_neighbor_col_diff": 19.79,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "sha256_verts": "bf382e7bbc7dbad9b1599ff0c3eee09f4a9322917f22e5a3a9ae988a156f3f25"
+    },
+    {
+      "key": "ear_L",
+      "name": "耳L",
+      "group": "耳",
+      "color": "#e9e6d8",
+      "H_part": 110,
+      "r_max_norm": 0.6182,
+      "center": [
+        -245.49,
+        170.34,
+        0.0
+      ],
+      "tilt_z_deg": -65,
+      "tilt_x_deg": 0.0,
+      "yaw_y_deg": 0.0,
+      "scale": 0.11,
+      "shape": "capsule",
+      "rows": 30,
+      "seg": 48,
+      "unwrap_ratio": 3.8821,
+      "seam_local": {
+        "first_last_col_diff": 362.6105,
+        "median_neighbor_col_diff": 362.6105,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "seam_world": {
+        "first_last_col_diff": 39.8872,
+        "median_neighbor_col_diff": 39.8872,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "sha256_verts": "3d701eeff06bb89006f7068a26626944dc230d8dd2199871af68e0b24034f1b2"
+    },
+    {
+      "key": "antler_L_1",
+      "name": "角L下段",
+      "group": "鹿角",
+      "color": "#1f8fd8",
+      "H_part": 120,
+      "r_max_norm": 0.1833,
+      "center": [
+        -165.33,
+        285.57,
+        0.0
+      ],
+      "tilt_z_deg": 6,
+      "tilt_x_deg": 6,
+      "yaw_y_deg": 0.0,
+      "scale": 0.12,
+      "shape": "taper",
+      "rows": 30,
+      "seg": 48,
+      "unwrap_ratio": 1.1517,
+      "seam_local": {
+        "first_last_col_diff": 120.8557,
+        "median_neighbor_col_diff": 120.8557,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "seam_world": {
+        "first_last_col_diff": 14.5027,
+        "median_neighbor_col_diff": 14.5027,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "sha256_verts": "21724cdf2a5c3295fcd5b319266ec31fe741891e2f2c3f7623a482a8a303b9ed"
+    },
+    {
+      "key": "antler_L_2",
+      "name": "角L中段",
+      "group": "鹿角",
+      "color": "#1f8fd8",
+      "H_part": 120,
+      "r_max_norm": 0.1833,
+      "center": [
+        -190.38,
+        380.76,
+        0.0
+      ],
+      "tilt_z_deg": 30,
+      "tilt_x_deg": 24,
+      "yaw_y_deg": 0.0,
+      "scale": 0.12,
+      "shape": "taper",
+      "rows": 30,
+      "seg": 48,
+      "unwrap_ratio": 1.1517,
+      "seam_local": {
+        "first_last_col_diff": 118.4533,
+        "median_neighbor_col_diff": 118.4533,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "seam_world": {
+        "first_last_col_diff": 14.2144,
+        "median_neighbor_col_diff": 14.2144,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "sha256_verts": "5483ead1f4581346a7fdc2371d7495b90596153a969ff4a656475e30f206d796"
+    },
+    {
+      "key": "antler_L_3",
+      "name": "角L上段",
+      "group": "鹿角",
+      "color": "#37b6ee",
+      "H_part": 110,
+      "r_max_norm": 0.16,
+      "center": [
+        -165.33,
+        455.91,
+        0.0
+      ],
+      "tilt_z_deg": 58,
+      "tilt_x_deg": 44,
+      "yaw_y_deg": 0.0,
+      "scale": 0.11,
+      "shape": "taper",
+      "rows": 30,
+      "seg": 48,
+      "unwrap_ratio": 1.0053,
+      "seam_local": {
+        "first_last_col_diff": 86.4288,
+        "median_neighbor_col_diff": 86.4288,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "seam_world": {
+        "first_last_col_diff": 9.5072,
+        "median_neighbor_col_diff": 9.5072,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "sha256_verts": "575d658fc96b9ec0f841deaa5b6d4f99a53fa7fec5aaff024166f76faf78ff3a"
+    },
+    {
+      "key": "antler_branch_L",
+      "name": "角L侧叉",
+      "group": "鹿角",
+      "color": "#37b6ee",
+      "H_part": 70,
+      "r_max_norm": 0.2571,
+      "center": [
+        -205.41,
+        315.63,
+        0.0
+      ],
+      "tilt_z_deg": 105,
+      "tilt_x_deg": 12,
+      "yaw_y_deg": 0.0,
+      "scale": 0.07,
+      "shape": "taper",
+      "rows": 30,
+      "seg": 48,
+      "unwrap_ratio": 1.6154,
+      "seam_local": {
+        "first_last_col_diff": 134.4338,
+        "median_neighbor_col_diff": 134.4338,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "seam_world": {
+        "first_last_col_diff": 9.4104,
+        "median_neighbor_col_diff": 9.4104,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "sha256_verts": "f36cde9d2d3993a3187629f844f5ab4b975245788b9c6c57709f2c14fe98827f"
+    },
+    {
+      "key": "arm_R",
+      "name": "臂R",
+      "group": "四肢",
+      "color": "#e9e6d8",
+      "H_part": 205,
+      "r_max_norm": 0.1707,
+      "center": [
+        148.3,
+        -235.47,
+        0.0
+      ],
+      "tilt_z_deg": 8,
+      "tilt_x_deg": 0.0,
+      "yaw_y_deg": 0.0,
+      "scale": 0.205,
+      "shape": "capsule",
+      "rows": 30,
+      "seg": 48,
+      "unwrap_ratio": 1.0718,
+      "seam_local": {
+        "first_last_col_diff": 96.5145,
+        "median_neighbor_col_diff": 96.5145,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "seam_world": {
+        "first_last_col_diff": 19.7855,
+        "median_neighbor_col_diff": 19.7855,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "sha256_verts": "54e200c8ec4de881ae2179734918e3de755d3ad9538f6e38c1b127bec4b971da"
+    },
+    {
+      "key": "leg_R",
+      "name": "腿R",
+      "group": "四肢",
+      "color": "#e9e6d8",
+      "H_part": 150,
+      "r_max_norm": 0.3667,
+      "center": [
+        58.12,
+        -395.79,
+        0.0
+      ],
+      "tilt_z_deg": 0.0,
+      "tilt_x_deg": 0.0,
+      "yaw_y_deg": 0.0,
+      "scale": 0.15,
+      "shape": "capsule",
+      "rows": 30,
+      "seg": 48,
+      "unwrap_ratio": 2.3024,
+      "seam_local": {
+        "first_last_col_diff": 207.3337,
+        "median_neighbor_col_diff": 207.3337,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "seam_world": {
+        "first_last_col_diff": 31.1,
+        "median_neighbor_col_diff": 31.1,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "sha256_verts": "22d5ec9d227c05acc0baadf267055cac953835526dae69b3a4e1a354b5ff4e05"
+    },
+    {
+      "key": "foot_R",
+      "name": "脚R",
+      "group": "脚",
+      "color": "#1f8fd8",
+      "H_part": 48,
+      "r_max_norm": 0.7292,
+      "center": [
+        58.12,
+        -480.96,
+        0.0
+      ],
+      "tilt_z_deg": 0.0,
+      "tilt_x_deg": 0.0,
+      "yaw_y_deg": 0.0,
+      "scale": 0.048,
+      "shape": "capsule",
+      "rows": 30,
+      "seg": 48,
+      "unwrap_ratio": 4.5784,
+      "seam_local": {
+        "first_last_col_diff": 412.2926,
+        "median_neighbor_col_diff": 412.2926,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "seam_world": {
+        "first_last_col_diff": 19.79,
+        "median_neighbor_col_diff": 19.79,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "sha256_verts": "16fdaf2115f8d5311fbc465bf4b82f3b3e691a1d7efcc8d465482b093f09338b"
+    },
+    {
+      "key": "ear_R",
+      "name": "耳R",
+      "group": "耳",
+      "color": "#e9e6d8",
+      "H_part": 110,
+      "r_max_norm": 0.6182,
+      "center": [
+        245.49,
+        170.34,
+        0.0
+      ],
+      "tilt_z_deg": 65,
+      "tilt_x_deg": 0.0,
+      "yaw_y_deg": 0.0,
+      "scale": 0.11,
+      "shape": "capsule",
+      "rows": 30,
+      "seg": 48,
+      "unwrap_ratio": 3.8821,
+      "seam_local": {
+        "first_last_col_diff": 362.6105,
+        "median_neighbor_col_diff": 362.6105,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "seam_world": {
+        "first_last_col_diff": 39.8872,
+        "median_neighbor_col_diff": 39.8872,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "sha256_verts": "be72ccd6efeefa06547e774075bb9303621b2626f80f64f367681ff62750c604"
+    },
+    {
+      "key": "antler_R_1",
+      "name": "角R下段",
+      "group": "鹿角",
+      "color": "#1f8fd8",
+      "H_part": 120,
+      "r_max_norm": 0.1833,
+      "center": [
+        165.33,
+        285.57,
+        0.0
+      ],
+      "tilt_z_deg": -6,
+      "tilt_x_deg": 6,
+      "yaw_y_deg": 0.0,
+      "scale": 0.12,
+      "shape": "taper",
+      "rows": 30,
+      "seg": 48,
+      "unwrap_ratio": 1.1517,
+      "seam_local": {
+        "first_last_col_diff": 120.8557,
+        "median_neighbor_col_diff": 120.8557,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "seam_world": {
+        "first_last_col_diff": 14.5027,
+        "median_neighbor_col_diff": 14.5027,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "sha256_verts": "988360b995156220b8d1767261df795b7396a7fc1141f52bfb8e674e2067e5d0"
+    },
+    {
+      "key": "antler_R_2",
+      "name": "角R中段",
+      "group": "鹿角",
+      "color": "#1f8fd8",
+      "H_part": 120,
+      "r_max_norm": 0.1833,
+      "center": [
+        190.38,
+        380.76,
+        0.0
+      ],
+      "tilt_z_deg": -30,
+      "tilt_x_deg": 24,
+      "yaw_y_deg": 0.0,
+      "scale": 0.12,
+      "shape": "taper",
+      "rows": 30,
+      "seg": 48,
+      "unwrap_ratio": 1.1517,
+      "seam_local": {
+        "first_last_col_diff": 118.4533,
+        "median_neighbor_col_diff": 118.4533,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "seam_world": {
+        "first_last_col_diff": 14.2144,
+        "median_neighbor_col_diff": 14.2144,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "sha256_verts": "da08c3a1ff7a3fbf768843657ee47c939a28ca9159127c6914bdc7ae3c42bcdd"
+    },
+    {
+      "key": "antler_R_3",
+      "name": "角R上段",
+      "group": "鹿角",
+      "color": "#37b6ee",
+      "H_part": 110,
+      "r_max_norm": 0.16,
+      "center": [
+        165.33,
+        455.91,
+        0.0
+      ],
+      "tilt_z_deg": -58,
+      "tilt_x_deg": 44,
+      "yaw_y_deg": 0.0,
+      "scale": 0.11,
+      "shape": "taper",
+      "rows": 30,
+      "seg": 48,
+      "unwrap_ratio": 1.0053,
+      "seam_local": {
+        "first_last_col_diff": 86.4288,
+        "median_neighbor_col_diff": 86.4288,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "seam_world": {
+        "first_last_col_diff": 9.5072,
+        "median_neighbor_col_diff": 9.5072,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "sha256_verts": "05442b29bc55d35c44b7d217b358b18bae511f197a77d8ace7bdd63ee350d49b"
+    },
+    {
+      "key": "antler_branch_R",
+      "name": "角R侧叉",
+      "group": "鹿角",
+      "color": "#37b6ee",
+      "H_part": 70,
+      "r_max_norm": 0.2571,
+      "center": [
+        205.41,
+        315.63,
+        0.0
+      ],
+      "tilt_z_deg": -105,
+      "tilt_x_deg": 12,
+      "yaw_y_deg": 0.0,
+      "scale": 0.07,
+      "shape": "taper",
+      "rows": 30,
+      "seg": 48,
+      "unwrap_ratio": 1.6154,
+      "seam_local": {
+        "first_last_col_diff": 134.4338,
+        "median_neighbor_col_diff": 134.4338,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "seam_world": {
+        "first_last_col_diff": 9.4104,
+        "median_neighbor_col_diff": 9.4104,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "sha256_verts": "fe6f090e5e675283018af8120179b184c6940eb318c0801e88f983f23b8d974f"
+    },
+    {
+      "key": "tail",
+      "name": "尾",
+      "group": "杂",
+      "color": "#e9e6d8",
+      "H_part": 60,
+      "r_max_norm": 0.5833,
+      "center": [
+        0.0,
+        -290.58,
+        -150.0
+      ],
+      "tilt_z_deg": 28,
+      "tilt_x_deg": 0.0,
+      "yaw_y_deg": 0.0,
+      "scale": 0.06,
+      "shape": "capsule",
+      "rows": 30,
+      "seg": 48,
+      "unwrap_ratio": 3.6623,
+      "seam_local": {
+        "first_last_col_diff": 329.8002,
+        "median_neighbor_col_diff": 329.8002,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "seam_world": {
+        "first_last_col_diff": 19.788,
+        "median_neighbor_col_diff": 19.788,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）"
+      },
+      "sha256_verts": "e884100df516b51efc4ee2b7811d932f78e3f5313324daa6623f1f1121ed19ab"
+    }
+  ],
+  "invariants": {
+    "unwrap_range": [
+      1.0053,
+      4.7498
+    ],
+    "seam_local_range": [
+      1.0,
+      1.0
+    ],
+    "seam_world_range": [
+      1.0,
+      1.0
+    ],
+    "rigid_transform_only": true,
+    "antler_is_multi_segment": true,
+    "antler_bends_in_both_axes": true
+  },
+  "products": {
+    "page": {
+      "path": "docs/deer_parts.html",
+      "bytes": 4934195,
+      "offline": {
+        "external_refs": 4,
+        "real_external": 0,
+        "ok": true,
+        "bad_examples": [],
+        "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+      }
+    },
+    "triview_svg": {
+      "path": "docs/deer_parts/triview.svg",
+      "bytes": 1329783,
+      "sha256": "d223a3916112326f8ee09f6cd842578b746abc4590bf62b647bdfbbfd7366f45"
+    },
+    "parts_sheet": {
+      "path": "docs/deer_parts/parts_sheet.svg",
+      "bytes": 1250567,
+      "sha256": "bd26867588f2325b22b9f2236b94b7266457b8808ab75d9a4cd370cbf0bdc79a"
+    }
+  },
+  "non_revolved_features": [
+    "额上蓝色水滴、眉眼、腮红、嘴、鼻（正视图）——五官为象层叠加，不进回转几何",
+    "腹部蓝色点斑与泪滴、臂上圆形臂章、背部斑（背视/侧视）——装饰不进几何",
+    "白色描边与黑色轮廓线、头身衔接处的尖角下颌——轮廓风格不参数化",
+    "鹿角的真实弯钩曲率、耳尖的叶形收尖——由多段回转体逼近，非精确曲面"
+  ],
+  "registry_130_untouched": true,
+  "declaration": "19 个独立回转体各自复算；变换仅刚体+各向同性缩放，展开比与接缝比变换前后不变；鹿角分叉由多段短回转体串接；三视由同一份世界 verts 投影；五官/斑点/描边为象层不进几何；不并入 130 registry；三视图只证象不立规；原始冻结图保留平台标记作证、展示层同色遮罩；全部生成推断、非实测非真迹、不宣称审美提升"
+}

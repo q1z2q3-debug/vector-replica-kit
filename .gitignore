@@ -39,3 +39,7 @@ snapshot.part*
 # 第 53 轮拓扑三档：冻结参考与三视 SVG 随主干进仓
 !examples/v55/frozen/*.png
 !docs/shouchi_topology/*.svg
+
+# 第 54 轮分开回旋体：冻结三视、量测与两张 SVG 随主干进仓
+!examples/v56/frozen/*.png
+!docs/deer_parts/*.svg

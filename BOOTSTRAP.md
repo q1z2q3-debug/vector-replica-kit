@@ -412,3 +412,13 @@ https://q1z2q3-debug.github.io/vector-replica-kit/v47_spin.html
   弧面片贴附曲面外侧非开孔；三视赭色虚线标注「非镂空」
 - `make topology`、`tests/test_v55.py` 13 项、G57 / M30 同步；
   B125 manifest 计数过滤、B126 Makefile 接线被并行轨覆盖
+
+## 分开回旋体（第 54 轮）
+
+- 三视粗量测 → [19 个独立回转体](deer_parts.html)（头/身/四肢/耳/鹿角/脚/尾，7 组）
+- 各 30 点剖面 × 48 环向列，刚体+各向同性缩放，
+  z/x 双轴倾角多段串出鹿角弯钩；展开比 1.0053–4.7498、
+  接缝比局部/世界皆 1.0000（变换前后不变）
+- 总装三视 + 19 张部件角度册同源投影；4.93 MB 单文件页（7 组开关、0 console 错误）
+- `make deer-parts`、`tests/test_v56.py` 14 项、G58 / M31 同步；
+  B127 wheel 语法、B128 自查脚本坐标累加、B129 量化噪声
