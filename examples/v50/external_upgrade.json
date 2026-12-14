@@ -80,7 +80,7 @@
   "declaration": "本轮只吸收外部方法与判据并接入真实工作流；不新增器型、不改交付几何、不宣称审美提升；watertight 由同源 case 数据按 lathe 口径重建审计网格，不是直接解析主 3D 页 BufferGeometry",
   "html": {
     "path": "docs/external.html",
-    "bytes": 8108,
+    "bytes": 8104,
     "offline": {
       "external_refs": 0,
       "real_external": 0,

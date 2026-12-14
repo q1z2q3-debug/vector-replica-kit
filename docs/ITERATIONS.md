@@ -2270,3 +2270,101 @@ RDP 保证的是点到**线段**距离。改用与 JS 原版同一 `get_sq_seg_d
 54. **尺子也要从外面进**：长期只复用自有资产会让判据家族近亲繁殖；
 引入外部内核时必须「许可可查、移植可复现、判据先声明后跑、
 用不上的如实登记」，否则「借鉴」只是措辞。
+
+### 第 49 轮 · aB 双轨独立落地
+
+**A · 外部判据常态化接入工作流**
+复盘抓到 **B111 出报告 ≠ 闸门**：第 48 轮把两把外部尺子接进了
+`make external-audit`，但只产出报告，没有「不绿就停」的拦截面，
+与第 47 轮修掉的 B108（一次性审核）同族。
+
+新增 `src/external_gate.py` 挂进 `make all` 收尾：
+- **抽样真跑**：12 件参数化剖面 × 3 档 tolerance 重算 RDP 点数与折线
+  hausdorff，与第 48 轮台账逐项对账；6 件网格重建后重算
+  watertight 五项，与台账对账 —— **不是只读 JSON 自证**
+- **四方对账**：权威单测报告 / O17 自评台账 / 常驻审核闸门 /
+  第 48 轮两份报告，任一不一致即 finding
+- **findings 非零 EXIT=1，make all 直接停**；`--self-test` 失败注入
+  验证闸门确实返回非零；`out/external_gate_history.json` 单调追加
+- 只抽样、不重跑全量单测、不重跑 128 件全网格（**B102 纪律**）
+- 判据数值沿用第 48 轮先声明后跑的 `tolerance×2.0` 与 watertight
+  四项全过，**一个数不放宽**。当前 #1：12+6 抽样 / 0 findings
+
+**B · 130 件工程图册深化**
+`docs/engineering_v51/` 出 16 张 v51 新版：在 v47 SVG **精确派生**的
+校核层上逐件加 RDP(0.010) 压缩比 / 折线 hausdorff / watertight 状态，
+并画代表性一件的 **RDP 简化轮廓对照**（赭=简化折线、黑=原 30 点剖面）。
+`docs/engineering_v51.html` 为 130 件可搜索 / 16 族筛选索引。
+**v47 图形层一字未动、新增 polyline 0**（v43b 预算纪律），
+判据数值全读第 48 轮台账、不新造不放宽；
+UV 弧长口径差只记录，不宣称已统一。
+
+**B112 字段回退**：25 件早期 case 无 `family`（族在 `class`），
+首跑直接 KeyError。改为具名回退并记 `family_src`，
+**不伪造字段、不改写 registry**；单测锁死 16 族 / 130 行 /
+0 新增 polyline / v47 派生一致性。另清理新单测里裸 `open` 的
+ResourceWarning（B105 教训），`-W error::ResourceWarning` 下 10 项 OK。
+
+两轨各自独立校核、不折中合并；门户、决策汇报、G53 / M26、
+`make external-gate` 与 `make engineering-v51` 全部同步。
+
+55. **判据要能拦住，才算接入**：出报告是观测，闸门是控制；
+两者都要「真跑一段」而非只读台账，但闸门必须轻量可常态运行。
+图册深化优先精确派生而非重画，历史图层一字不动才证得了单变量。
+
+### 第 50 轮 · AB 第二轮（仪表盘与打印册）
+
+第 49 轮 aB 把外部判据做成闸门、把工程图册深化到 v5.1；本轮用户再回
+「AB」，两轨各自**再推一步**，不重复上一轮、也不折中合并。
+
+**A · 常态校核仪表盘（控制面可视化）**
+复盘：三道闸门（audit_gate / external_gate / unit_authoritative）与四方锚
+分散在 JSON 里，线上看不到「这一轮到底拦没拦住」。
+新增 `src/gate_dashboard.py` → `docs/gates.html`：
+- 读 **6 份真实报告**对账：报告缺失 / 未通过 / 历史非单调即 finding，
+  **不做「页面好看就算绿」**
+- 两道闸门 findings 单调历史画成**内联 SVG 折线**（零外链、无脚本依赖），
+  逐轮数值可查
+- 两道 `--self-test` 失败注入**真跑**并逐项列退出码，
+  不是只在注释里写「可自检」
+- findings 非零即 EXIT=1，挂进 `make gates-dashboard`
+- 当前：**0 findings / 两道自检均检出 / 审核历史 4 轮 / 外部闸门 1 轮**
+
+**B · 130 件判据明细册与打印体系（可带走）**
+`src/v52_print_atlas.py`：
+- `examples/v52/件判据台账.csv` **130 行 × 12 列**（UTF-8 BOM）
+- **16 张 PDF**：16 张 v51 SVG 经 chromium `emulate print` 实开生成
+  （不是只看 `@media print` 文本），文件头逐张验 `%PDF-`
+- `docs/engineering_v51_print.html` 打印索引（打印时隐藏导航、卡片不拆页）
+- **v47/v51 图形层一字未动、新增 polyline 0**；
+  2 件实测剖面轨 + 5 件历史案例轨逐件具名不参与压缩口径；
+  UV 弧长差只记录，不宣称已统一
+
+**自查**：新单测里裸 `open` 触发 ResourceWarning，当轮改为 with 并在
+`-W error::ResourceWarning` 下复跑 11 项 OK（B105 教训固化）；
+`test_v52` 锁死 130×12 CSV、16 张真 PDF、打印索引 16 卡、
+两道闸门自检、Makefile 接入、门户与决策汇报同步。
+
+**接入**：`make gates-dashboard` / `make print-atlas` 挂进 `make all` 收尾；
+门户、外部取经档、决策汇报互链；G54 / M27 同步。
+
+56. **控制面也要被看见**：闸门负责拦，仪表盘负责证；
+可带走的台账与打印页让判据脱离浏览器仍能复核。
+两者都只读既有报告，不参与几何，才不会反过来改坏被校核的对象。
+
+**本轮三处校核器自身缺陷（都是真被闸门拦下来的）**
+- **B113**：G54 的 `landed` 写了 glob `examples/v52/print/*.pdf`，
+  `v45_audit.guidance_integrity` 要求每条路径真实存在 → minor finding。
+  改为具名真实 PDF 路径，不放宽 integrity 判据。
+- **B114**：打印索引 href 写成 `examples/v52/print/…`，
+  但 `site_links_local` 按相对 `docs/` 判可达 → 16 条断链。
+  把 PDF 生成到 `docs/engineering_v51_print/` 并改相对链接，
+  **顺带让 Pages 可直接下载 16 张打印页**。
+- **B115**：`audit_gate_history` 里如实留档的 1 个失败轮
+  （正是 B113/B114 那次拦截），被仪表盘的 `all(h.passed)` 判成
+  「历史非单调或存在未通过轮」。**那是闸门真的拦过一次的证据**，
+  若判失败等于逼着抹掉历史（B29 同族）。改为要求
+  run 单调 + **最新一轮通过**，历史失败轮单独统计为 `intercepts`
+  并在仪表盘显示「历史拦截」；判据不放宽、历史不抹掉。
+这三项让 `verify_v45 → verify_v46 → verify_v47 → O17 hard_gate`
+整条链由红转绿，是「闸门负责拦、仪表盘负责证」的真实闭环演示。

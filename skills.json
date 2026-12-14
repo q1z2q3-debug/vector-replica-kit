@@ -878,6 +878,48 @@
       ],
       "landed_asset": "src/external_bridge.py",
       "verification": "tests/test_v50.py + make external-audit + node 跨语言比对"
+    },
+    {
+      "id": "M26",
+      "name": "外部判据常态闸门与图册精确派生",
+      "kind": "meta",
+      "trigger": "外部判据常态化接入工作流 / 工程图册深化 / 双方案同时推进",
+      "solves": "external_gate.py 抽样真跑 RDP 与 watertight 重算对账 + 四方锚 + 失败注入 + 单调历史；v51_engineering.py 在 v47 SVG 精确追加校核层、0 新增 polyline、130 件可搜索索引；B111/B112 自纠错",
+      "tools": [
+        "src/external_gate.py",
+        "src/v51_engineering.py",
+        "Makefile"
+      ],
+      "outputs": [
+        "out/external_gate.json",
+        "out/external_gate_history.json",
+        "docs/engineering_v51/*.svg",
+        "docs/engineering_v51.html",
+        "examples/v51/engineering_v51.manifest.json"
+      ],
+      "landed_asset": "src/external_gate.py",
+      "verification": "tests/test_v51.py + make external-gate + make engineering-v51"
+    },
+    {
+      "id": "M27",
+      "name": "常态校核仪表盘与可带走判据册",
+      "kind": "meta",
+      "trigger": "AB 第二轮 / 让校核拦截面线上可见 / 让判据台账可打印可导出",
+      "solves": "gate_dashboard.py 六份报告对账 + 单调历史折线 + 两道失败注入真跑 + findings 非零即停；v52_print_atlas.py 130 行 CSV + 16 张 chromium 实开 PDF + 打印索引，v47/v51 图形层不动、0 新增 polyline",
+      "tools": [
+        "src/gate_dashboard.py",
+        "src/v52_print_atlas.py",
+        "Makefile"
+      ],
+      "outputs": [
+        "docs/gates.html",
+        "docs/engineering_v51_print.html",
+        "examples/v52/gates_dashboard.json",
+        "examples/v52/件判据台账.csv",
+        "examples/v52/print/*.pdf"
+      ],
+      "landed_asset": "src/gate_dashboard.py",
+      "verification": "tests/test_v52.py + make gates-dashboard + make print-atlas"
     }
   ]
 }

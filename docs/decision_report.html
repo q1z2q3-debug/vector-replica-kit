@@ -38,10 +38,10 @@ padding:9px 18px;font-size:13px;margin-top:10px}
 ul{padding-left:19px;font-size:13px}
 </style></head><body>
 <h1>自指导推进 · 方案与成果汇报</h1>
-<div class="sub">v4.7 · 生成于 2026-12-14 13:01 · 先出方案与成果，再由你选择 · 无外部依赖</div>
+<div class="sub">v4.7 · 生成于 2026-12-14 19:29 · 先出方案与成果，再由你选择 · 无外部依赖</div>
 <div class="kpis"><div class="kpi"><b>自指导满意度</b><span>1.0000 · 阈值 0.95 · 11 维</span></div>
 <div class="kpi"><b>首次演进</b><span>0.90 → 1.00 · 41 次运行记录</span></div>
-<div class="kpi"><b>引擎校核动作</b><span>32 项 · 全量单测另见 CHANGELOG</span></div>
+<div class="kpi"><b>引擎校核动作</b><span>34 项 · 全量单测另见 CHANGELOG</span></div>
 <div class="kpi"><b>插件自检</b><span>通过 · 2 个独立案例</span></div></div>
 
 <div class="note">
@@ -515,6 +515,48 @@ v4.5 的 12 项独立评审此前只在 <code>make v45</code> 跑一次；之后
 这是本链第一次判网格是否闭合。另修 <b>B110</b>：测量器误用点到点集距离
 把 0.0035 读成 0.173（383 项假违规），改为折线口径、判据一动不动。
 详见 <a href="external.html">外部取经档</a> 与 <code>third_party/external/SOURCES.md</code>。
+</div>
+
+<h2>第 49 轮 · aB 双轨独立落地</h2>
+<div class="note">
+<b>A · 外部判据常态化接入工作流</b>：第 48 轮的两把尺子此前只出报告，
+<b>跑过判据 ≠ 判据常态拦得住</b>（B108 同族，记 B111）。
+新增 <code>src/external_gate.py</code> 挂进 <code>make all</code> 收尾：
+每次抽样真跑 12 件剖面 × 3 档 RDP（重算点数与折线 hausdorff 与台账对账）
+＋ 6 件网格 watertight 重算，再与权威单测 / O17 自评台账 / 常驻审核闸门 /
+第 48 轮两份报告<b>四方对账</b>；findings 非零即 EXIT=1 直接停，
+<code>--self-test</code> 失败注入自检确实检出；只抽样不重跑全量（B102）。
+当前 #1：<b>12+6 抽样 / 0 findings</b>。
+<br><br>
+<b>B · 130 件工程图册深化</b>：<code>docs/engineering_v51/</code> 出 16 张 v51 新版，
+在 v47 SVG <b>精确派生</b>的校核层上逐件加 RDP 压缩比 / 折线 hausdorff /
+watertight 状态，并画代表性一件的 <b>RDP 简化轮廓对照</b>（赭色＝简化折线、黑＝原 30 点剖面）；
+<code>engineering_v51.html</code> 为 130 件可搜索 / 16 族筛选索引。
+<b>v47 图形层一字未动、新增 polyline 0</b>（v43b 预算纪律），
+判据数值全读第 48 轮台账、一个数不新造不放宽。
+<br><br>
+自查 <b>B112</b>：25 件早期 case 无 <code>family</code> 字段（族在 <code>class</code>），
+首跑直接 KeyError；改为具名回退并记 <code>family_src</code>，不伪造字段。
+</div>
+
+<h2>第 50 轮 · AB 第二轮：仪表盘与打印册</h2>
+<div class="note">
+<b>A · 常态校核仪表盘</b>：第 49 轮把外部判据做成闸门，但三道闸门与四方锚
+分散在 JSON 里，线上看不到「这一轮到底拦没拦住」。新增
+<code>src/gate_dashboard.py</code> → <a href="gates.html">gates.html</a>：
+读 6 份真实报告做对账（缺失 / 未通过 / 历史非单调即 finding），
+画两道闸门 findings 单调历史的<b>内联 SVG 折线</b>，
+两道 <code>--self-test</code> 失败注入<b>真跑</b>并逐项列退出码；
+findings 非零即 EXIT=1，挂进 <code>make gates-dashboard</code>。
+当前：<b>0 findings / 两道自检均检出 / 审核历史 4 轮 / 外部闸门 1 轮</b>。
+<br><br>
+<b>B · 130 件判据明细册与打印体系</b>：<code>src/v52_print_atlas.py</code>
+出 <code>件判据台账.csv</code>（130 行 × 12 列）、
+16 张 v51 SVG 经 chromium <b>实开 emulate print</b> 生成的 PDF、
+<code>engineering_v51_print.html</code> 打印索引（@media print 隐藏导航）。
+<b>v47/v51 图形层一字未动、新增 polyline 0</b>，判据数值全读既有台账。
+<br><br>
+两轨独立校核、不折中合并；不新增器型、不改交付几何、不宣称审美提升。
 </div>
 
 <h2>待你决定：下一步走哪条</h2>

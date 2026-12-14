@@ -127,6 +127,9 @@ def index_html(n: int, families: int) -> str:
 <a href="v47_spin.html"><b>完整 130 器型旋转页（47.76 MB）</b></a>
 <a href="self_assessment.html"><b>自评推进 · 缺口扫描（O17）</b></a>
 <a href="external.html"><b>外部取经 · 6 仓开源内核</b></a>
+<a href="engineering_v51.html"><b>工程图册深化 v5.1</b></a>
+<a href="gates.html"><b>常态校核仪表盘</b></a>
+<a href="engineering_v51_print.html"><b>打印校核册 v5.2</b></a>
 <a href="forms_v47.html">130 器型谱</a>
 <a href="families_v47.html">16 族矢量册（130）</a>
 <a href="decision_report.html">自指导决策汇报</a>
@@ -154,6 +157,17 @@ def index_html(n: int, families: int) -> str:
 按用户「线上可以看到旋转图」的要求，v4.7 起把大页副本放进 Pages 静态目录，
 这属于<b>冷存口径的明确变更</b>：原页仍在 out/v47/，完整快照仍挂 Releases，
 两者并存不覆盖。首次打开需下载约 48 MB，手机流量与加载时间如实提醒。</p>
+<p style="font-size:13px;margin:6px 0"><b>AB 第二轮（第 50 轮）</b>：
+A <a href="gates.html">常态校核仪表盘</a>把三闸门四方锚放到线上
+（6 份报告对账、单调历史折线、两道失败注入真跑、findings 非零即停）；
+B <a href="engineering_v51_print.html">130 件判据明细册与 16 张打印 PDF</a>，
+chromium 实开生成，v47/v51 图形层一字未动、新增 polyline 0。</p>
+<p style="font-size:13px;margin:6px 0"><b>aB 双轨（第 49 轮）</b>：
+A 外部判据常态闸门 <code>external_gate.py</code> 挂进 <code>make all</code> 收尾
+（12+6 抽样重算 + 四方对账，findings 非零即停、失败注入自检）；
+B 出 <a href="engineering_v51.html">16 张 v51 工程图与 130 件校核索引</a>，
+含 RDP 简化轮廓对照，<b>v47 图形层一字未动、新增 polyline 0</b>。
+两轨各自独立校核、不折中合并。</p>
 <p style="font-size:13px;margin:6px 0"><b>外部取经（第 48 轮）</b>：
 真拉 6 个外部仓库源码与许可，采纳 <a href="external.html">simplify-js 空域简化</a>
 （120 组 JS 跨语言比对 0 偏差、最佳 15.0× 压缩）与

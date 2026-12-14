@@ -1,0 +1,78 @@
+{
+  "kind": "gate_dashboard",
+  "version": "5.2",
+  "passed": true,
+  "findings": [],
+  "intercepts": 1,
+  "self_tests": [
+    {
+      "gate": "audit_gate.py",
+      "exit": 0,
+      "detected": true
+    },
+    {
+      "gate": "external_gate.py",
+      "exit": 0,
+      "detected": true
+    }
+  ],
+  "reports": {
+    "audit_gate": "out/audit_gate.json",
+    "audit_hist": "out/audit_gate_history.json",
+    "external_gate": "out/external_gate.json",
+    "external_hist": "out/external_gate_history.json",
+    "unit": "out/unit_tests_authoritative.json",
+    "self_assessment": "examples/v48/self_assessment.json",
+    "simplification": "examples/v50/simplification_report.json",
+    "watertight": "examples/v50/watertight_report.json",
+    "atlas": "examples/v51/engineering_v51.manifest.json"
+  },
+  "rows": [
+    {
+      "anchor": "常驻审核闸门",
+      "evidence": "12 项独立评审 / findings 0",
+      "passed": true
+    },
+    {
+      "anchor": "外部判据闸门",
+      "evidence": "抽样 {'simplified': 12, 'meshes': 6} / findings 0",
+      "passed": true
+    },
+    {
+      "anchor": "权威全量单测",
+      "evidence": "Ran 412 tests / OK",
+      "passed": true
+    },
+    {
+      "anchor": "RDP 跨语言一致性",
+      "evidence": "120 组 / 0 偏差 / 违规 0",
+      "passed": true
+    },
+    {
+      "anchor": "lathe watertight",
+      "evidence": "128/128 闭合",
+      "passed": true
+    },
+    {
+      "anchor": "v51 工程图册",
+      "evidence": "16 族 / 130 件 / 新增 polyline 0",
+      "passed": true
+    }
+  ],
+  "history": {
+    "audit_gate": 7,
+    "external_gate": 3
+  },
+  "html": {
+    "path": "docs/gates.html",
+    "bytes": 7032,
+    "offline": {
+      "external_refs": 0,
+      "real_external": 0,
+      "ok": true,
+      "bad_examples": [],
+      "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+    }
+  },
+  "declaration": "只读既有报告做控制面可视化，不新造判据、不放宽口径；历史失败轮如实记为拦截证据（B115）；findings 非零即 EXIT=1；不新增器型、不改交付几何"
+}

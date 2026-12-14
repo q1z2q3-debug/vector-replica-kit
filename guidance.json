@@ -850,6 +850,46 @@
         "tests/test_v50.py",
         "Makefile#external-audit"
       ]
+    },
+    {
+      "id": "G53",
+      "cue": "aB / 双方案同时推进",
+      "principle": "用户回两个字母时两轨各自独立落地、各自校核，不折中合并；A 把外部判据从「出报告」升为 make all 收尾常态闸门：抽样真跑与台账对账（不是只读 JSON 自证）+ 四方外部锚 + findings 非零即停 + 失败注入自检，只抽样不重跑全量单测（B102）；判据数值沿用上一轮先声明后跑的口径，一个数不放宽；B 工程图册深化必须在既有 SVG 上精确派生、图形层一字不动、不新增 polyline，新增层只可视化既有判据结果，不新造数值；历史 case 字段缺失用具名回退而非伪造字段；成果回流站点/决策汇报/自举快照",
+      "operator": "O8_输入来源切换",
+      "status": "landed",
+      "landed": [
+        "src/external_gate.py",
+        "src/v51_engineering.py",
+        "examples/v51/engineering_v51.manifest.json",
+        "docs/engineering_v51/",
+        "docs/engineering_v51.html",
+        "tests/test_v51.py",
+        "Makefile#external-gate",
+        "Makefile#engineering-v51",
+        "docs/ITERATIONS.md",
+        "docs/decision_report.html"
+      ]
+    },
+    {
+      "id": "G54",
+      "cue": "AB（第二轮）/ 继续把两轨推到可带走",
+      "principle": "双轨各自独立深化、不折中合并：A 把「控制面」可视化——读 6 份真实报告对账、单调历史内联 SVG 折线、两道失败注入真跑、findings 非零即停，只读报告不参与几何；B 把「可带走」补齐——逐件机器可读台账 + chromium 实开打印 PDF + @media print 索引，图形层一字不动、新增 polyline 0；判据数值全读既有台账、不新造不放宽；历史字段缺失用具名回退、裸 open 的 ResourceWarning 当轮清掉；成果回流站点/决策汇报/自举快照，方向仍交回用户裁决",
+      "operator": "O8_输入来源切换",
+      "status": "landed",
+      "landed": [
+        "src/gate_dashboard.py",
+        "src/v52_print_atlas.py",
+        "examples/v52/gates_dashboard.json",
+        "examples/v52/件判据台账.csv",
+        "examples/v52/print_atlas.manifest.json",
+        "docs/gates.html",
+        "docs/engineering_v51_print.html",
+        "tests/test_v52.py",
+        "Makefile#gates-dashboard",
+        "Makefile#print-atlas",
+        "docs/engineering_v51_print/壶类.pdf",
+        "docs/engineering_v51_print/瓶类.pdf"
+      ]
     }
   ]
 }

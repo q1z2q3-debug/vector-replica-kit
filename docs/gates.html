@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>常态校核仪表盘 · 三闸门四方锚 ｜ vector-replica-kit</title>
+<style>
+:root{--bg:#f5f6f3;--ink:#22262c;--sub:#6b7280;--line:#e3e6e0;--blue:#3b6ea8;
+ --ok:#2f7a55;--warn:#8a6d3b;--bad:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"WenQuanYi Micro Hei",sans-serif;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:16px}
+header{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+h1{font-size:19px;margin:0 0 4px}h2{font-size:14px;margin:16px 0 8px}
+.sub{font-size:12px;color:var(--sub)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px}
+.stat b{font-size:15px;color:var(--blue)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:6px 7px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#eef1ec}.ok{color:var(--ok)}.bad{color:var(--bad)}.na{color:var(--warn)}
+.chart{width:100%;height:120px;background:#fbfcf9;border:1px solid var(--line);border-radius:8px}
+.opt{cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:11px;margin:8px 0;background:#fff}
+.opt:hover,.opt.sel{border-color:var(--blue)}.opt h3{margin:0 0 4px;font-size:14px}
+.opt p{margin:3px 0;font-size:12px;color:var(--sub)}
+textarea{width:100%;height:64px;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:8px}
+button{font-size:12px;padding:7px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer}
+nav a{font-size:12px;color:var(--blue);text-decoration:none;margin-right:10px}
+.note{font-size:11px;color:var(--warn);background:#fff8e8;border-radius:8px;padding:9px;margin:10px 0}
+footer{font-size:10px;color:var(--sub);text-align:center;padding:14px}
+</style></head><body><div class="wrap">
+<header><h1>常态校核仪表盘 · 三闸门四方锚（第 50 轮 A）</h1>
+<div class="sub">第 49 轮把外部判据做成闸门，本轮把「拦没拦住」放到线上 ·
+报告缺失/未通过/历史非单调即 EXIT=1，不假绿</div>
+<nav><a href="index.html">门户</a><a href="external.html">外部取经</a>
+<a href="engineering_v51.html">工程图册 v5.1</a>
+<a href="v47_spin.html">130 器型旋转页</a>
+<a href="decision_report.html">决策汇报</a></nav>
+<div class="stats"><div class="stat"><b>3</b> 道常态闸门</div>
+<div class="stat"><b>12</b> 项独立评审</div>
+<div class="stat"><b>412</b> 权威单测</div>
+<div class="stat"><b>7</b> 轮审核历史</div>
+<div class="stat"><b>3</b> 轮外部闸门历史</div>
+<div class="stat"><b>0</b> findings</div>
+<div class="stat"><b>1</b> 历史拦截</div></div></header>
+<div class="card"><h2>六项真实报告对账</h2><table>
+<tr><th>锚</th><th>实测</th><th>判定</th></tr><tr><td>常驻审核闸门</td><td>12 项独立评审 / findings 0</td><td class="ok">PASS</td></tr><tr><td>外部判据闸门</td><td>抽样 {'simplified': 12, 'meshes': 6} / findings 0</td><td class="ok">PASS</td></tr><tr><td>权威全量单测</td><td>Ran 412 tests / OK</td><td class="ok">PASS</td></tr><tr><td>RDP 跨语言一致性</td><td>120 组 / 0 偏差 / 违规 0</td><td class="ok">PASS</td></tr><tr><td>lathe watertight</td><td>128/128 闭合</td><td class="ok">PASS</td></tr><tr><td>v51 工程图册</td><td>16 族 / 130 件 / 新增 polyline 0</td><td class="ok">PASS</td></tr></table></div>
+<div class="card"><h2>单调历史（findings 逐轮，0 即贴底）</h2>
+<svg class="chart" viewBox="0 0 860 100" preserveAspectRatio="none" aria-label="audit_gate findings 历史"><polyline fill="none" stroke="#3b6ea8" stroke-width="2" points="12.0,88.0 151.3,88.0 290.7,88.0 430.0,88.0 569.3,12.0 708.7,88.0 848.0,88.0"/><text x="14" y="16" font-size="10" fill="#6b7280">audit_gate · 7 轮 · findings 最大 3（0 为贴底）</text></svg><svg class="chart" viewBox="0 0 860 100" preserveAspectRatio="none" aria-label="external_gate findings 历史"><polyline fill="none" stroke="#3b6ea8" stroke-width="2" points="12.0,88.0 430.0,88.0 848.0,88.0"/><text x="14" y="16" font-size="10" fill="#6b7280">external_gate · 3 轮 · findings 最大 1（0 为贴底）</text></svg></div>
+<div class="card"><h2>失败注入自检（真跑，不是注释）</h2><table>
+<tr><th>闸门</th><th>退出码</th><th>判定</th></tr><tr><td>audit_gate.py</td><td>exit 0</td><td class="ok">检出失败注入</td></tr><tr><td>external_gate.py</td><td>exit 0</td><td class="ok">检出失败注入</td></tr></table>
+<div class="sub">两道闸门均需能检出人为注入的 critical finding，否则判据只是摆设。</div></div>
+<div class="note"><b>口径</b>：历史里如实留档的失败轮计为
+「历史拦截」，是闸门真的拦过一次的证据，<b>不抹掉、也不判成当前失败</b>
+（B115）；判据仍要求最新一轮通过。判据数值全部读既有报告，
+不新造不放宽；三道闸门 findings 非零即 <code>make all</code> 直接停；
+仪表盘只读报告、不参与几何；不新增器型、不宣称审美提升。</div>
+<div class="card"><h2>下一步方案（不擅自定方向）</h2><div class="opt" data-opt="A 判据仪表盘回流主 3D 页（推荐）"><h3>A 判据仪表盘回流主 3D 页（推荐）</h3><p>已有成果：三闸门 + 四方锚已线上可视；12 项 / 12+6 抽样 / 412 单测全部 PASS</p><p>代价与风险：回流 47.76 MB 大页会再增体积；需保持判据只读不参与几何</p></div><div class="opt" data-opt="B 130 件判据明细册深化"><h3>B 130 件判据明细册深化</h3><p>已有成果：16 张 v51 SVG + 130 件索引 + 16 张打印 PDF + 逐件台账</p><p>代价与风险：深化会新增资产，冷存与 Pages 体积继续增长；口径差只记录</p></div><div class="opt" data-opt="C 新候选池再开一轮"><h3>C 新候选池再开一轮</h3><p>已有成果：53 条候选池全闭合 → 130 器型十组 / 16 族</p><p>代价与风险：再开池需重新做工单与出处审计；下游体系须一次性对齐新总数</p></div>
+<p class="sub">点卡片即选中，回执可复制发我。</p>
+<textarea id="receipt" readonly></textarea><br><button id="cp">复制回执</button></div>
+<footer>vector-replica-kit · MIT · v5.2 常态校核仪表盘</footer></div>
+<script>
+var o=document.querySelectorAll('.opt'),R=document.getElementById('receipt');
+o.forEach(function(x){x.onclick=function(){o.forEach(function(y){y.classList.remove('sel')});
+x.classList.add('sel');R.value='【仪表盘裁决】'+x.dataset.opt;};});
+R.value='【常态校核】请点选上方方案';
+document.getElementById('cp').onclick=function(){R.select();document.execCommand('copy');};
+</script></body></html>

@@ -553,3 +553,22 @@ https://q1z2q3-debug.github.io/vector-replica-kit/v47_spin.html
 - `make external-audit` 挂进 `make all`；`docs/external.html` 上线；
   `third_party/external/SOURCES.md` 与 `examples/v50/*.json` 可复查
 - 指导 G52、技能 M25、门户与决策汇报同步
+
+## aB 双轨（第 49 轮）
+
+- A `src/external_gate.py` 挂进 `make all` 收尾：12+6 抽样真跑与台账对账、
+  四方外部锚、findings 非零即停、`--self-test` 失败注入、单调历史；
+  当前 #1 = 0 findings。修 B111「出报告 ≠ 闸门」
+- B `docs/engineering_v51/` 16 张新版 + `engineering_v51.html` 130 件索引：
+  RDP 简化轮廓对照层，**v47 图形层一字未动、新增 polyline 0**
+- 修 B112 族字段具名回退；`tests/test_v51.py` 10 项；G53 / M26 同步
+- 判据数值沿用第 48 轮、一个数不放宽；不新增器型、不宣称审美提升
+
+## AB 第二轮（第 50 轮）
+
+- A `src/gate_dashboard.py` → [gates.html](gates.html)：6 份报告对账、
+  两道闸门单调历史折线、两道失败注入真跑、findings 非零即停；当前 0 findings
+- B `src/v52_print_atlas.py`：130 行 × 12 列判据台账 CSV、
+  16 张 chromium 实开打印 PDF、打印索引；v47/v51 图形层不动、0 新增 polyline
+- `make gates-dashboard` / `make print-atlas` 挂进收尾；`tests/test_v52.py` 11 项；
+  G54 / M27、门户与决策汇报同步；判据数值读既有台账、不放宽
