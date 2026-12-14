@@ -34,8 +34,8 @@ P = {
     # 屋面（直坡 30°，收到平台）
     "y_platform": 7.552, "a_platform": 2.520, "roof_k": 1.00, "roof_n": 20,
     # 盖
-    "lid_r": 2.400, "y_lid_top": 7.615, "y_lid_face": 7.615, "y_lid_bot": 7.480,
-    "lid_step_r": 1.900,
+    "lid_r": 2.060, "y_lid_top": 7.615, "y_lid_face": 7.615, "y_lid_bot": 7.480,
+    "lid_step_r": 1.420,
     # 短颈 + 球钮
     "neck_r": 0.200, "y_neck_top": 7.660,
     "knob_r": 0.440, "y_knob_c": 8.020,
@@ -169,37 +169,31 @@ def build_body():
         w = (1.0 - t) ** g_a                  # 穹面：中段半径留在线性之外
         a_t = ap + (a0 - ap) * w
         b_t = bp + (b0 - bp) * w
-        secs.append((yy, plan(a_t, b_t, blend=min(0.72, 0.72 * (t ** 1.5)))))
+        # 屋面到顶**完全化圆**：参考俯视里屋面平顶是一个大圆（不是方台），
+        # 旧 blend 上限 0.72（内接椭圆）→ 平顶仍是方的
+        secs.append((yy, plan(a_t, b_t, blend=min(1.0, 1.0 * (t ** 1.15)))))
     # 盖座：平台上再起一圈小台，让盖从台里长出来 —— 否则盖板从 90°/270° 看是「浮板」
     dz = P["ratio_dz"]
-    for ra, dy in ((ap - 0.020, 0.000), (ap - 0.045, 0.028), (ap - 0.062, 0.048)):
-        secs.append((P["y_platform"] + dy, plan(ra, ra * dz)))
+    # 盖座（圆口）：叠圈实测盖缘在 2.06U，台缘 2.52U —— 两者之间还有一圈缓坡，
+    # 起一圈圆口小台把盖坐进去（方口盖座已撤，盖是圆的）
+    for ra, dy, bl in ((2.320, 0.010, 0.86), (2.170, 0.030, 0.96), (2.100, 0.048, 1.00)):
+        secs.append((P["y_platform"] + dy, plan(ra, ra * dz, blend=bl)))
     V, F = P3.loft_y(secs, cap_bottom=True, cap_top=True)
     return V, F
 
 
 def build_lid():
-    """盖：**圆角方盘**（与身筒同一 plan 口径），不是圆盘 —— 参考俯视里盖缘跟着方器走。
-    剖面：立边 → 微拱面 → 内圈一道合盖台阶。"""
+    """盖：**圆盘**（我们自己的参考俯视图证据：多道同心圆环，非圆角方）。
+    v4.14 曾改成圆角方盘，是**分数陷阱**：方盖在四角多占剪影面积，正视 IoU 反而涨 0.0014，
+    但俯视图直接推翻。形制优先，回到圆。
+    剖面：立边 → 薄缘 → 面（台缘 2.06 / 内台阶 1.58 / 极浅起拱）。"""
     t, b, R = P["y_lid_face"], P["y_lid_bot"], P["lid_r"]
-    dz = P["ratio_dz"]
-    def pl(a, k=0.0):
-        return plan(a, a * dz, fk=k)
-    secs = [(b,             pl(R - 0.12)),
-            (b + 0.028,     pl(R)),
-            (t - 0.030,     pl(R)),
-            (t - 0.004,     pl(R - 0.026)),
-            (t + 0.010,     pl(R - 0.026)),
-            (t + 0.020,     pl(R - 0.052)),
-            (t + 0.026,     pl(R - 0.105)),
-            (t + 0.028,     pl(R - 0.150))]
-    V1, F1 = P3.loft_y(secs, cap_bottom=True, cap_top=True)
-    # 合盖台阶：面上再叠一片小一号的圆角方板
-    s2 = [(t + 0.026, pl(R * 0.615)), (t + 0.040, pl(R * 0.600)),
-          (t + 0.044, pl(R * 0.585))]
-    V2, F2 = P3.loft_y(s2, cap_bottom=False, cap_top=True)
-    P3.add_all(V1, F1, V2, F2)
-    return V1, F1
+    prof = [(0.00, t + 0.024), (0.62, t + 0.023), (P["lid_step_r"] - 0.10, t + 0.020),
+            (P["lid_step_r"], t + 0.012), (P["lid_step_r"] + 0.04, t + 0.004),
+            (R - 0.14, t + 0.002), (R - 0.06, t - 0.006),
+            (R, t - 0.030), (R + 0.010, t - 0.055), (R - 0.02, b + 0.010),
+            (R - 0.08, b), (0.00, b)]
+    return P3.lathe(prof, SEG)
 
 
 def build_lid_seam():
