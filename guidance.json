@@ -890,6 +890,24 @@
         "docs/engineering_v51_print/壶类.pdf",
         "docs/engineering_v51_print/瓶类.pdf"
       ]
+    },
+    {
+      "id": "G55",
+      "cue": "手绘草图 / 先 AI 生图 / 三维立体模型三视图",
+      "principle": "用户给手绘图要 AI 象层 + 3D 三视时：以用户原图为唯一图生图基准图出象层，但 AI 象层只证象不立规，剖面读数以手绘图为准；象层偏差（如把灰椭圆渲染成镂空孔、比例变矮胖）如实登记而不回写几何；几何交给 wire3d.build_model 回转网格，三视由同一份 verts 投影、铭文只作叠加说明层不进 SVG；溯源 URL/gen_id/prompt/seed/sha256 只在 manifest，原始冻结图留平台标记作证、展示层遮罩；候选池已闭合时新件作象层专题档独立落地，不改 130 registry 与既有成果；页面变长后验收器须 scrollIntoView + 视口断言（B117），否则误判 3D 不转",
+      "operator": "O8_输入来源切换",
+      "status": "landed",
+      "landed": [
+        "src/zhenyan_cup.py",
+        "src/verify_v53_browser.py",
+        "examples/v53/case.json",
+        "examples/v53/manifest.json",
+        "docs/zhenyan_cup.html",
+        "docs/zhenyan_cup/triview.svg",
+        "tests/test_v53.py",
+        "Makefile#zhenyan",
+        "docs/ITERATIONS.md"
+      ]
     }
   ]
 }

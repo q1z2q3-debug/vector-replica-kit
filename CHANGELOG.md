@@ -572,3 +572,14 @@ https://q1z2q3-debug.github.io/vector-replica-kit/v47_spin.html
   16 张 chromium 实开打印 PDF、打印索引；v47/v51 图形层不动、0 新增 polyline
 - `make gates-dashboard` / `make print-atlas` 挂进收尾；`tests/test_v52.py` 11 项；
   G54 / M27、门户与决策汇报同步；判据数值读既有台账、不放宽
+
+## 象层专题（第 51 轮）
+
+- 手绘「真言（咒）品茗杯」→ 2 张 [AI 象层与 3D 三视](zhenyan_cup.html)
+  （同 seed 图生图、URL 只在 manifest、平台标记展示层遮罩）
+- 30 点剖面 → 1440 顶点回转网格，展开比 2.1972 / 画幅 932 / 接缝 1.0000；
+  正/侧/俯同源投影，铭文只作叠加层；单文件页 1.71 MB 零外链
+- AI 把灰椭圆渲染成镂空孔、杯身略矮胖，均登记偏差不回写几何；
+  **不并入 130 registry**
+- `make zhenyan` 挂进收尾；`tests/test_v53.py` 15 项；G55 / M28 同步；
+  B117 版式带偏验收器由 scrollIntoView 修

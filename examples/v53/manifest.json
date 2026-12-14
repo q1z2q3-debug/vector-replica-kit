@@ -1,0 +1,137 @@
+{
+  "version": "5.3",
+  "kind": "ai_xiang_plus_3d_triview",
+  "track": "象层专题档 · 真言（咒）品茗杯",
+  "input": {
+    "path": "/data/inputs/CMP_20261214214515352_4109f752.jpeg",
+    "sha256": "f92b30a69e452dd385aff49993b80388d3e5b7c53f3968af702d30f17563070d",
+    "role": "用户手绘草图，作为两轮图生图的唯一基准图；剖面读数以此图为准，不以 AI 渲染立规"
+  },
+  "ai": [
+    {
+      "id": "xiang_left",
+      "gen_id": "5bad4c3f4855",
+      "url": "http://yb.woa.com/EzSZ8MSFejY",
+      "seed": 7,
+      "frozen": "examples/v53/frozen/xiang_left.png",
+      "prompt": "参考输入图的手绘草图，忽略截图里的手机状态栏与界面元素，只取手绘杯形与铭文。把其中左侧那只品茗杯生成为真实白瓷成器渲染：口沿微敞、腹部微鼓、下腹内收、小圈足平底；杯身一侧竖排青花楷书「般若波羅蜜多」六字；白釉温润、钴蓝发色沉静，柔和侧光、浅灰纯净背景、产品摄影质感、正视略带俯角。保留原图的杯形比例与铭文位置关系；不新增其他器物、不增改文字、不加边框与水印。中国瓷器写实渲染。",
+      "frozen_sha256": "e5fbbd04eee1532967c80e068b1e36e3d88234a1513e47b32e085743777a150f",
+      "frozen_bytes": 1551638,
+      "display": {
+        "path": "examples/v53/xiang_left.jpg",
+        "bytes": 47777,
+        "sha256": "d273cd20128142712b290de3e51fb218ef4748c6643a1ba76908c7a89604c664",
+        "mask_rgb": [
+          194,
+          195,
+          195
+        ],
+        "mask_box_px_src": [
+          880,
+          2147,
+          1024,
+          2272
+        ]
+      }
+    },
+    {
+      "id": "xiang_pair",
+      "gen_id": "5b59e692373c",
+      "url": "http://yb.woa.com/90Bpxu6NTyC",
+      "seed": 7,
+      "frozen": "examples/v53/frozen/xiang_pair.png",
+      "prompt": "参考输入图的手绘草图，忽略截图里的手机状态栏与界面元素，只取手绘杯形与铭文。把两只品茗杯并置生成为真实白瓷成器组合渲染：左杯竖排青花「般若波羅蜜多」，右杯上部青花「大神咒」、中央一枚灰色椭圆开窗留白、下部青花「唵嘛呢叭咪吽」，右侧留白处题「大明咒 無上咒」作画面外注；两杯同形同釉、口微敞腹微鼓下收小圈足；柔和侧光、浅灰纯净背景、产品摄影质感。保留原图杯形比例与铭文相对位置；不新增器物、不增改文字、不加边框与水印。中国瓷器写实渲染。",
+      "frozen_sha256": "949ff4aed8d87fc56deff391d01ec5e1b7f27800f55c5876982f4ed4ef5d95a0",
+      "frozen_bytes": 1449738,
+      "display": {
+        "path": "examples/v53/xiang_pair.jpg",
+        "bytes": 48076,
+        "sha256": "59b5f7f2341d77ae62385a82337f4ab371219c8d7dde5bd2bfee1027bbaa992d",
+        "mask_rgb": [
+          201,
+          201,
+          199
+        ],
+        "mask_box_px_src": [
+          880,
+          2147,
+          1024,
+          2272
+        ]
+      }
+    }
+  ],
+  "case": {
+    "path": "examples/v53/case.json",
+    "profile_points": 30,
+    "rows": 30,
+    "seg": 48,
+    "vertices": 1440,
+    "coords": 4320,
+    "sha256_verts": "279dc4ff3166a1895ce92e81173b7bb3609f1d9a2f254a62715df889043aa056",
+    "unroll_ratio": 2.1972,
+    "zero_distortion_h_px": 932,
+    "seam_ratio": 1.0,
+    "triview_consistency": {
+      "front_width": 699.399,
+      "side_width": 699.399,
+      "top_diameter": 699.399,
+      "max_disagreement": 0.0,
+      "ok": true,
+      "facets": 0,
+      "note": "圆回转体：三视最大径同源，0 偏差；不再出现正视/俯视两个值"
+    }
+  },
+  "products": {
+    "page": {
+      "path": "docs/zhenyan_cup.html",
+      "bytes": 1705109,
+      "offline": {
+        "external_refs": 4,
+        "real_external": 0,
+        "ok": true,
+        "bad_examples": [],
+        "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+      }
+    },
+    "triview_svg": {
+      "path": "docs/zhenyan_cup/triview.svg",
+      "bytes": 694242,
+      "sha256": "1cdc1f760a0d61d6ea660ebf411a9b3e26cdec7922ba92072b639db45a2a7fc2"
+    }
+  },
+  "inscriptions": [
+    {
+      "cup": "左杯",
+      "where": "杯身一侧竖排",
+      "text": "般若波羅蜜多"
+    },
+    {
+      "cup": "右杯",
+      "where": "上腹部",
+      "text": "大神咒"
+    },
+    {
+      "cup": "右杯",
+      "where": "腹部中央",
+      "text": "灰色椭圆区（草图）"
+    },
+    {
+      "cup": "右杯",
+      "where": "下腹部",
+      "text": "唵嘛呢叭咪吽"
+    },
+    {
+      "cup": "画面外注",
+      "where": "右侧留白",
+      "text": "大明咒　無上咒"
+    }
+  ],
+  "divergence": [
+    "AI 象层把草图中央的灰色椭圆渲染成**真实镂空孔**；草图只表示灰色椭圆区，程序几何只立回转主体、不挖孔，不拿象层立规（B23）。",
+    "AI 象层杯身略矮胖（口径/高≈0.72、腹径/高≈0.79），草图读数 0.625 / 0.700；剖面以用户手绘图为准。",
+    "两张渲染右下角保留「元宝 AI 生成」平台标记于原始冻结图作证，展示层同色遮罩后再内联，标记区不参与任何轮廓/剖面提取。"
+  ],
+  "registry_130_untouched": true,
+  "declaration": "AI 象层只证象不立规；几何由 wire3d.build_model 复算；三视同源投影；URL 只在 manifest 不进成品页；原始冻结图保留平台标记作证、展示层同色遮罩；全部生成推断、非实测非真迹；不宣称审美提升"
+}

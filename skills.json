@@ -920,6 +920,26 @@
       ],
       "landed_asset": "src/gate_dashboard.py",
       "verification": "tests/test_v52.py + make gates-dashboard + make print-atlas"
+    },
+    {
+      "id": "M28",
+      "name": "手绘草图→AI象层→3D三视专题档",
+      "kind": "meta",
+      "trigger": "手绘草图生图 / 三维立体模型三视图 / 象层与形制并置",
+      "solves": "zhenyan_cup.py 以手绘图为唯一基准图出 2 张象层、30 点剖面复算回转网格、同源三视 SVG、单文件可旋转 3D 页；象层偏差与溯源只在 manifest；B117 版式带偏验收器由 scrollIntoView 修",
+      "tools": [
+        "src/zhenyan_cup.py",
+        "src/verify_v53_browser.py"
+      ],
+      "outputs": [
+        "docs/zhenyan_cup.html",
+        "docs/zhenyan_cup/triview.svg",
+        "examples/v53/case.json",
+        "examples/v53/manifest.json",
+        "examples/v53/frozen/*.png"
+      ],
+      "landed_asset": "src/zhenyan_cup.py",
+      "verification": "tests/test_v53.py + make zhenyan"
     }
   ]
 }

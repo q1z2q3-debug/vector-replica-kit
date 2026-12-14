@@ -1,0 +1,16 @@
+{
+  "kind": "zhenyan_browser_check",
+  "passed": true,
+  "checks": {
+    "title": true,
+    "ai_images_decoded": true,
+    "triview_svg_decoded": true,
+    "stage_in_viewport": true,
+    "drag_pixels_changed": true,
+    "drag_pixels": 76850,
+    "buttons_toggled": true,
+    "console_errors": [],
+    "zero_console_errors": true
+  },
+  "note": "B117：scrollIntoView + 视口断言修版式带偏验收器（B27/B83 同族）"
+}
