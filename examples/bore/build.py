@@ -40,14 +40,16 @@ P = {
     "neck_r": 0.200, "y_neck_top": 7.660,
     "knob_r": 0.440, "y_knob_c": 8.020,
     # 挂钩耳
-    "ear_x": 3.980, "ear_w": 1.560, "ear_y0": 6.300, "ear_y1": 8.100,
-    "ear_t": 0.800, "ear_top_r": 0.700, "ear_hole_w": 0.950, "ear_hole_h": 0.950, "ear_hole_y": 7.380,
+    "ear_x": 3.980, "ear_w": 1.560, "ear_y0": 6.300, "ear_y1": 8.620,
+    "ear_t": 0.760, "ear_top_r": 0.700, "ear_hole_w": 0.950, "ear_hole_h": 1.420, "ear_hole_y": 7.600,
     "ear_foot_w": 1.640, "ear_foot_t": 0.620, "ear_foot_h": 0.300,
     "hook_R": 0.780, "hook_r": 0.0, "hook_rz": 0.295, "hook_sq": 0.920, "hook_cusp": 0.220, "hook_rise": 0.10, "hook_cusp_pow": 3.0,
     "eye_R": 0.360, "eye_r": 0.250,
     # 提梁
     "bail_leg_x": 3.980, "bail_head_cy": 9.350,
-    "bail_foot_x": 3.980, "bail_foot_y": 6.600, "bail_knee_h": 0.480,
+    "bail_front_z": 0.500, "bail_dip_y0": 9.000, "bail_dip_y1": 8.720,
+    "bail_bend_r": 0.380, "bail_bore_y": 8.120,
+    "bail_tip_drop": 0.840, "bail_tip_land": -0.520, "bail_tip_z": -0.960,
     "bail_R": 4.630, "bail_cy": 8.926, "bail_cx": 0.10, "bail_r": 0.300, "bail_r_end": 0.158,
     "bail_apex": 13.553,
     # 缠绳
@@ -281,8 +283,11 @@ def ring_plate(outer, cx, cy, hw, hh, z0, z1):
 
 
 def build_ear(side):
-    """耳＝肩上一块窄长圆头板，板中开竖向椭圆通孔；提梁端穿孔后在板外侧卷成小环。
-    （俯视特写显示：环不在板顶挂着，而是在板面上卷出来。）"""
+    """耳＝肩上一块圆头**竖板**，板中开**沿 x 横向贯穿**的椭圆孔，提梁竖直从孔中穿过。
+    建模在局部 x-y 平面（x=板的横向宽度、z=板厚），最后统一绕 y 轴转 90°：
+        (x,y,z) -> (z, y, -x)
+    于是「横向宽度」变成 z 向（正面看到的宽）、「板厚」变成 x 向（侧面看到的窄），
+    孔自然沿 x 贯穿 —— 竖直的梁才可能真正穿过去。竖直梁穿竖平面里的孔是插，不是穿。"""
     x = side * P["ear_x"]
     w, y0, y1 = P["ear_w"], P["ear_y0"], P["ear_y1"]
     cy = (y0 + y1) / 2
@@ -295,6 +300,7 @@ def build_ear(side):
                             -P["ear_t"] / 2, P["ear_t"] / 2)
     # 柱础：柱根一圈外扩的过渡肉，落到肩面上（参考件柱根是「鼓脚」不是直切）
     V2, F2 = ear_foot(x, w, y0)
+    V1, F1 = orient(V1, F1); V2, F2 = orient(V2, F2)
     P3.add_all(V1, F1, V2, F2)
     return V1, F1
 
@@ -356,47 +362,77 @@ def ear_foot(x, w, y0):
     return orient(V, F)
 
 
-def bail_curve(n=600):
-    """拱门（arch）曲线：**近乎竖直的腿 + 半径=腿位的半圆头**。
-    依据：参考正视逐行抽腿（y9.0 中线 x=4.06、y9.6 4.04、y10.2 3.89、y10.8 3.60），
-    腿在 |x|≈3.98 处几乎竖直，上段是圆心 (0,9.35) 半径 3.98 的半圆，
-    顶点 13.33+管径 0.30=13.63 与总高 13.634 吻合。
-    旧版用 R=4.63 的正圆弧，肩部外鼓到 4.9，是蓝块 0.6U 的来源。
-    返回等弧长采样的 [(P, T, N)]，N 为平面内外法向。"""
+def _round_corner(p_prev, p, p_next, r, n=18):
+    """(y,z) 平面单个拐角的圆角（二次贝塞尔近似）。"""
+    v1 = (p_prev[0] - p[0], p_prev[1] - p[1]); L1 = math.hypot(*v1) or 1.0
+    v2 = (p_next[0] - p[0], p_next[1] - p[1]); L2 = math.hypot(*v2) or 1.0
+    u1 = (v1[0] / L1, v1[1] / L1); u2 = (v2[0] / L2, v2[1] / L2)
+    rr = min(r, L1 * 0.48, L2 * 0.48)
+    A = (p[0] + u1[0] * rr, p[1] + u1[1] * rr)
+    B = (p[0] + u2[0] * rr, p[1] + u2[1] * rr)
+    out = [A]
+    for k in range(1, n):
+        t = k / n
+        out.append(((1 - t) ** 2 * A[0] + 2 * (1 - t) * t * p[0] + t * t * B[0],
+                    (1 - t) ** 2 * A[1] + 2 * (1 - t) * t * p[1] + t * t * B[1]))
+    out.append(B)
+    return out
+
+
+def bail_curve(n=1000):
+    """拱门曲线 ＋ 两端**斜穿耳孔**（v5.2）。
+    竖直杆穿不过竖平面里的孔，只会"插进洞里"；真穿过要沿孔轴钻过板厚。
+    做法：梁到耳处先移到板前 z=+0.50（板面之外，不撞板），在孔口上方 y=8.10 处
+    圆角转向，**斜着**钻过孔（板厚 0.80）到板后 z=-0.86 收口。
+    斜穿只有一处圆角、且转角小，比在孔里拐 90° 干净得多；正视能直接读出"穿"。"""
     lx, hy = P["bail_leg_x"], P["bail_head_cy"]
-    fx, fy = P["bail_foot_x"], P["bail_foot_y"]
-    knee = fy + P["bail_knee_h"]
-    A = []                                     # 右腿脚：二次贝塞尔，从耳环顶切出后转竖直
-    P0, P1, P2 = (fx, fy), (lx + (fx - lx) * 0.35, fy + 0.42), (lx, knee)
-    m = 36
+    zb, yb, ya = P["bail_front_z"], P["bail_dip_y0"], P["bail_dip_y1"]
+    yc, zt = P["bail_bore_y"], P["bail_tip_z"]
+    pts = []
+    m = 26
     for i in range(m + 1):
-        t = i / m
-        a, bq, c = (1 - t) ** 2, 2 * (1 - t) * t, t * t
-        A.append((a * P0[0] + bq * P1[0] + c * P2[0], a * P0[1] + bq * P1[1] + c * P2[1]))
-    B = []                                     # 竖直腿
-    for i in range(1, 37):
-        B.append((lx, knee + (hy - knee) * i / 36))
-    C = []                                     # 半圆头：右 (±lx,hy) 绕到左 (∓lx,hy)
-    for i in range(0, 181):
-        a = math.pi * i / 180
-        C.append((lx * math.cos(a), hy + lx * math.sin(a)))
-    pts = A + B + C + [(-x, y) for (x, y) in reversed(B)] + [(-x, y) for (x, y) in reversed(A)]
+        pts.append((hy + (yb - hy) * i / m, 0.0))
+    for i in range(1, 25):
+        t = i / 24.0
+        pts.append((yb + (ya - yb) * t, zb * (t * t * (3 - 2 * t))))
+    m2 = 20
+    for i in range(1, m2 + 1):
+        pts.append((ya + (yc - ya) * i / m2, zb))
+    ytip = yc - P["bail_tip_drop"]
+    corner = _round_corner((yc + 0.30, zb), (yc, zb), (ytip, zt), P["bail_bend_r"], 18)
+    pts += corner
+    tail = corner[-1]
+    m3 = 22
+    for i in range(1, m3 + 1):        # 斜穿段
+        t = i / m3
+        pts.append((tail[0] + (ytip - tail[0]) * t, tail[1] + (P["bail_tip_land"] - tail[1]) * t))
+    m4 = 14
+    for i in range(1, m4 + 1):        # 板后沿孔轴直行，端面才是正切口不是斜切
+        pts.append((ytip, P["bail_tip_land"] + (zt - P["bail_tip_land"]) * i / m4))
+    right = [(lx, y, z) for (y, z) in pts]
+    head = []
+    for i in range(1, 181):
+        aa = math.pi * i / 180
+        head.append((lx * math.cos(aa), hy + lx * math.sin(aa), 0.0))
+    left = [(-x, y, z) for (x, y, z) in reversed(right)]
+    allp = list(reversed(right)) + head + left[1:]
     acc = [0.0]
-    for i in range(1, len(pts)):
-        acc.append(acc[-1] + math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]))
+    for i in range(1, len(allp)):
+        acc.append(acc[-1] + math.dist(allp[i], allp[i - 1]))
     L = acc[-1]
     out = []
     for i in range(n + 1):
-        s = L * i / n
-        j = min(len(pts) - 2, max(0, int(np.searchsorted(acc, s)) - 1))
+        s_ = L * i / n
+        j = min(len(allp) - 2, max(0, int(np.searchsorted(acc, s_)) - 1))
         seg = acc[j + 1] - acc[j]
-        t = 0.0 if seg < 1e-9 else (s - acc[j]) / seg
-        x = pts[j][0] + (pts[j + 1][0] - pts[j][0]) * t
-        y = pts[j][1] + (pts[j + 1][1] - pts[j][1]) * t
-        tx, ty = pts[j + 1][0] - pts[j][0], pts[j + 1][1] - pts[j][1]
-        ln = math.hypot(tx, ty) or 1.0
-        tx, ty = tx / ln, ty / ln
-        out.append(((x, y, 0.0), (tx, ty, 0.0), (ty, -tx, 0.0)))
+        t = 0.0 if seg < 1e-9 else (s_ - acc[j]) / seg
+        q = tuple(allp[j][k] + (allp[j + 1][k] - allp[j][k]) * t for k in range(3))
+        tx = allp[j + 1][0] - allp[j][0]; ty = allp[j + 1][1] - allp[j][1]; tz = allp[j + 1][2] - allp[j][2]
+        ln = math.sqrt(tx * tx + ty * ty + tz * tz) or 1.0
+        T = (tx / ln, ty / ln, tz / ln)
+        nx, ny = T[1], -T[0]
+        nl = math.hypot(nx, ny) or 1.0
+        out.append((q, T, (nx / nl, ny / nl, 0.0)))
     return out, L
 
 
@@ -431,24 +467,29 @@ def build_bail():
         u = u0 + (1.0 - 2 * u0) * i / n
         Pq = bail_at(u)[0]
         pts.append(Pq)
-        ds = 0.0 if prev is None else math.hypot(Pq[0] - prev[0], Pq[1] - prev[1])
+        ds = 0.0 if prev is None else math.dist(Pq, prev)
         prev = Pq
         s_end = min(ds * i if False else 0, 0)      # 占位，下面按弧长算
     # 端点渐细：按**弧长**（旧版按角度，腿伸直后角度法会失效）
-    taper = 0.45        # 渐细只发生在末端 0.45U：孔中的杆必须是满径，否则像个插销
+    taper = 0.0         # 全程满径：穿孔段要承力，也才看得出是"穿"过去的
     radii, prev, acc = [], None, 0.0
     accs = []
     for Pq in pts:
         if prev is not None:
-            acc += math.hypot(Pq[0] - prev[0], Pq[1] - prev[1])
+            acc += math.dist(Pq, prev)
         accs.append(acc); prev = Pq
     Lent = accs[-1]
     for k, acc_s in enumerate(accs):
-        d = min(acc_s, Lent - acc_s) / taper
+        d = 1.0 if taper <= 1e-9 else min(acc_s, Lent - acc_s) / taper
         t = 1.0 if d >= 1 else (0.0 if d <= 0 else d * d * (3 - 2 * d))
         radii.append(P["bail_r_end"] + (P["bail_r"] - P["bail_r_end"]) * t)
     Vb, Fb = P3.sweep(pts, P["bail_r"], 16, cap=True, radii=radii)
     out.append((Vb, [(a, c, b) for (a, b, c) in Fb]))
+    if abs(P["bail_tip_z"] - P["bail_tip_land"]) > 1e-6:      # 板后端头做圆，读作「穿出来的杆头」
+        for sx in (-1, 1):
+            out.append(P3.sphere(P["bail_r"] * 1.02,
+                                 (sx * P["bail_leg_x"], P["bail_bore_y"] - P["bail_tip_drop"],
+                                  P["bail_tip_z"]), 20, 12))
     for sx in (-1, 1) if P.get("hook_r", 0) > 1e-6 else ():
         ax = sx * P["ear_x"]
         yr = P["ear_hole_y"]
