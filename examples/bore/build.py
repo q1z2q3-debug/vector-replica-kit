@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # ============ 参数表（U）============
 P = {
     # 平面
-    "W": 10.000, "ratio_dz": 0.911, "cut_x": 0.020, "cut_z": 0.022, "fillet": 3.20,
+    "W": 10.000, "ratio_dz": 0.911, "cut_x": 0.020, "cut_z": 0.022, "fillet": 1.90,
     # 身筒
     "y_base": 0.0, "y_eave": 6.176, "a_base": 4.880, "a_belly": 4.930,
     # 屋面（直坡 30°，收到平台）
@@ -40,13 +40,13 @@ P = {
     "neck_r": 0.200, "y_neck_top": 7.660,
     "knob_r": 0.680, "y_knob_c": 8.055,
     # 挂钩耳
-    "ear_x": 4.380, "ear_w": 0.680, "ear_y0": 6.300, "ear_y1": 7.470,
-    "ear_t": 0.480, "ear_hole_w": 0.000, "ear_hole_h": 0.000, "ear_hole_y": 6.90,
+    "ear_x": 4.380, "ear_w": 0.800, "ear_y0": 6.300, "ear_y1": 7.300,
+    "ear_t": 0.600, "ear_top_r": 0.300, "ear_hole_w": 0.000, "ear_hole_h": 0.000, "ear_hole_y": 6.90,
     "ear_foot_w": 0.980, "ear_foot_t": 0.480, "ear_foot_h": 0.300,
-    "hook_R": 0.720, "hook_r": 0.175, "hook_rz": 0.295, "hook_sq": 0.860, "hook_cusp": 0.0,
+    "hook_R": 0.780, "hook_r": 0.150, "hook_rz": 0.295, "hook_sq": 1.160, "hook_cusp": 0.0,
     "eye_R": 0.360, "eye_r": 0.250,
     # 提梁
-    "bail_R": 4.630, "bail_cy": 8.926, "bail_cx": 0.10, "bail_r": 0.300,
+    "bail_R": 4.630, "bail_cy": 8.926, "bail_cx": 0.10, "bail_r": 0.300, "bail_r_end": 0.200,
     "bail_apex": 13.553,
     # 缠绳
     "rope_len": 8.500, "rope_R": 0.375, "rope_a": 0.195, "rope_b": 0.170,
@@ -218,6 +218,28 @@ def stadium(w, h, cy, n=28):
     return pts
 
 
+def cap_outline(w, h, cy, rt, n=40):
+    """方脸圆头轮廓：两侧直边 + 顶部一段半径 rt 的圆弧过渡 + 近平的顶。
+    （参考耳柱不是胶囊：顶是"圆角方头"，侧脸平、有一条明显的顶肩线。）"""
+    rt = min(rt, w / 2, h * 0.9)
+    x0, x1 = -w / 2, w / 2
+    yb, yt = cy - h / 2, cy + h / 2
+    pts = []
+    n_arc = max(4, n // 2)
+    n_flat = max(2, n // 6)
+    for i in range(n_arc + 1):                      # 左顶角
+        a = math.pi - (math.pi / 2) * i / n_arc
+        pts.append((x0 + rt + rt * math.cos(a), yt - rt + rt * math.sin(a)))
+    for i in range(1, n_flat + 1):                  # 顶平段
+        pts.append((x0 + rt + (w - 2 * rt) * i / n_flat, yt))
+    for i in range(1, n_arc + 1):                   # 右顶角
+        a = math.pi / 2 - (math.pi / 2) * i / n_arc
+        pts.append((x1 - rt + rt * math.cos(a), yt - rt + rt * math.sin(a)))
+    pts.append((x1, yb))                            # 右侧下到底
+    pts.append((x0, yb))                            # 底边（埋在柱础里）
+    return pts
+
+
 def ring_plate(outer, inner, z0, z1):
     """在 x-y 平面上的带孔板，沿 z 拉伸：外圈+内圈+两侧环面"""
     V, F = [], []
@@ -252,7 +274,7 @@ def build_ear(side):
     x = side * P["ear_x"]
     w, y0, y1 = P["ear_w"], P["ear_y0"], P["ear_y1"]
     cy = (y0 + y1) / 2
-    outer = [(x + px, py) for (px, py) in stadium(w, y1 - y0, cy, 28)]
+    outer = [(x + px, py) for (px, py) in cap_outline(w, y1 - y0, cy, P["ear_top_r"], 44)]
     hw, hh = P["ear_hole_w"] / 2, P["ear_hole_h"] / 2
     inner = []
     for i in range(28):
@@ -340,11 +362,21 @@ def build_bail():
     弧端在该环顶点处相切收住 —— 参考件就是这样「用环挂住柱子」。"""
     R, cy, cx = P["bail_R"], P["bail_cy"], P["bail_cx"]
     out = []
-    y_join = P["ear_hole_y"] + P["hook_R"] * P["hook_sq"] - 0.04
+    y_join = P["ear_hole_y"] + P["hook_R"] * P["hook_sq"] - 0.16   # 杆端埋进环管，不留断口
     th_end = math.acos(max(-1.0, min(1.0, (y_join - cy) / R)))
     a0 = math.pi / 2 - th_end
     a1 = math.pi / 2 + th_end
-    out.append(P3.torus(R, P["bail_r"], 72, 12, (cx, cy, 0), "xy", (a0, a1)))
+    # 主弧：变径扫掠 —— 两端渐细到与眼环同径，参考里杆是"分叉进环"，不是粗杆硬切一个断面
+    n = 120
+    path, radii = [], []
+    for i in range(n + 1):
+        a = a0 + (a1 - a0) * i / n
+        path.append((cx + R * math.cos(a), cy + R * math.sin(a), 0.0))
+        t = min(1.0, min(a - a0, a1 - a) / 0.10)
+        t = t * t * (3 - 2 * t)
+        radii.append(P["bail_r_end"] + (P["bail_r"] - P["bail_r_end"]) * t)
+    Vb, Fb = P3.sweep(path, P["bail_r"], 16, cap=True, radii=radii)
+    out.append((Vb, [(a, c, b) for (a, b, c) in Fb]))   # sweep 绕序朝内，翻面
     for sx in (-1, 1):
         ax = sx * P["ear_x"]
         yr = P["ear_hole_y"]
