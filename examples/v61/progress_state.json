@@ -1,0 +1,58 @@
+{
+  "kind": "progress_state_snapshot",
+  "head": "1f6f879d7fa1",
+  "pages": "built",
+  "latest": "v-coldstore-v50",
+  "releases": [
+    {
+      "tag": "v-coldstore-v50",
+      "assets": 6,
+      "date": "2026-12-14"
+    },
+    {
+      "tag": "v-coldstore-v49",
+      "assets": 6,
+      "date": "2026-12-14"
+    },
+    {
+      "tag": "v-coldstore-v48",
+      "assets": 6,
+      "date": "2026-12-14"
+    },
+    {
+      "tag": "v-coldstore-v47",
+      "assets": 6,
+      "date": "2026-12-13"
+    },
+    {
+      "tag": "v-coldstore-v44",
+      "assets": 6,
+      "date": "2026-12-13"
+    },
+    {
+      "tag": "v-coldstore-v43",
+      "assets": 6,
+      "date": "2026-12-13"
+    },
+    {
+      "tag": "v-coldstore-v42",
+      "assets": 6,
+      "date": "2026-12-13"
+    },
+    {
+      "tag": "v-coldstore-v41",
+      "assets": 6,
+      "date": "2026-12-13"
+    },
+    {
+      "tag": "v-coldstore-v40",
+      "assets": 6,
+      "date": "2026-12-13"
+    },
+    {
+      "tag": "v-coldstore-v39",
+      "assets": 6,
+      "date": "2026-12-13"
+    }
+  ]
+}

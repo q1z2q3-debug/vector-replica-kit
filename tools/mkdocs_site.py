@@ -138,6 +138,7 @@ def index_html(n: int, families: int) -> str:
 <a href="deer_refine.html"><b>细化来设计 · 实体化切割</b></a>
 <a href="deer_pattern.html"><b>纹饰谱上器 · 六层弧长 UV</b></a>
 <a href="deer_upgrade.html"><b>设计升级 · 一型六相</b></a>
+<a href="progress.html"><b>目前进度 · 状态快照</b></a>
 <a href="independent.html"><b>独立件轨 · INDEP-01</b></a>
 <a href="engineering_v51_print.html"><b>打印校核册 v5.2</b></a>
 <a href="forms_v47.html">130 器型谱</a>

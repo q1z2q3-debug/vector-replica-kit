@@ -2915,3 +2915,22 @@ M 键换相。
 程序化色相非 30 卷青花真迹；贴附外扩是视觉近似；
 象层与几何层分开存、不进展开比/接缝比/水密判据；
 不并入 130 registry，既有成果逐字节未动，不宣称审美提升。
+
+### 第 60 轮 · 目前进度做成可点开的 HTML
+
+用户要「看到目前进度的 HTML」，不是再要一段文字汇报。
+`src/progress_dashboard.py` 从**真实文件**抽数字：
+guidance/skills、ITERATIONS 里的 B 编号与轮次、9 份
+`examples/vXX/browser_check.json`、`out/unit_tests_authoritative.json`、
+GitHub Releases 一次 API 调用落的快照 `examples/v61/progress_state.json`、
+以及 `docs/*.html` 实际文件清单（**不列不存在的页，也不静默漏掉已有页**）。
+
+产出 `docs/progress.html` 单文件零外链、手机竖屏友好：
+① 当前结论 ② 验收状态（9/9 专题实开 PASS，权威全量单测报告
+`passed=false` 如实显示 FAIL 与失败用例名，不假绿）
+③ 鹿链 6 轮轨迹 ④ 两项欠账 ⑤ 32 个线上入口全量列举
+⑥ 口径边界与 130 个 B 编号折叠清单。
+`make progress` 挂进收尾，门户加入口。
+
+66. **状态页的价值在「敢显示 FAIL」**：把修前的旧失败报告原样呈现，
+比把统计数字美化成全绿更能让人判断下一步该补什么。
