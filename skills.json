@@ -858,6 +858,26 @@
       ],
       "landed_asset": "src/audit_gate.py",
       "verification": "tests/test_v49.py + make audit-gate + --self-test 失败注入"
+    },
+    {
+      "id": "M25",
+      "name": "外部开源内核接入与跨语言判据",
+      "kind": "meta",
+      "trigger": "要求去其他仓库看看 / 不限于自有仓库 / 能用的用起来升级自己",
+      "solves": "6 仓来源审计（采纳2/取回未并入3/仅评估1，许可+commit）；simplify-js RDP 忠实移植 + node 跨语言一致性；lathe analyzeMesh/isWatertight 判据移植做实体化验收；判据先声明后跑、B110 测量尺度自纠错；external-audit 挂进 make all",
+      "tools": [
+        "src/external_simplify.py",
+        "src/watertight_audit.py",
+        "src/external_bridge.py",
+        "Makefile"
+      ],
+      "outputs": [
+        "examples/v50/*.json",
+        "docs/external.html",
+        "third_party/external/SOURCES.md"
+      ],
+      "landed_asset": "src/external_bridge.py",
+      "verification": "tests/test_v50.py + make external-audit + node 跨语言比对"
     }
   ]
 }

@@ -338,3 +338,15 @@ https://q1z2q3-debug.github.io/vector-replica-kit/v47_spin.html
 - `out/audit_gate.json` / `audit_gate_history.json`；`tests/test_v49.py` 6 项；
   当前 #1 = 12 项全绿 / 0 findings
 - 指导 G51、技能 M24、决策汇报与门户同步
+
+## 外部取经（第 48 轮 · 不限于自有仓库）
+
+- 审计 6 个外部开源仓库（许可 / commit / 处置）：采纳 2、取回未并入 3、仅评估 1
+- 采纳 `mourner/simplify-js` (BSD-2) → `src/external_simplify.py`：
+  **120 组 node 跨语言比对 0 偏差**，128 件剖面三档简化最佳 **15.0×**、0 违规
+- 采纳 `jfromaniello/lathe` (MIT) → `src/watertight_audit.py`：
+  **128/128 watertight、法线朝外**，本链第一次判网格闭合
+- 修 B109 近亲复用盲点、B110 测量尺度自纠错；判据先声明后跑、一个数不放宽
+- `make external-audit` 挂进 `make all`；`docs/external.html` 上线；
+  `third_party/external/SOURCES.md` 与 `examples/v50/*.json` 可复查
+- 指导 G52、技能 M25、门户与决策汇报同步

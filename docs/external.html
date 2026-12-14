@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>外部取经 · 开源内核接入 ｜ vector-replica-kit</title>
+<style>
+:root{--bg:#f5f6f3;--ink:#22262c;--sub:#6b7280;--line:#e3e6e0;
+ --red:#c0392b;--blue:#3b6ea8;--gold:#8a6d3b;--ok:#2f7a55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"WenQuanYi Micro Hei",sans-serif;line-height:1.65}
+.wrap{max-width:920px;margin:0 auto;padding:16px}
+header{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:18px 0 8px}
+.sub{font-size:12px;color:var(--sub)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:12px}
+.stat b{font-size:16px;color:var(--blue)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}
+.row{display:flex;gap:8px;align-items:flex-start;font-size:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.tag{flex:0 0 100px;font-weight:600}
+.ok{color:var(--ok)}.act{color:var(--red)}.park{color:var(--gold)}.ev{flex:1;color:var(--sub)}
+.opt{cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;background:#fff}
+.opt:hover,.opt.sel{border-color:var(--blue)}.opt h3{margin:0 0 4px;font-size:14px}
+.opt p{margin:3px 0;font-size:12px;color:var(--sub)}
+#receipt{width:100%;height:70px;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:8px}
+button{font-size:12px;padding:7px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer}
+nav a{font-size:12px;color:var(--blue);text-decoration:none;margin-right:10px}
+.note{font-size:11px;color:var(--gold);background:#fff8e8;border-radius:8px;padding:9px;margin:10px 0}
+footer{font-size:10px;color:var(--sub);text-align:center;padding:14px}
+</style></head><body><div class="wrap">
+<header><h1>外部取经 · 开源内核接入（第 48 轮）</h1>
+<div class="sub">不限于自有仓库：真拉源码、真读许可、真接进工作流 · 指纹 5f4aa19ad9f4</div>
+<nav><a href="index.html">门户</a><a href="spin_lite.html">秒开旋转 3D</a>
+<a href="v47_spin.html">完整 130 器型旋转页</a><a href="self_assessment.html">自评档</a>
+<a href="decision_report.html">决策汇报</a></nav>
+<div class="stats">
+<div class="stat"><b>6</b> 外部仓库审计</div><div class="stat"><b>2</b> 已采纳</div>
+<div class="stat"><b>3</b> 取回未并入</div><div class="stat"><b>120</b> JS 一致性比对</div>
+<div class="stat"><b>15.0</b> 最佳压缩比</div><div class="stat"><b>128/128</b> watertight</div>
+</div></header>
+<div class="card"><h2>六仓来源审计</h2><div class="row"><span class="tag ok">已采纳</span><span class="ev"><b>mourner/simplify-js</b> · BSD-2-Clause · commit 0777f8ac6f81<br>零依赖 IIFE、3.2KB、BSD-2 与本项目 MIT 兼容、判据可复现</span></div><div class="row"><span class="tag ok">已采纳</span><span class="ev"><b>jfromaniello/lathe</b> · MIT · commit 21a3aec1dea1<br>MIT；README 明确「每个 preset/40 个随机设计必须生成闭合网格、法线一致（按位置焊接边）」，正是本链缺的实体化验收尺子</span></div><div class="row"><span class="tag park">取回未并入</span><span class="ev"><b>mapbox/earcut</b> · ISC · commit 934e54d8bed8<br>master 为 2026 大改版（44KB / ESM 风格），与本链零外链单文件页及现有回转面构造不冲突但无即时收益；先登记不并入</span></div><div class="row"><span class="tag park">取回未并入</span><span class="ev"><b>mourner/flatbush</b> · ISC · commit 0701b9d18649<br>空间索引可加速最近邻/Chamfer，但当前 130 件规模 O(n²) 已秒级，引入新依赖反噬（B102 纪律）；登记备用</span></div><div class="row"><span class="tag park">取回未并入</span><span class="ev"><b>d3/d3-contour</b> · ISC · commit 6e2fa9cd2eaa<br>ESM 依赖 d3-array 等多个模块，破坏零外链口径；marching squares 思路留作后续入口路由候选</span></div><div class="row"><span class="tag park">仅评估</span><span class="ev"><b>mbloch/mapshaper</b> · MPL-2.0 (NOASSERTION) · commit 897acfc31d15<br>拓扑保持简化（Visvalingam）很强，但 MPL 文件级 copyleft 与本项目 MIT 交付口径需单独评估；不擅自引入</span></div></div>
+<div class="card"><h2>两把新尺子（真实跑过）</h2>
+<div class="row"><span class="tag ok">空域简化</span><span class="ev">
+mourner/simplify-js → <code>external_simplify.py</code>：128 件参数化剖面 × 3 档 tolerance，
+<b>120 组</b> node 加载原版 JS 逐点比对 <b>0 偏差</b>；最佳压缩 <b>15.0×</b>、均值 5.8574×；
+判据「点数减少 且 hausdorff ≤ tolerance×2.0」先声明后跑，<b>0 违规</b>。
+与既有 spectrum_router 频域简化互补。</span></div>
+<div class="row"><span class="tag ok">实体化判据</span><span class="ev">
+jfromaniello/lathe → <code>watertight_audit.py</code>：按位置焊接边 →
+unmatched/duplicate/degenerate/signed volume&gt;0 四项全过才算闭合。
+同源 case 数据重建的回转网格 <b>128/128 watertight</b>、法线朝外一致。
+这是本链第一次判「网格是否闭合」，此前只有 sha256 单变量与 Chamfer。
+<b>如实口径</b>：证明的是底层 verts 为闭合可定向面，主 3D 页渲染层仍选线框表现。</span></div></div>
+<div class="note"><b>B109 近亲复用盲点</b>：前 47 轮只复用自有账号的 zhiqi-shangxiang
+与内联 three.js r128，没做过外部来源审计。本轮把「外部方法」也纳入输入来源切换（O8），
+且采纳项必须过跨语言/判据自检，取回未并用的如实登记，不假装用了。</div>
+<div class="card"><h2>下一步方案（不擅自定方向）</h2><div class="opt" data-opt="A 外部判据常态化接入工作流（推荐）"><h3>A 外部判据常态化接入工作流（推荐）</h3><p>已有成果：已有成果：RDP 跨语言一致性多组比对 0 偏差；128 件剖面三档简化偏差全有界；watertight 128/128 通过</p><p>代价与风险：需把两把尺子挂进 make all 收尾；会增加一次网格审计开销，且不能替用户定方向</p></div><div class="opt" data-opt="B 130 件工程图册深化"><h3>B 130 件工程图册深化</h3><p>已有成果：已有成果：16 张独立 SVG、130 行全谱表、1408 条弧长刻度、打印版</p><p>代价与风险：深化会新增大页资产，冷存与 Pages 体积继续增长；口径差只记录</p></div><div class="opt" data-opt="C 新候选池再开一轮"><h3>C 新候选池再开一轮</h3><p>已有成果：已有成果：53 条候选池全闭合 → 130 器型十组 / 16 族</p><p>代价与风险：再开池需重新做工单与出处审计；下游体系须一次性对齐新总数</p></div>
+<p class="sub">点卡片即选中，回执可复制发我。</p>
+<textarea id="receipt" readonly></textarea><br><button id="cp">复制回执</button></div>
+<div class="card"><h2>口径</h2><div class="sub">本轮只吸收外部方法与判据并接入真实工作流；不新增器型、不改交付几何、不宣称审美提升；watertight 由同源 case 数据按 lathe 口径重建审计网格，不是直接解析主 3D 页 BufferGeometry</div></div>
+<footer>vector-replica-kit · MIT · v5.0 外部取经</footer></div>
+<script>
+var o=document.querySelectorAll('.opt'),R=document.getElementById('receipt');
+o.forEach(function(x){x.onclick=function(){o.forEach(function(y){y.classList.remove('sel')});
+x.classList.add('sel');R.value='【外部取经裁决】'+x.dataset.opt+'｜指纹 5f4aa19ad9f48f82bbcb5605e6b4560e49c3850b90ed184f166d34dff059a82d';}});
+R.value='【外部取经】请点选上方方案';
+document.getElementById('cp').onclick=function(){R.select();document.execCommand('copy');};
+</script></body></html>

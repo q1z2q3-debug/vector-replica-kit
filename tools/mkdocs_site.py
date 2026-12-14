@@ -126,6 +126,7 @@ def index_html(n: int, families: int) -> str:
 <a href="spin_lite.html"><b>★ 秒开旋转 3D（0.85 MB）</b></a>
 <a href="v47_spin.html"><b>完整 130 器型旋转页（47.76 MB）</b></a>
 <a href="self_assessment.html"><b>自评推进 · 缺口扫描（O17）</b></a>
+<a href="external.html"><b>外部取经 · 6 仓开源内核</b></a>
 <a href="forms_v47.html">130 器型谱</a>
 <a href="families_v47.html">16 族矢量册（130）</a>
 <a href="decision_report.html">自指导决策汇报</a>
@@ -153,6 +154,11 @@ def index_html(n: int, families: int) -> str:
 按用户「线上可以看到旋转图」的要求，v4.7 起把大页副本放进 Pages 静态目录，
 这属于<b>冷存口径的明确变更</b>：原页仍在 out/v47/，完整快照仍挂 Releases，
 两者并存不覆盖。首次打开需下载约 48 MB，手机流量与加载时间如实提醒。</p>
+<p style="font-size:13px;margin:6px 0"><b>外部取经（第 48 轮）</b>：
+真拉 6 个外部仓库源码与许可，采纳 <a href="external.html">simplify-js 空域简化</a>
+（120 组 JS 跨语言比对 0 偏差、最佳 15.0× 压缩）与
+lathe 的 watertight 判据（128/128 闭合、法线朝外）；
+取回未并入 3 仓、仅评估 1 仓如实登记，不假装用了。</p>
 <p style="font-size:13px;margin:6px 0"><b>审核常态化（决策卡 A）</b>：
 12 项独立评审从「一次性」变成 <code>make all</code> 收尾的常驻闸门，
 三方对账（审核 / 权威单测 / O17 自评台账），findings 非零即停，

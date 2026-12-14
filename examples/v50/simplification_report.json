@@ -1,0 +1,3253 @@
+{
+  "kind": "external_simplification_report",
+  "source": "mourner/simplify-js BSD-2 @0777f8ac6f81",
+  "port": "src/external_simplify.py",
+  "tolerances": [
+    0.005,
+    0.01,
+    0.02
+  ],
+  "criterion": "点数减少 且 hausdorff(点到点集) <= tolerance*2.0（先声明后跑）",
+  "js_parity": {
+    "ok": true,
+    "compared": 120,
+    "mismatches": [],
+    "source": "node + third_party/external/simplify.js"
+  },
+  "applicable": 123,
+  "not_applicable": [
+    "meiping",
+    "gourd"
+  ],
+  "precision_retained": [
+    {
+      "key": "kongxiang",
+      "n": 8,
+      "reason": "历史案例轨实测/锚点剖面，精度保留"
+    },
+    {
+      "key": "bodhi",
+      "n": 11,
+      "reason": "历史案例轨实测/锚点剖面，精度保留"
+    },
+    {
+      "key": "portrait",
+      "n": 8,
+      "reason": "历史案例轨实测/锚点剖面，精度保留"
+    },
+    {
+      "key": "hexvessel",
+      "n": 7,
+      "reason": "历史案例轨实测/锚点剖面，精度保留"
+    },
+    {
+      "key": "ai_nebula_vase",
+      "n": 30,
+      "reason": "历史案例轨实测/锚点剖面，精度保留"
+    }
+  ],
+  "best_compress": 15.0,
+  "mean_compress": 5.8574,
+  "violations": [],
+  "passed": true,
+  "rows": [
+    {
+      "key": "gang_long",
+      "n_in": 30,
+      "rmax": 0.3744,
+      "t0.005": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0034914,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0059121,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0108264,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "meiping_c",
+      "n_in": 35,
+      "rmax": 0.2617,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.8889,
+        "hausdorff": 0.0042381,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 6,
+        "compress": 5.8333,
+        "hausdorff": 0.0097787,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.8333,
+        "hausdorff": 0.0097787,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "yuhuchun",
+      "n_in": 35,
+      "rmax": 0.2444,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.8889,
+        "hausdorff": 0.0037047,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 4.375,
+        "hausdorff": 0.0062583,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 7,
+        "compress": 5.0,
+        "hausdorff": 0.0174548,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "tianqiu_c",
+      "n_in": 30,
+      "rmax": 0.2536,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0038718,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0080286,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0158848,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "suantou_c",
+      "n_in": 30,
+      "rmax": 0.2241,
+      "t0.005": {
+        "n_out": 11,
+        "compress": 2.7273,
+        "hausdorff": 0.0017121,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0062373,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0119657,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "guanyin_c",
+      "n_in": 30,
+      "rmax": 0.2527,
+      "t0.005": {
+        "n_out": 11,
+        "compress": 2.7273,
+        "hausdorff": 0.0039604,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0086683,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0188634,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "dan_c",
+      "n_in": 30,
+      "rmax": 0.2147,
+      "t0.005": {
+        "n_out": 10,
+        "compress": 3.0,
+        "hausdorff": 0.002483,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0097717,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0097717,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "huagu_c",
+      "n_in": 30,
+      "rmax": 0.3,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0025937,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0097636,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0097636,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "ganlan_c",
+      "n_in": 30,
+      "rmax": 0.2141,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0034751,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.005246,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0155584,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "shangping",
+      "n_in": 30,
+      "rmax": 0.2041,
+      "t0.005": {
+        "n_out": 10,
+        "compress": 3.0,
+        "hausdorff": 0.001757,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 10,
+        "compress": 3.0,
+        "hausdorff": 0.001757,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0187712,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "jiangjun",
+      "n_in": 30,
+      "rmax": 0.2543,
+      "t0.005": {
+        "n_out": 10,
+        "compress": 3.0,
+        "hausdorff": 0.0039984,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0076354,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.010537,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "hulu_c",
+      "n_in": 45,
+      "rmax": 0.2334,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 5.0,
+        "hausdorff": 0.0046532,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 9,
+        "compress": 5.0,
+        "hausdorff": 0.0046532,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 7,
+        "compress": 6.4286,
+        "hausdorff": 0.0138278,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "bafang_meiping",
+      "n_in": 35,
+      "rmax": 0.2617,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.8889,
+        "hausdorff": 0.0042381,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 6,
+        "compress": 5.8333,
+        "hausdorff": 0.0097787,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.8333,
+        "hausdorff": 0.0097787,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "liufang_c",
+      "n_in": 30,
+      "rmax": 0.1748,
+      "t0.005": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0042333,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0058467,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0158661,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "tianqiu",
+      "n_in": 16,
+      "rmax": 0.3221,
+      "t0.005": {
+        "n_out": 10,
+        "compress": 1.6,
+        "hausdorff": 0.0031597,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 6,
+        "compress": 2.6667,
+        "hausdorff": 0.0094482,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 3.2,
+        "hausdorff": 0.0154157,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "danliu",
+      "n_in": 16,
+      "rmax": 0.2738,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 1.7778,
+        "hausdorff": 0.0036363,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 2.0,
+        "hausdorff": 0.0063187,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 4,
+        "compress": 4.0,
+        "hausdorff": 0.0186809,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "shuanggu",
+      "n_in": 16,
+      "rmax": 0.3135,
+      "t0.005": {
+        "n_out": 12,
+        "compress": 1.3333,
+        "hausdorff": 0.0028383,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 10,
+        "compress": 1.6,
+        "hausdorff": 0.0078275,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 2.6667,
+        "hausdorff": 0.016648,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "guanyin",
+      "n_in": 16,
+      "rmax": 0.3094,
+      "t0.005": {
+        "n_out": 10,
+        "compress": 1.6,
+        "hausdorff": 0.0037598,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 2.0,
+        "hausdorff": 0.0075416,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 3.2,
+        "hausdorff": 0.0186402,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "suantou",
+      "n_in": 16,
+      "rmax": 0.3096,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 1.7778,
+        "hausdorff": 0.0043183,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 5,
+        "compress": 3.2,
+        "hausdorff": 0.0098378,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 3.2,
+        "hausdorff": 0.0098378,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "huagu",
+      "n_in": 16,
+      "rmax": 0.3294,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 1.7778,
+        "hausdorff": 0.0046001,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 6,
+        "compress": 2.6667,
+        "hausdorff": 0.008893,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 2.6667,
+        "hausdorff": 0.008893,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "ruijian",
+      "n_in": 16,
+      "rmax": 0.305,
+      "t0.005": {
+        "n_out": 7,
+        "compress": 2.2857,
+        "hausdorff": 0.0045827,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 5,
+        "compress": 3.2,
+        "hausdorff": 0.0077933,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 4,
+        "compress": 4.0,
+        "hausdorff": 0.0128198,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "ganlan",
+      "n_in": 16,
+      "rmax": 0.2852,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 1.7778,
+        "hausdorff": 0.0044779,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 2.2857,
+        "hausdorff": 0.0096918,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 3.2,
+        "hausdorff": 0.0181187,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "huagu_g2",
+      "n_in": 16,
+      "rmax": 0.2435,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 1.7778,
+        "hausdorff": 0.0035655,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 2.0,
+        "hausdorff": 0.0083984,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 4,
+        "compress": 4.0,
+        "hausdorff": 0.0195323,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "suantou_g2",
+      "n_in": 16,
+      "rmax": 0.3073,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 1.7778,
+        "hausdorff": 0.0045544,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 2.2857,
+        "hausdorff": 0.007674,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 4,
+        "compress": 4.0,
+        "hausdorff": 0.0191858,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "ai_guided_v3",
+      "n_in": 30,
+      "rmax": 0.3027,
+      "t0.005": {
+        "n_out": 13,
+        "compress": 2.3077,
+        "hausdorff": 0.004439,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0087727,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0163796,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "n01",
+      "n_in": 30,
+      "rmax": 0.3281,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0048,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0079281,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0136389,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "n02",
+      "n_in": 30,
+      "rmax": 0.2654,
+      "t0.005": {
+        "n_out": 11,
+        "compress": 2.7273,
+        "hausdorff": 0.0035764,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0080734,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0080734,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "n03",
+      "n_in": 30,
+      "rmax": 0.3449,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0049953,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0095354,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0095354,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "n04",
+      "n_in": 30,
+      "rmax": 0.4023,
+      "t0.005": {
+        "n_out": 13,
+        "compress": 2.3077,
+        "hausdorff": 0.004335,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0097398,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0122969,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "zhihu",
+      "n_in": 30,
+      "rmax": 0.2316,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0043242,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0088776,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.017227,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "zhadou",
+      "n_in": 30,
+      "rmax": 0.295,
+      "t0.005": {
+        "n_out": 12,
+        "compress": 2.5,
+        "hausdorff": 0.0027292,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0090986,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.01478,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "fengwei",
+      "n_in": 30,
+      "rmax": 0.282,
+      "t0.005": {
+        "n_out": 10,
+        "compress": 3.0,
+        "hausdorff": 0.0049501,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0082732,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0082732,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "bangchui",
+      "n_in": 30,
+      "rmax": 0.2096,
+      "t0.005": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0044,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0044,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0188862,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "g01",
+      "n_in": 30,
+      "rmax": 0.3418,
+      "t0.005": {
+        "n_out": 14,
+        "compress": 2.1429,
+        "hausdorff": 0.0034911,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0090379,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0157574,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "g02",
+      "n_in": 30,
+      "rmax": 0.336,
+      "t0.005": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0043874,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0075314,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0124425,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "g04",
+      "n_in": 30,
+      "rmax": 0.3685,
+      "t0.005": {
+        "n_out": 11,
+        "compress": 2.7273,
+        "hausdorff": 0.0031721,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0079784,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0196193,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "liuye",
+      "n_in": 30,
+      "rmax": 0.1663,
+      "t0.005": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0047129,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0091608,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0091608,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "youchui",
+      "n_in": 30,
+      "rmax": 0.2219,
+      "t0.005": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0029529,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0029529,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.012648,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "biqi",
+      "n_in": 30,
+      "rmax": 0.2378,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0030419,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0077884,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0174899,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "guaner",
+      "n_in": 30,
+      "rmax": 0.2043,
+      "t0.005": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0033802,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0072408,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0072408,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "congshi",
+      "n_in": 30,
+      "rmax": 0.1779,
+      "t0.005": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0048228,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0048228,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0190515,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "donggua",
+      "n_in": 30,
+      "rmax": 0.27,
+      "t0.005": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0039547,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0062585,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0062585,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "chuji",
+      "n_in": 30,
+      "rmax": 0.255,
+      "t0.005": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0047653,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0089722,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0156028,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "tiliang",
+      "n_in": 30,
+      "rmax": 0.2439,
+      "t0.005": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0046697,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0083879,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0151855,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "douli",
+      "n_in": 30,
+      "rmax": 0.39,
+      "t0.005": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0012471,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0012471,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0104186,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "sifang",
+      "n_in": 30,
+      "rmax": 0.1849,
+      "t0.005": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0023668,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0059688,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0162903,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "zhuiba",
+      "n_in": 30,
+      "rmax": 0.2105,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0046996,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0069584,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0165859,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "zhichui",
+      "n_in": 30,
+      "rmax": 0.2,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0021657,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0085545,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0154753,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "denglong",
+      "n_in": 30,
+      "rmax": 0.2298,
+      "t0.005": {
+        "n_out": 12,
+        "compress": 2.5,
+        "hausdorff": 0.0042813,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 11,
+        "compress": 2.7273,
+        "hausdorff": 0.0077227,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0160535,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "taibai",
+      "n_in": 30,
+      "rmax": 0.2648,
+      "t0.005": {
+        "n_out": 11,
+        "compress": 2.7273,
+        "hausdorff": 0.0020874,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0085853,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.016441,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "pankou",
+      "n_in": 30,
+      "rmax": 0.2294,
+      "t0.005": {
+        "n_out": 12,
+        "compress": 2.5,
+        "hausdorff": 0.0025309,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0077698,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0154214,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "xigua",
+      "n_in": 30,
+      "rmax": 0.2737,
+      "t0.005": {
+        "n_out": 10,
+        "compress": 3.0,
+        "hausdorff": 0.002784,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0067685,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0146095,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "zhouguan",
+      "n_in": 30,
+      "rmax": 0.2119,
+      "t0.005": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0033168,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0088567,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0195561,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "sixi",
+      "n_in": 30,
+      "rmax": 0.2443,
+      "t0.005": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0027566,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.009429,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0188731,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "gaiguan",
+      "n_in": 30,
+      "rmax": 0.2374,
+      "t0.005": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0046763,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0057237,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.018751,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "lianzuo",
+      "n_in": 30,
+      "rmax": 0.27,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0028604,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0068808,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0186092,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "sengmao",
+      "n_in": 30,
+      "rmax": 0.2197,
+      "t0.005": {
+        "n_out": 10,
+        "compress": 3.0,
+        "hausdorff": 0.0049143,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0057434,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0132002,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "jitou",
+      "n_in": 30,
+      "rmax": 0.2197,
+      "t0.005": {
+        "n_out": 11,
+        "compress": 2.7273,
+        "hausdorff": 0.0024328,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0080042,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0146375,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "tuohu",
+      "n_in": 30,
+      "rmax": 0.27,
+      "t0.005": {
+        "n_out": 11,
+        "compress": 2.7273,
+        "hausdorff": 0.0035175,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0071598,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.013191,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "gaozu",
+      "n_in": 30,
+      "rmax": 0.31,
+      "t0.005": {
+        "n_out": 10,
+        "compress": 3.0,
+        "hausdorff": 0.0044841,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.005696,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0145717,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "yashou",
+      "n_in": 30,
+      "rmax": 0.33,
+      "t0.005": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0030176,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0061659,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0116121,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "jigang",
+      "n_in": 30,
+      "rmax": 0.34,
+      "t0.005": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0036425,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0064793,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0064793,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "zhantuo",
+      "n_in": 30,
+      "rmax": 0.36,
+      "t0.005": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0042249,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.005986,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.014317,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "dunshi",
+      "n_in": 30,
+      "rmax": 0.29,
+      "t0.005": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0045093,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0079234,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0151076,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "dapan",
+      "n_in": 30,
+      "rmax": 0.395,
+      "t0.005": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0042963,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0059289,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0160839,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "shierleng",
+      "n_in": 30,
+      "rmax": 0.2265,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0046912,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0083694,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0111534,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "geshi",
+      "n_in": 30,
+      "rmax": 0.3,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0044977,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.006504,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.018614,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "bitong",
+      "n_in": 30,
+      "rmax": 0.215,
+      "t0.005": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0023419,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0023419,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0023419,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "huapen",
+      "n_in": 30,
+      "rmax": 0.33,
+      "t0.005": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0047712,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0047712,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0047712,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "zhutai",
+      "n_in": 30,
+      "rmax": 0.255,
+      "t0.005": {
+        "n_out": 10,
+        "compress": 3.0,
+        "hausdorff": 0.0033536,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.007886,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0170848,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "yaoling",
+      "n_in": 30,
+      "rmax": 0.2235,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0043257,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0090297,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0161427,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "pingguo",
+      "n_in": 30,
+      "rmax": 0.2773,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0049988,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0066146,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0116041,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "mati",
+      "n_in": 30,
+      "rmax": 0.2546,
+      "t0.005": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0041746,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.005549,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0110767,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "juban",
+      "n_in": 30,
+      "rmax": 0.2376,
+      "t0.005": {
+        "n_out": 10,
+        "compress": 3.0,
+        "hausdorff": 0.0023832,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0070313,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0159118,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "jingping",
+      "n_in": 30,
+      "rmax": 0.225,
+      "t0.005": {
+        "n_out": 10,
+        "compress": 3.0,
+        "hausdorff": 0.0034726,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0090166,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0191479,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "tianzi",
+      "n_in": 30,
+      "rmax": 0.2704,
+      "t0.005": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0047723,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0058962,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0135763,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "lianzi",
+      "n_in": 30,
+      "rmax": 0.2393,
+      "t0.005": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0048021,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.009174,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0111272,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "zhuangguan",
+      "n_in": 30,
+      "rmax": 0.215,
+      "t0.005": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0024256,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0024256,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0171339,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "wudang",
+      "n_in": 30,
+      "rmax": 0.25,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0026296,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0086135,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0100656,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "guishi",
+      "n_in": 30,
+      "rmax": 0.2291,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0040229,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0077762,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0127198,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "jiguan",
+      "n_in": 30,
+      "rmax": 0.2345,
+      "t0.005": {
+        "n_out": 10,
+        "compress": 3.0,
+        "hausdorff": 0.0026938,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0065753,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0188252,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "chuandai",
+      "n_in": 30,
+      "rmax": 0.2365,
+      "t0.005": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0048991,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.007785,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0113442,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "duomu",
+      "n_in": 30,
+      "rmax": 0.1679,
+      "t0.005": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0039607,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0096269,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0096269,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "kuikou",
+      "n_in": 30,
+      "rmax": 0.295,
+      "t0.005": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0049259,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0049259,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0108663,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "gongwan",
+      "n_in": 30,
+      "rmax": 0.265,
+      "t0.005": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0033229,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0033229,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0033229,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "wozu",
+      "n_in": 30,
+      "rmax": 0.235,
+      "t0.005": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0027546,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0056723,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0142118,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "zanpan",
+      "n_in": 30,
+      "rmax": 0.3,
+      "t0.005": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0020162,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0085003,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0085003,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "liuleng_huagu",
+      "n_in": 30,
+      "rmax": 0.27,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0027046,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0062287,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0186092,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "bafang_hulu",
+      "n_in": 30,
+      "rmax": 0.2322,
+      "t0.005": {
+        "n_out": 11,
+        "compress": 2.7273,
+        "hausdorff": 0.0046538,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.009085,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.01402,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "maotong",
+      "n_in": 30,
+      "rmax": 0.165,
+      "t0.005": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "baofu",
+      "n_in": 30,
+      "rmax": 0.2378,
+      "t0.005": {
+        "n_out": 10,
+        "compress": 3.0,
+        "hausdorff": 0.0033374,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0063387,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0159464,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "duoguan",
+      "n_in": 30,
+      "rmax": 0.2388,
+      "t0.005": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0048045,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0087907,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0125515,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "xiangtui",
+      "n_in": 30,
+      "rmax": 0.2078,
+      "t0.005": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0029789,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0076428,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0076428,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "xianwen",
+      "n_in": 30,
+      "rmax": 0.2258,
+      "t0.005": {
+        "n_out": 10,
+        "compress": 3.0,
+        "hausdorff": 0.0038398,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0089252,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.019765,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "zhuanxin",
+      "n_in": 30,
+      "rmax": 0.2393,
+      "t0.005": {
+        "n_out": 12,
+        "compress": 2.5,
+        "hausdorff": 0.00258,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0091589,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.01531,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "jiaotai",
+      "n_in": 30,
+      "rmax": 0.2345,
+      "t0.005": {
+        "n_out": 11,
+        "compress": 2.7273,
+        "hausdorff": 0.0024817,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0098728,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0151844,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "xishuai",
+      "n_in": 30,
+      "rmax": 0.22,
+      "t0.005": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0017358,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0068621,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0068621,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "niaoshi",
+      "n_in": 30,
+      "rmax": 0.2241,
+      "t0.005": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0030744,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0076506,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0076506,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "chaye",
+      "n_in": 30,
+      "rmax": 0.2099,
+      "t0.005": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0029421,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0029421,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0176014,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "yueya",
+      "n_in": 30,
+      "rmax": 0.2491,
+      "t0.005": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.003468,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0065644,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0103411,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "chujigu",
+      "n_in": 30,
+      "rmax": 0.265,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0037044,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0057975,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0183095,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "sanzu",
+      "n_in": 30,
+      "rmax": 0.2395,
+      "t0.005": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.003994,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0080353,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0080353,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "tongshi",
+      "n_in": 30,
+      "rmax": 0.192,
+      "t0.005": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0031002,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0059374,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0059374,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "dingshi",
+      "n_in": 30,
+      "rmax": 0.2335,
+      "t0.005": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.004573,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0085743,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0085743,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "benba",
+      "n_in": 30,
+      "rmax": 0.2197,
+      "t0.005": {
+        "n_out": 10,
+        "compress": 3.0,
+        "hausdorff": 0.0034881,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0085292,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0102425,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "fengshou",
+      "n_in": 30,
+      "rmax": 0.2244,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0048021,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0097392,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0097392,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "bianhu",
+      "n_in": 30,
+      "rmax": 0.2384,
+      "t0.005": {
+        "n_out": 9,
+        "compress": 3.3333,
+        "hausdorff": 0.0019733,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.0066769,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0118962,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "longshou",
+      "n_in": 30,
+      "rmax": 0.2197,
+      "t0.005": {
+        "n_out": 13,
+        "compress": 2.3077,
+        "hausdorff": 0.0010611,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0075036,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0103544,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "luohan",
+      "n_in": 30,
+      "rmax": 0.25,
+      "t0.005": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0024331,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0073278,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0138594,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "zheyao",
+      "n_in": 30,
+      "rmax": 0.29,
+      "t0.005": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0037362,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0052359,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0116767,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "lianziwan",
+      "n_in": 30,
+      "rmax": 0.215,
+      "t0.005": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0032449,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0062752,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0111506,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "gaozupan",
+      "n_in": 30,
+      "rmax": 0.3,
+      "t0.005": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0025043,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0059475,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0059475,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "juebei",
+      "n_in": 30,
+      "rmax": 0.225,
+      "t0.005": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0043209,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0043209,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0121298,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "chazhan",
+      "n_in": 30,
+      "rmax": 0.245,
+      "t0.005": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0025429,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0056286,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0196095,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "kuikoupan",
+      "n_in": 30,
+      "rmax": 0.295,
+      "t0.005": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0049589,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0060765,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0060765,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "liufanghuapen",
+      "n_in": 30,
+      "rmax": 0.29,
+      "t0.005": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0029861,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0079013,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0079013,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "bafangxi",
+      "n_in": 30,
+      "rmax": 0.28,
+      "t0.005": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0023497,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0063546,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0063546,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "cizhen",
+      "n_in": 30,
+      "rmax": 0.2219,
+      "t0.005": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0028489,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0028489,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0121133,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "yandi",
+      "n_in": 30,
+      "rmax": 0.2484,
+      "t0.005": {
+        "n_out": 8,
+        "compress": 3.75,
+        "hausdorff": 0.0038218,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 7,
+        "compress": 4.2857,
+        "hausdorff": 0.006714,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0110236,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "yinhe",
+      "n_in": 30,
+      "rmax": 0.226,
+      "t0.005": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.003486,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.003486,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.003486,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "bixi",
+      "n_in": 30,
+      "rmax": 0.27,
+      "t0.005": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.002242,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0069031,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0069031,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "xiudun",
+      "n_in": 30,
+      "rmax": 0.2616,
+      "t0.005": {
+        "n_out": 6,
+        "compress": 5.0,
+        "hausdorff": 0.0046545,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 5,
+        "compress": 6.0,
+        "hausdorff": 0.0069213,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 3,
+        "compress": 10.0,
+        "hausdorff": 0.0181132,
+        "bound": 0.04,
+        "ok": true
+      }
+    },
+    {
+      "key": "shuixianpen",
+      "n_in": 30,
+      "rmax": 0.295,
+      "t0.005": {
+        "n_out": 4,
+        "compress": 7.5,
+        "hausdorff": 0.0024955,
+        "bound": 0.01,
+        "ok": true
+      },
+      "t0.010": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0072131,
+        "bound": 0.02,
+        "ok": true
+      },
+      "t0.020": {
+        "n_out": 2,
+        "compress": 15.0,
+        "hausdorff": 0.0072131,
+        "bound": 0.04,
+        "ok": true
+      }
+    }
+  ]
+}

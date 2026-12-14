@@ -1,0 +1,621 @@
+const ARRAY_TYPES = [Int8Array, Uint8Array, Uint8ClampedArray, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array];
+const VERSION = 3; // serialized format version
+
+/** @typedef {Int8ArrayConstructor | Uint8ArrayConstructor | Uint8ClampedArrayConstructor | Int16ArrayConstructor | Uint16ArrayConstructor | Int32ArrayConstructor | Uint32ArrayConstructor | Float32ArrayConstructor | Float64ArrayConstructor} TypedArrayConstructor */
+/** @typedef {Int8Array | Uint8Array | Uint8ClampedArray | Int16Array | Uint16Array | Int32Array | Uint32Array | Float32Array | Float64Array} TypedArray */
+
+// Small sorts use 2048 keys, 2048 ids and 1024 counts. Large sorts use all 5120 slots for counts.
+const RADIX_THRESHOLD = 2048;
+/** @type {Uint32Array | undefined} */
+let radixScratch;
+/** @type {Uint32Array | undefined} */
+let smallCounts;
+
+// Binary min-heap of node and item ids by squared distance.
+class Heap {
+    constructor() {
+        this.ids = new Uint32Array(64);
+        this.dists = new Float64Array(64);
+        this.size = 0;
+    }
+
+    /** @param {number} id @param {number} dist */
+    push(id, dist) {
+        let pos = this.size++;
+        if (pos === this.ids.length) {
+            const capacity = pos * 2;
+            const ids = new Uint32Array(capacity), dists = new Float64Array(capacity);
+            ids.set(this.ids);
+            dists.set(this.dists);
+            this.ids = ids;
+            this.dists = dists;
+        }
+        const ids = this.ids, dists = this.dists;
+        while (pos > 0) {
+            const parent = (pos - 1) >> 1;
+            const d = dists[parent];
+            if (dist >= d) break;
+            ids[pos] = ids[parent];
+            dists[pos] = d;
+            pos = parent;
+        }
+        ids[pos] = id;
+        dists[pos] = dist;
+    }
+
+    pop() {
+        const ids = this.ids, dists = this.dists, last = --this.size;
+        if (last === 0) return;
+        const id = ids[last], dist = dists[last], half = last >> 1;
+        let pos = 0;
+        while (pos < half) {
+            const left = (pos << 1) + 1;
+            // With no right child, dists[left + 1] is dist itself, so picking it stops the sift.
+            const child = left + +(dists[left + 1] < dists[left]);
+            if (dists[child] >= dist) break;
+            ids[pos] = ids[child];
+            dists[pos] = dists[child];
+            pos = child;
+        }
+        ids[pos] = id;
+        dists[pos] = dist;
+    }
+}
+
+export default class Flatbush {
+
+    /**
+     * Recreate a Flatbush index from raw `ArrayBuffer` or `SharedArrayBuffer` data.
+     * @param {ArrayBufferLike} data
+     * @param {number} [byteOffset=0] byte offset to the start of the Flatbush buffer in the referenced ArrayBuffer.
+     * @returns {Flatbush} index
+     */
+    static from(data, byteOffset = 0) {
+        if (byteOffset % 8 !== 0) {
+            throw new Error('byteOffset must be 8-byte aligned.');
+        }
+
+        if (!data || data.byteLength === undefined || 'buffer' in data) {
+            throw new Error('Data must be an instance of ArrayBuffer or SharedArrayBuffer.');
+        }
+
+        const [magic, versionAndType] = new Uint8Array(data, byteOffset, 2);
+        if (magic !== 0xfb) {
+            throw new Error('Data does not appear to be in a Flatbush format.');
+        }
+        const version = versionAndType >> 4;
+        if (version !== VERSION) {
+            throw new Error(`Got v${version} data when expected v${VERSION}.`);
+        }
+        const ArrayType = ARRAY_TYPES[versionAndType & 0x0f];
+        if (!ArrayType) {
+            throw new Error('Unrecognized array type.');
+        }
+        const [nodeSize] = new Uint16Array(data, byteOffset + 2, 1);
+        const [numItems] = new Uint32Array(data, byteOffset + 4, 1);
+
+        return new Flatbush(numItems, nodeSize, ArrayType, undefined, data, byteOffset);
+    }
+
+    /**
+     * Create a Flatbush index that will hold a given number of items.
+     * @param {number} numItems
+     * @param {number} [nodeSize=16] Size of the tree node (16 by default).
+     * @param {TypedArrayConstructor} [ArrayType=Float64Array] The array type used for coordinates storage (`Float64Array` by default).
+     * @param {ArrayBufferConstructor | SharedArrayBufferConstructor} [ArrayBufferType=ArrayBuffer] The array buffer type used to store data (`ArrayBuffer` by default).
+     * @param {ArrayBufferLike} [data] (Only used internally)
+     * @param {number} [byteOffset=0] (Only used internally)
+     */
+    constructor(numItems, nodeSize = 16, ArrayType = Float64Array, ArrayBufferType = ArrayBuffer, data, byteOffset = 0) {
+        if (numItems === undefined) throw new Error('Missing required argument: numItems.');
+        if (!Number.isInteger(+numItems) || numItems <= 0) throw new Error(`Unexpected numItems value: ${numItems}.`);
+
+        const arrayTypeIndex = ARRAY_TYPES.indexOf(ArrayType);
+        if (arrayTypeIndex < 0) throw new Error(`Unexpected typed array class: ${ArrayType == null ? undefined : ArrayType.name}.`);
+
+        this.numItems = +numItems;
+        this.nodeSize = Math.min(Math.max(Math.floor(nodeSize) || 2, 2), 65535);
+        this.byteOffset = byteOffset;
+
+        // calculate the total number of nodes in the R-tree to allocate space for
+        // and the index of each tree level (used in search later)
+        let n = this.numItems;
+        let numNodes = n;
+        this._levelBounds = [n * 4];
+        do {
+            n = Math.ceil(n / this.nodeSize);
+            numNodes += n;
+            this._levelBounds.push(numNodes * 4);
+        } while (n !== 1);
+
+        this.ArrayType = ArrayType;
+        this.IndexArrayType = numNodes < 16384 ? Uint16Array : Uint32Array;
+
+        const nodesByteSize = numNodes * 4 * ArrayType.BYTES_PER_ELEMENT;
+
+        /** @type {new(b: ArrayBufferLike, o: number, l: number) => TypedArray} */
+        const BoxCtor = ArrayType;
+        /** @type {new(b: ArrayBufferLike, o: number, l: number) => Uint16Array | Uint32Array} */
+        const IdxCtor = this.IndexArrayType;
+
+        this.data = data || new ArrayBufferType(8 + nodesByteSize + numNodes * this.IndexArrayType.BYTES_PER_ELEMENT);
+        this._boxes = new BoxCtor(this.data, byteOffset + 8, numNodes * 4);
+        this._indices = new IdxCtor(this.data, byteOffset + 8 + nodesByteSize, numNodes);
+
+        this._pos = 0;
+        this.minX = Infinity;
+        this.minY = Infinity;
+        this.maxX = -Infinity;
+        this.maxY = -Infinity;
+
+        if (data) {
+            readRoot(this);
+        } else {
+            new Uint8Array(this.data, 0, 2).set([0xfb, (VERSION << 4) + arrayTypeIndex]);
+            new Uint16Array(this.data, 2, 1)[0] = this.nodeSize;
+            new Uint32Array(this.data, 4, 1)[0] = this.numItems;
+        }
+
+        /** @type {Heap | null} */
+        this._heap = null;
+    }
+
+    /**
+     * Shrink the index to the number of rectangles actually added, when fewer than `numItems`.
+     * Reallocates a smaller buffer and copies the data over. Must be called before `finish()`.
+     */
+    trim() {
+        const numAdded = this._pos >> 2;
+        if (numAdded >= this.numItems) return;
+
+        const ArrayBufferType = /** @type {ArrayBufferConstructor} */ (this.data.constructor);
+        const trimmed = new Flatbush(numAdded, this.nodeSize, this.ArrayType, ArrayBufferType);
+        trimmed._boxes.set(this._boxes.subarray(0, numAdded * 4));
+
+        // adopt the smaller storage; _pos, bbox and the heap are already correct on `this`
+        this.numItems = numAdded;
+        this.data = trimmed.data;
+        this._boxes = trimmed._boxes;
+        this._indices = trimmed._indices;
+        this._levelBounds = trimmed._levelBounds;
+        this.IndexArrayType = trimmed.IndexArrayType;
+        this.byteOffset = 0;
+    }
+
+    /**
+     * Add a given rectangle to the index.
+     * @param {number} minX
+     * @param {number} minY
+     * @param {number} maxX
+     * @param {number} maxY
+     * @returns {number} A zero-based, incremental number that represents the newly added rectangle.
+     */
+    add(minX, minY, maxX = minX, maxY = minY) {
+        const pos = this._pos;
+        const boxes = this._boxes;
+        boxes[pos] = minX;
+        boxes[pos + 1] = minY;
+        boxes[pos + 2] = maxX;
+        boxes[pos + 3] = maxY;
+        this._pos = pos + 4;
+
+        if (minX < this.minX) this.minX = minX;
+        if (minY < this.minY) this.minY = minY;
+        if (maxX > this.maxX) this.maxX = maxX;
+        if (maxY > this.maxY) this.maxY = maxY;
+
+        return pos >> 2;
+    }
+
+    /** Perform indexing of the added rectangles. */
+    finish() {
+        if (this._pos >> 2 !== this.numItems) {
+            throw new Error(`Added ${this._pos >> 2} items when expected ${this.numItems}.`);
+        }
+        const {_boxes: boxes, numItems, minX, minY, nodeSize, _indices: indices, _levelBounds: levelBounds} = this;
+
+        if (numItems <= nodeSize) {
+            // A single node keeps insertion order. Otherwise the radix sort generates the ids.
+            for (let i = 0; i < numItems; i++) indices[i] = i;
+        } else {
+            const width = (this.maxX - minX) || 1;
+            const height = (this.maxY - minY) || 1;
+            if (!radixScratch) radixScratch = new Uint32Array(5120);
+            const hilbertValues = numItems < RADIX_THRESHOLD ? radixScratch : new Uint32Array(numItems * 2);
+            const hilbertMax = (1 << 16) - 1;
+            const sx = hilbertMax / width;
+            const sy = hilbertMax / height;
+
+            // map item centers into Hilbert coordinate space and calculate Hilbert values
+            for (let i = 0, pos = 0; i < numItems; i++) {
+                const itemMinX = boxes[pos++];
+                const itemMinY = boxes[pos++];
+                const itemMaxX = boxes[pos++];
+                const itemMaxY = boxes[pos++];
+                const x = (sx * ((itemMinX + itemMaxX) / 2 - minX)) | 0;
+                const y = (sy * ((itemMinY + itemMaxY) / 2 - minY)) | 0;
+                hilbertValues[i] = hilbert(x, y);
+            }
+
+            if (numItems < RADIX_THRESHOLD) {
+                if (!smallCounts) smallCounts = radixScratch.subarray(2 * RADIX_THRESHOLD);
+                radixSort4(hilbertValues, indices, numItems, smallCounts);
+            } else {
+                radixSort3(hilbertValues, indices, numItems, radixScratch);
+            }
+
+            // Reuse the sort buffer to reorder boxes one coordinate at a time.
+            const col = new this.ArrayType(/** @type {ArrayBuffer} */ (hilbertValues.buffer), 0, numItems);
+            for (let c = 0; c < 4; c++) {
+                for (let i = 0, k = c; i < numItems; i++, k += 4) col[i] = boxes[k];
+                for (let i = 0, k = c; i < numItems; i++, k += 4) boxes[k] = col[indices[i]];
+            }
+        }
+
+        // generate nodes at each tree level, bottom-up
+        let pos = numItems * 4;
+        for (let i = 0, readPos = 0; i < levelBounds.length - 1; i++) {
+            const end = levelBounds[i];
+
+            // generate a parent node for each block of consecutive <nodeSize> nodes
+            while (readPos < end) {
+                const nodeIndex = readPos;
+
+                // calculate bbox for the new node
+                let nodeMinX = boxes[readPos++];
+                let nodeMinY = boxes[readPos++];
+                let nodeMaxX = boxes[readPos++];
+                let nodeMaxY = boxes[readPos++];
+                for (let j = 1; j < nodeSize && readPos < end; j++) {
+                    nodeMinX = Math.min(nodeMinX, boxes[readPos++]);
+                    nodeMinY = Math.min(nodeMinY, boxes[readPos++]);
+                    nodeMaxX = Math.max(nodeMaxX, boxes[readPos++]);
+                    nodeMaxY = Math.max(nodeMaxY, boxes[readPos++]);
+                }
+
+                // add the new node to the tree data
+                indices[pos >> 2] = nodeIndex;
+                boxes[pos++] = nodeMinX;
+                boxes[pos++] = nodeMinY;
+                boxes[pos++] = nodeMaxX;
+                boxes[pos++] = nodeMaxY;
+            }
+        }
+
+        readRoot(this);
+    }
+
+    /**
+     * Search the index by a bounding box.
+     * @param {number} minX
+     * @param {number} minY
+     * @param {number} maxX
+     * @param {number} maxY
+     * @param {(index: number, x0: number, y0: number, x1: number, y1: number) => unknown} [filterFn] An optional function that is called on every found item; if supplied, only items for which this function returns a truthy value will be included in the results array.
+     * @returns {number[]} An array of indices of items intersecting or touching the given bounding box.
+     */
+    search(minX, minY, maxX, maxY, filterFn) {
+        if (this._pos !== this._boxes.length) {
+            throw new Error('Data not yet indexed - call index.finish().');
+        }
+        const {_boxes: boxes, _levelBounds: levelBounds, _indices: indices, nodeSize} = this;
+
+        const q = [boxes.length - 4, levelBounds.length - 1]; // stack of (node offset, level) pairs
+        const results = [];
+
+        while (q.length) {
+            const level = /** @type {number} */ (q.pop());
+            const nodeIndex = /** @type {number} */ (q.pop());
+            if (nodeIndex & 1) {
+                this._collectContained(nodeIndex - 1, level, results, filterFn);
+                continue;
+            }
+
+            const end = Math.min(nodeIndex + nodeSize * 4, levelBounds[level]);
+            const isNode = level !== 0;
+            for (let pos = nodeIndex; pos < end; pos += 4) {
+                // Combine the four rejection tests into one branch.
+                const x0 = boxes[pos];
+                const y0 = boxes[pos + 1];
+                const x1 = boxes[pos + 2];
+                const y1 = boxes[pos + 3];
+                if (+(maxX < x0) | +(maxY < y0) | +(minX > x1) | +(minY > y1)) continue;
+
+                const index = indices[pos >> 2] | 0;
+
+                if (isNode) {
+                    // Node offsets are multiples of four, so bit 0 can flag full containment.
+                    const c = +(minX <= x0 && minY <= y0 && maxX >= x1 && maxY >= y1);
+                    q.push(index | c, level - 1);
+
+                } else if (filterFn === undefined || filterFn(index, x0, y0, x1, y1)) {
+                    results.push(index); // leaf item
+                }
+            }
+        }
+
+        return results;
+    }
+
+    /**
+     * Collect all leaves of a subtree that's fully inside the query, skipping intersection tests.
+     * Because the tree is packed bottom-up, those leaves occupy one contiguous block of the leaf
+     * level, so we skip traversal entirely: descend to the first leaf, then sweep the flat range.
+     * @param {number} pos
+     * @param {number} level
+     * @param {number[]} results
+     * @param {((index: number, x0: number, y0: number, x1: number, y1: number) => unknown) | undefined} filterFn
+     */
+    _collectContained(pos, level, results, filterFn) {
+        const {_boxes: boxes, _indices: indices, nodeSize} = this;
+        let span = nodeSize * 4;
+        for (let l = level; l > 0; l--) {
+            pos = indices[pos >> 2];
+            span *= nodeSize;
+        }
+        // Only the last subtree at each level can be partially filled.
+        const leafEnd = Math.min(pos + span, this.numItems * 4);
+        if (filterFn === undefined) {
+            for (; pos < leafEnd; pos += 4) results.push(indices[pos >> 2] | 0);
+        } else {
+            for (; pos < leafEnd; pos += 4) {
+                const index = indices[pos >> 2] | 0;
+                if (filterFn(index, boxes[pos], boxes[pos + 1], boxes[pos + 2], boxes[pos + 3])) results.push(index);
+            }
+        }
+    }
+
+    /**
+     * Check whether any item intersects or touches a bounding box, stopping at the first match.
+     * @param {number} minX
+     * @param {number} minY
+     * @param {number} maxX
+     * @param {number} maxY
+     * @param {(index: number, x0: number, y0: number, x1: number, y1: number) => unknown} [filterFn] An optional function that is called on found items; if supplied, only items for which this function returns a truthy value count as a match.
+     * @returns {boolean} Whether a matching item was found.
+     */
+    collides(minX, minY, maxX, maxY, filterFn) {
+        if (this._pos !== this._boxes.length) {
+            throw new Error('Data not yet indexed - call index.finish().');
+        }
+        const {_boxes: boxes, _levelBounds: levelBounds, _indices: indices, nodeSize} = this;
+        const q = [boxes.length - 4, levelBounds.length - 1]; // stack of (node offset, level) pairs
+
+        while (q.length) {
+            const level = /** @type {number} */ (q.pop());
+            const nodeIndex = /** @type {number} */ (q.pop());
+            const end = Math.min(nodeIndex + nodeSize * 4, levelBounds[level]);
+            const isNode = level !== 0;
+            for (let pos = nodeIndex; pos < end; pos += 4) {
+                const x0 = boxes[pos];
+                const y0 = boxes[pos + 1];
+                const x1 = boxes[pos + 2];
+                const y1 = boxes[pos + 3];
+                if (+(maxX < x0) | +(maxY < y0) | +(minX > x1) | +(minY > y1)) continue;
+                const index = indices[pos >> 2] | 0;
+                if (isNode) {
+                    // a node fully inside the query has at least one item inside it too
+                    if (filterFn === undefined && minX <= x0 && minY <= y0 && maxX >= x1 && maxY >= y1) return true;
+                    q.push(index, level - 1);
+                } else if (filterFn === undefined || filterFn(index, x0, y0, x1, y1)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Search items in order of distance from the given point.
+     * @param {number} x
+     * @param {number} y
+     * @param {number} [maxResults=Infinity]
+     * @param {number} [maxDistance=Infinity]
+     * @param {(index: number) => unknown} [filterFn] An optional function for filtering the results.
+     * @returns {number[]} An array of indices of items found.
+     */
+    neighbors(x, y, maxResults = Infinity, maxDistance = Infinity, filterFn) {
+        if (this._pos !== this._boxes.length) {
+            throw new Error('Data not yet indexed - call index.finish().');
+        }
+        if (maxResults === 0 || isNaN(x) || isNaN(y)) return [];
+        const {_boxes: boxes, _levelBounds: levelBounds, _indices: indices, nodeSize} = this;
+        const nodeSize4 = nodeSize * 4;
+        const results = [];
+
+        // For a single nearest neighbor, keep the best leaf outside the queue and use its
+        // distance to prune the search. Only tree nodes need to go through the heap.
+        const trackNearest = maxResults === 1;
+        let bound = maxDistance * maxDistance;
+        let nearest = -1;
+
+        // Clear the cache so nested neighbors() calls get their own heap.
+        const heap = this._heap || new Heap();
+        this._heap = null;
+        heap.size = 0;
+
+        // Node offsets are multiples of four, so only leaf ids need encoding (low bit set).
+        heap.push(boxes.length - 4, 0);
+
+        while (heap.size) {
+            // No queued subtree can improve on the best leaf already found.
+            if (trackNearest && nearest !== -1 && heap.dists[0] >= bound) break;
+            const top = heap.ids[0];
+            heap.pop();
+
+            // if the closest queued entry is a leaf, it's the next result in distance order
+            if (top & 1) {
+                results.push(top >>> 1);
+                if (results.length === maxResults) break;
+                continue;
+            }
+
+            let level = 0;
+            while (top >= levelBounds[level]) level++;
+            const end = Math.min(top + nodeSize4, levelBounds[level]);
+
+            for (let pos = top; pos < end; pos += 4) {
+                const minX = boxes[pos];
+                const minY = boxes[pos + 1];
+                const maxX = boxes[pos + 2];
+                const maxY = boxes[pos + 3];
+                const dx = Math.max(0, minX - x, x - maxX);
+                const dy = Math.max(0, minY - y, y - maxY);
+                const dist = dx * dx + dy * dy;
+                if (dist > bound) continue;
+
+                const childIndex = indices[pos >> 2] | 0;
+                if (level === 0) {
+                    if (filterFn === undefined || filterFn(childIndex)) {
+                        if (trackNearest) {
+                            nearest = childIndex;
+                            bound = dist;
+                        } else {
+                            heap.push((childIndex << 1) | 1, dist); // leaf item (odd id)
+                        }
+                    }
+                } else {
+                    heap.push(childIndex, dist); // node (even id)
+                }
+            }
+        }
+
+        if (nearest !== -1) results.push(nearest);
+        this._heap = heap;
+        return results;
+    }
+}
+
+/** @param {Flatbush} index */
+function readRoot(index) {
+    const boxes = index._boxes;
+    const pos = boxes.length - 4;
+    const minX = boxes[pos], minY = boxes[pos + 1], maxX = boxes[pos + 2], maxY = boxes[pos + 3];
+    // Math.min/max propagate NaN from any item to the root.
+    if (isNaN(minX) || isNaN(minY) || isNaN(maxX) || isNaN(maxY)) {
+        throw new Error('Data has items with NaN coordinates.');
+    }
+    index._pos = boxes.length;
+    index.minX = minX;
+    index.minY = minY;
+    index.maxX = maxX;
+    index.maxY = maxY;
+}
+
+/**
+ * Four 8-bit radix passes keep histogram setup cheap for small inputs.
+ * @param {Uint32Array} values
+ * @param {Uint16Array | Uint32Array} indices
+ * @param {number} n
+ * @param {Uint32Array} counts
+ */
+function radixSort4(values, indices, n, counts) {
+    counts.fill(0);
+    for (let i = 0; i < n; i++) {
+        const k = values[i];
+        counts[k & 255]++;
+        counts[256 + ((k >>> 8) & 255)]++;
+        counts[512 + ((k >>> 16) & 255)]++;
+        counts[768 + (k >>> 24)]++;
+    }
+    // Passes 1 and 3 write ids starting at values[n].
+    for (let i = 0, a = n, b = 0, c = n, d = 0; i < 256; i++) {
+        const x = counts[i], y = counts[256 + i], z = counts[512 + i], w = counts[768 + i];
+        counts[i] = a;
+        counts[256 + i] = b;
+        counts[512 + i] = c;
+        counts[768 + i] = d;
+        a += x;
+        b += y;
+        c += z;
+        d += w;
+    }
+    for (let i = 0; i < n; i++) values[counts[values[i] & 255]++] = i;
+    for (let i = 0; i < n; i++) {
+        const id = values[n + i];
+        indices[counts[256 + ((values[id] >>> 8) & 255)]++] = id;
+    }
+    for (let i = 0; i < n; i++) {
+        const id = indices[i];
+        values[counts[512 + ((values[id] >>> 16) & 255)]++] = id;
+    }
+    for (let i = 0; i < n; i++) {
+        const id = values[n + i];
+        indices[counts[768 + (values[id] >>> 24)]++] = id;
+    }
+}
+
+/**
+ * Three radix passes of 11, 11 and 10 bits save a pass over large inputs.
+ * @param {Uint32Array} values
+ * @param {Uint16Array | Uint32Array} indices
+ * @param {number} n
+ * @param {Uint32Array} counts
+ */
+function radixSort3(values, indices, n, counts) {
+    counts.fill(0);
+    for (let i = 0; i < n; i++) {
+        const k = values[i];
+        counts[k & 2047]++;
+        counts[2048 + ((k >>> 11) & 2047)]++;
+        counts[4096 + (k >>> 22)]++;
+    }
+    // Pass 2 writes ids starting at values[n].
+    for (let i = 0, lo = 0, mid = n, hi = 0; i < 2048; i++) {
+        const c = counts[i];
+        counts[i] = lo;
+        lo += c;
+        const d = counts[2048 + i];
+        counts[2048 + i] = mid;
+        mid += d;
+        if (i < 1024) {
+            const e = counts[4096 + i];
+            counts[4096 + i] = hi;
+            hi += e;
+        }
+    }
+    for (let i = 0; i < n; i++) indices[counts[values[i] & 2047]++] = i;
+    for (let i = 0; i < n; i++) {
+        const id = indices[i];
+        values[counts[2048 + ((values[id] >>> 11) & 2047)]++] = id;
+    }
+    for (let i = 0; i < n; i++) {
+        const id = values[n + i];
+        indices[counts[4096 + (values[id] >>> 22)]++] = id;
+    }
+}
+
+// Process four Hilbert curve levels at a time. Each table entry maps the current
+// orientation and four bits of each coordinate to the next orientation and a byte of distance.
+const SWAP = 1 << 8;
+const FLIP = 1 << 9;
+const hilbertTable = new Uint16Array(1024);
+for (let i = 0; i < hilbertTable.length; i++) {
+    let state = i & (SWAP | FLIP);
+    let value = 0;
+    for (let bit = 3; bit >= 0; bit--) {
+        let x = (i >> (bit + 4)) & 1;
+        let y = (i >> bit) & 1;
+        if (state & SWAP) [x, y] = [y, x];
+        if (state & FLIP) {
+            x ^= 1;
+            y ^= 1;
+        }
+        value = (value << 2) | (x << 1) | (x ^ y);
+        // The first and last quadrants change the orientation of the subcurve.
+        if (!y) state ^= x ? SWAP | FLIP : SWAP;
+    }
+    hilbertTable[i] = state | value;
+}
+
+/** @param {number} x @param {number} y */
+function hilbert(x, y) {
+    let value = 0;
+    let entry = 0;
+    for (let shift = 12; shift >= 0; shift -= 4) {
+        const xy = (((x >> shift) & 15) << 4) | ((y >> shift) & 15);
+        entry = hilbertTable[(entry & (SWAP | FLIP)) | xy];
+        value = (value << 8) | (entry & 255);
+    }
+    return value >>> 0;
+}

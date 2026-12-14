@@ -1904,6 +1904,21 @@ v4.5 的 12 项独立评审此前只在 <code>make v45</code> 跑一次；之后
 <code>--self-test</code> 验证闸门确实返回非零。当前 #1：12 项全绿 / 0 findings。
 </div>
 
+<h2>外部取经 · 不限于自有仓库（本轮）</h2>
+<div class="note">
+前 47 轮只复用自有账号的 zhiqi-shangxiang 与内联 three.js r128 ——
+<b>B109 近亲复用盲点</b>。本轮真拉 <b>6 个外部仓库</b>的源码与许可，
+采纳 <b>2</b>、取回未并入 <b>3</b>、仅评估 <b>1</b>，逐项登记 commit 与理由：
+<code>mourner/simplify-js</code>（BSD-2）的 radial-dist + RDP 移植为
+<code>external_simplify.py</code>，<b>120 组</b> node 加载原版 JS 跨语言比对 0 偏差，
+128 件剖面三档简化最佳 <b>15.0×</b>、偏差全有界；
+<code>jfromaniello/lathe</code>（MIT）的 <code>analyzeMesh/isWatertight</code>
+移植为 <code>watertight_audit.py</code>，同源数据重建网格 <b>128/128 闭合、法线朝外</b>，
+这是本链第一次判网格是否闭合。另修 <b>B110</b>：测量器误用点到点集距离
+把 0.0035 读成 0.173（383 项假违规），改为折线口径、判据一动不动。
+详见 <a href="external.html">外部取经档</a> 与 <code>third_party/external/SOURCES.md</code>。
+</div>
+
 <h2>待你决定：下一步走哪条</h2>
 <div class="sub">每项都已附真实跑出的成果与代价；点卡片即选中，回执可复制发我。</div>
 %s

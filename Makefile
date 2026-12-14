@@ -4,7 +4,7 @@ DEER_REF ?= /data/inputs/CMP_20261210145217614_ea497b5a.jpeg
 HEX_REF ?= /data/inputs/CMP_20261212022356497_fb9a9354.png
 TEAPOT := examples/teapot/config.json
 
-.PHONY: demo clean verify test unit-authoritative self-assessment audit-gate teapot compare diagnose report trace audit refine redraw deer fourier structure wire3d verify-3d self-direct decision workflow-plugins ab verify-ab ai verify-ai creative verify-creative fusion verify-fusion v40 verify-v40 v41 verify-v41 v42 verify-v42 v43 verify-v43 v44 verify-v44 v45 verify-v45 v46 verify-v46 v47 verify-v47 v30 verify-v30 v31 verify-v31 v32 verify-v32 v33 verify-v33 v34 verify-v34 v35 verify-v35 snapshot restore all
+.PHONY: demo clean verify test unit-authoritative self-assessment audit-gate external-audit teapot compare diagnose report trace audit refine redraw deer fourier structure wire3d verify-3d self-direct decision workflow-plugins ab verify-ab ai verify-ai creative verify-creative fusion verify-fusion v40 verify-v40 v41 verify-v41 v42 verify-v42 v43 verify-v43 v44 verify-v44 v45 verify-v45 v46 verify-v46 v47 verify-v47 v30 verify-v30 v31 verify-v31 v32 verify-v32 v33 verify-v33 v34 verify-v34 v35 verify-v35 snapshot restore all
 
 demo:
 	python3 src/build.py --config $(CONFIG) --out out/demo
@@ -59,6 +59,9 @@ self-assessment:
 
 audit-gate:
 	python3 src/audit_gate.py
+
+external-audit:
+	python3 src/external_bridge.py
 
 deer:
 	python3 src/trace_lines.py --ref $(DEER_REF) --config examples/deer/trace_config.json --out out/deer_direct
@@ -284,4 +287,4 @@ fourier:
 	    --config examples/teapot/fourier_config.json --out out/fourier_v17 --rounds 14
 	python3 src/verify.py --out out/fourier_FINAL/fourier_synth --config examples/teapot/fourier_final_config.json
 
-all: demo clean verify teapot trace audit refine redraw fourier structure wire3d ab ai creative fusion v30 v31 v32 v33 v34 v35 v36 v37 v38 v39 v40 v41 v42 v43 v44 v45 v46 v47 unit-authoritative self-assessment audit-gate self-direct workflow-plugins test decision
+all: demo clean verify teapot trace audit refine redraw fourier structure wire3d ab ai creative fusion v30 v31 v32 v33 v34 v35 v36 v37 v38 v39 v40 v41 v42 v43 v44 v45 v46 v47 unit-authoritative self-assessment audit-gate external-audit self-direct workflow-plugins test decision

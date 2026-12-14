@@ -831,6 +831,25 @@
         "docs/index.html",
         "docs/ITERATIONS.md"
       ]
+    },
+    {
+      "id": "G52",
+      "cue": "你去其他仓库看看，不限于我们自己的仓库，能用的用起来，升级你自己",
+      "principle": "输入来源切换（O8）要从自有仓库扩到外部开源世界：真拉源码、真读许可与 commit，采纳/取回未并入/仅评估 分开登记，不假装用了；外部内核必须忠实移植并接进实际工作流，跨语言一致性或判据自检要真跑；判据先声明后跑、一个数不放宽，范围精确化与放宽阈值严格区分；校核器自身用错尺度要修测量器而非改判据；许可冲突（如 MPL 文件级 copyleft）与零外链口径冲突的只评估不擅自引入；成果回流站点/决策汇报/自举快照，方向仍交回用户裁决",
+      "operator": "O8_输入来源切换",
+      "status": "landed",
+      "landed": [
+        "src/external_simplify.py",
+        "src/watertight_audit.py",
+        "src/external_bridge.py",
+        "third_party/external/SOURCES.md",
+        "examples/v50/external_sources.json",
+        "examples/v50/simplification_report.json",
+        "examples/v50/watertight_report.json",
+        "docs/external.html",
+        "tests/test_v50.py",
+        "Makefile#external-audit"
+      ]
     }
   ]
 }

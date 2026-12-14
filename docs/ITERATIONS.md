@@ -2215,3 +2215,58 @@ D12 旧证据写「未挂 Releases v-coldstore-*」，而现实已有
 
 53. **一次性判据会过期**：审核、对账、闸门都要在状态增长后重判；
 挂进收尾时要同时满足「能拦住失败」「不拖慢每轮」「不覆盖历史」三条。
+
+### 第 48 轮 · 去其他仓库看看（不限于自有仓库，能用的用起来）
+
+**B109 近亲复用盲点**：前 47 轮的外部来源只有自有账号
+`q1z2q3-debug/zhiqi-shangxiang` 与内联 `three.min.js r128`，
+从没做过系统性的外部开源审计。本轮把 **O8 输入来源切换**扩到公开开源世界。
+
+**六仓真拉源码与许可**（`third_party/external/SOURCES.md`）：
+| 仓库 | 许可 | commit | 处置 |
+|---|---|---|---|
+| mourner/simplify-js | BSD-2-Clause | 0777f8ac6f81 | **采纳** |
+| jfromaniello/lathe | MIT | 21a3aec1dea1 | **采纳** |
+| mapbox/earcut | ISC | 934e54d8bed8 | 取回未并入 |
+| mourner/flatbush | ISC | 0701b9d18649 | 取回未并入 |
+| d3/d3-contour | ISC | 6e2fa9cd2eaa | 取回未并入 |
+| mbloch/mapshaper | MPL-2.0 | 897acfc31d15 | 仅评估 |
+
+未并入的三仓理由如实登记：earcut 2026 大改版 44KB 无即时收益、
+flatbush 在 130 件规模属性能反噬（B102 纪律）、
+d3-contour 的 ESM 依赖破坏零外链；mapshaper 拓扑保持简化很强但
+MPL 文件级 copyleft 与 MIT 交付口径需单独评估，**不擅自引入**。
+
+**采纳① · simplify-js 空域简化**：忠实移植 radial-distance + RDP 为
+`src/external_simplify.py`（函数结构与距离公式逐行对应原 JS），
+与既有 `spectrum_router` 频域简化互补。
+**node 加载原版 simplify.js 跑 120 组跨语言比对，0 偏差**（真跑，非注释自证）。
+128 件参数化剖面 × 3 档 tolerance：最佳压缩 **15.0×**、均值见台账，
+判据「点数减少 且 hausdorff(点到折线) ≤ tolerance×2.0」**先声明后跑**，
+**0 违规**；2 件实测剖面轨 + 5 件 legacy 案例轨精确具名不参与压缩判据
+（范围精确化，阈值一个数没动）。
+
+**采纳② · lathe 实体化判据**：其 README 要求「每个 preset / gallery /
+40 个随机设计必须生成闭合网格、法线一致（按位置焊接边）」。
+移植 `analyzeMesh/isWatertight` 为 `src/watertight_audit.py`：
+按位置焊接（toFixed 4）→ 有向边 → unmatched / duplicate / degenerate /
+signed volume>0 四项全过才算闭合。
+由**同源 case 数据按 lathe 口径重建**的回转网格 **128/128 watertight**、
+法线朝外一致。这是本链第一次判「网格是否闭合」——此前只有 sha256 单变量
+与 Chamfer。**如实口径**：证明的是底层 verts 为闭合可定向面，
+主 3D 页渲染层仍选线框表现，不是直接解析 47.76 MB 页内 BufferGeometry。
+
+**B110 测量尺度自纠错**（本轮最值钱）：首跑 **383 项假违规**，
+查到 `hausdorff` 用了**点到点集**距离，把 0.0035 误读成 0.173；
+RDP 保证的是点到**线段**距离。改用与 JS 原版同一 `get_sq_seg_dist`
+的折线双向 Hausdorff，**判据数值与放宽系数一动不动**，
+只修测量器自身（B46/B56 同族，校核器第 N 次被调试）。
+剩余 2 项「无点可压」是 legacy 轨实测/锚点剖面，精确具名登记而非放宽。
+
+**接入工作流**：`make external-audit` 挂进 `make all` 收尾；
+`tests/test_v50.py` 7 项；`docs/external.html` 零外链可点选可复制回执；
+门户、决策汇报、G52 / M25、第 48 轮记录同步。
+
+54. **尺子也要从外面进**：长期只复用自有资产会让判据家族近亲繁殖；
+引入外部内核时必须「许可可查、移植可复现、判据先声明后跑、
+用不上的如实登记」，否则「借鉴」只是措辞。

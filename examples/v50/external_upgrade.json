@@ -1,0 +1,92 @@
+{
+  "kind": "external_upgrade",
+  "version": "5.0",
+  "simplification": {
+    "kind": "external_simplification_report",
+    "source": "mourner/simplify-js BSD-2 @0777f8ac6f81",
+    "port": "src/external_simplify.py",
+    "tolerances": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "criterion": "点数减少 且 hausdorff(点到点集) <= tolerance*2.0（先声明后跑）",
+    "js_parity": {
+      "ok": true,
+      "compared": 120,
+      "mismatches": [],
+      "source": "node + third_party/external/simplify.js"
+    },
+    "applicable": 123,
+    "not_applicable": [
+      "meiping",
+      "gourd"
+    ],
+    "precision_retained": [
+      {
+        "key": "kongxiang",
+        "n": 8,
+        "reason": "历史案例轨实测/锚点剖面，精度保留"
+      },
+      {
+        "key": "bodhi",
+        "n": 11,
+        "reason": "历史案例轨实测/锚点剖面，精度保留"
+      },
+      {
+        "key": "portrait",
+        "n": 8,
+        "reason": "历史案例轨实测/锚点剖面，精度保留"
+      },
+      {
+        "key": "hexvessel",
+        "n": 7,
+        "reason": "历史案例轨实测/锚点剖面，精度保留"
+      },
+      {
+        "key": "ai_nebula_vase",
+        "n": 30,
+        "reason": "历史案例轨实测/锚点剖面，精度保留"
+      }
+    ],
+    "best_compress": 15.0,
+    "mean_compress": 5.8574,
+    "violations": [],
+    "passed": true
+  },
+  "watertight": {
+    "kind": "watertight_audit",
+    "source": "jfromaniello/lathe MIT",
+    "method": "edges welded by position (toFixed 4) → directed edges → unmatched/duplicate/degenerate/signed volume>0",
+    "total": 128,
+    "counts": {
+      "watertight": 128,
+      "not_watertight": 0
+    },
+    "failure_reasons": {},
+    "not_applicable": [
+      "meiping",
+      "gourd"
+    ],
+    "na_note": "实测剖面轨无参数化 profile，不参与网格审计（逐件具名）",
+    "declaration": "判据不放宽、不改几何凑绿；不通过项如实登记为实体化缺口，外壁线框壳仍按原口径标注"
+  },
+  "sources": {
+    "adopted": 2,
+    "retrieved_not_adopted": 3,
+    "evaluated_not_taken": 1
+  },
+  "fingerprint": "5f4aa19ad9f48f82bbcb5605e6b4560e49c3850b90ed184f166d34dff059a82d",
+  "declaration": "本轮只吸收外部方法与判据并接入真实工作流；不新增器型、不改交付几何、不宣称审美提升；watertight 由同源 case 数据按 lathe 口径重建审计网格，不是直接解析主 3D 页 BufferGeometry",
+  "html": {
+    "path": "docs/external.html",
+    "bytes": 8108,
+    "offline": {
+      "external_refs": 0,
+      "real_external": 0,
+      "ok": true,
+      "bad_examples": [],
+      "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+    }
+  }
+}
