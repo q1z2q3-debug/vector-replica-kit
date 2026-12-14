@@ -1,0 +1,30 @@
+{
+  "kind": "design_state_fit_check",
+  "reference": "front.png 白主体逐 5px 行半宽（同口径）",
+  "white": {
+    "rows_compared": 130,
+    "mae_px": 14.103,
+    "max_err_px": 204.216,
+    "over_contour_rows": 101,
+    "over_contour_sample": [
+      225,
+      230,
+      235,
+      240,
+      250,
+      255,
+      260,
+      265,
+      270,
+      275,
+      280,
+      285
+    ]
+  },
+  "mae_px": 14.103,
+  "v58_mae_px": 14.999,
+  "delta_px": 0.896,
+  "rows_compared": 130,
+  "over_contour_rows": 101,
+  "note": "实体化内凹只发生在窗内、不改变外壳轮廓极值；与 v58 同口径对比，不伪造吻合、不放宽判据"
+}

@@ -135,6 +135,7 @@ def index_html(n: int, families: int) -> str:
 <a href="deer_parts.html"><b>分开回旋体 · 卡通鹿 19 部件</b></a>
 <a href="deer_skeleton.html"><b>骨架固定到位 · 修剪 · 对照原图</b></a>
 <a href="deer_lod.html"><b>自适应颗粒度骨架 · 切割变形</b></a>
+<a href="deer_refine.html"><b>细化来设计 · 实体化切割</b></a>
 <a href="independent.html"><b>独立件轨 · INDEP-01</b></a>
 <a href="engineering_v51_print.html"><b>打印校核册 v5.2</b></a>
 <a href="forms_v47.html">130 器型谱</a>
@@ -171,6 +172,11 @@ def index_html(n: int, families: int) -> str:
 灰椭圆按草图补成 <b>逐点 z=sqrt(r(y)²−x²) 真贴曲面的贴附 patch（不是挖孔）</b>、
 双杯并置为同一份 verts 的两个实例；各自 sha256 可复算，
 外壳 verts 一字不动，八件器物其余槽位留空不虚构。</p>
+<p style="font-size:13px;margin:6px 0"><b>细化来设计（第 57 轮）</b>：
+剖面 v 维按曲率非均匀加行（30→60）、内凹<b>直接写进设计态 verts</b>
+成实体化切割变形、等深环由切中数加密到 12 条；
+<a href="deer_refine.html">双态可切页</a>，基准态与 v58 逐点一致，
+设计态 127200 顶点 / 19 件全水密 / 白组 MAE 14.103 px。</p>
 <p style="font-size:13px;margin:6px 0"><b>自适应颗粒度与切割变形（第 56 轮）</b>：
 按拓扑线图的三种网格语言（近方四边网／对角剖分／等深环弧面片），
 把 19 件一律 30×48 升级成<a href="deer_lod.html">逐件自适应 rows×seg</a>；

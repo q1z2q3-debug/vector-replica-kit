@@ -49,3 +49,6 @@ snapshot.part*
 
 # 第 56 轮自适应颗粒度：颗粒度谱与四张 SVG 随主干进仓
 !docs/deer_lod/*.svg
+
+# 第 57 轮细化设计：对照图与四张 SVG 随主干进仓
+!docs/deer_refine/*.svg

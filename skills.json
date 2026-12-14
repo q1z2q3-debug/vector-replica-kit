@@ -1040,6 +1040,26 @@
       ],
       "landed_asset": "src/deer_lod.py",
       "verification": "tests/test_v58.py + make lod"
+    },
+    {
+      "id": "M34",
+      "name": "曲率细化与实体化切割设计",
+      "kind": "meta",
+      "trigger": "细化来设计 / 曲率加权剖面 / 实体化切割变形 / 端盖水密",
+      "solves": "deer_refine.py 用二阶差分曲率分配剖面行（30→60），内凹写进设计态 verts、12 条等深环、端盖闭合 19/19 水密，基准态与 v58 逐点一致，双态可切 3D 页",
+      "tools": [
+        "src/deer_refine.py",
+        "src/verify_v59_browser.py"
+      ],
+      "outputs": [
+        "docs/deer_refine.html",
+        "docs/deer_refine/compare.svg",
+        "examples/v59/refine_plan.json",
+        "examples/v59/case.json",
+        "examples/v59/fit_check.json"
+      ],
+      "landed_asset": "src/deer_refine.py",
+      "verification": "tests/test_v59.py + make refine-design"
     }
   ]
 }

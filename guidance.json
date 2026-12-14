@@ -1009,6 +1009,29 @@
         "Makefile#lod",
         "docs/ITERATIONS.md"
       ]
+    },
+    {
+      "id": "G61",
+      "cue": "细化来设计 / 曲率剖面 / 实体化切割 / 端盖闭合",
+      "principle": "算出颗粒度不等于改了设计：细化要落到几何上。剖面 v 维由局部窗行半宽的二阶差分曲率分配行密度（弯处加行），行数上限锁在基线倍数、单调细化，判据「曲率 MAE ≤ 均匀 MAE」不满足就如实退回均匀加行，不硬造；切割变形若只做贴附派生层，等于算了台账没改设计——口径变更要显式登记，把内凹直接写进设计态 verts，保留基准态逐点一致作单变量对照、历史页不销毁；θ 均匀是接缝比≈1 的前提，实体化后 r 随 θ 变、不再是严格回转体，必须如实标注；平头/平底胶囊（端点半径不收零）要补两片端盖才闭合可定向，用外部 watertight 判据逐件复核，不能只看线框好看；双态页切换要真实换数据引用，不能留一份恒基准的旧引用（B132 同族）",
+      "operator": "O3_判据有效性",
+      "status": "landed",
+      "landed": [
+        "src/deer_refine.py",
+        "src/verify_v59_browser.py",
+        "examples/v59/refine_plan.json",
+        "examples/v59/case.json",
+        "examples/v59/fit_check.json",
+        "examples/v59/manifest.json",
+        "docs/deer_refine.html",
+        "docs/deer_refine/compare.svg",
+        "docs/deer_refine/overlay.svg",
+        "docs/deer_refine/triview.svg",
+        "docs/deer_refine/parts_sheet.svg",
+        "tests/test_v59.py",
+        "Makefile#refine-design",
+        "docs/ITERATIONS.md"
+      ]
     }
   ]
 }

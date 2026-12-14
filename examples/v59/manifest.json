@@ -1,0 +1,143 @@
+{
+  "version": "5.9",
+  "kind": "refined_design_solid_deform",
+  "track": "第 57 轮 · 细化来设计（曲率剖面 + 实体化切割变形 + 加密等深环）",
+  "reading": "上一轮用判据回答了「需要多少颗粒度」，但细化只落在环向列数，切割变形还是不回写外壳的派生层——等于算了台账没改设计。本轮把细化真正做成形：剖面 v 维改由局部窗行半宽的二阶差分曲率分配行密度（弯得厉害的地方加行），内凹深度**直接写进设计态 verts**成为实体化切割变形，等深环由窗内切中顶点数反推加密到 12 条；基准态与 v58 逐点一致作单变量对照，双态可在 3D 页真实切换。这是明确的口径变更：切割从表现层升为设计态几何，历史页不销毁。",
+  "regime_change": "切割变形由派生表现层升为设计态实体几何，显式登记、历史 v58 页不销毁",
+  "plan": {
+    "path": "examples/v59/refine_plan.json",
+    "sha256": "958a84837af2b81e2bcb11e320af577fe539ef92d9b219db9ba0cf26e7af9b52",
+    "criteria": {
+      "refine_factor_max": 2.0,
+      "curv_base": 0.35,
+      "min_v_gap": 0.004,
+      "q_levels_base": [
+        0.16,
+        0.32,
+        0.48,
+        0.64,
+        0.8,
+        0.96
+      ],
+      "q_levels_refine": [
+        0.08,
+        0.1618,
+        0.2436,
+        0.3255,
+        0.4073,
+        0.4891,
+        0.5709,
+        0.6527,
+        0.7345,
+        0.8164,
+        0.8982,
+        0.98
+      ],
+      "iso_spacing_rule": "环间距 ≥ 2×最小剖面行距",
+      "not_regressive": "曲率 MAE ≤ 均匀基线 MAE",
+      "monotone": "设计态行数 ≥ 基准行数（B134 延续）"
+    },
+    "totals": {
+      "curvature_used": 15,
+      "mae_uniform_mean": 0.311,
+      "mae_curvature_mean": 0.142,
+      "rows_range": [
+        60,
+        60
+      ]
+    }
+  },
+  "case": {
+    "path": "examples/v59/case.json",
+    "sha256": "770d43b7f872ba63b9ea44360b86683fc97c71c133f6a86b508db7c6b0bfb872",
+    "parts": 19,
+    "totals": {
+      "base_vertices": 63600,
+      "design_vertices": 127200,
+      "cut_vertices": 6745,
+      "iso_edges": 7296,
+      "patch_edges": 15200,
+      "q_levels": 12,
+      "rows_design_range": [
+        60,
+        60
+      ],
+      "curvature_used": 15
+    },
+    "invariants": {
+      "base_identical_to_v58": true,
+      "seam_all_closed": true,
+      "watertight_all": true,
+      "rmax_change_max_pct": 0.4817,
+      "monotone_refine": true
+    }
+  },
+  "fit_check": {
+    "path": "examples/v59/fit_check.json",
+    "kind": "design_state_fit_check",
+    "reference": "front.png 白主体逐 5px 行半宽（同口径）",
+    "white": {
+      "rows_compared": 130,
+      "mae_px": 14.103,
+      "max_err_px": 204.216,
+      "over_contour_rows": 101,
+      "over_contour_sample": [
+        225,
+        230,
+        235,
+        240,
+        250,
+        255,
+        260,
+        265,
+        270,
+        275,
+        280,
+        285
+      ]
+    },
+    "mae_px": 14.103,
+    "v58_mae_px": 14.999,
+    "delta_px": 0.896,
+    "rows_compared": 130,
+    "over_contour_rows": 101,
+    "note": "实体化内凹只发生在窗内、不改变外壳轮廓极值；与 v58 同口径对比，不伪造吻合、不放宽判据"
+  },
+  "products": {
+    "page": {
+      "path": "docs/deer_refine.html",
+      "bytes": 12950561,
+      "offline": {
+        "external_refs": 4,
+        "real_external": 0,
+        "ok": true,
+        "bad_examples": [],
+        "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+      }
+    },
+    "compare": {
+      "path": "docs/deer_refine/compare.svg",
+      "bytes": 39674
+    },
+    "overlay": {
+      "path": "docs/deer_refine/overlay.svg",
+      "bytes": 7384
+    },
+    "triview": {
+      "path": "docs/deer_refine/triview.svg",
+      "bytes": 3286126
+    },
+    "parts_sheet": {
+      "path": "docs/deer_refine/parts_sheet.svg",
+      "bytes": 3061180
+    }
+  },
+  "non_revolved_features": [
+    "额上蓝色水滴、眉眼、腮红、嘴、鼻（正视图）——五官为象层叠加，不进回转几何",
+    "腹部蓝色点斑与泪滴、臂上圆形臂章、背部斑（背视/侧视）——装饰不进几何",
+    "白色描边与黑色轮廓线、头身衔接处的尖角下颌——轮廓风格不参数化",
+    "鹿角的真实弯钩曲率、耳尖的叶形收尖——由多段回转体逼近，非精确曲面"
+  ],
+  "registry_130_untouched": true,
+  "declaration": "口径变更显式登记：切割变形由派生表现层升为设计态实体几何（内凹写进 verts），历史 v58 页不销毁；基准态 verts 与 v58 逐点一致作单变量对照；锚点与刚体变换沿用 v57；θ 均匀故接缝比仍≈1；三视同源投影自适应 R/S；象层不进几何；不并入 130 registry；拓扑线图只证象不立规；冻结图保留平台标记作证、展示层同色遮罩；全部生成推断、非实测非真迹、不宣称审美提升"
+}
