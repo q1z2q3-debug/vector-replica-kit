@@ -2184,3 +2184,34 @@ D12 旧证据写「未挂 Releases v-coldstore-*」，而现实已有
   按既有契约补齐字段后，12 项审核与 33 项闸门恢复全绿；
   同时给 gap_scan 的 deep 检查加异常捕获，不许静默退出。
   这是「新增资产必须过既有契约」的又一次机器证明。
+
+### 第 47 轮 · 继续推进（补欠账 + 决策卡 A 审核常态化）
+
+**先补上一轮两项欠账**：`v-coldstore-v48` 冷存因本地 `Stale file handle`
+在上传 part02 时中断，Release 只留 2 个资产。服务恢复后重跑 `publish`
+（工具会清同名旧资源再全传），**6 个资产齐全**，zip sha `ecdc64fe…`；
+自评档 A 卡片的 O16 残留统一为 **O17**（B107 文案滞后），
+历史文案与 `self_assessment_before.json` 修前证据保留 O16 不动。
+
+**A · 审核常态化接入工作流**（本轮主体）
+复盘抓到 **B108 一次性审核盲点**：v4.5 的 12 项独立评审只在 `make v45`
+跑一次，之后器型 77→130、指导 47→50，审核结论却没在收尾重判。
+**有过审核 ≠ 审核在常态运行**。
+
+- 新增 `src/audit_gate.py` 挂进 `make all` 收尾（`audit-gate` 目标）：
+  每次重判 12 项独立评审 + 与 `unit_tests_authoritative`、O17 自评台账
+  **三方对账**（口径不一致即 finding），输出 `out/audit_gate.json`
+  与单调递增的 `audit_gate_history.json`
+- **findings 非零即 EXIT=1，make all 直接停**，不假绿；
+  `--self-test` 失败注入自检验证闸门确实返回非零
+- 只做纯文件对账，不重跑全量单测、不重跑 33 项闸门（**B102 纪律**）；
+  实测闸门自身秒级，`tests/test_v49.py` 6 项含「不得含 unittest discover」断言
+- 当前 #1：**12 项全绿 / 0 findings / 三方口径一致**
+
+**验收**：`tests/test_v49` 6 项 OK；失败注入 `INJECT_EXIT=0`（证明检出）；
+正常闸门 EXIT=0；决策汇报与门户均加入常驻审核说明。
+新增台账条目一次写全 `status=landed` / `landed_asset` / `verification`
+（**B106 教训**），`v45_audit` 的 integrity 检查未再复发。
+
+53. **一次性判据会过期**：审核、对账、闸门都要在状态增长后重判；
+挂进收尾时要同时满足「能拦住失败」「不拖慢每轮」「不覆盖历史」三条。

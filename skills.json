@@ -840,6 +840,24 @@
       ],
       "landed_asset": "src/metacog_gap_scan.py",
       "verification": "tests/test_v48.py + make self-assessment + make self-direct 突破有效性字段"
+    },
+    {
+      "id": "M24",
+      "name": "常驻独立审核闸门",
+      "kind": "meta",
+      "trigger": "决策卡「审核常态化接入工作流」/ 要求审核不是一次性而是常态运行",
+      "solves": "把 12 项独立评审挂进 make all 收尾，与权威单测、O17 自评台账三方对账；findings 非零 EXIT=1；历史单调递增；失败注入自检；纯文件对账防性能反噬",
+      "tools": [
+        "src/audit_gate.py",
+        "src/v45_audit.py",
+        "Makefile"
+      ],
+      "outputs": [
+        "out/audit_gate.json",
+        "out/audit_gate_history.json"
+      ],
+      "landed_asset": "src/audit_gate.py",
+      "verification": "tests/test_v49.py + make audit-gate + --self-test 失败注入"
     }
   ]
 }

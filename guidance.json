@@ -814,6 +814,23 @@
         "docs/METACOGNITION.md"
       ],
       "status": "landed"
+    },
+    {
+      "id": "G51",
+      "cue": "继续推进",
+      "principle": "收尾先补欠账（冷存补发、O16→O17 文案统一），再按决策卡推荐项落地；审核常态化不是「跑过审核」，而是把 12 项独立评审挂进每次 make all 收尾重判，并与权威单测、O17 自评台账三方对账，findings 非零即停、不假绿；常驻闸门只做纯文件对账，不重跑全量单测（B102 接入性能反噬）；失败注入自检验证闸门确实能返回非零；历史单调追加、口径不放宽；新增台账条目必须一次写全既有契约字段（B106 教训）",
+      "operator": "O17_状态对账式缺口扫描",
+      "status": "landed",
+      "landed": [
+        "src/audit_gate.py",
+        "Makefile#audit-gate",
+        "tests/test_v49.py",
+        "out/audit_gate.json",
+        "out/audit_gate_history.json",
+        "docs/decision_report.html",
+        "docs/index.html",
+        "docs/ITERATIONS.md"
+      ]
     }
   ]
 }

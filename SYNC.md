@@ -350,3 +350,12 @@ https://q1z2q3-debug.github.io/vector-replica-kit/v47_spin.html
   `breakthrough_effective=false`；修前台账另存 `self_assessment_before.json`
 - 修 B100 判据饱和、B101 自指指纹、B102 接入性能反噬、B103 校核结果回写
 - 新算子 O17、指导 G50、技能 M23；决策汇报与门户均加入口
+
+## 继续推进（第 47 轮 · 审核常态化）
+
+- 补齐 `v-coldstore-v48` 冷存（6 资源，sha `ecdc64fe…`）；统一 O16→O17 文案，修前证据保留
+- 新增 `src/audit_gate.py` 挂进 `make all` 收尾：12 项独立评审常态重判 +
+  权威单测 / O17 自评台账三方对账，findings 非零即停，`--self-test` 失败注入自检
+- `out/audit_gate.json` / `audit_gate_history.json`；`tests/test_v49.py` 6 项；
+  当前 #1 = 12 项全绿 / 0 findings
+- 指导 G51、技能 M24、决策汇报与门户同步

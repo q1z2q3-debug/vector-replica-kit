@@ -355,7 +355,7 @@ def breakthrough(root: str, st: dict, before: dict) -> dict:
     }
     pp = os.path.join(root, "plugins/proposals.json")
     # B100：满意度恒 1.0 时引擎仍报「突破 yes」，却只回放旧 landed 提案。
-    # 接入 O16 状态对账摘要，把「突破有效性」变成机器可判定字段：
+    # 接入 O17 状态对账摘要，把「突破有效性」变成机器可判定字段：
     # 指纹不变且无真实新增能力 → effective=false，如实记空转，不拿日志动作冒充推进。
     try:
         sys.path.insert(0, os.path.join(root, "src"))
@@ -539,7 +539,7 @@ def write_report(root: str, log: dict, hist: list | None = None):
           "proposed 未通过闸门前不算能力；已 landed 不得打回 proposed（M-C）"
           % len([x for x in bt.get("skill_proposals", [])
                  + bt.get("plugin_proposals", []) if x.get("status") == "landed"]),
-        "- 突破有效性：%s（O16 状态对账指纹 + 真实新增资产判定，不以日志动作判定）"
+        "- 突破有效性：%s（O17 状态对账指纹 + 真实新增资产判定，不以日志动作判定）"
           % ("有效" if bt.get("breakthrough_effective") else "空转，如实记录"), "",
         "## 口径", "",
         "满意度是**项目内部自评**，L1 事实层的 Chamfer/覆盖率/跨参数偏差才是外部锚；",

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-metacog_gap_scan.py — 状态对账式缺口扫描（O16，第 46 轮「自评推进」）。
+metacog_gap_scan.py — 状态对账式缺口扫描（O17，第 46 轮「自评推进」）。
 
 B100 判据饱和 / 突破空转盲点：11 维满意度连续 34 次运行恒为 1.0000，
 引擎每轮都报 `breakthrough yes`，却只是回放同一组 5 个 landed 提案、
@@ -310,7 +310,7 @@ def html(d: dict, options: list) -> str:
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>自评推进 · 元认知缺口扫描 ｜ vector-replica-kit</title>
 <style>%s</style></head><body><div class="wrap">
-<header><h1>自评推进 · 元认知缺口扫描（O16）</h1>
+<header><h1>自评推进 · 元认知缺口扫描（O17）</h1>
 <div class="sub">不依赖满意度分数：逐项对账真实文件、Release API 与历史台账 ·
 满意度 1.0 不代表无缺口 · 指纹 %s</div>
 <nav><a href="index.html">门户</a><a href="spin_lite.html">秒开旋转 3D</a>
@@ -358,7 +358,7 @@ def main() -> dict:
     options = [
         {"id": "A 审核常态化接入工作流（推荐）",
          "title": "A 审核常态化接入工作流（推荐）",
-         "result": "已有成果：v4.5 十二项独立评审判据、修前 1 critical+2 major 留档、修后 0 findings、13 项闸门；本轮 O16 对账台账与空转量化已上线",
+         "result": "已有成果：v4.5 十二项独立评审判据、修前 1 critical+2 major 留档、修后 0 findings、13 项闸门；本轮 O17 对账台账与空转量化已上线",
          "cost": "需把审核闸门挂进每次 make all 收尾；会增加一次全量对账开销，且不能替用户定方向"},
         {"id": "B 130 件工程图册深化",
          "title": "B 130 件工程图册深化",

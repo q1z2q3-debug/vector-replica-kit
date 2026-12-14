@@ -1892,6 +1892,18 @@ adaptive-judge 给出 gates（Chamfer ≤1.0 / 覆盖 ≥0.97）并换 3 组 Can
 自评档见 <a href="self_assessment.html">self_assessment.html</a>，方向仍交回你选。
 </div>
 
+<h2>审核常态化接入工作流（决策卡 A 已落地）</h2>
+<div class="note">
+v4.5 的 12 项独立评审此前只在 <code>make v45</code> 跑一次；之后器型 77→130、
+指导 47→50，审核结论却没在收尾重判 —— <b>有过审核 ≠ 审核在常态运行</b>。
+新增 <code>src/audit_gate.py</code> 挂进 <code>make all</code> 收尾：
+每次重判 12 项 + 与权威单测/O17 自评台账三方对账，
+输出 <code>out/audit_gate.json</code> 与单调递增的 <code>audit_gate_history.json</code>；
+<b>findings 非零即 EXIT=1，make all 直接停</b>。
+只做纯文件对账、不重跑全量单测（B102 纪律），失败注入自检
+<code>--self-test</code> 验证闸门确实返回非零。当前 #1：12 项全绿 / 0 findings。
+</div>
+
 <h2>待你决定：下一步走哪条</h2>
 <div class="sub">每项都已附真实跑出的成果与代价；点卡片即选中，回执可复制发我。</div>
 %s

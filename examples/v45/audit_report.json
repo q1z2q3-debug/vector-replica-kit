@@ -1,5 +1,5 @@
 {
-  "version": "4.5",
+  "version": "4.7",
   "kind": "independent_audit",
   "checks": {
     "version_consistency": true,
@@ -21,29 +21,29 @@
   "findings": [],
   "evidence": {
     "version_consistency": {
-      "guidance": "4.5",
-      "skills": "4.5",
-      "pending": "4.5",
-      "snapshot": "4.5",
-      "manifest": "4.5"
+      "guidance": "4.7",
+      "skills": "4.7",
+      "pending": "4.7",
+      "snapshot": "4.7",
+      "manifest": "4.7"
     },
     "guidance_integrity": {
-      "count": 47,
+      "count": 51,
       "dups": 0,
       "missing_landed_paths": []
     },
     "skills_integrity": {
-      "count": 35,
+      "count": 39,
       "dups": 0
     },
     "decision_journal_coverage": {
-      "decided_in_guidance": 22,
-      "history_len": 24,
+      "decided_in_guidance": 24,
+      "history_len": 26,
       "gap": [],
       "last_history": [
-        "G45",
-        "G46",
-        "G47"
+        "G47",
+        "G48",
+        "G49"
       ]
     },
     "history_duplicates_explained": {
@@ -53,8 +53,8 @@
       "unexplained": 0
     },
     "snapshot_decision_sync": {
-      "snapshot": 24,
-      "history": 24
+      "snapshot": 26,
+      "history": 26
     },
     "security_no_tokens": {
       "tokens_checked": 2,
@@ -68,7 +68,7 @@
     },
     "docs_freshness": {
       "stale": [],
-      "version": "4.5"
+      "version": "4.7"
     },
     "self_direct_decision_dim": {
       "dims": 11,

@@ -394,5 +394,16 @@
     "unit_tests": false,
     "breakthrough_effective": false,
     "plugin_health": true
+  },
+  {
+    "run": 40,
+    "baseline": 1.0,
+    "final": 1.0,
+    "steps": 2,
+    "veto": 0,
+    "trigger": "satisfied",
+    "unit_tests": true,
+    "breakthrough_effective": true,
+    "plugin_health": true
   }
 ]
