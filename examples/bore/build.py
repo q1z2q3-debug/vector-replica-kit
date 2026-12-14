@@ -40,14 +40,14 @@ P = {
     "neck_r": 0.200, "y_neck_top": 7.660,
     "knob_r": 0.440, "y_knob_c": 8.020,
     # 挂钩耳
-    "ear_x": 4.380, "ear_w": 0.860, "ear_y0": 6.300, "ear_y1": 7.74,
-    "ear_t": 0.800, "ear_top_r": 0.400, "ear_hole_w": 0.000, "ear_hole_h": 0.000, "ear_hole_y": 6.900,
-    "ear_foot_w": 0.980, "ear_foot_t": 0.620, "ear_foot_h": 0.300,
-    "hook_R": 0.780, "hook_r": 0.150, "hook_rz": 0.295, "hook_sq": 0.920, "hook_cusp": 0.220, "hook_rise": 0.10, "hook_cusp_pow": 3.0,
+    "ear_x": 3.980, "ear_w": 1.560, "ear_y0": 6.300, "ear_y1": 8.100,
+    "ear_t": 0.800, "ear_top_r": 0.700, "ear_hole_w": 0.950, "ear_hole_h": 0.950, "ear_hole_y": 7.380,
+    "ear_foot_w": 1.640, "ear_foot_t": 0.620, "ear_foot_h": 0.300,
+    "hook_R": 0.780, "hook_r": 0.0, "hook_rz": 0.295, "hook_sq": 0.920, "hook_cusp": 0.220, "hook_rise": 0.10, "hook_cusp_pow": 3.0,
     "eye_R": 0.360, "eye_r": 0.250,
     # 提梁
     "bail_leg_x": 3.980, "bail_head_cy": 9.350,
-    "bail_foot_x": 3.980, "bail_foot_y": 7.660, "bail_knee_h": 0.480,
+    "bail_foot_x": 3.980, "bail_foot_y": 6.600, "bail_knee_h": 0.480,
     "bail_R": 4.630, "bail_cy": 8.926, "bail_cx": 0.10, "bail_r": 0.300, "bail_r_end": 0.158,
     "bail_apex": 13.553,
     # 缠绳
@@ -246,36 +246,38 @@ def cap_outline(w, h, cy, rt, n=40):
         a = math.pi / 2 - (math.pi / 2) * i / n_arc
         pts.append((x1 - rt + rt * math.cos(a), yt - rt + rt * math.sin(a)))
     pts.append((x1, yb))                            # 右侧下到底
-    pts.append((x0, yb))                            # 底边（埋在柱础里）
+    for i in range(1, n_flat * 3 + 1):               # 底边**必须加密**：只有两个端点时，
+        pts.append((x1 + (x0 - x1) * i / (n_flat * 3 + 1), yb))   # 按角度缝孔环面会横跨 120° 把孔下半遮死
     return pts
 
 
-def ring_plate(outer, inner, z0, z1):
-    """在 x-y 平面上的带孔板，沿 z 拉伸：外圈+内圈+两侧环面"""
+def ring_plate(outer, cx, cy, hw, hh, z0, z1):
+    """带孔板沿 z 拉伸。**按极角配对**而非按索引比例 ——
+    外轮廓（方脸圆头）点数在直边段稀疏、在圆头段密集，按 k*ni/no 映射会交叉穿透，
+    孔的环面就会出黑三角。改成：外轮廓按绕孔心的角度排序，内孔点由同一角度解析求出，
+    两者一一对应，缝合必不交叉。"""
+    pts = []
+    for (x, y) in outer:
+        a = math.atan2(y - cy, x - cx) % (2 * math.pi)
+        pts.append((a, x, y))
+    pts.sort()
+    ang = [t[0] for t in pts]
+    O = [(t[1], t[2]) for t in pts]
+    I = [(cx + hw * math.cos(t), cy + hh * math.sin(t)) for t in ang]
+    n = len(O)
     V, F = [], []
-    no, ni = len(outer), len(inner)
     for z in (z0, z1):
-        for (x, y) in outer:
-            V.append((x, y, z))
-        for (x, y) in inner:
-            V.append((x, y, z))
-    O0 = list(range(0, no)); I0 = list(range(no, no + ni))
-    O1 = list(range(no + ni, 2 * no + ni)); I1 = list(range(2 * no + ni, 2 * (no + ni)))
-    for i in range(no):
-        j = (i + 1) % no
-        F.append((O0[i], O0[j], O1[j])); F.append((O0[i], O1[j], O1[i]))
-    for i in range(ni):
-        j = (i + 1) % ni
-        F.append((I0[i], I1[j], I0[j])); F.append((I0[i], I1[i], I1[j]))
-    # 前后两个环形面
-    for k in range(no):
-        j = (k + 1) % no
-        a = O0[k]; b = O0[j]
-        ka = int(round(k * ni / no)) % ni; kb = int(round((k + 1) * ni / no)) % ni
-        F.append((a, b, I0[kb])); F.append((a, I0[kb], I0[ka]))
-        a1 = O1[k]; b1 = O1[j]
-        F.append((a1, I1[kb], b1)); F.append((a1, I1[ka], I1[kb]))
-    return V, F
+        V.extend([(x, y, z) for (x, y) in O])
+        V.extend([(x, y, z) for (x, y) in I])
+    O0 = list(range(0, n)); I0 = list(range(n, 2 * n))
+    O1 = list(range(2 * n, 3 * n)); I1 = list(range(3 * n, 4 * n))
+    for i in range(n):
+        j = (i + 1) % n
+        F.append((O0[i], O0[j], O1[j])); F.append((O0[i], O1[j], O1[i]))   # 外壁
+        F.append((I0[i], I1[j], I0[j])); F.append((I0[i], I1[i], I1[j]))   # 孔壁
+        F.append((O0[i], I0[j], O0[j])); F.append((O0[i], I0[i], I0[j]))   # 前环面
+        F.append((O1[i], O1[j], I1[j])); F.append((O1[i], I1[j], I1[i]))   # 后环面
+    return orient(V, F)
 
 
 def build_ear(side):
@@ -284,17 +286,13 @@ def build_ear(side):
     x = side * P["ear_x"]
     w, y0, y1 = P["ear_w"], P["ear_y0"], P["ear_y1"]
     cy = (y0 + y1) / 2
-    outer = [(x + px, py) for (px, py) in cap_outline(w, y1 - y0, cy, P["ear_top_r"], 44)]
+    outer = [(x + px, py) for (px, py) in cap_outline(w, y1 - y0, cy, P["ear_top_r"], 168)]
     hw, hh = P["ear_hole_w"] / 2, P["ear_hole_h"] / 2
-    inner = []
-    for i in range(28):
-        a = 2 * math.pi * i / 28
-        inner.append((x + hw * math.cos(a), P["ear_hole_y"] + hh * math.sin(a)))
-    inner.reverse()
-    if P["ear_hole_w"] < 1e-6:                      # 无孔：直接做成实心棱柱并封盖
+    if P["ear_hole_w"] < 1e-6:                      # 无孔：实心棱柱并封盖
         V1, F1 = prism(outer, -P["ear_t"] / 2, P["ear_t"] / 2)
     else:
-        V1, F1 = ring_plate(outer, inner, -P["ear_t"] / 2, P["ear_t"] / 2)
+        V1, F1 = ring_plate(outer, x, P["ear_hole_y"], hw, hh,
+                            -P["ear_t"] / 2, P["ear_t"] / 2)
     # 柱础：柱根一圈外扩的过渡肉，落到肩面上（参考件柱根是「鼓脚」不是直切）
     V2, F2 = ear_foot(x, w, y0)
     P3.add_all(V1, F1, V2, F2)
@@ -437,7 +435,7 @@ def build_bail():
         prev = Pq
         s_end = min(ds * i if False else 0, 0)      # 占位，下面按弧长算
     # 端点渐细：按**弧长**（旧版按角度，腿伸直后角度法会失效）
-    taper = 1.10
+    taper = 0.45        # 渐细只发生在末端 0.45U：孔中的杆必须是满径，否则像个插销
     radii, prev, acc = [], None, 0.0
     accs = []
     for Pq in pts:
@@ -451,7 +449,7 @@ def build_bail():
         radii.append(P["bail_r_end"] + (P["bail_r"] - P["bail_r_end"]) * t)
     Vb, Fb = P3.sweep(pts, P["bail_r"], 16, cap=True, radii=radii)
     out.append((Vb, [(a, c, b) for (a, b, c) in Fb]))
-    for sx in (-1, 1):
+    for sx in (-1, 1) if P.get("hook_r", 0) > 1e-6 else ():
         ax = sx * P["ear_x"]
         yr = P["ear_hole_y"]
         V0, F0 = P3.torus(P["hook_R"], P["hook_r"], 44, 14, (ax, yr, 0.0), "xy")
