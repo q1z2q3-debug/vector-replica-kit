@@ -34,7 +34,7 @@ P = {
     # 屋面（直坡 30°，收到平台）
     "y_platform": 7.552, "a_platform": 2.520, "roof_k": 1.00, "roof_n": 20,
     # 盖
-    "lid_r": 2.440, "y_lid_top": 7.615, "y_lid_face": 7.615, "y_lid_bot": 7.480,
+    "lid_r": 2.400, "y_lid_top": 7.615, "y_lid_face": 7.615, "y_lid_bot": 7.480,
     "lid_step_r": 1.900,
     # 短颈 + 球钮
     "neck_r": 0.200, "y_neck_top": 7.660,
@@ -170,6 +170,10 @@ def build_body():
         a_t = ap + (a0 - ap) * w
         b_t = bp + (b0 - bp) * w
         secs.append((yy, plan(a_t, b_t, blend=min(0.72, 0.72 * (t ** 1.5)))))
+    # 盖座：平台上再起一圈小台，让盖从台里长出来 —— 否则盖板从 90°/270° 看是「浮板」
+    dz = P["ratio_dz"]
+    for ra, dy in ((ap - 0.020, 0.000), (ap - 0.045, 0.028), (ap - 0.062, 0.048)):
+        secs.append((P["y_platform"] + dy, plan(ra, ra * dz)))
     V, F = P3.loft_y(secs, cap_bottom=True, cap_top=True)
     return V, F
 
@@ -189,7 +193,7 @@ def build_lid():
             (t + 0.020,     pl(R - 0.052)),
             (t + 0.026,     pl(R - 0.105)),
             (t + 0.028,     pl(R - 0.150))]
-    V1, F1 = P3.loft_y(secs, cap_bottom=True, cap_top=False)
+    V1, F1 = P3.loft_y(secs, cap_bottom=True, cap_top=True)
     # 合盖台阶：面上再叠一片小一号的圆角方板
     s2 = [(t + 0.026, pl(R * 0.615)), (t + 0.040, pl(R * 0.600)),
           (t + 0.044, pl(R * 0.585))]
