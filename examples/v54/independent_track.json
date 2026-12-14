@@ -1,0 +1,76 @@
+{
+  "version": "5.4",
+  "kind": "independent_track",
+  "track": "独立件轨 · 不并入 130 器型 registry（候选池已闭合）",
+  "pieces": [
+    {
+      "id": "INDEP-01",
+      "name": "真言（咒）品茗杯",
+      "status": "已立档 · 象层专题 + 3 独立构件层",
+      "source": "用户手绘草图（茶器组 · 八件器物）",
+      "case": "examples/v53/case.json",
+      "manifest": "examples/v53/manifest.json",
+      "pages": [
+        "docs/zhenyan_cup.html",
+        "docs/independent.html"
+      ],
+      "parts": "examples/v54/parts.json"
+    },
+    {
+      "id": "INDEP-02..08",
+      "name": "茶器组其余器物",
+      "status": "留空 · 待用户给图，不虚构",
+      "source": null,
+      "case": null,
+      "manifest": null,
+      "pages": [],
+      "parts": null
+    }
+  ],
+  "counts": {
+    "pieces": 1,
+    "parts": 3,
+    "bands": 5,
+    "instances": 2,
+    "vertices": 1440,
+    "coords": 4320
+  },
+  "parts_sha256": {
+    "P1": "d0e6a7c2a023ffa2061f13d123e0fc3aec1444730d9fde9f3eeea8f234a609f5",
+    "P2": "d1677a4ad752f7c694337691af035d44de196a188f41ac77eaabe82524cd260f",
+    "P3": "27f4a8066ab44ac4f53d082651450468d8d0e6eb7d8a0e4532f299903e265918"
+  },
+  "old_page_untouched": {
+    "path": "docs/zhenyan_cup.html",
+    "sha256": "87aa342daa727ee92c6c1728b72faf18392ce45ec2a233a575c740eb86053466",
+    "note": "上一轮成果逐字节不变，本轮独立成页、不覆盖不合并"
+  },
+  "products": {
+    "page": {
+      "path": "docs/independent.html",
+      "bytes": 1459345,
+      "offline": {
+        "external_refs": 4,
+        "real_external": 0,
+        "ok": true,
+        "bad_examples": [],
+        "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+      }
+    },
+    "triview": {
+      "path": "docs/zhenyan_cup/parts.svg",
+      "bytes": 602544,
+      "sha256": "66b397b374f7d554f1f7147596d54f9f28d97ab196742266d656b9a60213c13d"
+    },
+    "parts": {
+      "path": "examples/v54/parts.json",
+      "bytes": 12969
+    }
+  },
+  "ai_xiang": {
+    "count": 2,
+    "provenance_only_in_manifest": true,
+    "note": "象层只证象不立规；URL 不进任何成品页"
+  },
+  "declaration": "独立件不并入 130 registry；三构件由同一份 verts 反推、各自 sha256、外壳一字不动；灰椭圆按草图补成贴附构件而非镂空孔；八件器物其余槽位留空不虚构；全部生成推断、非实测非真迹；不宣称审美提升"
+}

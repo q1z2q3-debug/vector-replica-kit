@@ -130,6 +130,7 @@ def index_html(n: int, families: int) -> str:
 <a href="engineering_v51.html"><b>工程图册深化 v5.1</b></a>
 <a href="gates.html"><b>常态校核仪表盘</b></a>
 <a href="zhenyan_cup.html"><b>真言品茗杯 · AI 象层 + 3D 三视</b></a>
+<a href="independent.html"><b>独立件轨 · INDEP-01</b></a>
 <a href="engineering_v51_print.html"><b>打印校核册 v5.2</b></a>
 <a href="forms_v47.html">130 器型谱</a>
 <a href="families_v47.html">16 族矢量册（130）</a>
@@ -158,6 +159,13 @@ def index_html(n: int, families: int) -> str:
 按用户「线上可以看到旋转图」的要求，v4.7 起把大页副本放进 Pages 静态目录，
 这属于<b>冷存口径的明确变更</b>：原页仍在 out/v47/，完整快照仍挂 Releases，
 两者并存不覆盖。首次打开需下载约 48 MB，手机流量与加载时间如实提醒。</p>
+<p style="font-size:13px;margin:6px 0"><b>独立件轨（第 52 轮）</b>：
+「独立件推进」立 <a href="independent.html">独立件轨</a>——不并入 130 registry，
+自带几何/象层/构件/三视/尺寸/溯源。INDEP-01 把草图要素做成
+<b>3 个独立构件层</b>：5 条铭文带（文字只作叠加说明层）、
+灰椭圆按草图补成 <b>逐点 z=sqrt(r(y)²−x²) 真贴曲面的贴附 patch（不是挖孔）</b>、
+双杯并置为同一份 verts 的两个实例；各自 sha256 可复算，
+外壳 verts 一字不动，八件器物其余槽位留空不虚构。</p>
 <p style="font-size:13px;margin:6px 0"><b>象层专题（第 51 轮）</b>：
 手绘草图「真言（咒）品茗杯」→ 2 张 <a href="zhenyan_cup.html">AI 成器象层</a>
 → 30 点生成推断剖面 → 1440 顶点回转网格 → <b>正/侧/俯同源三视</b>；

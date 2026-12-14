@@ -1,0 +1,22 @@
+{
+  "kind": "independent_browser_check",
+  "passed": true,
+  "checks": {
+    "title": true,
+    "triview_decoded": true,
+    "tables": 3,
+    "stage_in_viewport": true,
+    "p1_pixels": 2956,
+    "p1_effective": true,
+    "p2_pixels": 1430,
+    "p2_effective": true,
+    "p3_pixels": 99339,
+    "p3_effective": true,
+    "drag_pixels": 68005,
+    "drag_effective": true,
+    "spin_on": true,
+    "console_errors": [],
+    "zero_console_errors": true
+  },
+  "note": "三构件开关逐个单变量像素验收；B117 scrollIntoView + 视口断言"
+}

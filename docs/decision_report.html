@@ -38,10 +38,10 @@ padding:9px 18px;font-size:13px;margin-top:10px}
 ul{padding-left:19px;font-size:13px}
 </style></head><body>
 <h1>自指导推进 · 方案与成果汇报</h1>
-<div class="sub">v4.7 · 生成于 2026-12-14 21:50 · 先出方案与成果，再由你选择 · 无外部依赖</div>
+<div class="sub">v4.7 · 生成于 2026-12-14 22:05 · 先出方案与成果，再由你选择 · 无外部依赖</div>
 <div class="kpis"><div class="kpi"><b>自指导满意度</b><span>1.0000 · 阈值 0.95 · 11 维</span></div>
 <div class="kpi"><b>首次演进</b><span>0.90 → 1.00 · 42 次运行记录</span></div>
-<div class="kpi"><b>引擎校核动作</b><span>35 项 · 全量单测另见 CHANGELOG</span></div>
+<div class="kpi"><b>引擎校核动作</b><span>36 项 · 全量单测另见 CHANGELOG</span></div>
 <div class="kpi"><b>插件自检</b><span>通过 · 2 个独立案例</span></div></div>
 
 <div class="note">
@@ -583,6 +583,30 @@ findings 非零即 EXIT=1，挂进 <code>make gates-dashboard</code>。
 初版截图报「裁剪区在图像外」（B27/B83 同族），
 改 <code>scrollIntoView</code> + 视口断言后实开通过：
 拖拽像素变化 76833、3 张内联图解码、三按钮生效、<b>0 console 错误</b>。
+</div>
+
+<h2>第 52 轮 · 独立件轨（独立件推进）</h2>
+<div class="note">
+把「独立件」立成一条轨：<b>不并入 130 器型 registry</b>（候选池已闭合），
+而是独立成档、自带几何/象层/构件/三视/尺寸/溯源台账。
+INDEP-01 的草图要素做成 <b>3 个独立构件层</b>，全部由
+<code>case.json</code> 的同一份 verts 反推、逐点可复算、各自 sha256：
+<br><br>
+<b>P1 铭文带</b>：5 条按 (v 区间, 环向角区间, 文字) 定义为曲面上的独立纹饰层，
+文字只作 HTML 说明层、不进几何（纯器无字）；B5「大明咒 無上咒」是画面外注，无曲面框。
+<b>P2 灰椭圆区</b>：AI 曾把它渲染成镂空孔判为象层偏差（B23），本轮按草图
+<b>补成贴附构件</b>——48 段椭圆环 + 8 径向线，逐点
+z=sqrt(r(y)²−x²) 真贴杯腹前表面，<b>不是挖孔</b>，不参与外壳 verts / 闭合性。
+<b>P3 双杯实例</b>：同一份 verts 的两个实例左右偏移 ±216.81，
+各自铭文归属，是「茶器组八件器物」的实例层雏形，<b>不虚构第 2 件器型</b>。
+<br><br>
+<b>克制</b>：上一轮 <code>docs/zhenyan_cup.html</code> 保持逐字节不变
+（sha256 写进轨台账），本轮新增 <a href="independent.html">独立页</a>，
+独立成档、不覆盖不合并（B20）；构件三视与外壳共用同一归一变换（B46/B56）。
+<br><br>
+<b>实测</b>：chromium 实开 15 项——三构件开关<b>逐个单变量像素验收</b>
+（P1 2956 / P2 1430 / P3 99339）、拖拽 68005、三视内联解码、
+视口断言、<b>0 console 错误</b>；旧页 sha256 <code>87aa342d…</code> 未变。
 </div>
 
 <h2>待你决定：下一步走哪条</h2>

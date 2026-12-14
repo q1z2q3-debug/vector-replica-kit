@@ -401,3 +401,14 @@ https://q1z2q3-debug.github.io/vector-replica-kit/v47_spin.html
   **不并入 130 registry**
 - `make zhenyan` 挂进收尾；`tests/test_v53.py` 15 项；G55 / M28 同步；
   B117 版式带偏验收器由 scrollIntoView 修
+
+## 独立件轨（第 52 轮）
+
+- 「独立件推进」立轨：[independent.html](independent.html) —— 不并入 130 registry，
+  自带几何/象层/构件/三视/尺寸/溯源；INDEP-01 已立档，INDEP-02..08 留空不虚构
+- 3 个独立构件层：5 条曲面铭文带（文字只作叠加说明层）、
+  灰椭圆按草图补成逐点贴曲面的贴附 patch（**不是挖孔**）、
+  同 verts 双实例并置；各自 sha256，外壳 verts 一字不动
+- 旧页 `zhenyan_cup.html` 逐字节不变；`make independent` 挂进收尾；
+  `tests/test_v54.py` 15 项；G56 / M29、门户与决策汇报同步；
+  构件开关逐个单变量像素验收、0 console 错误

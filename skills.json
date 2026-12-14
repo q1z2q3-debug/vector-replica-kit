@@ -940,6 +940,25 @@
       ],
       "landed_asset": "src/zhenyan_cup.py",
       "verification": "tests/test_v53.py + make zhenyan"
+    },
+    {
+      "id": "M29",
+      "name": "独立件轨与独立构件层",
+      "kind": "meta",
+      "trigger": "独立件推进 / 不并入 registry 的专题件 / 草图要素构件化",
+      "solves": "independent_track.py 把草图拆成 3 个独立构件层：曲面铭文带框、逐点 z=sqrt(r(y)²−x²) 贴附椭圆 patch、同 verts 双实例；各自 sha256、外壳不变、旧页逐字节不变、槽位不虚构；verify_v54_browser.py 逐个单变量像素验收",
+      "tools": [
+        "src/independent_track.py",
+        "src/verify_v54_browser.py"
+      ],
+      "outputs": [
+        "docs/independent.html",
+        "docs/zhenyan_cup/parts.svg",
+        "examples/v54/independent_track.json",
+        "examples/v54/parts.json"
+      ],
+      "landed_asset": "src/independent_track.py",
+      "verification": "tests/test_v54.py + make independent"
     }
   ]
 }

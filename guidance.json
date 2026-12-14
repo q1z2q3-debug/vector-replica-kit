@@ -908,6 +908,24 @@
         "Makefile#zhenyan",
         "docs/ITERATIONS.md"
       ]
+    },
+    {
+      "id": "G56",
+      "cue": "独立件推进 / 独立成档 / 茶器组八件器物",
+      "principle": "候选池闭合后新件不并入 130 registry，改立「独立件轨」：独立成档、自带几何/象层/构件/三视/尺寸/溯源台账；草图要素拆成独立构件层（铭文带 / 灰椭圆贴附 patch / 双杯实例），全部由同一份 verts 反推、各自 sha256、外壳一字不动；AI 象层偏差不回写几何，灰椭圆按草图补成逐点贴曲面的贴附构件而非镂空孔；文字只作叠加说明层不进几何；系列其余槽位留空不虚构；旧页保持逐字节不变、新增独立页不覆盖不合并；构件开关须逐个单变量像素验收，不能只看按钮 class",
+      "operator": "O8_输入来源切换",
+      "status": "landed",
+      "landed": [
+        "src/independent_track.py",
+        "src/verify_v54_browser.py",
+        "examples/v54/independent_track.json",
+        "examples/v54/parts.json",
+        "docs/independent.html",
+        "docs/zhenyan_cup/parts.svg",
+        "tests/test_v54.py",
+        "Makefile#independent",
+        "docs/ITERATIONS.md"
+      ]
     }
   ]
 }
