@@ -43,7 +43,7 @@ P = {
     "ear_x": 4.380, "ear_w": 0.680, "ear_y0": 6.300, "ear_y1": 7.470,
     "ear_t": 0.480, "ear_hole_w": 0.000, "ear_hole_h": 0.000, "ear_hole_y": 6.90,
     "ear_foot_w": 0.980, "ear_foot_t": 0.480, "ear_foot_h": 0.300,
-    "hook_R": 0.870, "hook_r": 0.175, "hook_sq": 0.860, "hook_cusp": 0.000,
+    "hook_R": 0.720, "hook_r": 0.175, "hook_rz": 0.295, "hook_sq": 0.860, "hook_cusp": 0.0,
     "eye_R": 0.360, "eye_r": 0.250,
     # 提梁
     "bail_R": 4.630, "bail_cy": 8.926, "bail_cx": 0.10, "bail_r": 0.300,
@@ -303,20 +303,10 @@ def build_bail():
     a1 = math.pi / 2 + th_end
     out.append(P3.torus(R, P["bail_r"], 72, 12, (cx, cy, 0), "xy", (a0, a1)))
     for sx in (-1, 1):
-        V0, F0 = P3.torus(P["hook_R"], P["hook_r"], 44, 14,
-                          (sx * P["ear_x"], P["ear_hole_y"], 0.0), "xy")
-        cyh = P["ear_hole_y"]
         ax = sx * P["ear_x"]
-        V1 = []
-        for v in V0:                                     # 压扁成横椭圆
-            y = cyh + (v[1] - cyh) * P["hook_sq"]
-            V1.append([v[0], y, v[2]])
-        for v in V1:                                     # 上半部向中轴收，收成柳叶尖
-            t = (v[1] - cyh) / (P["hook_R"] * P["hook_sq"])
-            if t > 0:
-                xs = 1.0 - P["hook_cusp"] * (t ** 1.5)
-                v[0] = ax + (v[0] - ax) * xs
-        V0 = [tuple(v) for v in V1]
+        yr = P["ear_hole_y"]
+        V0, F0 = P3.torus(P["hook_R"], P["hook_r"], 44, 14, (ax, yr, 0.0), "xy")
+        V0 = [(v[0], yr + (v[1] - yr) * P["hook_sq"], v[2]) for v in V0]
         out.append((V0, F0))
     V = []; F = []
     for v, f in out:
