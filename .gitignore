@@ -43,3 +43,6 @@ snapshot.part*
 # 第 54 轮分开回旋体：冻结三视、量测与两张 SVG 随主干进仓
 !examples/v56/frozen/*.png
 !docs/deer_parts/*.svg
+
+# 第 55 轮骨架锚定：对照图与三张 SVG 随主干进仓
+!docs/deer_skeleton/*.svg

@@ -1000,6 +1000,26 @@
       ],
       "landed_asset": "src/deer_parts.py",
       "verification": "tests/test_v56.py + make deer-parts"
+    },
+    {
+      "id": "M32",
+      "name": "骨架锚定与轮廓修剪",
+      "kind": "meta",
+      "trigger": "骨架固定 / 修剪 / 锚点表 / 对照原图创作 / 拟合反馈精修",
+      "solves": "deer_skeleton.py 由三视图外接框+PCA 反推 19 个固定锚点，局部窗逐行半宽驱动剖面修剪，分通道轮廓 MAE 作判据，受限坐标下降精修后写回锚点表锁死；白组 MAE 29.533→14.945 px",
+      "tools": [
+        "src/deer_skeleton.py",
+        "src/verify_v57_browser.py"
+      ],
+      "outputs": [
+        "docs/deer_skeleton.html",
+        "docs/deer_skeleton/overlay.svg",
+        "examples/v57/skeleton.json",
+        "examples/v57/case.json",
+        "examples/v57/fit_check.json"
+      ],
+      "landed_asset": "src/deer_skeleton.py",
+      "verification": "tests/test_v57.py + make skeleton"
     }
   ]
 }

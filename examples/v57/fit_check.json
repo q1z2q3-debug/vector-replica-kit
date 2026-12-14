@@ -1,0 +1,69 @@
+{
+  "kind": "silhouette_fit_check",
+  "reference": "front.png 白主体 / 蓝主体逐 5px 行半宽（分通道）",
+  "program": "19 部件世界 verts 正投影逐 5px 行半宽（按白/蓝部件分组）",
+  "white": {
+    "rows_compared": 119,
+    "mae_px": 14.945,
+    "max_err_px": 200.423,
+    "over_contour_rows": 89,
+    "over_contour_sample": [
+      225,
+      240,
+      255,
+      265,
+      280,
+      285,
+      290,
+      295,
+      300,
+      305,
+      310,
+      315
+    ]
+  },
+  "blue": {
+    "rows_compared": 66,
+    "mae_px": 22.847,
+    "max_err_px": 145.057,
+    "over_contour_rows": 37,
+    "over_contour_sample": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+    ]
+  },
+  "mae_px": 14.945,
+  "mae_blue_px": 22.847,
+  "max_err_px": 200.423,
+  "over_contour_rows": 89,
+  "over_contour_sample": [
+    225,
+    240,
+    255,
+    265,
+    280,
+    285,
+    290,
+    295,
+    300,
+    305,
+    310,
+    315
+  ],
+  "rows_compared": 119,
+  "trim_applied": true,
+  "note": "B130：参照与程序必须同通道，否则鹿角/耳伸出会污染白主体 MAE；B131：剖面改由部件局部 x 窗行宽驱动，修掉邻件带出的鼓包；误差来自 30 点剖面离散化、刚体倾角与 48 列采样，不放宽判据、不伪造吻合",
+  "v56_mae_px": 29.533,
+  "improvement_px": 14.588,
+  "v56_over_contour_rows": 85
+}

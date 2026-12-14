@@ -964,6 +964,28 @@
         "Makefile#deer-parts",
         "docs/ITERATIONS.md"
       ]
+    },
+    {
+      "id": "G59",
+      "cue": "骨架固定 / 修剪 / 对照原图 / 锚点表 / 拟合反馈",
+      "principle": "装配参数不能内联估值：先由参考图外接框与 PCA 主轴反推成唯一口径的固定锚点表，生成器只读表、逐件落锚点哈希；剖面修剪要用该部件局部 x 窗内的逐行半宽驱动，否则邻件（耳/臂/角）的横向伸出会把本件剖面带出鼓包；对照创作须分通道同口径比对（白主体对白部件、蓝主体对蓝部件），以 MAE 与超轮廓行数作机器判据，不能只靠肉眼；受限坐标下降做拟合反馈精修：硬边界、有限轮数、候选逐条留档，精修后把值写回锚点表锁死，不放宽任何几何判据、不改内核；复用别页 3D 脚本时必须整段替换内联模型数据，否则页内显示的是上一轮骨架（B132）；粗量测读数与逐点实测复原分开标注，不宣称审美提升",
+      "operator": "O3_判据有效性",
+      "status": "landed",
+      "landed": [
+        "src/deer_skeleton.py",
+        "src/verify_v57_browser.py",
+        "examples/v57/skeleton.json",
+        "examples/v57/case.json",
+        "examples/v57/fit_check.json",
+        "examples/v57/manifest.json",
+        "docs/deer_skeleton.html",
+        "docs/deer_skeleton/overlay.svg",
+        "docs/deer_skeleton/triview.svg",
+        "docs/deer_skeleton/parts_sheet.svg",
+        "tests/test_v57.py",
+        "Makefile#skeleton",
+        "docs/ITERATIONS.md"
+      ]
     }
   ]
 }

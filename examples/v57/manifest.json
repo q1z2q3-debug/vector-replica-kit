@@ -1,0 +1,142 @@
+{
+  "version": "5.7",
+  "kind": "fixed_skeleton_trimmed_parts",
+  "track": "第 55 轮 · 骨架修好固定到位 + 修剪 + 对照原图创作",
+  "reading": "上一轮 19 个分开回旋体的装配参数是手工估值，轮廓对不齐原图。本轮先把骨架修好固定到位：中心、局部高、最大半径、倾角全部从三视图外接框与蓝色角段 PCA 主轴反推，落成唯一口径的锚点表，生成器不再内联任何装配常数。再修剪：大件 30 点剖面改由原图对应y 段的逐行半宽线性插值驱动，两端夹到 0.10 下限，把超出轮廓的鼓出修掉。最后对照创作：程序总装正投影轮廓与原图轮廓逐 5px 行比对，以 MAE 与超轮廓行数作机器判据，并与上一轮同口径比较。",
+  "skeleton": {
+    "path": "examples/v57/skeleton.json",
+    "sha256": "c42674c0a9598980da8b1571c011d19b1f33863bec804255fbd774d7712b0e89",
+    "part_count": 19,
+    "anchoring_rule": "center = (px−CX, 500−py)·PX2W；H_part = H_px·PX2W；r_max_norm = half_w_px/H_px；scale = H_part/1000；倾角来自分区外接框/PCA 主轴",
+    "trim_rule": "大件 30 点剖面由该部件 bbox 局部 x 窗内、profile_y_px 段的原图逐 5px 行半宽线性插值驱动，归一到 [CAP,1]；局部窗把耳/臂/角等邻件的横向伸出真正修掉；两端夹 CAP 下限保证闭合可定向、接缝比≈1"
+  },
+  "case": {
+    "path": "examples/v57/case.json",
+    "sha256": "8d5788d2b763742816e42c09573d9500c16a2e577dcaf3c4a1ec5f4e8c371306",
+    "parts": 19,
+    "rows": 30,
+    "seg": 48,
+    "invariants": {
+      "unwrap_range": [
+        1.0322,
+        6.3834
+      ],
+      "seam_local_range": [
+        1.0,
+        1.0
+      ],
+      "seam_world_range": [
+        1.0,
+        1.0
+      ],
+      "rigid_transform_only": true,
+      "endpoints_nonzero": true
+    }
+  },
+  "fit_check": {
+    "path": "examples/v57/fit_check.json",
+    "kind": "silhouette_fit_check",
+    "reference": "front.png 白主体 / 蓝主体逐 5px 行半宽（分通道）",
+    "program": "19 部件世界 verts 正投影逐 5px 行半宽（按白/蓝部件分组）",
+    "white": {
+      "rows_compared": 119,
+      "mae_px": 14.945,
+      "max_err_px": 200.423,
+      "over_contour_rows": 89,
+      "over_contour_sample": [
+        225,
+        240,
+        255,
+        265,
+        280,
+        285,
+        290,
+        295,
+        300,
+        305,
+        310,
+        315
+      ]
+    },
+    "blue": {
+      "rows_compared": 66,
+      "mae_px": 22.847,
+      "max_err_px": 145.057,
+      "over_contour_rows": 37,
+      "over_contour_sample": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60
+      ]
+    },
+    "mae_px": 14.945,
+    "mae_blue_px": 22.847,
+    "max_err_px": 200.423,
+    "over_contour_rows": 89,
+    "over_contour_sample": [
+      225,
+      240,
+      255,
+      265,
+      280,
+      285,
+      290,
+      295,
+      300,
+      305,
+      310,
+      315
+    ],
+    "rows_compared": 119,
+    "trim_applied": true,
+    "note": "B130：参照与程序必须同通道，否则鹿角/耳伸出会污染白主体 MAE；B131：剖面改由部件局部 x 窗行宽驱动，修掉邻件带出的鼓包；误差来自 30 点剖面离散化、刚体倾角与 48 列采样，不放宽判据、不伪造吻合",
+    "v56_mae_px": 29.533,
+    "improvement_px": 14.588,
+    "v56_over_contour_rows": 85
+  },
+  "products": {
+    "page": {
+      "path": "docs/deer_skeleton.html",
+      "bytes": 4955842,
+      "offline": {
+        "external_refs": 4,
+        "real_external": 0,
+        "ok": true,
+        "bad_examples": [],
+        "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+      }
+    },
+    "overlay": {
+      "path": "docs/deer_skeleton/overlay.svg",
+      "bytes": 9002,
+      "sha256": "5950e6dfc16bb893ae369e6105807296e8eebb95433b08f4500cc3a3b24a951a"
+    },
+    "triview_svg": {
+      "path": "docs/deer_skeleton/triview.svg",
+      "bytes": 1336488,
+      "sha256": "4868df8f4006bf540cc2e7763e8c98fc989100f89eb953302988e5d515e473c3"
+    },
+    "parts_sheet": {
+      "path": "docs/deer_skeleton/parts_sheet.svg",
+      "bytes": 1249986,
+      "sha256": "1b512f4faafad3631fdce6a0f71bb4187dfb53614a6d2374321a7b543ca9f120"
+    }
+  },
+  "non_revolved_features": [
+    "额上蓝色水滴、眉眼、腮红、嘴、鼻（正视图）——五官为象层叠加，不进回转几何",
+    "腹部蓝色点斑与泪滴、臂上圆形臂章、背部斑（背视/侧视）——装饰不进几何",
+    "白色描边与黑色轮廓线、头身衔接处的尖角下颌——轮廓风格不参数化",
+    "鹿角的真实弯钩曲率、耳尖的叶形收尖——由多段回转体逼近，非精确曲面"
+  ],
+  "registry_130_untouched": true,
+  "declaration": "骨架只读锚点表；大件剖面由原图逐行半宽修剪；变换仅刚体+各向同性缩放，展开比与接缝比变换前后不变；总装三视与部件角度册同源投影；象层不进几何；不并入 130 registry；三视图只证象不立规；原始冻结图保留平台标记作证、展示层同色遮罩；全部生成推断、非实测非真迹、不宣称审美提升"
+}
