@@ -40,13 +40,13 @@ P = {
     "neck_r": 0.200, "y_neck_top": 7.660,
     "knob_r": 0.440, "y_knob_c": 8.020,
     # 挂钩耳
-    "ear_x": 4.380, "ear_w": 0.800, "ear_y0": 6.300, "ear_y1": 7.300,
-    "ear_t": 0.600, "ear_top_r": 0.300, "ear_hole_w": 0.000, "ear_hole_h": 0.000, "ear_hole_y": 6.90,
+    "ear_x": 4.380, "ear_w": 0.860, "ear_y0": 6.300, "ear_y1": 7.560,
+    "ear_t": 0.600, "ear_top_r": 0.400, "ear_hole_w": 0.000, "ear_hole_h": 0.000, "ear_hole_y": 7.05,
     "ear_foot_w": 0.980, "ear_foot_t": 0.480, "ear_foot_h": 0.300,
-    "hook_R": 0.780, "hook_r": 0.150, "hook_rz": 0.295, "hook_sq": 1.160, "hook_cusp": 0.0,
+    "hook_R": 0.780, "hook_r": 0.150, "hook_rz": 0.295, "hook_sq": 0.920, "hook_cusp": 0.40, "hook_rise": 0.10, "hook_cusp_pow": 3.0,
     "eye_R": 0.360, "eye_r": 0.250,
     # 提梁
-    "bail_R": 4.630, "bail_cy": 8.926, "bail_cx": 0.10, "bail_r": 0.300, "bail_r_end": 0.200,
+    "bail_R": 4.630, "bail_cy": 8.926, "bail_cx": 0.10, "bail_r": 0.300, "bail_r_end": 0.158,
     "bail_apex": 13.553,
     # 缠绳
     "rope_len": 8.500, "rope_R": 0.375, "rope_a": 0.195, "rope_b": 0.170,
@@ -387,7 +387,8 @@ def build_bail():
     弧端在该环顶点处相切收住 —— 参考件就是这样「用环挂住柱子」。"""
     R, cy, cx = P["bail_R"], P["bail_cy"], P["bail_cx"]
     out = []
-    y_join = P["ear_hole_y"] + P["hook_R"] * P["hook_sq"] - 0.16   # 杆端埋进环管，不留断口
+    y_join = (P["ear_hole_y"] + P["hook_R"] * P["hook_sq"] * (1.0 + P["hook_rise"])
+              - 0.16)   # 杆端埋进环管顶（环顶被 cusp 抬过，必须跟上，否则断口）
     th_end = math.acos(max(-1.0, min(1.0, (y_join - cy) / R)))
     a0 = math.pi / 2 - th_end
     a1 = math.pi / 2 + th_end
@@ -406,8 +407,17 @@ def build_bail():
         ax = sx * P["ear_x"]
         yr = P["ear_hole_y"]
         V0, F0 = P3.torus(P["hook_R"], P["hook_r"], 44, 14, (ax, yr, 0.0), "xy")
-        V0 = [(v[0], yr + (v[1] - yr) * P["hook_sq"], v[2]) for v in V0]
-        out.append((V0, F0))
+        # 竖椭圆 → **水滴**：上段内侧收、外侧抬，顶部收成尖（参考环顶两股并拢成喙，不是圆环）
+        k_c = P["hook_cusp"]
+        m_r = P["hook_rise"]
+        V1 = []
+        for v in V0:
+            u = (v[1] - yr) / (P["hook_R"] * P["hook_sq"])     # −1 底 … +1 顶
+            w = max(0.0, u) ** P["hook_cusp_pow"]
+            V1.append((ax + (v[0] - ax) * (1.0 - k_c * w),
+                       yr + (v[1] - yr) * (1.0 + m_r * w),
+                       v[2]))
+        out.append((V1, F0))
     V = []; F = []
     for v, f in out:
         P3.add_all(V, F, v, f)
