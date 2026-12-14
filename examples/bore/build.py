@@ -32,9 +32,9 @@ P = {
     # 身筒
     "y_base": 0.0, "y_eave": 6.176, "a_base": 4.880, "a_belly": 4.930,
     # 屋面（直坡 30°，收到平台）
-    "y_platform": 7.542, "a_platform": 2.626,
+    "y_platform": 7.542, "a_platform": 2.626, "roof_k": 1.00, "roof_n": 20,
     # 盖
-    "lid_r": 2.460, "y_lid_top": 7.660, "y_lid_face": 7.660, "y_lid_bot": 7.500,
+    "lid_r": 2.460, "y_lid_top": 7.615, "y_lid_face": 7.615, "y_lid_bot": 7.470,
     "lid_step_r": 1.900,
     # 短颈 + 球钮
     "neck_r": 0.22, "y_neck_top": 7.660,
@@ -120,13 +120,14 @@ def build_body():
     y0 = P["y_eave"] - RE + RE
     a0 = a_eave - RE
     b0 = b - RE
-    n = 12
-    g_a = 1.12
+    n = int(P["roof_n"])
+    g_a = P["roof_k"]
     for k in range(1, n + 1):
         t = k / n
         yy = y0 + (P["y_platform"] - y0) * t
-        a_t = a0 + (ap - a0) * (t ** g_a)
-        b_t = b0 + (bp - b0) * (t ** g_a)
+        w = (1.0 - t) ** g_a                  # 穹面：中段半径留在线性之外
+        a_t = ap + (a0 - ap) * w
+        b_t = bp + (b0 - bp) * w
         secs.append((yy, plan(a_t, b_t, blend=min(0.72, 0.72 * (t ** 1.5)))))
     V, F = P3.loft_y(secs, cap_bottom=True, cap_top=True)
     return V, F
@@ -137,9 +138,9 @@ def build_lid():
     t = P["y_lid_face"]
     b = P["y_lid_bot"]
     R = P["lid_r"]
-    prof = [(0.00, t + 0.022), (0.80, t + 0.020), (1.60, t + 0.014),
-            (2.10, t + 0.008), (2.30, t + 0.004), (2.42, t),
-            (R, t - 0.032), (R, t - 0.070), (R - 0.02, b + 0.012),
+    prof = [(0.00, t + 0.020), (0.80, t + 0.018), (1.60, t + 0.013),
+            (2.10, t + 0.008), (2.32, t + 0.004), (R - 0.06, t + 0.001),
+            (R, t - 0.006), (R + 0.012, t - 0.038), (R - 0.02, b + 0.010),
             (R - 0.06, b), (0.00, b)]
     return P3.lathe(prof, SEG)
 
