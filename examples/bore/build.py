@@ -40,12 +40,14 @@ P = {
     "neck_r": 0.200, "y_neck_top": 7.660,
     "knob_r": 0.440, "y_knob_c": 8.020,
     # 挂钩耳
-    "ear_x": 4.380, "ear_w": 0.860, "ear_y0": 6.300, "ear_y1": 7.560,
-    "ear_t": 0.600, "ear_top_r": 0.400, "ear_hole_w": 0.000, "ear_hole_h": 0.000, "ear_hole_y": 7.05,
-    "ear_foot_w": 0.980, "ear_foot_t": 0.480, "ear_foot_h": 0.300,
+    "ear_x": 4.380, "ear_w": 0.860, "ear_y0": 6.300, "ear_y1": 7.74,
+    "ear_t": 0.800, "ear_top_r": 0.400, "ear_hole_w": 0.000, "ear_hole_h": 0.000, "ear_hole_y": 7.05,
+    "ear_foot_w": 0.980, "ear_foot_t": 0.620, "ear_foot_h": 0.300,
     "hook_R": 0.780, "hook_r": 0.150, "hook_rz": 0.295, "hook_sq": 0.920, "hook_cusp": 0.40, "hook_rise": 0.10, "hook_cusp_pow": 3.0,
     "eye_R": 0.360, "eye_r": 0.250,
     # 提梁
+    "bail_leg_x": 3.980, "bail_head_cy": 9.350,
+    "bail_foot_x": 3.980, "bail_foot_y": 7.700, "bail_knee_h": 0.480,
     "bail_R": 4.630, "bail_cy": 8.926, "bail_cx": 0.10, "bail_r": 0.300, "bail_r_end": 0.158,
     "bail_apex": 13.553,
     # 缠绳
@@ -356,61 +358,110 @@ def ear_foot(x, w, y0):
     return orient(V, F)
 
 
-def bail_path():
-    R, cy, cx = P["bail_R"], P["bail_cy"], P["bail_cx"]
-    pts = []
-    # 弧：从右端（挂耳处）经顶点到左端
-    th_end = math.acos(max(-1, min(1, (P["ear_hole_y"] - cy) / R)))
-    for i in range(81):
-        th = -th_end + 2 * th_end * i / 80
-        pts.append((cx + R * math.sin(th), cy + R * math.cos(th), 0.0))
-    # 两端吊钩：向外下卷，勾进耳孔
-    right = []
-    for i in range(1, 13):
-        a = math.pi * 0.9 * i / 12
-        right.append((pts[-1][0] + 0.30 * math.sin(a), pts[-1][1] - 0.30 * (1 - math.cos(a)), 0.0))
-    left = []
-    for i in range(1, 13):
-        a = math.pi * 0.9 * i / 12
-        left.append((pts[0][0] - 0.30 * math.sin(a), pts[0][1] - 0.30 * (1 - math.cos(a)), 0.0))
-    return list(reversed(left)) + pts + right
+def bail_curve(n=600):
+    """拱门（arch）曲线：**近乎竖直的腿 + 半径=腿位的半圆头**。
+    依据：参考正视逐行抽腿（y9.0 中线 x=4.06、y9.6 4.04、y10.2 3.89、y10.8 3.60），
+    腿在 |x|≈3.98 处几乎竖直，上段是圆心 (0,9.35) 半径 3.98 的半圆，
+    顶点 13.33+管径 0.30=13.63 与总高 13.634 吻合。
+    旧版用 R=4.63 的正圆弧，肩部外鼓到 4.9，是蓝块 0.6U 的来源。
+    返回等弧长采样的 [(P, T, N)]，N 为平面内外法向。"""
+    lx, hy = P["bail_leg_x"], P["bail_head_cy"]
+    fx, fy = P["bail_foot_x"], P["bail_foot_y"]
+    knee = fy + P["bail_knee_h"]
+    A = []                                     # 右腿脚：二次贝塞尔，从耳环顶切出后转竖直
+    P0, P1, P2 = (fx, fy), (lx + (fx - lx) * 0.35, fy + 0.42), (lx, knee)
+    m = 36
+    for i in range(m + 1):
+        t = i / m
+        a, bq, c = (1 - t) ** 2, 2 * (1 - t) * t, t * t
+        A.append((a * P0[0] + bq * P1[0] + c * P2[0], a * P0[1] + bq * P1[1] + c * P2[1]))
+    B = []                                     # 竖直腿
+    for i in range(1, 37):
+        B.append((lx, knee + (hy - knee) * i / 36))
+    C = []                                     # 半圆头：右 (±lx,hy) 绕到左 (∓lx,hy)
+    for i in range(0, 181):
+        a = math.pi * i / 180
+        C.append((lx * math.cos(a), hy + lx * math.sin(a)))
+    pts = A + B + C + [(-x, y) for (x, y) in reversed(B)] + [(-x, y) for (x, y) in reversed(A)]
+    acc = [0.0]
+    for i in range(1, len(pts)):
+        acc.append(acc[-1] + math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]))
+    L = acc[-1]
+    out = []
+    for i in range(n + 1):
+        s = L * i / n
+        j = min(len(pts) - 2, max(0, int(np.searchsorted(acc, s)) - 1))
+        seg = acc[j + 1] - acc[j]
+        t = 0.0 if seg < 1e-9 else (s - acc[j]) / seg
+        x = pts[j][0] + (pts[j + 1][0] - pts[j][0]) * t
+        y = pts[j][1] + (pts[j + 1][1] - pts[j][1]) * t
+        tx, ty = pts[j + 1][0] - pts[j][0], pts[j + 1][1] - pts[j][1]
+        ln = math.hypot(tx, ty) or 1.0
+        tx, ty = tx / ln, ty / ln
+        out.append(((x, y, 0.0), (tx, ty, 0.0), (ty, -tx, 0.0)))
+    return out, L
+
+
+_BAIL = {}
+
+
+def bail_at(u):
+    """按归一化弧长 u∈[0,1] 取 (P,T,N) 与总长。"""
+    if "c" not in _BAIL:
+        _BAIL["c"] = bail_curve()
+    cv, L = _BAIL["c"]
+    f = min(1.0, max(0.0, u)) * (len(cv) - 1)
+    i = min(len(cv) - 2, int(f)); t = f - i
+    (p0, t0, n0), (p1, t1, n1) = cv[i], cv[i + 1]
+    lerp = lambda a, b: tuple(a[k] + (b[k] - a[k]) * t for k in range(3))
+    P_ = lerp(p0, p1); T_ = lerp(t0, t1); N_ = lerp(n0, n1)
+    ln = math.hypot(T_[0], T_[1]) or 1.0
+    T_ = (T_[0] / ln, T_[1] / ln, 0.0); N_ = (T_[1], -T_[0], 0.0)
+    return P_, T_, N_, L
 
 
 def build_bail():
-    """主弧 + 两端眼环：环落在梁与耳柱同一平面（z=0），正套在耳柱上，
-    弧端在该环顶点处相切收住 —— 参考件就是这样「用环挂住柱子」。"""
-    R, cy, cx = P["bail_R"], P["bail_cy"], P["bail_cx"]
+    """拱门主杆 + 两端眼环（环套在耳柱上，杆端在环顶收细埋入）。"""
     out = []
     y_join = (P["ear_hole_y"] + P["hook_R"] * P["hook_sq"] * (1.0 + P["hook_rise"])
-              - 0.16)   # 杆端埋进环管顶（环顶被 cusp 抬过，必须跟上，否则断口）
-    th_end = math.acos(max(-1.0, min(1.0, (y_join - cy) / R)))
-    a0 = math.pi / 2 - th_end
-    a1 = math.pi / 2 + th_end
-    # 主弧：变径扫掠 —— 两端渐细到与眼环同径，参考里杆是"分叉进环"，不是粗杆硬切一个断面
-    n = 120
-    path, radii = [], []
+              - 0.16)
+    pts, radii, prev = [], [], None
+    n = 220
+    L = bail_at(0.0)[3]
+    u0 = 0.0
     for i in range(n + 1):
-        a = a0 + (a1 - a0) * i / n
-        path.append((cx + R * math.cos(a), cy + R * math.sin(a), 0.0))
-        t = min(1.0, min(a - a0, a1 - a) / 0.10)
-        t = t * t * (3 - 2 * t)
+        u = u0 + (1.0 - 2 * u0) * i / n
+        Pq = bail_at(u)[0]
+        pts.append(Pq)
+        ds = 0.0 if prev is None else math.hypot(Pq[0] - prev[0], Pq[1] - prev[1])
+        prev = Pq
+        s_end = min(ds * i if False else 0, 0)      # 占位，下面按弧长算
+    # 端点渐细：按**弧长**（旧版按角度，腿伸直后角度法会失效）
+    taper = 1.10
+    radii, prev, acc = [], None, 0.0
+    accs = []
+    for Pq in pts:
+        if prev is not None:
+            acc += math.hypot(Pq[0] - prev[0], Pq[1] - prev[1])
+        accs.append(acc); prev = Pq
+    Lent = accs[-1]
+    for k, acc_s in enumerate(accs):
+        d = min(acc_s, Lent - acc_s) / taper
+        t = 1.0 if d >= 1 else (0.0 if d <= 0 else d * d * (3 - 2 * d))
         radii.append(P["bail_r_end"] + (P["bail_r"] - P["bail_r_end"]) * t)
-    Vb, Fb = P3.sweep(path, P["bail_r"], 16, cap=True, radii=radii)
-    out.append((Vb, [(a, c, b) for (a, b, c) in Fb]))   # sweep 绕序朝内，翻面
+    Vb, Fb = P3.sweep(pts, P["bail_r"], 16, cap=True, radii=radii)
+    out.append((Vb, [(a, c, b) for (a, b, c) in Fb]))
     for sx in (-1, 1):
         ax = sx * P["ear_x"]
         yr = P["ear_hole_y"]
         V0, F0 = P3.torus(P["hook_R"], P["hook_r"], 44, 14, (ax, yr, 0.0), "xy")
-        # 竖椭圆 → **水滴**：上段内侧收、外侧抬，顶部收成尖（参考环顶两股并拢成喙，不是圆环）
-        k_c = P["hook_cusp"]
-        m_r = P["hook_rise"]
+        k_c = P["hook_cusp"]; m_r = P["hook_rise"]
         V1 = []
         for v in V0:
-            u = (v[1] - yr) / (P["hook_R"] * P["hook_sq"])     # −1 底 … +1 顶
+            u = (v[1] - yr) / (P["hook_R"] * P["hook_sq"])
             w = max(0.0, u) ** P["hook_cusp_pow"]
             V1.append((ax + (v[0] - ax) * (1.0 - k_c * w),
-                       yr + (v[1] - yr) * (1.0 + m_r * w),
-                       v[2]))
+                       yr + (v[1] - yr) * (1.0 + m_r * w), v[2]))
         out.append((V1, F0))
     V = []; F = []
     for v, f in out:
@@ -419,10 +470,10 @@ def build_bail():
 
 
 def build_rope():
-    """扁平辫绳：椭圆截面（沿弧宽 a、径向厚 b）紧贴梁杆；端部匝距加密并整体渐薄，
-    还原参考件两头收口。局部正交基 (径向 e_r, 弧切向 e_t, 轴向 e_a)。"""
-    R, cy, cx = P["bail_R"], P["bail_cy"], P["bail_cx"]
-    half = P["rope_len"] / 2 / R
+    """扁平辫绳：沿拱门曲线缠绕（同一条 bail_at 曲线，绳必贴杆）。"""
+    half_s = P["rope_len"] / 2.0
+    _, _, _, L = bail_at(0.0)
+    half = half_s / L
     turns = P["rope_len"] / P["rope_pitch"]
     n = max(8, int(turns * 24))
     a0, b0 = P["rope_a"], P["rope_b"]
@@ -433,7 +484,7 @@ def build_rope():
     V = []
     for i in range(n + 1):
         t = i / n
-        th = -half + 2 * half * t
+        u = 0.5 - half + 2 * half * t
         uu = t - (k / (2 * math.pi)) * math.sin(2 * math.pi * t)
         phi = 2 * math.pi * turns * uu
         s1 = min(1.0, max(0.0, min(t, 1.0 - t) / rf))
@@ -443,14 +494,14 @@ def build_rope():
         d = 0.0 if d <= 0 else (1.0 if d >= 1 else d * d * (3 - 2 * d))
         kk = 0.82 + 0.18 * d
         ca, cb = a0 * kk, b0 * kk
+        cu = 0.5 - half + 2 * half * uu
+        cen, T, N, _ = bail_at(cu)
         cph, sph = math.cos(phi), math.sin(phi)
-        e_r = (math.sin(th) * cph, math.cos(th) * cph, sph)      # 径向 N
-        e_t = (math.sin(th) * sph, math.cos(th) * sph, -cph)     # 切向 T
-        # B = T × N：截面宽轴（沿弧方向），宽窄由 (rope_a, rope_b) 定
+        e_r = (N[0] * cph, N[1] * cph, sph)
+        e_t = (N[0] * sph, N[1] * sph, -cph)
         e_a = (e_t[1] * e_r[2] - e_t[2] * e_r[1],
                e_t[2] * e_r[0] - e_t[0] * e_r[2],
                e_t[0] * e_r[1] - e_t[1] * e_r[0])
-        cen = (cx + R * math.sin(th), cy + R * math.cos(th), 0.0)
         for j in range(SEG):
             ang = 2 * math.pi * j / SEG
             oa, orr = math.cos(ang) * ca, math.sin(ang) * cb
@@ -464,10 +515,10 @@ def build_rope():
             a = i * SEG + j; b = i * SEG + (j + 1) % SEG
             c = (i + 1) * SEG + (j + 1) % SEG; dd = (i + 1) * SEG + j
             F.append((a, b, c)); F.append((a, c, dd))
-    c0 = len(V)
-    V = np.vstack([V, [((cx + R * math.sin(-half)), (cy + R * math.cos(-half)), 0.0)]])
-    c1 = len(V)
-    V = np.vstack([V, [((cx + R * math.sin(half)), (cy + R * math.cos(half)), 0.0)]])
+    c0 = len(V); p0 = bail_at(0.5 - half)[0]
+    V = np.vstack([V, [p0]])
+    c1 = len(V); p1 = bail_at(0.5 + half)[0]
+    V = np.vstack([V, [p1]])
     F = np.array(F, int)
     for j in range(SEG):
         F = np.vstack([F, [(c0, (j + 1) % SEG, j)]])
@@ -477,23 +528,20 @@ def build_rope():
 
 
 def build_collar():
-    """两端绳箍：绕梁杆一圈的扁环（轴向厚 collar_w、径向凸 collar_r），包住绳头。"""
-    R, cy, cx = P["bail_R"], P["bail_cy"], P["bail_cx"]
-    half = P["rope_len"] / 2 / R
+    """两端绳箍：绕梁杆一圈的扁环，位置沿拱门曲线取（贴绳头）。"""
+    _, _, _, L = bail_at(0.0)
+    half = P["rope_len"] / 2.0 / L
     Cr, cr, cw = P["collar_R"], P["collar_r"], P["collar_w"]
     SEG, TSEG = 40, 14
     Vout, Fout = [], []
     for sgn in (-1, 1):
-        th = sgn * (half + 0.55 * cw / R)
-        u0 = (math.sin(th), math.cos(th), 0.0)
-        T = (math.cos(th), -math.sin(th), 0.0)
-        cen = (cx + R * u0[0], cy + R * u0[1], 0.0)
+        cen, T, N, _ = bail_at(0.5 + sgn * (P["rope_len"] / 2.0 + 0.55 * cw) / L)
         o = len(Vout)
         V = []
         for j in range(SEG):
             ph = 2 * math.pi * j / SEG
             cph, sph = math.cos(ph), math.sin(ph)
-            e_r = (u0[0] * cph, u0[1] * cph, sph)
+            e_r = (N[0] * cph, N[1] * cph, sph)
             for k in range(TSEG):
                 ps = 2 * math.pi * k / TSEG
                 rr = Cr + cr * math.cos(ps)
