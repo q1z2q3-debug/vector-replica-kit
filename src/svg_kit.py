@@ -16,8 +16,32 @@ from fontTools.ttLib import TTCollection, TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 
 # 字体仅用于「生成期」把字形轮廓算出来，不进入产物
-CN = TTCollection("/usr/share/fonts/truetype/wqy/wqy-microhei.ttc").fonts[0]
-EN = TTFont("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
+# 端口化（v4.3）：不再硬编码单一发行版的字体路径，按候选表逐个试，找不到才报错。
+def _open_font(path: str):
+    if path.lower().endswith(".ttc"):
+        return TTCollection(path).fonts[0]
+    return TTFont(path)
+
+
+def _first_font(cands: Sequence[str]) -> TTFont:
+    for p in cands:
+        if os.path.exists(p):
+            return _open_font(p)
+    raise FileNotFoundError("找不到可用字体，试过：%s" % ", ".join(cands))
+
+
+CN = _first_font([
+    "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Medium.ttc",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+    "/System/Library/Fonts/PingFang.ttc",
+])
+EN = _first_font([
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "/usr/share/fonts/opentype/noto/NotoSans-Regular.ttf",
+    "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+])
 _CJK = (CN.getBestCmap(), CN.getGlyphSet(), CN["head"].unitsPerEm)
 _LAT = (EN.getBestCmap(), EN.getGlyphSet(), EN["head"].unitsPerEm)
 

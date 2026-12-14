@@ -1,0 +1,618 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+examples/bore/build.py — 般若自在燒壺 · 提梁方圓版：实体分件模型（单源）
+
+数据源：zhiqi-shangxiang/cases/bore/源/形制规格_v5.md §二（26 项实测，U=体宽/10）
+产物：bore_model.json（V/F/groups/geo）、bore.obj、out/bore/*.png（三视）
+
+纪律（vector-replica-kit 灵魂）：
+  ① 单一数据源：几何与标注同源，标注数字全部由本文件 P 表反算
+  ② 忠实优先：原图没有的不加（无托碟、无刻花、无额外把件）
+  ③ 可追溯：每个参数带出处（实测/推断）
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "src"))
+import numpy as np  # noqa: E402
+import parts3d as P3  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# ============ 参数表（U）============
+P = {
+    # 平面
+    "W": 10.000, "ratio_dz": 0.911, "cut_x": 0.297, "cut_z": 0.320, "fillet": 1.3,
+    # 身筒
+    "y_base": 0.0, "y_eave": 6.176, "a_base": 4.880, "a_belly": 4.930,
+    # 屋面（直坡 30°，收到平台）
+    "y_platform": 7.542, "a_platform": 2.626,
+    # 盖
+    "lid_r": 2.460, "y_lid_top": 7.660, "y_lid_face": 7.660, "y_lid_bot": 7.500,
+    "lid_step_r": 1.900,
+    # 短颈 + 球钮
+    "neck_r": 0.22, "y_neck_top": 7.660,
+    "knob_r": 0.525, "y_knob_c": 8.150,
+    # 挂钩耳
+    "ear_x": 4.380, "ear_w": 0.680, "ear_y0": 6.300, "ear_y1": 7.470,
+    "ear_t": 0.480, "ear_hole_w": 0.000, "ear_hole_h": 0.000, "ear_hole_y": 6.90,
+    "ear_foot_w": 0.980, "ear_foot_t": 0.480, "ear_foot_h": 0.300,
+    "hook_R": 0.870, "hook_r": 0.175, "hook_sq": 0.860, "hook_cusp": 0.000,
+    "eye_R": 0.360, "eye_r": 0.250,
+    # 提梁
+    "bail_R": 4.630, "bail_cy": 8.926, "bail_cx": 0.10, "bail_r": 0.300,
+    "bail_apex": 13.553,
+    # 缠绳
+    "rope_len": 8.500, "rope_R": 0.375, "rope_a": 0.195, "rope_b": 0.170,
+    "rope_pitch": 0.2835, "rope_Rend": 0.330, "rope_ramp": 0.42,
+    "rope_k": 0.12, "rope_taper": 2.8,
+    "collar_R": 0.385, "collar_r": 0.215, "collar_w": 0.340,
+    # 壶流
+    "sp_ang": 36.0, "sp_tip_x": 6.52, "sp_tip_y": 6.46,
+    "sp_root_r": 0.860, "sp_mouth_r": 0.660, "sp_bore_r": 0.290,
+    "sp_lip_r": 0.085,
+    # 印
+    "seal_x": -2.206, "seal_y": 3.761, "seal_w": 1.050, "seal_h": 3.067,
+    # 铆钉
+    "rivet_r": 0.085,
+}
+P["D"] = P["W"] * P["ratio_dz"]
+SEG = 64          # 环向分段（外廓）
+RING_SEG = 48
+
+
+def plan(a, b, cx=0.0, cz=0.0, sub=6, fk=1.0, blend=0.0):
+    """圆角八角平面：先出八边硬角，再给八个角加圆角（半径按 a 等比，随收分自动缩）。
+    参考稿的平面是「圆角方 + 四角大削角」，不是棱柱。"""
+    base = P3.oct_plan(a, b, cx, cz, P["cut_x"], P["cut_z"], sub=1)
+    pts = P3.fillet_poly(base, P["fillet"] * a / 5.0 * fk, n_arc=max(3, sub))
+    if blend > 0.0:
+        # 八边轮廓按同一方向混合到内接椭圆：屋面靠上处化圆，彻底消掉棱线
+        out = []
+        for (x, z) in pts:
+            r = math.hypot(x / a, z / b) or 1e-9
+            ex, ez = x / r, z / r
+            out.append((cx + x * (1 - blend) + ex * blend,
+                        cz + z * (1 - blend) + ez * blend))
+        return out
+    return pts
+
+
+def orient(V, F):
+    """按符号体积统一为外向绕序（闭合实体）"""
+    v = np.asarray(V, dtype=float); f = np.asarray(F, dtype=np.int64)
+    t = v[f]
+    vol = np.einsum("ij,ij->i", t[:, 0], np.cross(t[:, 1], t[:, 2])).sum() / 6
+    if vol < 0:
+        F = [(a, c, b) for (a, b, c) in F]
+    return V, F
+
+
+def build_body():
+    """身筒 + 屋面 + 平台封顶：一张连续放样（同拓扑八角圈）"""
+    b = P["W"] * P["ratio_dz"] / 2
+    a_eave, a0 = P["a_belly"], P["a_base"]
+    secs = []
+    # 底：小倒角
+    secs.append((0.000, plan(a0 * 0.985, b * 0.985)))
+    secs.append((0.060, plan(a0, b)))
+    # 直壁微鼓
+    for t, yy in [(0.18, 1.200), (0.42, 2.600), (0.66, 3.900), (0.86, 5.100)]:
+        aa = a0 + (a_eave - a0) * (t ** 0.62)
+        secs.append((yy, plan(aa, b * aa / a_eave)))
+    secs.append((P["y_eave"], plan(a_eave, b)))
+    # 檐口圆角：墙面到屋面的转折不能是硬棱（参考件这一圈是软的高光带）
+    RE = 0.155
+    for k in range(1, 4):
+        th = (k / 3.0) * (math.pi / 2.0)
+        secs.append((P["y_eave"] - RE + RE * math.sin(th),
+                     plan(a_eave - RE + RE * math.cos(th),
+                          b - RE + RE * math.cos(th), sub=6)))
+    # 屋面：微凸穹面 + 肩部化圆（轮廓在靠上处渐变为内接椭圆 → 棱线消失）
+    ap = P["a_platform"]
+    bp = P["a_platform"] * P["ratio_dz"]
+    y0 = P["y_eave"] - RE + RE
+    a0 = a_eave - RE
+    b0 = b - RE
+    n = 12
+    g_a = 1.12
+    for k in range(1, n + 1):
+        t = k / n
+        yy = y0 + (P["y_platform"] - y0) * t
+        a_t = a0 + (ap - a0) * (t ** g_a)
+        b_t = b0 + (bp - b0) * (t ** g_a)
+        secs.append((yy, plan(a_t, b_t, blend=min(0.72, 0.72 * (t ** 1.5)))))
+    V, F = P3.loft_y(secs, cap_bottom=True, cap_top=True)
+    return V, F
+
+
+def build_lid():
+    """薄圆盖：面近平、极浅起拱，边缘一圈薄立边+小倒角（读数：盘缘 φ4.92、板厚 0.10、盖面 7.66）。"""
+    t = P["y_lid_face"]
+    b = P["y_lid_bot"]
+    R = P["lid_r"]
+    prof = [(0.00, t + 0.022), (0.80, t + 0.020), (1.60, t + 0.014),
+            (2.10, t + 0.008), (2.30, t + 0.004), (2.42, t),
+            (R, t - 0.032), (R, t - 0.070), (R - 0.02, b + 0.012),
+            (R - 0.06, b), (0.00, b)]
+    return P3.lathe(prof, SEG)
+
+
+def build_lid_seam():
+    """盖与平台之间的一圈缝：暗色薄环，让「盖」在渲染里读得出来"""
+    R = P["lid_r"] + 0.012
+    prof = [(R - 0.055, P["y_lid_face"] - 0.060), (R, P["y_lid_face"] - 0.070),
+            (R + 0.02, P["y_platform"] + 0.004), (R + 0.02, P["y_platform"] - 0.02),
+            (R - 0.05, P["y_platform"] - 0.02)]
+    return P3.lathe(prof, SEG)
+
+
+def build_neck_knob():
+    V1, F1 = P3.lathe([(P["neck_r"], P["y_lid_top"] - 0.01), (P["neck_r"], P["y_neck_top"])], 32)
+    V2, F2 = P3.sphere(P["knob_r"], (0, P["y_knob_c"], 0), 40, 22)
+    return [(V1, F1), (V2, F2)]
+
+
+def stadium(w, h, cy, n=28):
+    """竖放圆角矩形轮廓（宽 w 高 h 中心 cy），逆时针 n 点"""
+    r = w / 2
+    y0, y1 = cy - h / 2, cy + h / 2
+    cs = [(0, y0 + r, -math.pi / 2, 0.0), (0, y1 - r, 0.0, math.pi / 2),
+          (0, y1 - r, math.pi / 2, math.pi), (0, y0 + r, math.pi, 1.5 * math.pi)]
+    per = max(2, n // 4)
+    pts = []
+    for (cx, cyy, a0, a1) in cs:
+        for i in range(per):
+            a = a0 + (a1 - a0) * i / per
+            pts.append((cx + r * math.cos(a), cyy + r * math.sin(a)))
+    return pts
+
+
+def ring_plate(outer, inner, z0, z1):
+    """在 x-y 平面上的带孔板，沿 z 拉伸：外圈+内圈+两侧环面"""
+    V, F = [], []
+    no, ni = len(outer), len(inner)
+    for z in (z0, z1):
+        for (x, y) in outer:
+            V.append((x, y, z))
+        for (x, y) in inner:
+            V.append((x, y, z))
+    O0 = list(range(0, no)); I0 = list(range(no, no + ni))
+    O1 = list(range(no + ni, 2 * no + ni)); I1 = list(range(2 * no + ni, 2 * (no + ni)))
+    for i in range(no):
+        j = (i + 1) % no
+        F.append((O0[i], O0[j], O1[j])); F.append((O0[i], O1[j], O1[i]))
+    for i in range(ni):
+        j = (i + 1) % ni
+        F.append((I0[i], I1[j], I0[j])); F.append((I0[i], I1[i], I1[j]))
+    # 前后两个环形面
+    for k in range(no):
+        j = (k + 1) % no
+        a = O0[k]; b = O0[j]
+        ka = int(round(k * ni / no)) % ni; kb = int(round((k + 1) * ni / no)) % ni
+        F.append((a, b, I0[kb])); F.append((a, I0[kb], I0[ka]))
+        a1 = O1[k]; b1 = O1[j]
+        F.append((a1, I1[kb], b1)); F.append((a1, I1[ka], I1[kb]))
+    return V, F
+
+
+def build_ear(side):
+    """耳＝肩上一块窄长圆头板，板中开竖向椭圆通孔；提梁端穿孔后在板外侧卷成小环。
+    （俯视特写显示：环不在板顶挂着，而是在板面上卷出来。）"""
+    x = side * P["ear_x"]
+    w, y0, y1 = P["ear_w"], P["ear_y0"], P["ear_y1"]
+    cy = (y0 + y1) / 2
+    outer = [(x + px, py) for (px, py) in stadium(w, y1 - y0, cy, 28)]
+    hw, hh = P["ear_hole_w"] / 2, P["ear_hole_h"] / 2
+    inner = []
+    for i in range(28):
+        a = 2 * math.pi * i / 28
+        inner.append((x + hw * math.cos(a), P["ear_hole_y"] + hh * math.sin(a)))
+    inner.reverse()
+    if P["ear_hole_w"] < 1e-6:                      # 无孔：直接做成实心棱柱并封盖
+        V1, F1 = prism(outer, -P["ear_t"] / 2, P["ear_t"] / 2)
+    else:
+        V1, F1 = ring_plate(outer, inner, -P["ear_t"] / 2, P["ear_t"] / 2)
+    # 柱础：柱根一圈外扩的过渡肉，落到肩面上（参考件柱根是「鼓脚」不是直切）
+    V2, F2 = ear_foot(x, w, y0)
+    P3.add_all(V1, F1, V2, F2)
+    return V1, F1
+
+
+def ccw(pts):
+    """把平面多边形统一为逆时针（面积>0），避免封盖法线朝内。"""
+    ar = 0.0
+    for i in range(len(pts)):
+        x1, y1 = pts[i]; x2, y2 = pts[(i + 1) % len(pts)]
+        ar += x1 * y2 - x2 * y1
+    return list(pts) if ar > 0 else list(reversed(pts))
+
+
+def prism(pts, z0, z1):
+    """闭合平面多边形沿 z 拉伸成实心棱柱（侧面 + 两端扇形封盖）。"""
+    pts = ccw(pts)
+    n = len(pts)
+    V = [(x, y, z0) for (x, y) in pts] + [(x, y, z1) for (x, y) in pts]
+    F = []
+    for i in range(n):
+        j = (i + 1) % n
+        F.append((i, j, n + j)); F.append((i, n + j, n + i))
+    for i in range(1, n - 1):
+        F.append((0, i + 1, i))
+    for i in range(1, n - 1):
+        F.append((n, n + i, n + i + 1))
+    return orient(V, F)
+
+
+def ear_foot(x, w, y0):
+    """柱础：从柱截面（宽 w 厚 ear_t）外扩到肩面上的椭圆盘（宽 wf 厚 tf），并压进肩面。"""
+    wf, tf, hf = P["ear_foot_w"], P["ear_foot_t"], P["ear_foot_h"]
+    n = 24
+    A, B = [], []
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        A.append((x + (w / 2) * math.cos(a), y0 + 0.10, (P["ear_t"] / 2) * math.sin(a)))
+        B.append((x + (wf / 2) * math.cos(a), y0 - hf, (tf / 2) * math.sin(a)))
+    V = A + B
+    F = []
+    for i in range(n):
+        j = (i + 1) % n
+        F.append((i, j, n + j)); F.append((i, n + j, n + i))
+    for i in range(1, n - 1):                  # 顶盖扇形
+        F.append((0, i + 1, i))
+    for i in range(1, n - 1):                  # 底盖扇形
+        F.append((n, n + i, n + i + 1))
+    return orient(V, F)
+
+
+def bail_path():
+    R, cy, cx = P["bail_R"], P["bail_cy"], P["bail_cx"]
+    pts = []
+    # 弧：从右端（挂耳处）经顶点到左端
+    th_end = math.acos(max(-1, min(1, (P["ear_hole_y"] - cy) / R)))
+    for i in range(81):
+        th = -th_end + 2 * th_end * i / 80
+        pts.append((cx + R * math.sin(th), cy + R * math.cos(th), 0.0))
+    # 两端吊钩：向外下卷，勾进耳孔
+    right = []
+    for i in range(1, 13):
+        a = math.pi * 0.9 * i / 12
+        right.append((pts[-1][0] + 0.30 * math.sin(a), pts[-1][1] - 0.30 * (1 - math.cos(a)), 0.0))
+    left = []
+    for i in range(1, 13):
+        a = math.pi * 0.9 * i / 12
+        left.append((pts[0][0] - 0.30 * math.sin(a), pts[0][1] - 0.30 * (1 - math.cos(a)), 0.0))
+    return list(reversed(left)) + pts + right
+
+
+def build_bail():
+    """主弧 + 两端眼环：环落在梁与耳柱同一平面（z=0），正套在耳柱上，
+    弧端在该环顶点处相切收住 —— 参考件就是这样「用环挂住柱子」。"""
+    R, cy, cx = P["bail_R"], P["bail_cy"], P["bail_cx"]
+    out = []
+    y_join = P["ear_hole_y"] + P["hook_R"] * P["hook_sq"] - 0.04
+    th_end = math.acos(max(-1.0, min(1.0, (y_join - cy) / R)))
+    a0 = math.pi / 2 - th_end
+    a1 = math.pi / 2 + th_end
+    out.append(P3.torus(R, P["bail_r"], 72, 12, (cx, cy, 0), "xy", (a0, a1)))
+    for sx in (-1, 1):
+        V0, F0 = P3.torus(P["hook_R"], P["hook_r"], 44, 14,
+                          (sx * P["ear_x"], P["ear_hole_y"], 0.0), "xy")
+        cyh = P["ear_hole_y"]
+        ax = sx * P["ear_x"]
+        V1 = []
+        for v in V0:                                     # 压扁成横椭圆
+            y = cyh + (v[1] - cyh) * P["hook_sq"]
+            V1.append([v[0], y, v[2]])
+        for v in V1:                                     # 上半部向中轴收，收成柳叶尖
+            t = (v[1] - cyh) / (P["hook_R"] * P["hook_sq"])
+            if t > 0:
+                xs = 1.0 - P["hook_cusp"] * (t ** 1.5)
+                v[0] = ax + (v[0] - ax) * xs
+        V0 = [tuple(v) for v in V1]
+        out.append((V0, F0))
+    V = []; F = []
+    for v, f in out:
+        P3.add_all(V, F, v, f)
+    return V, F
+
+
+def build_rope():
+    """扁平辫绳：椭圆截面（沿弧宽 a、径向厚 b）紧贴梁杆；端部匝距加密并整体渐薄，
+    还原参考件两头收口。局部正交基 (径向 e_r, 弧切向 e_t, 轴向 e_a)。"""
+    R, cy, cx = P["bail_R"], P["bail_cy"], P["bail_cx"]
+    half = P["rope_len"] / 2 / R
+    turns = P["rope_len"] / P["rope_pitch"]
+    n = max(8, int(turns * 24))
+    a0, b0 = P["rope_a"], P["rope_b"]
+    Rc, Rend = P["rope_R"], P["rope_Rend"]
+    rf, k = P["rope_ramp"], P["rope_k"]
+    edge = P["rope_taper"] / turns
+    SEG = 16
+    V = []
+    for i in range(n + 1):
+        t = i / n
+        th = -half + 2 * half * t
+        uu = t - (k / (2 * math.pi)) * math.sin(2 * math.pi * t)
+        phi = 2 * math.pi * turns * uu
+        s1 = min(1.0, max(0.0, min(t, 1.0 - t) / rf))
+        s1 = s1 * s1 * (3 - 2 * s1)
+        rc = Rend + (Rc - Rend) * s1
+        d = min(t, 1.0 - t) / edge
+        d = 0.0 if d <= 0 else (1.0 if d >= 1 else d * d * (3 - 2 * d))
+        kk = 0.82 + 0.18 * d
+        ca, cb = a0 * kk, b0 * kk
+        cph, sph = math.cos(phi), math.sin(phi)
+        e_r = (math.sin(th) * cph, math.cos(th) * cph, sph)      # 径向 N
+        e_t = (math.sin(th) * sph, math.cos(th) * sph, -cph)     # 切向 T
+        # B = T × N：截面宽轴（沿弧方向），宽窄由 (rope_a, rope_b) 定
+        e_a = (e_t[1] * e_r[2] - e_t[2] * e_r[1],
+               e_t[2] * e_r[0] - e_t[0] * e_r[2],
+               e_t[0] * e_r[1] - e_t[1] * e_r[0])
+        cen = (cx + R * math.sin(th), cy + R * math.cos(th), 0.0)
+        for j in range(SEG):
+            ang = 2 * math.pi * j / SEG
+            oa, orr = math.cos(ang) * ca, math.sin(ang) * cb
+            V.append((cen[0] + (rc + orr) * e_r[0] + oa * e_a[0],
+                      cen[1] + (rc + orr) * e_r[1] + oa * e_a[1],
+                      cen[2] + (rc + orr) * e_r[2] + oa * e_a[2]))
+    V = np.array(V, float)
+    F = []
+    for i in range(n):
+        for j in range(SEG):
+            a = i * SEG + j; b = i * SEG + (j + 1) % SEG
+            c = (i + 1) * SEG + (j + 1) % SEG; dd = (i + 1) * SEG + j
+            F.append((a, b, c)); F.append((a, c, dd))
+    c0 = len(V)
+    V = np.vstack([V, [((cx + R * math.sin(-half)), (cy + R * math.cos(-half)), 0.0)]])
+    c1 = len(V)
+    V = np.vstack([V, [((cx + R * math.sin(half)), (cy + R * math.cos(half)), 0.0)]])
+    F = np.array(F, int)
+    for j in range(SEG):
+        F = np.vstack([F, [(c0, (j + 1) % SEG, j)]])
+        F = np.vstack([F, [(c1, n * SEG + j, n * SEG + (j + 1) % SEG)]])
+    V, F = orient(V, F)
+    return [tuple(float(x) for x in q) for q in np.asarray(V)], [tuple(int(x) for x in q) for q in np.asarray(F)]
+
+
+def build_collar():
+    """两端绳箍：绕梁杆一圈的扁环（轴向厚 collar_w、径向凸 collar_r），包住绳头。"""
+    R, cy, cx = P["bail_R"], P["bail_cy"], P["bail_cx"]
+    half = P["rope_len"] / 2 / R
+    Cr, cr, cw = P["collar_R"], P["collar_r"], P["collar_w"]
+    SEG, TSEG = 40, 14
+    Vout, Fout = [], []
+    for sgn in (-1, 1):
+        th = sgn * (half + 0.55 * cw / R)
+        u0 = (math.sin(th), math.cos(th), 0.0)
+        T = (math.cos(th), -math.sin(th), 0.0)
+        cen = (cx + R * u0[0], cy + R * u0[1], 0.0)
+        o = len(Vout)
+        V = []
+        for j in range(SEG):
+            ph = 2 * math.pi * j / SEG
+            cph, sph = math.cos(ph), math.sin(ph)
+            e_r = (u0[0] * cph, u0[1] * cph, sph)
+            for k in range(TSEG):
+                ps = 2 * math.pi * k / TSEG
+                rr = Cr + cr * math.cos(ps)
+                ax = 0.5 * cw * math.sin(ps)
+                V.append((cen[0] + rr * e_r[0] + ax * T[0],
+                          cen[1] + rr * e_r[1] + ax * T[1],
+                          cen[2] + rr * e_r[2]))
+        Vout.extend(V)
+        for j in range(SEG):
+            for k in range(TSEG):
+                a = o + j * TSEG + k
+                b = o + j * TSEG + (k + 1) % TSEG
+                c = o + ((j + 1) % SEG) * TSEG + (k + 1) % TSEG
+                d = o + ((j + 1) % SEG) * TSEG + k
+                Fout.append((a, b, c)); Fout.append((a, c, d))
+    V, F = orient(Vout, Fout)
+    return [tuple(float(x) for x in q) for q in np.asarray(V)], [tuple(int(x) for x in q) for q in np.asarray(F)]
+
+
+def rot_x(v, ang):
+    c, s = math.cos(ang), math.sin(ang)
+    return (v[0], v[1] * c - v[2] * s, v[1] * s + v[2] * c)
+
+
+def rot_z(v, ang, c=(0, 0, 0)):
+    x, y, z = v[0] - c[0], v[1] - c[1], v[2] - c[2]
+    ca, sa = math.cos(ang), math.sin(ang)
+    return (c[0] + x * ca - y * sa, c[1] + x * sa + y * ca, c[2] + z)
+
+
+def body_x_at(y):
+    """该高度处 +X 面的 x 坐标（直壁段与屋面段同一式子）。
+    壶嘴根部要贴着它长，而不是贴在一个平面壁上 —— 这是「融合」的关键。"""
+    a0, ae = P["a_base"], P["a_belly"]
+    if y <= P["y_eave"]:
+        t = min(1.0, max(0.0, y / P["y_eave"]))
+        return a0 + (ae - a0) * (t ** 0.62)
+    t = min(1.0, (y - P["y_eave"]) / (P["y_platform"] - P["y_eave"]))
+    return ae + (P["a_platform"] - ae) * t
+
+
+def build_spout():
+    """壶流：四边形直纹放样（root 方环在 +X 壁面内埋 0.03 → 端口斜切方环，母线严格直线）。
+    依据：docs/02c_直纹壶嘴彻底复刻报告（上缘 dx/dy=+0.796、下缘 −0.806，皆为直线；
+    端口是斜切方口，非圆管）+ wanyou-lingzhu 壶型DNA spout_type=wedge_faceted_taper。
+    """
+    ang = math.radians(P["sp_ang"])
+    tip_x, tip_y = P["sp_tip_x"], P["sp_tip_y"]
+    wall_x = P["W"] / 2
+    root_x = wall_x - 0.030                      # 内埋 0.03，交界处天然连续
+    root_y = tip_y - math.tan(ang) * (tip_x - wall_x)
+    hy, hz = 1.00, 1.32                        # 根部截面：竖 2.60（量得 3.97→6.6）
+    py, pz = 0.36, 0.50                        # 端口截面
+    fy, fz = 1.240, 1.020                        # 根裙外扩（参考里嘴根是「长进肩壁」的喇叭）
+    ux, uy = -math.sin(ang), math.cos(ang)
+    # 根环：泪滴形，逐点落到体表 —— 上缘齐檐（与肩面相切），下缘拖出长裙（凹曲蹼）
+    S_down, S_z = 1.30, 1.15
+    def root_ring():
+        pts = []
+        for (dy, dz) in P3.rounded_sq_ring(hy, hz, 44, 3.0):
+            k = -dy / hy                      # 0=中 1=下缘
+            yy = root_y + dy * (S_down if dy < 0 else 1.0)
+            zz = dz * (S_z if dy < 0 else 1.0)
+            pts.append((root_x + 0.02, yy, zz))   # 根环与壁面同平、微微外抬：平面里才看得见宽根
+        return pts
+    A1 = root_ring()
+    ang_p = math.radians(50)
+    px_, py_ = -math.sin(ang_p), math.cos(ang_p)
+    B = [(tip_x + px_ * y + -0.12, tip_y + py_ * y, z) for (y, z) in P3.rounded_sq_ring(py, pz, 44, 3.0)]
+    V, F, rings = P3.ruled_loft(A1, B, 14, ease_first=0.75, ease_pow=2.0)
+    # 端口：双层圆角方口 —— 外唇沿抬起 → 斜口面 → 喉口内收 → 流道下潜 → 腔底
+    nrm = (py_, -px_)                      # 口面外法线（朝上-右）
+    def ring(scale, off):
+        return [((tip_x + px_ * y + -0.12) + nrm[0] * off, (tip_y + py_ * y) + nrm[1] * off, z)
+                for (y, z) in P3.rounded_sq_ring(py * scale, pz * scale, 44, 3.0)]
+    B2 = ring(0.955, 0.030)             # 唇沿（薄外翻，去掉喇叭口）
+    B3 = ring(0.660, -0.010)               # 喉口（口沿内侧）
+    b2 = len(V)
+    for pt in B2: V.append(pt)
+    r2 = list(range(b2, b2 + 44))
+    P3.quad_strip(V, F, rings[-1], r2)                     # 端口外壁 → 唇外沿
+    b3 = len(V)
+    for pt in B3: V.append(pt)
+    r3 = list(range(b3, b3 + 44))
+    P3.quad_strip(V, F, r2, r3)                            # 唇顶斜面（口面）
+    # 流道：喉口 → 下潜 → 收口腔底
+    D = ring(0.640, -0.52)
+    b4 = len(V)
+    for pt in D: V.append(pt)
+    r4 = list(range(b4, b4 + 44))
+    P3.quad_strip(V, F, r3, r4)
+    c2 = len(V)
+    V.append((tip_x + px_ * 0 + 0.02 + nrm[0] * -0.52, tip_y + nrm[1] * -0.52, 0.0))
+    P3.fan(V, F, r4, c2, flip=False)
+    return V, F
+
+
+def build_seal():
+    z = -P["W"] * P["ratio_dz"] / 2
+    outer, inner = [], []
+    n = 48
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        outer.append((P["seal_x"] + P["seal_w"] / 2 * math.cos(a), P["seal_y"] + P["seal_h"] / 2 * math.sin(a)))
+        inner.append((P["seal_x"] + P["seal_w"] / 2 * 0.90 * math.cos(a), P["seal_y"] + P["seal_h"] / 2 * 0.90 * math.sin(a)))
+    return ring_plate(outer, inner, z - 0.045, z + 0.020)
+
+
+def build_rivets():
+    out = []
+    b = P["W"] * P["ratio_dz"] / 2
+    for sx in (-1, 1):
+        for k, (fx, fy) in enumerate([(-0.42, 0.30), (0.06, 0.52), (0.44, 0.26)]):
+            x = sx * (3.30 + fx * 1.1)
+            y = P["y_eave"] + 0.30 + fy * 0.9
+            zz = -b * (1 - abs(x) / P["a_belly"] * 0.55)
+            V, F = P3.sphere(P["rivet_r"], (x, y, zz - 0.02), 12, 8)
+            out.append((V, F))
+    return out
+
+
+def build():
+    groups = []
+    groups.append(("身筒", *build_body(), "#cdc4b6"))
+    groups.append(("盖", *build_lid(), "#d6cec1"))
+    for i, (V, F) in enumerate(build_neck_knob()):
+        groups.append(("钮" if i else "颈", V, F, "#d2cabd"))
+    for sx in (-1, 1):
+        groups.append(("耳", *build_ear(sx), "#c8bfb0"))
+    groups.append(("梁", *build_bail(), "#c2b8a8"))
+    groups.append(("绳", *build_rope(), "#8a7358"))
+    groups.append(("绳箍", *build_collar(), "#7d6748"))
+    groups.append(("流", *build_spout(), "#cdc4b6"))
+    groups.append(("印", *build_seal(), "#b7ad9e"))
+    for V, F in build_rivets():
+        groups.append(("钉", V, F, "#c8bfb0"))
+    return [(n, *orient(v, f), c) for (n, v, f, c) in groups]
+
+
+def geo_of(groups):
+    """26 项 landmark 中可由模型自算的部分（其余取参数表）"""
+    g = {}
+    g["体宽"] = P["W"]
+    g["体高_肩线"] = P["y_eave"]
+    g["体高_平台"] = P["y_platform"]
+    g["总高_含梁"] = P["bail_cy"] + P["bail_R"] + P["bail_r"]
+    g["平台宽"] = 2 * P["a_platform"]
+    g["盖宽"] = 2 * P["lid_r"]
+    g["球钮φ"] = 2 * P["knob_r"]
+    g["球钮心高"] = P["y_knob_c"]
+    g["印宽"] = P["seal_w"]
+    g["印高"] = P["seal_h"]
+    g["流轴角"] = P["sp_ang"]
+    g["流口φ"] = 2 * P["sp_mouth_r"]
+    g["流孔φ"] = 2 * P["sp_bore_r"]
+    g["流根φ_垂直轴"] = 2 * P["sp_root_r"]
+    dx = P["sp_tip_x"] - P["W"] / 2
+    g["流露长"] = dx / math.cos(math.radians(P["sp_ang"]))
+    g["流壁上落脚"] = g["流露长"]
+    g["平面宽"] = P["W"]
+    g["平面深"] = P["D"]
+    g["印心x"] = P["seal_x"]
+    g["印心高"] = P["seal_y"]
+    g["耳心x"] = P["ear_x"]
+    g["耳顶高"] = P["ear_y1"]
+    g["耳宽"] = P["ear_w"]
+    g["平面深宽比"] = P["ratio_dz"]
+    g["梁弧R"] = P["bail_R"]
+    g["梁弧心高"] = P["bail_cy"]
+    g["梁顶点高"] = g["总高_含梁"] - P["bail_r"]
+    g["梁端点x"] = P["ear_x"] - 0.18
+    g["梁弧心x"] = P["bail_cx"]
+    g["绳段长"] = P["rope_len"]
+    g["绳带外径"] = 2 * (P["rope_R"] + P["rope_b"])
+    g["绳径"] = 2 * P["rope_a"]
+    g["流尖x"] = P["sp_tip_x"]
+    g["流尖高"] = P["sp_tip_y"]
+    return g
+
+
+def write_obj(groups, path):
+    V, F = [], []
+    for (name, v, f, col) in groups:
+        o = len(V)
+        V.extend(v)
+        F.extend((a + o, b + o, c + o) for a, b, c in f)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("# 般若自在燒壺 · 提梁方圓版 · vector-replica-kit\n")
+        fh.write("# units: U (body width = 10) · +y up · -z front\n")
+        for p in V:
+            fh.write("v %.6f %.6f %.6f\n" % p)
+        for (a, b, c) in F:
+            fh.write("f %d %d %d\n" % (a + 1, b + 1, c + 1))
+    return len(V), len(F)
+
+
+def main():
+    groups = build()
+    data = {
+        "case": "bore",
+        "title": "般若自在燒壺 · 提梁方圓版",
+        "unit": "U = 体宽/10",
+        "params": P,
+        "groups": [{"name": n, "color": c, "V": v, "F": f} for (n, v, f, c) in groups],
+        "geo": geo_of(groups),
+    }
+    out = os.path.join(HERE, "bore_model.json")
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False)
+    nv, nf = write_obj(groups, os.path.join(HERE, "bore.obj"))
+    print("groups=%d  V=%d  F=%d  -> %s" % (len(groups), nv, nf, out))
+    for (n, v, f, c) in groups:
+        print("  %-4s V=%5d F=%5d" % (n, len(v), len(f)))
+
+
+if __name__ == "__main__":
+    main()
