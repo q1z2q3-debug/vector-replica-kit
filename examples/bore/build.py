@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # ============ 参数表（U）============
 P = {
     # 平面
-    "W": 10.000, "ratio_dz": 0.911, "cut_x": 0.297, "cut_z": 0.320, "fillet": 1.3,
+    "W": 10.000, "ratio_dz": 0.911, "cut_x": 0.020, "cut_z": 0.022, "fillet": 1.60,
     # 身筒
     "y_base": 0.0, "y_eave": 6.176, "a_base": 4.880, "a_belly": 4.930,
     # 屋面（直坡 30°，收到平台）
@@ -56,7 +56,7 @@ P = {
     # 壶流
     "sp_ang": 36.0, "sp_tip_x": 6.52, "sp_tip_y": 6.46,
     "sp_root_r": 0.860, "sp_mouth_r": 0.660, "sp_bore_r": 0.290,
-    "sp_lip_r": 0.085,
+    "sp_lip_r": 0.085, "sp_port": 50.0, "sp_pull": -0.12,
     # 印
     "seal_x": -2.206, "seal_y": 3.761, "seal_w": 1.050, "seal_h": 3.067,
     # 铆钉
@@ -465,14 +465,14 @@ def build_spout():
             pts.append((root_x + 0.02, yy, zz))   # 根环与壁面同平、微微外抬：平面里才看得见宽根
         return pts
     A1 = root_ring()
-    ang_p = math.radians(50)
+    ang_p = math.radians(P["sp_port"])
     px_, py_ = -math.sin(ang_p), math.cos(ang_p)
-    B = [(tip_x + px_ * y + -0.12, tip_y + py_ * y, z) for (y, z) in P3.rounded_sq_ring(py, pz, 44, 3.0)]
+    B = [(tip_x + px_ * y + P["sp_pull"], tip_y + py_ * y, z) for (y, z) in P3.rounded_sq_ring(py, pz, 44, 3.0)]
     V, F, rings = P3.ruled_loft(A1, B, 14, ease_first=0.75, ease_pow=2.0)
     # 端口：双层圆角方口 —— 外唇沿抬起 → 斜口面 → 喉口内收 → 流道下潜 → 腔底
     nrm = (py_, -px_)                      # 口面外法线（朝上-右）
     def ring(scale, off):
-        return [((tip_x + px_ * y + -0.12) + nrm[0] * off, (tip_y + py_ * y) + nrm[1] * off, z)
+        return [((tip_x + px_ * y + P["sp_pull"]) + nrm[0] * off, (tip_y + py_ * y) + nrm[1] * off, z)
                 for (y, z) in P3.rounded_sq_ring(py * scale, pz * scale, 44, 3.0)]
     B2 = ring(0.955, 0.030)             # 唇沿（薄外翻，去掉喇叭口）
     B3 = ring(0.660, -0.010)               # 喉口（口沿内侧）

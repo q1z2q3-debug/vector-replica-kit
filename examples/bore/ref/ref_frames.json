@@ -1,0 +1,29 @@
+{
+ "src": "attachment_1797121533_0",
+ "body_px": 391,
+ "U_px": 39.1,
+ "front_bbox": [
+  134,
+  699,
+  34,
+  695
+ ],
+ "front_cx": 339.5,
+ "front_base_row": 695,
+ "top_bbox": [
+  497,
+  1062,
+  904,
+  1367
+ ],
+ "frame_front": [
+  760,
+  900
+ ],
+ "frame_top": [
+  640,
+  640
+ ],
+ "area_front": 194197,
+ "area_top": 174897
+}
