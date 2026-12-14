@@ -959,6 +959,26 @@
       ],
       "landed_asset": "src/independent_track.py",
       "verification": "tests/test_v54.py + make independent"
+    },
+    {
+      "id": "M30",
+      "name": "触感层拓扑三档程序化",
+      "kind": "meta",
+      "trigger": "拓扑三档 / 等深环 / 三角剖分 / 贴附弧面片 / 线框参考图",
+      "solves": "shouchi_topology.py 以 v5.4 外壳逐点复用出 A 等深环(6条q等值线)、B 三角网(1800边同顶点集)+2076磨砂点、C 弧面片(10×48/1488边)，1/2/3 键切换、三视赭色标注、单文件零外链页；三角网端点全部来自原 verts、弧面片贴附曲面外侧非开孔",
+      "tools": [
+        "src/shouchi_topology.py",
+        "src/verify_v55_browser.py"
+      ],
+      "outputs": [
+        "docs/shouchi_topology.html",
+        "docs/shouchi_topology/triview.svg",
+        "examples/v55/case.json",
+        "examples/v55/manifest.json",
+        "examples/v55/frozen/*.png"
+      ],
+      "landed_asset": "src/shouchi_topology.py",
+      "verification": "tests/test_v55.py + make topology"
     }
   ]
 }

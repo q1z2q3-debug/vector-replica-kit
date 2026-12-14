@@ -1,0 +1,26 @@
+{
+  "kind": "shouchi_topology_browser_check",
+  "passed": true,
+  "checks": {
+    "title": true,
+    "four_inline_images_decoded": true,
+    "reading_visible": true,
+    "stage_in_viewport": true,
+    "mode_B_on": true,
+    "mode_C_on": true,
+    "mode_A_on": true,
+    "mode_diffs": {
+      "B": 60829,
+      "C": 66196,
+      "A": 22234
+    },
+    "three_modes_visually_distinct": true,
+    "button_click_works": true,
+    "drag_pixels": 94914,
+    "drag_pixels_changed": true,
+    "buttons_toggled": true,
+    "console_errors": [],
+    "zero_console_errors": true
+  },
+  "note": "1/2/3 三档真实切换 + 拖拽像素差 + scrollIntoView 视口断言（B117）"
+}

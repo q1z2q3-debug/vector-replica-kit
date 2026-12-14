@@ -35,3 +35,7 @@ snapshot.part*
 !docs/zhenyan_cup/*.svg
 !examples/v54/frozen/*.png
 !docs/shouchi_matte/*.svg
+
+# 第 53 轮拓扑三档：冻结参考与三视 SVG 随主干进仓
+!examples/v55/frozen/*.png
+!docs/shouchi_topology/*.svg

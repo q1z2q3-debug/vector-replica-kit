@@ -423,3 +423,13 @@ https://q1z2q3-debug.github.io/vector-replica-kit/v47_spin.html
 - 被否稿不销毁：v5.3 页追加 supersedes 裁决条；
   `make shouchi`、`tests/test_v54.py` 15 项、G56 / M29 同步
 - 自查 B121 失败注入改判、B122 幂等状态、B123 gitignore 放行链
+
+## 拓扑三档（第 53 轮）
+
+- 用户贴回 3 张线框/网格图 → [触感层拓扑三档](shouchi_topology.html)
+- A 6 条 q 等深环 / B 1800 三角边（同顶点集）+2076 磨砂点 /
+  C 10×48 弧面片 1488 边；1/2/3 键真实切换
+- 外壳 1440 顶点与 v5.4 逐点一致，三档不参与任何几何计算，
+  弧面片贴附曲面外侧非开孔；三视赭色虚线标注「非镂空」
+- `make topology`、`tests/test_v55.py` 13 项、G57 / M30 同步；
+  B125 manifest 计数过滤、B126 Makefile 接线被并行轨覆盖

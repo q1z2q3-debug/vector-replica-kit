@@ -1,0 +1,148 @@
+{
+  "version": "5.5",
+  "kind": "touch_layer_topology_modes",
+  "track": "第 53 轮 · 手持弧型磨砂触感层的拓扑三档",
+  "reading": "三张图共同把第 52 轮的「手持弧型手感磨砂触感层」从**标注层**推进到**网格拓扑层**：等深环证内凹弧度、三角网证可上器拓扑、光影弧面片证手感起伏；三者都是表现层，外壳几何不因此改变。",
+  "references": [
+    {
+      "id": "top_quad_rings",
+      "frozen": "examples/v55/frozen/quad_rings.png",
+      "url_note": "用户贴回第 1 张（无文字提问）",
+      "reading": "双杯四边经纬网格；右杯腹部一枚**同心椭圆环组**（约 5–6 圈）覆盖在网格上，铭文与圈足齐全。同心环读作内凹弧面的**等深线**，不是洞、不是孔；四边网恰与本链 seg=48 × rows=30 的 quad 同源。",
+      "frozen_sha256": "c8a7ec5273977c20fb04e201c70cf42ce662791969d2521523f70716b09b0f00",
+      "frozen_bytes": 85919,
+      "display": {
+        "path": "examples/v55/top_quad_rings.jpg",
+        "bytes": 67031,
+        "sha256": "c39f240efc31be724f04ab937b13f0b324fb01d0f2cbcd8b4f7e3ea7db6aa118",
+        "mask_rgb": [
+          247,
+          248,
+          247
+        ],
+        "mask_box_px_src": [
+          880,
+          2177,
+          1024,
+          2304
+        ]
+      }
+    },
+    {
+      "id": "top_tri_matte",
+      "frozen": "examples/v55/frozen/tri_matte.png",
+      "url_note": "用户贴回第 2 张（无文字提问）",
+      "reading": "双杯三角剖分线框；右杯腹部**哑光灰实心椭圆**带细颗粒，周围散布小黑点。三角网读作 quad 对角剖分（同一顶点集）；灰椭圆＝磨砂触感区，细点＝喷砂颗粒的象；散布到窗外的黑点登记为象层扩散、不回写几何。",
+      "frozen_sha256": "6a2f5ce4b024a8e45ff5d8bf021e4a20e461f59ac467579472e24ff95204e641",
+      "frozen_bytes": 118907,
+      "display": {
+        "path": "examples/v55/top_tri_matte.jpg",
+        "bytes": 86829,
+        "sha256": "c1aaefa196b3c31fccdc93ab92e091b184aa0ab276c323b0859103737148c9d1",
+        "mask_rgb": [
+          253,
+          255,
+          254
+        ],
+        "mask_box_px_src": [
+          880,
+          2177,
+          1024,
+          2304
+        ]
+      }
+    },
+    {
+      "id": "top_tri_patch",
+      "frozen": "examples/v55/frozen/tri_patch.png",
+      "url_note": "用户贴回第 3 张（无文字提问）",
+      "reading": "双杯三角剖分线框；右杯灰椭圆变成**带高光/暗边/厚度的弧面片**，呈现「手持弧型」的实体起伏，边缘与杯身网格自然衔接。读作贴附在杯身外表面的**曲面片**，仍非开孔、非独立构件。",
+      "frozen_sha256": "69df65c81b0423bdb1fa4490ab66afaad83a3f53676f007fd20898203b8ada00",
+      "frozen_bytes": 93242,
+      "display": {
+        "path": "examples/v55/top_tri_patch.jpg",
+        "bytes": 69185,
+        "sha256": "506cfe33e02eb3e5a378091a40ee97b2f04b1d59a190edc8070ffb7f98ade690",
+        "mask_rgb": [
+          255,
+          255,
+          255
+        ],
+        "mask_box_px_src": [
+          880,
+          2147,
+          1024,
+          2272
+        ]
+      }
+    }
+  ],
+  "geometry": {
+    "path": "examples/v55/case.json",
+    "base": "v5.4 / v5.3 外壳逐点复用",
+    "vertices": 1440,
+    "coords": 4320,
+    "sha256_verts": "279dc4ff3166a1895ce92e81173b7bb3609f1d9a2f254a62715df889043aa056",
+    "sha256_v54_verts": "279dc4ff3166a1895ce92e81173b7bb3609f1d9a2f254a62715df889043aa056",
+    "shell_identical_to_v54": true,
+    "unroll_ratio": 2.1972,
+    "seam_ratio": 1.0
+  },
+  "modes": {
+    "A_iso_rings": {
+      "kind": "四边网格 + 同心等深环（内凹弧面等深线）",
+      "q_levels": [
+        0.16,
+        0.32,
+        0.48,
+        0.64,
+        0.8,
+        0.96
+      ],
+      "rings": 6,
+      "arc_segments": 96,
+      "depth_max": 16.0
+    },
+    "B_tri_matte": {
+      "kind": "三角剖分网 + 磨砂点阵（同一顶点集对角剖分）",
+      "tri_stride": 2,
+      "tri_edges": 1800,
+      "points": 2076,
+      "lcg_seed": 20261214
+    },
+    "C_patch": {
+      "kind": "三角剖分网 + 贴附弧面片（手持弧型起伏）",
+      "rings": 10,
+      "seg": 48,
+      "depth_max": 16.0,
+      "edges": 1488
+    }
+  },
+  "window": {
+    "theta0": 0.62,
+    "a": 0.62,
+    "v0": 0.53,
+    "b": 0.19,
+    "formula": "((θ-θ0)/a)^2 + ((v-v0)/b)^2 ≤ 1"
+  },
+  "products": {
+    "page": {
+      "path": "docs/shouchi_topology.html",
+      "bytes": 2148531,
+      "offline": {
+        "external_refs": 4,
+        "real_external": 0,
+        "ok": true,
+        "bad_examples": [],
+        "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+      }
+    },
+    "triview_svg": {
+      "path": "docs/shouchi_topology/triview.svg",
+      "bytes": 696883,
+      "sha256": "5e3ad0123ebfa88cd56d0c30a2e7a0cbd6a308820d91519a7208e1986b2c6a75"
+    }
+  },
+  "registry_130_untouched": true,
+  "declaration": "三档均为表现层：不参与接缝比/展开比/三视一致性；三角网由同一顶点集对角剖分不新增顶点；等深环与弧面片贴附曲面外侧，是贴附曲面片非开孔；磨砂点为确定性视觉近似非物理喷砂；不并入 130 registry；三张用户图为拓扑参考只证象不立规；原始冻结图保留平台标记作证、展示层同色遮罩；被否理解不销毁，v5.3/v5.4 页不动只追加导航；全部生成推断、非实测非真迹、不宣称审美提升"
+}

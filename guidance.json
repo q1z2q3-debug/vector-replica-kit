@@ -926,6 +926,24 @@
         "Makefile#independent",
         "docs/ITERATIONS.md"
       ]
+    },
+    {
+      "id": "G57",
+      "cue": "拓扑三档 / 等深环 / 三角剖分 / 贴附弧面片",
+      "principle": "用户贴回线框/网格图时先读成拓扑表现而非新几何：同心椭圆环＝内凹弧面等深线、三角网＝同一顶点集对角剖分、带光影椭圆片＝贴附曲面片，都非开孔；把三档做成程序化表现层（q 等值线/对角剖分/径向网格），外壳 verts 逐点复用、三档不参与接缝比/展开比/三视一致性，三角网端点必须全部来自原 verts（不新增顶点）；用户图只证象不立规，象层扩散（窗外散点）登记偏差不回写几何；三档用键盘真实切换并 chromium 实开像素差验收；被否理解不销毁、旧页不动只追加导航；不宣称审美提升",
+      "operator": "O3_判据有效性",
+      "status": "landed",
+      "landed": [
+        "src/shouchi_topology.py",
+        "src/verify_v55_browser.py",
+        "examples/v55/case.json",
+        "examples/v55/manifest.json",
+        "docs/shouchi_topology.html",
+        "docs/shouchi_topology/triview.svg",
+        "tests/test_v55.py",
+        "Makefile#topology",
+        "docs/ITERATIONS.md"
+      ]
     }
   ]
 }
