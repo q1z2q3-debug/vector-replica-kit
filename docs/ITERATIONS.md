@@ -2119,3 +2119,68 @@ D12 旧证据写「未挂 Releases v-coldstore-*」，而现实已有
   把 `.coldstore` 加进 `EXCLUDE_DIRS` 并说明「分发挂 Release、不进自举快照」，
   修后 inventory **1492 文件 / 1095.34 MB 未压缩**，无分片入包。
   杀掉膨胀中的进程、删除坏包后重跑；不拿坏包冒充交付。
+
+### 第 46 轮 · 自评推进（用户「自评推进」）
+
+**起点是自查出来的，不是又跑一遍引擎交差**：`make self-direct` 跑完仍是
+`BASE 1.0000 → FINAL 1.0000 | breakthrough yes`，但读
+`self_direct_history.json` 发现**第 34 次运行**、满意度连续 34 次恒 1.0000，
+`breakthrough` 回放的却是同一组 5 个 landed 提案、**0 个新资产**。
+有动作、有日志、有历史增长，看起来一直在推进——这是 B12 空转盲点更隐蔽的形态。
+
+**B100 判据饱和 / 突破空转盲点**：11 维满意度饱和后，
+「从分数找缺口」这条路径彻底失效；每轮突破只是重读旧提案。
+修法不是调低分数或放宽阈值（B16 教训），而是**换一台不依赖分数的尺子**：
+
+- 新增 **O17 状态对账式缺口扫描** `src/metacog_gap_scan.py`：
+  10 项逐项读真实文件与 Release API（门户 / 快照 / 权威单测 / 33 项闸门 /
+  130 器型 / 冷存 / 22 条终校核 / 决策卡 / 线上旋转页 / 指导技能台账），
+  输出 `closed / actionable / parked`、输入指纹与
+  `idle_ratio = 突破触发次数 ÷ 真实新增能力数`
+- 突破有效性接入 `self_direct.breakthrough()`：
+  **指纹变化 + 真实新增资产**两者皆无 → `breakthrough_effective=false`，
+  如实写进 `proposals.json` 与 `self_direct_history.json`，方向交回用户裁决
+- 修前台账 `closed 7 / actionable 1 / parked 2` 另存
+  `examples/v48/self_assessment_before.json`；修后
+  **`closed 8 / actionable 0 / parked 2`**、空转比台账逐轮如实增长，零外链自评档
+  `docs/self_assessment.html` 可点选可复制回执（M-E）
+
+**本轮另外三处自身缺陷（都是接入后才暴露）**
+- **B101 自指指纹不收敛**：指纹若覆盖 `plugins/proposals.json` 与
+  `self_direct_history.json`（引擎每轮自己会写），写入后指纹必变，
+  有效性判据永远判 true —— B99 自引用膨胀在判据层的同族形态。
+  改为只覆盖状态资产，新增能力由 `new_capabilities` 单独判定
+- **B102 判据接入的性能反噬**：接进 breakthrough 后每轮自指导连带重跑
+  33 项闸门（含 9 个历史闸门脚本），单数分钟。
+  拆 `deep=True`（`make self-assessment` 完整十项对账）与
+  `deep=False`（突破只算指纹，秒级），口径分开记录
+- **B103 外部校核结果不回写报告**：`tests/` 一变、权威报告指纹失配，
+  self_direct 每轮回退真跑 1376s 全量单测却从不写回结果。
+  新增 `unit_authoritative.record()`，只在真实 subprocess 通过时落报告
+
+**验证链**：修前 actionable 1 → 接入 → 指纹变化轮 `effective=true`
+→ 状态稳定轮 `effective=false`（如实记空转）；修前/修后台账指纹不同。
+`make self-assessment` 接入 `all` 收尾，G50 / O17 / M23 进语料与技能台账，
+决策汇报与门户加自评档入口。
+
+51. **分数满分不等于没有缺口**：自评长期饱和时要换不依赖分数的尺子，
+并让「推进是否有效」本身可判定；否则日志、历史、突破标记会一起制造进步假象。
+52. **判据接入会反噬**：新判据一旦挂进每轮循环，要同时检查自指、
+性能与结果回写，否则修好的判据自己变成新的空转源。
+
+- **B104**：决策汇报与门户把空转比写死 5.83，状态一长就与台账 6.50 / 后续值不符
+  （B35/B98 同族第 N 次）。改为「逐轮如实增长，数值以台账为准」，不写死旧数。
+
+- **B105**：`unit_authoritative.run()` 只保留单测 stderr 末 4 行，
+  全量 389 项失败 1 项时报告只写 `FAILED (failures=1)`，
+  **查不出是哪个用例**，只能再花 260s 定向重跑定位。
+  报告加 `failure_lines` 提取 `FAIL:` / `ERROR:` 行；`record()` 同源补齐。
+- **B106**：新增 G50 / M23 台账条目没按既有契约写全字段
+  （`status=landed` / `landed_asset` / `verification`），
+  触发 `v45_audit` 的 `guidance_integrity` / `skills_integrity`、
+  连带 `verify_v45` → `verify_v46` → `verify_v47` 的 `historical_gates` 全红，
+  还让 `metacog_gap_scan` 因 `verify_v47.main()` 的 `sys.exit(1)`
+  被 `redirect_stdout` 吞成**静默 EXIT=1**（无任何错误提示）。
+  按既有契约补齐字段后，12 项审核与 33 项闸门恢复全绿；
+  同时给 gap_scan 的 deep 检查加异常捕获，不许静默退出。
+  这是「新增资产必须过既有契约」的又一次机器证明。

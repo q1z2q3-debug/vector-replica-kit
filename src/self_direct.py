@@ -354,6 +354,18 @@ def breakthrough(root: str, st: dict, before: dict) -> dict:
                           "health_check": probe}
     }
     pp = os.path.join(root, "plugins/proposals.json")
+    # B100：满意度恒 1.0 时引擎仍报「突破 yes」，却只回放旧 landed 提案。
+    # 接入 O16 状态对账摘要，把「突破有效性」变成机器可判定字段：
+    # 指纹不变且无真实新增能力 → effective=false，如实记空转，不拿日志动作冒充推进。
+    try:
+        sys.path.insert(0, os.path.join(root, "src"))
+        import metacog_gap_scan
+        # deep=False：只算状态指纹与空转统计，不重跑 33 项闸门（B102）；
+        # 完整十项对账由 make self-assessment 产出。
+        gs = metacog_gap_scan.summary(metacog_gap_scan.scan(root, deep=False))
+    except Exception as e:
+        gs = {"error": str(e), "fingerprint": "", "counts": {},
+              "new_capabilities": 0}
     if os.path.exists(pp):
         with open(pp, encoding="utf-8") as f:
             old = json.load(f)
@@ -364,9 +376,24 @@ def breakthrough(root: str, st: dict, before: dict) -> dict:
             old["breakthrough_reruns"] = old.get("breakthrough_reruns", 0) + 1
             old["last_rerun_satisfaction"] = before["total"]
             old["rerun_note"] = "已 landed 提案保留；新一轮提案需由决策闸门产生，不覆盖历史"
+            prev = old.get("gap_scan") or {}
+            effective = (not prev.get("fingerprint") or
+                         prev.get("fingerprint") != gs.get("fingerprint") or
+                         gs.get("new_capabilities", 0)
+                         > prev.get("new_capabilities", 0))
+            old["gap_scan"] = gs
+            old["breakthrough_effective"] = bool(effective)
+            old["idle_note"] = (
+                "空转比 %.2f（%d 次突破触发 / %d 项真实新增能力）；本轮 %s"
+                % (gs.get("idle_ratio", 0), gs.get("breakthrough_runs", 0),
+                   gs.get("new_capabilities", 0),
+                   "指纹或资产有变化，突破有效" if effective else
+                   "指纹与资产均无变化，如实记为空转；方向交回用户裁决"))
             with open(pp, "w", encoding="utf-8") as f:
                 json.dump(old, f, ensure_ascii=False, indent=2)
             return old
+    proposals["gap_scan"] = gs
+    proposals["breakthrough_effective"] = True
     with open(pp, "w", encoding="utf-8") as f:
         json.dump(proposals, f, ensure_ascii=False, indent=2)
     return proposals
@@ -421,12 +448,24 @@ def run(root: str, rounds: int = 12) -> dict:
         tests_ok, tests_tail, source = True, rep["tail"][-3:], "authoritative_report"
     else:
         try:
+            t0 = time.time()
             p = subprocess.run([sys.executable, "-m", "unittest",
                                 "discover", "-s", "tests"],
                                cwd=root, capture_output=True, text=True,
                                timeout=UNIT_TEST_TIMEOUT)
             tests_ok = p.returncode == 0
             tests_tail = p.stderr.strip().splitlines()[-3:]
+            # B103：真跑结果回写权威报告，后续轮次复用，不再重复 1376s
+            if tests_ok:
+                try:
+                    import unit_authoritative as ua
+                    ran = int(next(l.split()[1] for l in tests_tail
+                                   if l.startswith("Ran ")
+                                   and " tests in " in l))
+                    ua.record(ran, time.time() - t0,
+                              tests_tail, p.returncode)
+                except Exception:
+                    pass
         except Exception as e:
             tests_ok, tests_tail = False, [str(e)]
     log["external_check"] = {"unit_tests_passed": tests_ok,
@@ -457,6 +496,8 @@ def run(root: str, rounds: int = 12) -> dict:
                  "steps": len(log["steps"]), "veto": len(log["veto"]),
                  "trigger": log.get("breakthrough_trigger", "none"),
                  "unit_tests": log["external_check"]["unit_tests_passed"],
+                 "breakthrough_effective": bool(
+                     (log.get("breakthrough") or {}).get("breakthrough_effective")),
                  "plugin_health": bool(probe.get("ok"))})
     with open(hp, "w", encoding="utf-8") as f:
         json.dump(hist, f, ensure_ascii=False, indent=2)
@@ -494,7 +535,12 @@ def write_report(root: str, log: dict, hist: list | None = None):
         "- 新插件：素材类型路由（把阶段 14 的一次性诊断抽成可注册可自检能力）",
         "- 技能提案：%d 项；插件提案：%d 项，见 `plugins/proposals.json`"
           % (len(bt.get("skill_proposals", [])), len(bt.get("plugin_proposals", []))),
-        "- 提案均为 `status=proposed`，需下一轮自指导按契约落地并通过 health_check 才算 landed", "",
+        "- 提案状态以 proposals.json 为准：landed %d 项需有落地资产与 health_check；"
+          "proposed 未通过闸门前不算能力；已 landed 不得打回 proposed（M-C）"
+          % len([x for x in bt.get("skill_proposals", [])
+                 + bt.get("plugin_proposals", []) if x.get("status") == "landed"]),
+        "- 突破有效性：%s（O16 状态对账指纹 + 真实新增资产判定，不以日志动作判定）"
+          % ("有效" if bt.get("breakthrough_effective") else "空转，如实记录"), "",
         "## 口径", "",
         "满意度是**项目内部自评**，L1 事实层的 Chamfer/覆盖率/跨参数偏差才是外部锚；",
         "两者分开记录（M-B 防自证）。引擎需被 `make self-direct` 或工作流收尾触发，",

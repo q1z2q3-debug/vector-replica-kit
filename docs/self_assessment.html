@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自评推进 · 元认知缺口扫描 ｜ vector-replica-kit</title>
+<style>
+:root{--bg:#f5f6f3;--ink:#22262c;--sub:#6b7280;--line:#e3e6e0;
+ --red:#c0392b;--blue:#3b6ea8;--gold:#8a6d3b;--ok:#2f7a55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"WenQuanYi Micro Hei",sans-serif;line-height:1.65}
+.wrap{max-width:920px;margin:0 auto;padding:16px}
+header{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:18px 0 8px}
+.sub{font-size:12px;color:var(--sub)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:12px}
+.stat b{font-size:16px;color:var(--blue)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}
+.row{display:flex;gap:8px;align-items:flex-start;font-size:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.tag{flex:0 0 62px;font-weight:600}
+.ok{color:var(--ok)}.act{color:var(--red)}.park{color:var(--gold)}
+.ev{color:var(--sub);flex:1}
+.opt{cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;background:#fff}
+.opt:hover,.opt.sel{border-color:var(--blue)}
+.opt h3{margin:0 0 4px;font-size:14px}.opt p{margin:3px 0;font-size:12px;color:var(--sub)}
+#receipt{width:100%;height:74px;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:8px}
+button{font-size:12px;padding:7px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer}
+nav a{font-size:12px;color:var(--blue);text-decoration:none;margin-right:10px}
+.note{font-size:11px;color:var(--gold);background:#fff8e8;border-radius:8px;padding:9px;margin:10px 0}
+footer{font-size:10px;color:var(--sub);text-align:center;padding:14px}
+</style></head><body><div class="wrap">
+<header><h1>自评推进 · 元认知缺口扫描（O16）</h1>
+<div class="sub">不依赖满意度分数：逐项对账真实文件、Release API 与历史台账 ·
+满意度 1.0 不代表无缺口 · 指纹 87e592c246d0</div>
+<nav><a href="index.html">门户</a><a href="spin_lite.html">秒开旋转 3D</a>
+<a href="v47_spin.html">完整 130 器型旋转页</a><a href="decision_report.html">决策汇报</a>
+<a href="v47_pool.html">v4.7 口径卡</a></nav>
+<div class="stats">
+<div class="stat"><b>10</b> 对账项</div><div class="stat"><b>8</b> 已闭合</div>
+<div class="stat"><b>0</b> 可推进</div><div class="stat"><b>2</b> 待裁决</div>
+<div class="stat"><b>6.50</b> 突破空转比</div><div class="stat"><b>7</b> 冷存 Release</div>
+</div></header>
+<div class="card"><h2>十项真实对账</h2><div class="row"><span class="tag ok">已闭合</span><span class="ev"><b>hard_gate</b> · verify_v47 checks_n=33, failed=[]</span></div><div class="row"><span class="tag ok">已闭合</span><span class="ev"><b>unit_tests</b> · Ran 384 tests / True / fp b4cd1054396a<br>→ 指纹失配时 unit_authoritative.py 会自动回退真跑</span></div><div class="row"><span class="tag ok">已闭合</span><span class="ev"><b>registry_130</b> · manifest models=130 / registry=130 / 主页面 47.76 MB</span></div><div class="row"><span class="tag ok">已闭合</span><span class="ev"><b>portal_vs_state</b> · 门户 v4.7/130/16/33/0/MIT；快照 state kit=4.7 registry=130</span></div><div class="row"><span class="tag ok">已闭合</span><span class="ev"><b>coldstore_releases</b> · 7 个 v-coldstore-* Release（最新 v-coldstore-v47）<br>→ 无网络时如实记 actionable，不伪造实体</span></div><div class="row"><span class="tag park">待裁决</span><span class="ev"><b>docs_recheck</b> · 符合 19 / 部分符合 3；部分符合=['D15:一型六相 · G 键切汝窑/紫泥/德化/染付/描金/', 'D18:器形适配器 V13 · 正多棱与异形分段轮廓近似棱线', 'D21:菩提壶走三视对齐与数字转译，不走展开贴图；自检 65']；零待做<br>→ 部分符合项是口径差异/规模不适用，不硬造产物升格</span></div><div class="row"><span class="tag park">待裁决</span><span class="ev"><b>decision_pending</b> · status=awaiting_user_choice / options=3 / history=26<br>→ 方向交回用户裁决，不擅自替选</span></div><div class="row"><span class="tag ok">已闭合</span><span class="ev"><b>online_spin</b> · spin_lite 0.85 MB / v47_spin 47.76 MB / 零外链 True</span></div><div class="row"><span class="tag ok">已闭合</span><span class="ev"><b>guidance_skills</b> · guidance 4.7 / 50 条；skills 4.7 / 38 条</span></div><div class="row"><span class="tag ok">已闭合</span><span class="ev"><b>breakthrough_idle</b> · 突破触发 39 次 / 真实新增能力 6 项 → 空转比 6.50；proposals breakthrough_reruns=32<br>→ 已接入；历史空转比仍逐轮如实记录，不因修复而抹掉</span></div></div>
+<div class="note"><b>B100 判据饱和 / 突破空转</b>：11 维满意度连续 34 次恒为 1.0000，
+引擎每轮报「突破 yes」却只回放 5 个 landed 提案、0 新资产。
+本轮起突破有效性改以「指纹变化 + 真实新增资产」判定，不再以日志动作判定；
+39 次突破触发 / 6 项真实新增能力 = 空转比 6.50，如实记录不粉饰。</div>
+<div class="card"><h2>下一步方案（先出成果再请选，不擅自定方向）</h2>
+<div class="opt" data-opt="A 审核常态化接入工作流（推荐）"><h3>A 审核常态化接入工作流（推荐）</h3><p>已有成果：v4.5 十二项独立评审判据、修前 1 critical+2 major 留档、修后 0 findings、13 项闸门；本轮 O16 对账台账与空转量化已上线</p><p>代价与风险：需把审核闸门挂进每次 make all 收尾；会增加一次全量对账开销，且不能替用户定方向</p></div><div class="opt" data-opt="B 130 件工程图册深化"><h3>B 130 件工程图册深化</h3><p>已有成果：16 张独立 SVG（77 件三联三视）、130 件全谱表、1408 条弧长刻度、16 张打印版、尺寸档回流主 3D 页；本轮对账确认 130 行全对齐</p><p>代价与风险：工程图册深化会新增大页资产，冷存与 Pages 体积继续增长；口径差只记录不宣称统一</p></div><div class="opt" data-opt="C 新候选池再开一轮"><h3>C 新候选池再开一轮</h3><p>已有成果：53 条候选池全闭合 → 130 器型十组 / 16 族；本轮对账确认 registry 与 manifest 均为 130，历史闸门不改写</p><p>代价与风险：再开池需重新做工单与出处审计；新件下游体系须一次性对齐到新总数，避免中间口径</p></div><p class="sub">点卡片即选中，回执可复制发我；裁决写回 guidance.json 成为下一轮自指导输入。</p>
+<textarea id="receipt" readonly></textarea><br><button id="cp">复制回执</button></div>
+<div class="card"><h2>口径</h2><div class="sub">自评满意度与机器对账分开记录；满意度 1.0 不代表无缺口；突破有效性以指纹变化与真实新增资产判定，不以日志动作判定<br>
+全部生成推断剖面非实测复原；不宣称 UV 已统一；不宣称审美提升；
+零外链断网可开；本站由 src/metacog_gap_scan.py 生成。</div></div>
+<footer>vector-replica-kit · MIT · v4.7 自评推进</footer></div>
+<script>
+var opts=document.querySelectorAll('.opt'),R=document.getElementById('receipt');
+opts.forEach(function(o){o.onclick=function(){opts.forEach(function(x){x.classList.remove('sel')});
+ o.classList.add('sel');R.value='【自评推进裁决】'+o.dataset.opt+'｜指纹 '+FINGER;}});
+var FINGER='87e592c246d03e21580a67290fc0fe447f45310e710e38edb8e6cdae98b17435';
+R.value='【自评推进】请点选上方方案，回执可复制发我';
+document.getElementById('cp').onclick=function(){R.select();document.execCommand('copy');};
+</script></body></html>

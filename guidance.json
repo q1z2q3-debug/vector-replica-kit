@@ -18,7 +18,8 @@
     "O13_决策前置",
     "O14_成果先行",
     "O15_迭代义务",
-    "O16_自举与永久化"
+    "O16_自举与永久化",
+    "O17_状态对账式缺口扫描"
   ],
   "items": [
     {
@@ -794,6 +795,25 @@
       "decision_from": "用户「A继续推进候选」",
       "chosen": "A 新20件下游体系对齐 + 候选池剩余33条全部落地（53条闭合）",
       "note": "B86 缺 caveat / B87 top.rings 结构 / B88 全谱口径漂移 / B89 ratio 用未round rmax / B90 把不进仓误判成改写 / B91 verifier 加载器命名约定 / B92 历史闸门版本链"
+    },
+    {
+      "id": "G50",
+      "cue": "自评推进",
+      "principle": "自评分数长期饱和时，不再从分数找缺口，换一台不依赖分数的尺子：逐项对账真实文件与 API 得出 closed/actionable/parked 与输入指纹；突破有效性必须以「指纹变化 + 真实新增资产」判定，两者皆无即如实记空转，不拿日志动作、历史增长冒充推进；判据接入要防自指指纹不收敛与性能反噬；外部校核真跑结果要回写权威报告避免重复跑；修前台账另存留证；方向仍交回用户裁决，不擅自替选",
+      "operator": "O17_状态对账式缺口扫描",
+      "landed": [
+        "src/metacog_gap_scan.py",
+        "src/self_direct.py#breakthrough",
+        "src/unit_authoritative.py#record",
+        "tests/test_v48.py",
+        "examples/v48/self_assessment.json",
+        "examples/v48/self_assessment_before.json",
+        "docs/self_assessment.html",
+        "docs/decision_report.html",
+        "Makefile#self-assessment",
+        "docs/METACOGNITION.md"
+      ],
+      "status": "landed"
     }
   ]
 }

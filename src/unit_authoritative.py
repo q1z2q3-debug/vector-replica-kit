@@ -75,6 +75,26 @@ def run() -> dict:
          "duration_s": round(time.time() - t0, 3),
          "tests_fingerprint": fingerprint(),
          "returncode": p.returncode, "tail": tail[-4:],
+         "failure_lines": [l for l in tail if l.startswith(("FAIL:", "ERROR:"))],
+         "note": "自评满意度与实测分数分开记录；报告只记录真实跑过的结果"}
+    os.makedirs(os.path.dirname(REPORT), exist_ok=True)
+    with open(REPORT, "w", encoding="utf-8") as f:
+        json.dump(r, f, ensure_ascii=False, indent=2)
+    return r
+
+
+def record(ran: int, duration_s: float, tail: list,
+           returncode: int = 0) -> dict:
+    """B103：外部校核（self_direct 回退真跑）的结果回写成权威报告，
+    避免 tests/ 一变、报告就永远失配，每轮自指导都重跑 1376s 全量单测。
+    只接受真实 subprocess 的结果，不凭空构造 passed=True。"""
+    ok = returncode == 0 and any(l.strip() == "OK" for l in tail)
+    r = {"kind": "unit_tests_authoritative", "passed": ok, "ran": ran,
+         "duration_s": round(duration_s, 3),
+         "tests_fingerprint": fingerprint(), "returncode": returncode,
+         "tail": list(tail)[-4:],
+         "failure_lines": [l for l in tail if l.startswith(("FAIL:", "ERROR:"))],
+         "source": "self_direct_external_check",
          "note": "自评满意度与实测分数分开记录；报告只记录真实跑过的结果"}
     os.makedirs(os.path.dirname(REPORT), exist_ok=True)
     with open(REPORT, "w", encoding="utf-8") as f:

@@ -1,0 +1,140 @@
+{
+  "version": "4.7",
+  "kind": "metacognitive_gap_scan",
+  "operator": "O16_状态对账式缺口扫描",
+  "method": "不依赖满意度分数；逐项读真实文件与 Release API 对账",
+  "checks": {
+    "hard_gate": {
+      "ok": true,
+      "evidence": "verify_v47 checks_n=33, failed=[]"
+    },
+    "unit_tests": {
+      "ok": true,
+      "evidence": "Ran 384 tests / True / fp b4cd1054396a"
+    },
+    "registry_130": {
+      "ok": true,
+      "evidence": "manifest models=130 / registry=130 / 主页面 47.76 MB"
+    },
+    "portal_vs_state": {
+      "ok": true,
+      "evidence": "门户 v4.7/130/16/33/0/MIT；快照 state kit=4.7 registry=130"
+    },
+    "coldstore_releases": {
+      "ok": true,
+      "evidence": "7 个 v-coldstore-* Release（最新 v-coldstore-v47）"
+    },
+    "docs_recheck": {
+      "ok": true,
+      "evidence": "符合 19 / 部分符合 3；部分符合=['D15:一型六相 · G 键切汝窑/紫泥/德化/染付/描金/', 'D18:器形适配器 V13 · 正多棱与异形分段轮廓近似棱线', 'D21:菩提壶走三视对齐与数字转译，不走展开贴图；自检 65']；零待做"
+    },
+    "decision_pending": {
+      "ok": true,
+      "evidence": "status=awaiting_user_choice / options=3 / history=26"
+    },
+    "online_spin": {
+      "ok": true,
+      "evidence": "spin_lite 0.85 MB / v47_spin 47.76 MB / 零外链 True"
+    },
+    "guidance_skills": {
+      "ok": true,
+      "evidence": "guidance 4.7 / 49 条；skills 4.7 / 37 条"
+    },
+    "breakthrough_idle": {
+      "ok": false,
+      "evidence": "突破触发 34 次 / 真实新增能力 6 项 → 空转比 5.67；proposals breakthrough_reruns=27"
+    }
+  },
+  "gaps": [
+    {
+      "key": "hard_gate",
+      "verdict": "closed",
+      "evidence": "verify_v47 checks_n=33, failed=[]",
+      "action": ""
+    },
+    {
+      "key": "unit_tests",
+      "verdict": "closed",
+      "evidence": "Ran 384 tests / True / fp b4cd1054396a",
+      "action": "指纹失配时 unit_authoritative.py 会自动回退真跑"
+    },
+    {
+      "key": "registry_130",
+      "verdict": "closed",
+      "evidence": "manifest models=130 / registry=130 / 主页面 47.76 MB",
+      "action": ""
+    },
+    {
+      "key": "portal_vs_state",
+      "verdict": "closed",
+      "evidence": "门户 v4.7/130/16/33/0/MIT；快照 state kit=4.7 registry=130",
+      "action": ""
+    },
+    {
+      "key": "coldstore_releases",
+      "verdict": "closed",
+      "evidence": "7 个 v-coldstore-* Release（最新 v-coldstore-v47）",
+      "action": "无网络时如实记 actionable，不伪造实体"
+    },
+    {
+      "key": "docs_recheck",
+      "verdict": "parked",
+      "evidence": "符合 19 / 部分符合 3；部分符合=['D15:一型六相 · G 键切汝窑/紫泥/德化/染付/描金/', 'D18:器形适配器 V13 · 正多棱与异形分段轮廓近似棱线', 'D21:菩提壶走三视对齐与数字转译，不走展开贴图；自检 65']；零待做",
+      "action": "部分符合项是口径差异/规模不适用，不硬造产物升格"
+    },
+    {
+      "key": "decision_pending",
+      "verdict": "parked",
+      "evidence": "status=awaiting_user_choice / options=3 / history=26",
+      "action": "方向交回用户裁决，不擅自替选"
+    },
+    {
+      "key": "online_spin",
+      "verdict": "closed",
+      "evidence": "spin_lite 0.85 MB / v47_spin 47.76 MB / 零外链 True",
+      "action": ""
+    },
+    {
+      "key": "guidance_skills",
+      "verdict": "closed",
+      "evidence": "guidance 4.7 / 49 条；skills 4.7 / 37 条",
+      "action": ""
+    },
+    {
+      "key": "breakthrough_idle",
+      "verdict": "actionable",
+      "evidence": "突破触发 34 次 / 真实新增能力 6 项 → 空转比 5.67；proposals breakthrough_reruns=27",
+      "action": "把 gap_scan 摘要接入 breakthrough 作为有效性判据，指纹不变且无新 landed 即如实记空转"
+    }
+  ],
+  "counts": {
+    "closed": 7,
+    "actionable": 1,
+    "parked": 2
+  },
+  "idle_ratio": 5.6667,
+  "breakthrough_runs": 34,
+  "new_capabilities": 6,
+  "fingerprint": "ee9b1204d321103adb59b8b82b495f765fcc342217b1fec354c973768ebc70d8",
+  "coldstore_releases": [
+    "v-coldstore-v39",
+    "v-coldstore-v40",
+    "v-coldstore-v41",
+    "v-coldstore-v42",
+    "v-coldstore-v43",
+    "v-coldstore-v44",
+    "v-coldstore-v47"
+  ],
+  "declaration": "自评满意度与机器对账分开记录；满意度 1.0 不代表无缺口；突破有效性以指纹变化与真实新增资产判定，不以日志动作判定",
+  "html": {
+    "path": "docs/self_assessment.html",
+    "bytes": 8126,
+    "offline": {
+      "external_refs": 0,
+      "real_external": 0,
+      "ok": true,
+      "bad_examples": [],
+      "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+    }
+  }
+}

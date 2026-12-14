@@ -345,18 +345,31 @@
     "status": "landed_by_user_choice",
     "chosen_plan": "A 落地提案（推荐）",
     "landed_at": "2026-12-12",
-    "breakthrough_reruns": 23,
+    "breakthrough_reruns": 32,
     "last_rerun_satisfaction": 1.0,
-    "rerun_note": "已 landed 提案保留；新一轮提案需由决策闸门产生，不覆盖历史"
+    "rerun_note": "已 landed 提案保留；新一轮提案需由决策闸门产生，不覆盖历史",
+    "gap_scan": {
+      "mode": "fingerprint_only",
+      "fingerprint": "5cb50806cce738a32a23dddbb7749cc50ffdf9fc09db6e83140256b11ecafad0",
+      "idle_ratio": 6.3333,
+      "breakthrough_runs": 38,
+      "new_capabilities": 6,
+      "counts": {
+        "closed": 1,
+        "actionable": 0,
+        "parked": 0
+      }
+    },
+    "breakthrough_effective": false,
+    "idle_note": "空转比 6.33（38 次突破触发 / 6 项真实新增能力）；本轮 指纹与资产均无变化，如实记为空转；方向交回用户裁决"
   },
   "external_check": {
     "unit_tests_passed": false,
     "unit_test_tail": [
-      "Ran 365 tests in 547.195s",
-      "",
-      "FAILED (failures=1)"
+      "name 'time' is not defined"
     ],
-    "note": "自评满意度与实测分数分开记录，禁止互相替代"
+    "source": "subprocess",
+    "note": "自评满意度与实测分数分开记录，禁止互相替代；authoritative_report 仅复用带指纹的真实结果"
   },
   "breakthrough_trigger": "satisfied",
   "final_satisfaction": {

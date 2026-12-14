@@ -819,6 +819,27 @@
       ],
       "verification": "verify_v47 32 项闸门 + 11 项单测 + chromium 14 项实开断言",
       "landed_asset": true
+    },
+    {
+      "id": "M23",
+      "name": "元认知缺口扫描与突破有效性",
+      "kind": "meta",
+      "trigger": "自评推进 / 满意度长期饱和 / 引擎反复报突破却无新资产",
+      "solves": "O17 状态对账式缺口扫描（10 项真实对账 + 输入指纹 + 空转比）；突破有效性判据接入 self_direct；B101 自指指纹、B102 性能反噬、B103 校核结果回写三处自身缺陷精确修；自评档 HTML 可点选可复制回执",
+      "tools": [
+        "src/metacog_gap_scan.py",
+        "src/self_direct.py",
+        "src/unit_authoritative.py",
+        "Makefile"
+      ],
+      "outputs": [
+        "examples/v48/self_assessment.json",
+        "examples/v48/self_assessment_before.json",
+        "docs/self_assessment.html",
+        "breakthrough_effective 字段"
+      ],
+      "landed_asset": "src/metacog_gap_scan.py",
+      "verification": "tests/test_v48.py + make self-assessment + make self-direct 突破有效性字段"
     }
   ]
 }

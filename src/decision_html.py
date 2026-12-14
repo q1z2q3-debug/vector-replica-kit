@@ -1417,7 +1417,7 @@ def build_html(root: str) -> str:
     sat, hist, probe = s["sat"], s["hist"], s["probe"]
     first = hist[0] if hist else {"baseline": sat["total"], "final": sat["total"]}
     kpis = [
-        ("自指导满意度", "%.4f" % sat["total"], "阈值 %.2f · 10 维" % self_direct.SATISFY_THRESHOLD),
+        ("自指导满意度", "%.4f" % sat["total"], "阈值 %.2f · 11 维" % self_direct.SATISFY_THRESHOLD),
         ("首次演进", "%.2f → %.2f" % (first["baseline"], first["final"]), "%d 次运行记录" % len(hist)),
         ("引擎校核动作", "%d 项" % len(s["st"]["tests"]), "全量单测另见 CHANGELOG"),
         ("插件自检", "通过" if probe["ok"] else "未通过", "%d 个独立案例" % len(probe["cases"])),
@@ -1875,6 +1875,21 @@ adaptive-judge 给出 gates（Chamfer ≤1.0 / 覆盖 ≥0.97）并换 3 组 Can
 调用结果写进 <code>manifest.plugins</code> / <code>plugin_routing</code> 可复查；
 <b>插件失败自动降级</b>，56 项单测含「模拟插件整体失效」回归全绿。
 顺带修掉 svg_kit 的裸 open 警告。详见 <code>docs/ITERATIONS.md</code> 第 19 轮。
+</div>
+
+<h2>自评推进 · O17 状态对账式缺口扫描（本轮）</h2>
+<div class="note">
+11 维满意度连续 34 次恒为 1.0000，引擎每轮都报「突破 yes」、日志有动作、历史在增长，
+却只是回放 5 个 landed 提案、<b>0 个新资产</b> —— <b>B100 判据饱和 / 突破空转盲点</b>。
+本轮不再从分数找缺口，新增 <b>O17</b>：逐项对账真实文件与 Release API（门户 / 快照 /
+权威单测 / 33 项闸门 / 130 器型 / 冷存 / 22 条终校核 / 决策卡 / 线上旋转页 / 指导技能台账），
+输出 <code>closed 8 / actionable 0 / parked 2</code> 与带输入指纹的台账
+<code>examples/v48/self_assessment.json</code>，并量化空转比
+（逐轮如实增长，数值以台账为准，不写死在文案里）。
+突破有效性改以「指纹变化 + 真实新增资产」判定，两者皆无即 <code>effective=false</code> 如实记空转；
+修前台账另存 <code>self_assessment_before.json</code>（actionable 1）作证据。
+另修 <b>B101</b> 自指指纹不收敛、<b>B102</b> 接入性能反噬、<b>B103</b> 外部校核结果不回写报告。
+自评档见 <a href="self_assessment.html">self_assessment.html</a>，方向仍交回你选。
 </div>
 
 <h2>待你决定：下一步走哪条</h2>

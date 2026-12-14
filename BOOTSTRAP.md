@@ -319,3 +319,13 @@ https://q1z2q3-debug.github.io/vector-replica-kit/v47_spin.html
   GB 级母本规模不适用仍如实标注）→ `符合 19 / 部分符合 3`，零待做
 - 线上：spin_lite.html（0.85 MB 秒开旋转）、v47_spin.html（47.76 MB 完整 130 器型）
   均已进 Pages；冷存 `v-coldstore-v47` 6 资源在线
+
+## 自评推进（v4.7 · O17 状态对账式缺口扫描）
+
+- `make self-assessment` → `examples/v48/self_assessment.json`
+  （10 项真实对账 / 输入指纹 / 空转比 5.83）与
+  `docs/self_assessment.html`（可点选、可复制回执、零外链）
+- 突破有效性以「指纹变化 + 真实新增资产」判定，空转如实记
+  `breakthrough_effective=false`；修前台账另存 `self_assessment_before.json`
+- 修 B100 判据饱和、B101 自指指纹、B102 接入性能反噬、B103 校核结果回写
+- 新算子 O17、指导 G50、技能 M23；决策汇报与门户均加入口
