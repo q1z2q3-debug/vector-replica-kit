@@ -52,10 +52,18 @@ class TestGateDashboard(unittest.TestCase):
         self.assertGreaterEqual(self.D["intercepts"], 1)  # 曾真实拦过
 
     def test_cross_check_detects_missing(self):
+        # B121：不再断言「当前全局报告恰好全绿」——B119 的环境 SIGKILL
+        # 会留下 passed=False 的脏报告，那是拦截证据不是当前功能退化。
+        # 改成真正的失败注入：临时把一个锚指向不存在的报告，
+        # cross_check 必须检出 finding，恢复后不影响其他用例。
         import gate_dashboard as gd
-        real = gd._j(gd.REPORTS["audit_gate"])
-        self.assertTrue(real.get("passed"))
-        self.assertEqual(gd.cross_check(), [])
+        key, orig = "unit", gd.REPORTS["unit"]
+        gd.REPORTS[key] = "out/__injected_missing_report__.json"
+        try:
+            fs = gd.cross_check()
+            self.assertTrue(any(x["check"] == "report_missing" for x in fs))
+        finally:
+            gd.REPORTS[key] = orig
 
     def test_wired(self):
         with open(os.path.join(ROOT, "Makefile"), encoding="utf-8") as f:

@@ -1,0 +1,126 @@
+{
+  "version": "5.4",
+  "kind": "touch_layer_matte",
+  "track": "新项目 · 手持弧型手感磨砂触感层（第 52 轮）",
+  "input": {
+    "path": "/data/inputs/CMP_20261214215028190_d18edafc.png",
+    "sha256": "64c2ce90a88102f550080eaf9b2a70f26f996421f64f37a1d220931ce9f103e2",
+    "role": "用户贴回的双杯成器图；用户口述裁决为最高优先口径"
+  },
+  "correction": "第 52 轮用户裁决：中间不是镂空，是一个手持弧型手感磨砂。即贴合手握弧度的哑光喷砂触感区，表面处理层，非开孔、非开窗、非独立构件。",
+  "supersedes": "supersedes: examples/v53/manifest.json 中「灰色椭圆区 / 镂空孔」理解；v5.3 页面已追加后续裁决条，原页不销毁",
+  "ai": [
+    {
+      "id": "matte_pair",
+      "gen_id": "b4c6a62f21d4",
+      "url": "http://yb.woa.com/FgFfGnTR4R4",
+      "seed": 7,
+      "frozen": "examples/v54/frozen/matte_pair.png",
+      "prompt": "参考输入图，保留双杯白瓷品茗杯的形制、青花铭文与浅灰背景产品摄影质感。修改第一张图中右侧那只杯子的腹部中央：把灰色椭圆改成贴合手握的弧形磨砂触感区——不镂空、不穿孔、不透光，是一块略内凹的连续弧面，表面为哑光喷砂磨砂质感，与周围温润亮白釉形成柔和的质感对比，边缘自然过渡无硬边。保留上方「大神咒」、下方「唵嘛呢叭咪吽」及右侧「大明咒 無上咒」外注、左杯竖排「般若波羅蜜多」，不增改文字、不新增器物。去除输入图右下角的「元宝 AI 生成」水印。中国白瓷写实渲染，柔和侧光。",
+      "frozen_sha256": "9dc8208506f0ff12d112f52331bdaea05c5108a8b73fb580a07dfa84f07c03c7",
+      "frozen_bytes": 1467886,
+      "display": {
+        "path": "examples/v54/matte_pair.jpg",
+        "bytes": 46131,
+        "sha256": "8fd061cdde8da2fe8fef846acb8ae86bdce192a99766240c9d3eccdf7958ff90",
+        "mask_rgb": [
+          199,
+          200,
+          197
+        ],
+        "mask_box_px_src": [
+          880,
+          2147,
+          1024,
+          2272
+        ]
+      }
+    },
+    {
+      "id": "matte_detail",
+      "gen_id": "c025a1b10b8d",
+      "url": "http://yb.woa.com/Ku3f9feG3tC",
+      "seed": 7,
+      "frozen": "examples/v54/frozen/matte_detail.png",
+      "prompt": "参考输入图，只取右侧那只白瓷品茗杯做腹部特写：杯身完整不穿孔，腹部中央是一块贴合手指弧度的哑光磨砂触感区（喷砂雾面、微微内凹弧面、与亮釉柔和过渡），周围白釉温润有细微反光。上方青花「大神咒」、下方青花「唵嘛呢叭咪吽」按原位置保留。浅灰纯净背景、柔和侧光、微距产品摄影质感，突出磨砂与亮釉的触感对比。不增改文字、不新增器物、不加边框。去除输入图右下角的「元宝 AI 生成」水印。",
+      "frozen_sha256": "dc6dde43bef2d38461ed4412210aa7506da2b2ccc7468e8339d5aeeff5b27524",
+      "frozen_bytes": 1886678,
+      "display": {
+        "path": "examples/v54/matte_detail.jpg",
+        "bytes": 78622,
+        "sha256": "f4f4f312ed3b0604cfbe7c980d6898e1c91c5cb33a7ea38c013adb998de824d7",
+        "mask_rgb": [
+          194,
+          194,
+          191
+        ],
+        "mask_box_px_src": [
+          880,
+          2147,
+          1024,
+          2272
+        ]
+      }
+    }
+  ],
+  "geometry": {
+    "path": "examples/v54/case.json",
+    "base": "zhenyan_cup（v5.3 外壳逐点复用）",
+    "profile_points": 30,
+    "vertices": 1440,
+    "coords": 4320,
+    "sha256_verts": "279dc4ff3166a1895ce92e81173b7bb3609f1d9a2f254a62715df889043aa056",
+    "sha256_v53_verts": "279dc4ff3166a1895ce92e81173b7bb3609f1d9a2f254a62715df889043aa056",
+    "shell_identical_to_v53": true,
+    "unroll_ratio": 2.1972,
+    "seam_ratio": 1.0
+  },
+  "touch_layer": {
+    "kind": "表面触感层（哑光磨砂 / 手持弧面），非几何开孔",
+    "formula": "((θ-θ0)/a)^2 + ((v-v0)/b)^2 ≤ 1",
+    "theta0": 0.62,
+    "a": 0.62,
+    "v0": 0.53,
+    "b": 0.19,
+    "v_range": [
+      0.34,
+      0.72
+    ],
+    "theta_range_rad": [
+      0.0,
+      1.24
+    ],
+    "points": 2076,
+    "arc_segments": 96,
+    "lcg_seed": 20261214,
+    "radius_scale": 1.006,
+    "participates_in_geometry": false
+  },
+  "products": {
+    "page": {
+      "path": "docs/shouchi_matte.html",
+      "bytes": 1804703,
+      "offline": {
+        "external_refs": 4,
+        "real_external": 0,
+        "ok": true,
+        "bad_examples": [],
+        "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+      }
+    },
+    "triview_svg": {
+      "path": "docs/shouchi_matte/triview.svg",
+      "bytes": 696855,
+      "sha256": "d0a3438205884515efdd864276c8b5f9544b4d852ba6b3d487d90f604e538774"
+    },
+    "v53_correction_present": true
+  },
+  "divergence": [
+    "第二张近景象层在杯身左沿渲染出一处**几何缺口/破损**（像被挖掉一块或另一杯沿），与「完整不穿孔」约束矛盾；登记为象层偏差，**不回写几何**，程序外壳仍是完整回转体。",
+    "两张图右下角「元宝 AI 生成」平台标记仍在——去水印 prompt 未生效；原始冻结图保留作证，展示层同色遮罩，标记区不参与任何轮廓/剖面提取。",
+    "AI 象层杯身略矮胖（口径/高≈0.72），剖面仍以上一轮手绘图读数为准，不按象层改形。",
+    "磨砂颗粒用确定性点阵作视觉近似，**不是物理喷砂/BRDF 材质**；「手感」是设计意图描述，机器只证参数窗与形状，不证触觉。"
+  ],
+  "registry_130_untouched": true,
+  "declaration": "用户裁决为最高优先：中间不是镂空而是手持弧型磨砂触感层；外壳 verts 与 v5.3 逐点一致、不挖孔；触感层不参与任何几何计算，磨砂点为确定性视觉近似非物理材质；URL 只在 manifest 不进成品页；原始冻结图保留平台标记作证、展示层遮罩；全部生成推断、非实测非真迹；不宣称审美提升"
+}

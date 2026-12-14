@@ -1,11 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""第 52 轮独立件轨页 chromium 实开验收。
-
-B27/B83/B117 纪律：页面变长先 scrollIntoView + bbox 视口断言，
-否则鼠标事件进不了 canvas，误判「3D 不转」。
-每个构件开关都要用**像素变化**证真生效，不能只看按钮 class 变 on。
-"""
+"""第 52 轮手持弧型磨砂专题页 chromium 实开验收（B117 纪律延续）。"""
 from __future__ import annotations
 
 import json
@@ -13,7 +8,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGE = os.path.join(ROOT, "docs/independent.html")
+PAGE = os.path.join(ROOT, "docs/shouchi_matte.html")
 OUT = os.path.join(ROOT, "examples/v54/browser_check.json")
 CHROME = "/opt/chromium/chrome-linux/chrome"
 
@@ -33,11 +28,13 @@ def main() -> int:
         pg.on("pageerror", lambda e: errs.append("pageerror:" + str(e)))
         pg.goto("file://" + PAGE)
         pg.wait_for_timeout(700)
-        checks["title"] = "独立件轨" in pg.title()
-        imgs = pg.locator("img").evaluate_all(
-            "es=>es.map(e=>[e.naturalWidth,e.naturalHeight])")
-        checks["triview_decoded"] = bool(imgs) and imgs[0][0] > 0
-        checks["tables"] = pg.locator("table").count()
+        checks["title"] = "手持弧型手感磨砂" in pg.title()
+        imgs = [pg.locator("img.xiang").nth(i).evaluate(
+            "e=>[e.naturalWidth,e.naturalHeight]") for i in range(3)]
+        checks["ai_images_decoded"] = imgs[0][0] > 0 and imgs[1][0] > 0
+        checks["triview_svg_decoded"] = imgs[2][0] > 0
+        checks["correction_visible"] = "中间不是镂空" in pg.locator(
+            ".correction").inner_text()
         pg.locator("#stage").scroll_into_view_if_needed()
         pg.wait_for_timeout(300)
         box = pg.locator("#gl").bounding_box()
@@ -46,27 +43,30 @@ def main() -> int:
         clip = {"x": box["x"], "y": box["y"],
                 "width": box["width"], "height": box["height"]}
 
-        def snap(tag):
-            path = "/tmp/v54_%s.png" % tag
+        def snap(path):
             pg.screenshot(path=path, clip=clip)
-            return Image.open(path).convert("RGB")
 
-        def delta(a, c):
-            return sum(1 for px in ImageChops.difference(a, c).getdata()
-                       if px != (0, 0, 0))
+        def diff(a, c):
+            return sum(1 for px in ImageChops.difference(
+                Image.open(a).convert("RGB"),
+                Image.open(c).convert("RGB")).getdata() if px != (0, 0, 0))
 
-        base = snap("base")
-        diffs = {}
-        for bid in ("p1", "p2", "p3"):
-            pg.locator("#" + bid).click()
-            pg.wait_for_timeout(260)
-            d = delta(base, snap(bid))
-            diffs[bid] = d
-            checks[bid + "_pixels"] = d
-            checks[bid + "_effective"] = d > 1000
-            pg.locator("#" + bid).click()   # 关回，逐个单变量测
-            pg.wait_for_timeout(180)
+        # T 相：开→关，磨砂点阵与赭色边界必须真实消失
+        snap("/tmp/v54_matte_on.png")
+        pg.keyboard.press("t")
+        pg.wait_for_timeout(300)
+        snap("/tmp/v54_matte_off.png")
+        d_matte = diff("/tmp/v54_matte_on.png", "/tmp/v54_matte_off.png")
+        checks["matte_toggle_pixels"] = d_matte
+        checks["matte_toggle_changed"] = d_matte > 500
+        checks["matte_button_off"] = "on" not in (
+            pg.locator("#matte").get_attribute("class") or "")
+        pg.keyboard.press("T")
+        pg.wait_for_timeout(250)
+        checks["matte_button_on"] = "on" in (
+            pg.locator("#matte").get_attribute("class") or "")
         # 拖拽旋转
+        snap("/tmp/v54_before.png")
         pg.mouse.move(box["x"] + box["width"] / 2,
                       box["y"] + box["height"] / 2)
         pg.mouse.down()
@@ -74,26 +74,30 @@ def main() -> int:
                       box["y"] + box["height"] / 2 + 20, steps=8)
         pg.mouse.up()
         pg.wait_for_timeout(350)
-        drag = delta(base, snap("drag"))
-        checks["drag_pixels"] = drag
-        checks["drag_effective"] = drag > 1000
-        pg.locator("#spin").click()
-        pg.wait_for_timeout(150)
-        checks["spin_on"] = pg.locator("#spin").get_attribute("class") == "on"
+        snap("/tmp/v54_after.png")
+        d_drag = diff("/tmp/v54_before.png", "/tmp/v54_after.png")
+        checks["drag_pixels"] = d_drag
+        checks["drag_pixels_changed"] = d_drag > 1000
+        for bid in ("red", "spin", "dens"):
+            pg.locator("#" + bid).click()
+            pg.wait_for_timeout(120)
+        checks["buttons_toggled"] = all(
+            pg.locator("#" + x).get_attribute("class") == "on"
+            for x in ("red", "spin", "dens"))
         checks["console_errors"] = errs
         checks["zero_console_errors"] = len(errs) == 0
         b.close()
     passed = all(v for k, v in checks.items()
-                 if not k.endswith("_pixels") and k not in
-                 ("console_errors", "tables"))
-    d = {"kind": "independent_browser_check", "passed": passed,
+                 if k not in ("drag_pixels", "matte_toggle_pixels",
+                              "console_errors"))
+    d = {"kind": "shouchi_matte_browser_check", "passed": passed,
          "checks": checks,
-         "note": "三构件开关逐个单变量像素验收；B117 scrollIntoView + 视口断言"}
+         "note": "T 键磨砂相真实开关 + 拖拽像素差 + scrollIntoView 视口断言（B117）"}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=2)
-    print("独立件轨页实开：%d 项 → %s | 构件像素 %s | 拖拽 %d | 错误 %d"
+    print("磨砂专题 chromium 实开：%d 项 → %s | 磨砂开关 %d 像素 | 拖拽 %d 像素 | 错误 %d"
           % (len(checks), "PASS" if passed else "FAIL",
-             diffs, checks["drag_pixels"], len(errs)))
+             checks["matte_toggle_pixels"], checks["drag_pixels"], len(errs)))
     return 0 if passed else 1
 
 

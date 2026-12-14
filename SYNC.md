@@ -412,3 +412,14 @@ https://q1z2q3-debug.github.io/vector-replica-kit/v47_spin.html
 - 旧页 `zhenyan_cup.html` 逐字节不变；`make independent` 挂进收尾；
   `tests/test_v54.py` 15 项；G56 / M29、门户与决策汇报同步；
   构件开关逐个单变量像素验收、0 console 错误
+
+## 新项目 · 触感层（第 52 轮）
+
+- 用户裁决「中间不是镂空，是一个手持弧型手感磨砂」→
+  [手持弧型磨砂触感层专题](shouchi_matte.html)
+- 2 张 AI 象层按裁决重出；外壳 1440 顶点与 v5.3 逐点一致、不挖孔
+- 椭圆窗 θ±0.62 / v±0.19 内 2076 个确定性磨砂点、96 段赭色边界，
+  T 键真实开关；三视赭色虚线标注「非镂空」；触感层不参与任何几何计算
+- 被否稿不销毁：v5.3 页追加 supersedes 裁决条；
+  `make shouchi`、`tests/test_v54.py` 15 项、G56 / M29 同步
+- 自查 B121 失败注入改判、B122 幂等状态、B123 gitignore 放行链

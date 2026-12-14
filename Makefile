@@ -79,6 +79,10 @@ zhenyan:
 	python3 src/zhenyan_cup.py
 	python3 src/verify_v53_browser.py
 
+shouchi:
+	python3 src/shouchi_matte.py
+	python3 src/verify_v54_browser.py
+
 independent:
 	python3 src/independent_track.py
 	python3 src/verify_v54_browser.py

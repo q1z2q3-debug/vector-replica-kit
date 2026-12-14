@@ -30,6 +30,8 @@ snapshot.part*
 !examples/v47/*.manifest.json
 !docs/engineering_v47/*.svg
 
-# 第 51 轮象层专题：冻结原图与三视 SVG 随主干进仓（B120 放行链）
+# 第 51/52 轮象层专题：冻结原图与三视 SVG 随主干进仓（B120/B123 放行链）
 !examples/v53/frozen/*.png
 !docs/zhenyan_cup/*.svg
+!examples/v54/frozen/*.png
+!docs/shouchi_matte/*.svg
