@@ -317,23 +317,34 @@ def prism(pts, z0, z1):
 
 
 def ear_foot(x, w, y0):
-    """柱础：从柱截面（宽 w 厚 ear_t）外扩到肩面上的椭圆盘（宽 wf 厚 tf），并压进肩面。"""
+    """柱础：柱截面 → 三段渐变外扩 → 压进肩面。
+    单级台阶会在斜视里露出一圈硬坎（参考是「长出来」的连续肉），故用 3 环 loft。"""
     wf, tf, hf = P["ear_foot_w"], P["ear_foot_t"], P["ear_foot_h"]
-    n = 24
-    A, B = [], []
-    for i in range(n):
-        a = 2 * math.pi * i / n
-        A.append((x + (w / 2) * math.cos(a), y0 + 0.10, (P["ear_t"] / 2) * math.sin(a)))
-        B.append((x + (wf / 2) * math.cos(a), y0 - hf, (tf / 2) * math.sin(a)))
-    V = A + B
-    F = []
-    for i in range(n):
-        j = (i + 1) % n
-        F.append((i, j, n + j)); F.append((i, n + j, n + i))
-    for i in range(1, n - 1):                  # 顶盖扇形
-        F.append((0, i + 1, i))
-    for i in range(1, n - 1):                  # 底盖扇形
-        F.append((n, n + i, n + i + 1))
+    n = 28
+    rings = []
+    for t, dy, s in ((0.00, 0.12, 1.00), (0.42, -0.02, 1.10), (0.72, -0.14, 1.24), (1.00, -hf, 1.00)):
+        hw = (w / 2) * (1 + (wf / w - 1) * min(1.0, t * 1.15)) * (1 if t < 0.99 else wf / w / (1 + (wf / w - 1)))
+        hd = (P["ear_t"] / 2) * (1 + (tf / P["ear_t"] - 1) * min(1.0, t * 1.15))
+        ring = []
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            ring.append((x + hw * math.cos(a), y0 + dy, hd * math.sin(a)))
+        rings.append(ring)
+    V, F = [], []
+    for r in rings:
+        o = len(V)
+        V.extend(r)
+        if o:
+            p0 = o - n
+            for i in range(n):
+                j = (i + 1) % n
+                F.append((p0 + i, p0 + j, o + j)); F.append((p0 + i, o + j, o + i))
+    top = 0
+    for i in range(1, n - 1):
+        F.append((top, i + 1, i))
+    base = (len(rings) - 1) * n
+    for i in range(1, n - 1):
+        F.append((base, base + i, base + i + 1))
     return orient(V, F)
 
 
@@ -522,19 +533,29 @@ def build_spout():
     ux, uy = -math.sin(ang), math.cos(ang)
     # 根环：泪滴形，逐点落到体表 —— 上缘齐檐（与肩面相切），下缘拖出长裙（凹曲蹼）
     S_down, S_z = 1.30, 1.00
-    def root_ring():
+    def root_ring(deep=False):
         pts = []
         for (dy, dz) in P3.rounded_sq_ring(hy, hz, 44, 1.6):
             k = -dy / hy                      # 0=中 1=下缘
             yy = root_y + dy * (S_down if dy < 0 else 1.0)
             zz = dz * (S_z if dy < 0 else 1.0)
-            pts.append((root_x + 0.02, yy, zz))   # 竖直平面根环（逐点贴体实验：0.8512，退回）
+            # 根环整体埋进体内 0.45：嘴从壁面穿出来，交界自然成一条线，
+            # 不再有悬空的裙脚（竖直平面根环 + 贴壁收脚两版都留"贴片＋缝"）
+            xx = (body_x_at(root_y) - 0.45) if deep else (root_x + 0.02)
+            if deep:                      # 埋深环缩到 0.55：让"出壁"是一段外扩的肉，而不是一根等粗短管
+                yy = root_y + (yy - root_y) * 0.55
+                zz = zz * 0.55
+            pts.append((xx, yy, zz))
         return pts
     A1 = root_ring()
+    A0 = root_ring(deep=True)
     ang_p = math.radians(P["sp_port"])
     px_, py_ = -math.sin(ang_p), math.cos(ang_p)
     B = [(tip_x + px_ * y + P["sp_pull"], tip_y + py_ * y, z) for (y, z) in P3.rounded_sq_ring(py, pz, 44, 1.6)]
     V, F, rings = P3.ruled_loft(A1, B, 14, ease_first=0.40, ease_pow=1.0)  # 直边扇面，勿在根部聚段（那会鼓出"锥"）
+    # 埋深段：等截面短管，从体内 0.45 处接到壁面 —— 交界由体壁与嘴面相交自然成形，不留裙脚
+    Vc, Fc, _ = P3.ruled_loft(A0, A1, 8, ease_first=0.0, ease_pow=1.0)
+    P3.add_all(V, F, Vc, Fc)
     # 端口：双层圆角方口 —— 外唇沿抬起 → 斜口面 → 喉口内收 → 流道下潜 → 腔底
     nrm = (py_, -px_)                      # 口面外法线（朝上-右）
     def ring(scale, off):
