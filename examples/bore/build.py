@@ -28,17 +28,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # ============ 参数表（U）============
 P = {
     # 平面
-    "W": 10.000, "ratio_dz": 0.911, "cut_x": 0.020, "cut_z": 0.022, "fillet": 1.60,
+    "W": 10.000, "ratio_dz": 0.911, "cut_x": 0.020, "cut_z": 0.022, "fillet": 3.20,
     # 身筒
     "y_base": 0.0, "y_eave": 6.176, "a_base": 4.880, "a_belly": 4.930,
     # 屋面（直坡 30°，收到平台）
     "y_platform": 7.552, "a_platform": 2.520, "roof_k": 1.00, "roof_n": 20,
     # 盖
-    "lid_r": 2.460, "y_lid_top": 7.615, "y_lid_face": 7.615, "y_lid_bot": 7.480,
+    "lid_r": 2.080, "y_lid_top": 7.615, "y_lid_face": 7.615, "y_lid_bot": 7.480,
     "lid_step_r": 1.900,
     # 短颈 + 球钮
     "neck_r": 0.200, "y_neck_top": 7.660,
-    "knob_r": 0.515, "y_knob_c": 8.220,
+    "knob_r": 0.680, "y_knob_c": 8.055,
     # 挂钩耳
     "ear_x": 4.380, "ear_w": 0.680, "ear_y0": 6.300, "ear_y1": 7.470,
     "ear_t": 0.480, "ear_hole_w": 0.000, "ear_hole_h": 0.000, "ear_hole_y": 6.90,
@@ -67,11 +67,52 @@ SEG = 64          # 环向分段（外廓）
 RING_SEG = 48
 
 
+def rrect(a, b, r, n=48):
+    """圆角矩形（x–z 平面，逆时针），按弧长等分成 n 点。
+    近方形平面不能用 fillet_poly（切角边太短，圆角被夹住），必须直接造形。"""
+    r = max(1e-4, min(r, min(a, b) * 0.98))
+    ax, bz = a - r, b - r
+    k = 24
+    dense = []
+    dense += [(a, -bz + 2 * bz * i / (k - 1)) for i in range(k)]          # 右边 ↑
+    dense += [(ax + r * math.cos(math.pi / 2 * i / (k - 1)),
+               bz + r * math.sin(math.pi / 2 * i / (k - 1))) for i in range(1, k)]
+    dense += [(ax - 2 * ax * i / (k - 1), b) for i in range(1, k)]         # 上边 ←
+    dense += [(-ax + r * math.cos(math.pi / 2 + math.pi / 2 * i / (k - 1)),
+               bz + r * math.sin(math.pi / 2 + math.pi / 2 * i / (k - 1))) for i in range(1, k)]
+    dense += [(-a, bz - 2 * bz * i / (k - 1)) for i in range(1, k)]        # 左边 ↓
+    dense += [(-ax + r * math.cos(math.pi + math.pi / 2 * i / (k - 1)),
+               -bz + r * math.sin(math.pi + math.pi / 2 * i / (k - 1))) for i in range(1, k)]
+    dense += [(-ax + 2 * ax * i / (k - 1), -b) for i in range(1, k)]       # 下边 →
+    dense += [(ax + r * math.cos(1.5 * math.pi + math.pi / 2 * i / (k - 1)),
+               -bz + r * math.sin(1.5 * math.pi + math.pi / 2 * i / (k - 1))) for i in range(1, k)]
+    # 弧长等分
+    cum = [0.0]
+    for i in range(1, len(dense)):
+        cum.append(cum[-1] + math.hypot(dense[i][0] - dense[i - 1][0],
+                                        dense[i][1] - dense[i - 1][1]))
+    total = cum[-1]
+    out = []
+    j = 0
+    for i in range(n):
+        d = total * i / n
+        while j < len(cum) - 2 and cum[j + 1] < d:
+            j += 1
+        t = 0.0 if cum[j + 1] == cum[j] else (d - cum[j]) / (cum[j + 1] - cum[j])
+        out.append((dense[j][0] + (dense[j + 1][0] - dense[j][0]) * t,
+                    dense[j][1] + (dense[j + 1][1] - dense[j][1]) * t))
+    return out
+
+
 def plan(a, b, cx=0.0, cz=0.0, sub=6, fk=1.0, blend=0.0):
     """圆角八角平面：先出八边硬角，再给八个角加圆角（半径按 a 等比，随收分自动缩）。
     参考稿的平面是「圆角方 + 四角大削角」，不是棱柱。"""
-    base = P3.oct_plan(a, b, cx, cz, P["cut_x"], P["cut_z"], sub=1)
-    pts = P3.fillet_poly(base, P["fillet"] * a / 5.0 * fk, n_arc=max(3, sub))
+    R = P["fillet"] * a / 5.0 * fk
+    if P["cut_x"] < 0.05:
+        pts = rrect(a, b, R, n=8 * max(3, sub))
+    else:
+        base = P3.oct_plan(a, b, cx, cz, P["cut_x"], P["cut_z"], sub=1)
+        pts = P3.fillet_poly(base, R, n_arc=max(3, sub))
     if blend > 0.0:
         # 八边轮廓按同一方向混合到内接椭圆：屋面靠上处化圆，彻底消掉棱线
         out = []
@@ -139,9 +180,9 @@ def build_lid():
     b = P["y_lid_bot"]
     R = P["lid_r"]
     # 盖面：内圈 r1.15 一道台阶（俯视可见的合盖环）→ 外圈厚唇（带槽）→ 立边
-    prof = [(0.00, t + 0.026), (0.70, t + 0.024), (1.10, t + 0.020),
-            (1.16, t + 0.008), (1.24, t + 0.004), (1.90, t + 0.001),
-            (2.24, t - 0.004), (R - 0.11, t - 0.008), (R - 0.04, t - 0.020),
+    prof = [(0.00, t + 0.026), (0.70, t + 0.024), (1.38, t + 0.020),
+            (1.44, t + 0.006), (1.52, t + 0.002), (R - 0.16, t + 0.001),
+            (R - 0.11, t - 0.006), (R - 0.04, t - 0.018),
             (R, t - 0.040), (R + 0.014, t - 0.060), (R - 0.02, b + 0.010),
             (R - 0.08, b), (0.00, b)]
     return P3.lathe(prof, SEG)
@@ -443,32 +484,32 @@ def build_spout():
     wall_x = P["W"] / 2
     root_x = wall_x - 0.030                      # 内埋 0.03，交界处天然连续
     root_y = tip_y - math.tan(ang) * (tip_x - wall_x)
-    hy, hz = 1.00, 1.32                        # 根部截面：竖 2.60（量得 3.97→6.6）
-    py, pz = 0.36, 0.50                        # 端口截面
+    hy, hz = 1.00, 0.60                        # 根部截面：竖 2.30 / 深 1.10（俯视量得参考根部仅 1.05U 深）
+    py, pz = 0.36, 0.42                        # 端口截面（俯视：参考端口是个圆垫，非窄椭圆）
     fy, fz = 1.240, 1.020                        # 根裙外扩（参考里嘴根是「长进肩壁」的喇叭）
     ux, uy = -math.sin(ang), math.cos(ang)
     # 根环：泪滴形，逐点落到体表 —— 上缘齐檐（与肩面相切），下缘拖出长裙（凹曲蹼）
-    S_down, S_z = 1.30, 1.15
+    S_down, S_z = 1.30, 1.00
     def root_ring():
         pts = []
-        for (dy, dz) in P3.rounded_sq_ring(hy, hz, 44, 3.0):
+        for (dy, dz) in P3.rounded_sq_ring(hy, hz, 44, 1.6):
             k = -dy / hy                      # 0=中 1=下缘
             yy = root_y + dy * (S_down if dy < 0 else 1.0)
             zz = dz * (S_z if dy < 0 else 1.0)
-            pts.append((root_x + 0.02, yy, zz))   # 根环与壁面同平、微微外抬：平面里才看得见宽根
+            pts.append((root_x + 0.02, yy, zz))   # 竖直平面根环（逐点贴体实验：0.8512，退回）
         return pts
     A1 = root_ring()
     ang_p = math.radians(P["sp_port"])
     px_, py_ = -math.sin(ang_p), math.cos(ang_p)
-    B = [(tip_x + px_ * y + P["sp_pull"], tip_y + py_ * y, z) for (y, z) in P3.rounded_sq_ring(py, pz, 44, 3.0)]
-    V, F, rings = P3.ruled_loft(A1, B, 14, ease_first=0.75, ease_pow=2.0)
+    B = [(tip_x + px_ * y + P["sp_pull"], tip_y + py_ * y, z) for (y, z) in P3.rounded_sq_ring(py, pz, 44, 1.6)]
+    V, F, rings = P3.ruled_loft(A1, B, 14, ease_first=0.40, ease_pow=1.0)  # 直边扇面，勿在根部聚段（那会鼓出"锥"）
     # 端口：双层圆角方口 —— 外唇沿抬起 → 斜口面 → 喉口内收 → 流道下潜 → 腔底
     nrm = (py_, -px_)                      # 口面外法线（朝上-右）
     def ring(scale, off):
         return [((tip_x + px_ * y + P["sp_pull"]) + nrm[0] * off, (tip_y + py_ * y) + nrm[1] * off, z)
-                for (y, z) in P3.rounded_sq_ring(py * scale, pz * scale, 44, 3.0)]
-    B2 = ring(0.955, 0.030)             # 唇沿（薄外翻，去掉喇叭口）
-    B3 = ring(0.660, -0.010)               # 喉口（口沿内侧）
+                for (y, z) in P3.rounded_sq_ring(py * scale, pz * scale, 44, 1.6)]
+    B2 = ring(1.160, 0.010)             # 端口薄唇：只比流口宽一丁点，收在扇面里不出头
+    B3 = ring(0.720, -0.012)               # 喉口（唇内缘 → 斜面收进去）
     b2 = len(V)
     for pt in B2: V.append(pt)
     r2 = list(range(b2, b2 + 44))
@@ -501,14 +542,18 @@ def build_seal():
 
 
 def build_rivets():
+    """铆钉：必须落在**当前平面**的边界上。
+    旧版用线性 z 公式近似，平面改成圆角矩（R≈3.16）后钉子跑出体外、悬在空中。"""
     out = []
-    b = P["W"] * P["ratio_dz"] / 2
     for sx in (-1, 1):
-        for k, (fx, fy) in enumerate([(-0.42, 0.30), (0.06, 0.52), (0.44, 0.26)]):
-            x = sx * (3.30 + fx * 1.1)
-            y = P["y_eave"] + 0.30 + fy * 0.9
-            zz = -b * (1 - abs(x) / P["a_belly"] * 0.55)
-            V, F = P3.sphere(P["rivet_r"], (x, y, zz - 0.02), 12, 8)
+        for az, dy in ((16.0, 0.26), (31.0, 0.44), (46.0, 0.22)):
+            y = P["y_eave"] + 0.30 + dy
+            a = body_x_at(y)
+            b = a * P["ratio_dz"]
+            pts = rrect(a, b, P["fillet"] * a / 5.0, n=240)
+            th = math.radians(az)
+            px, pz = min(pts, key=lambda q: abs(math.atan2(q[1], q[0]) - th))
+            V, F = P3.sphere(P["rivet_r"], (sx * px * 0.994, y, pz * 0.994), 12, 8)
             out.append((V, F))
     return out
 
