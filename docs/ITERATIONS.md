@@ -2368,3 +2368,9 @@ ResourceWarning（B105 教训），`-W error::ResourceWarning` 下 10 项 OK。
   并在仪表盘显示「历史拦截」；判据不放宽、历史不抹掉。
 这三项让 `verify_v45 → verify_v46 → verify_v47 → O17 hard_gate`
 整条链由红转绿，是「闸门负责拦、仪表盘负责证」的真实闭环演示。
+
+- **B116**：`tests/test_v49.py::test_history_monotonic` 仍写死
+  `all(h.passed)`，而 `audit_gate_history` 如实留档了 B113/B114 那次拦截轮，
+  导致 423 项权威单测里唯一 1 项失败。与 B115 同源：
+  **历史失败轮是拦截证据，不是当前未通过**。单测改为 run 单调 +
+  最新一轮 passed + 历史至少 1 个拦截轮；判据不放宽、历史不抹掉。

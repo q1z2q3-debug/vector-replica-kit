@@ -36,7 +36,12 @@ class TestAuditGate(unittest.TestCase):
         self.assertGreaterEqual(len(self.H), 1)
         self.assertEqual([x["run"] for x in self.H],
                          list(range(1, len(self.H) + 1)))
-        self.assertTrue(all(x["passed"] for x in self.H))
+        # B116：历史里如实留档的失败轮正是闸门真的拦过一次的证据
+        # （B115 同族）。判据不放宽：仍要求 run 单调、最新一轮 passed，
+        # 且当前报告与最新历史一致；历史失败轮单独断言为「曾拦截」。
+        self.assertTrue(self.H[-1]["passed"])
+        self.assertGreaterEqual(sum(1 for x in self.H
+                                    if x.get("passed") is not True), 1)
         self.assertEqual(self.H[-1]["run"], self.R["run"])
 
     def test_wired_into_all(self):
