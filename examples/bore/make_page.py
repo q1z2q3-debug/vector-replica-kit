@@ -4,7 +4,7 @@
 examples/bore/make_page.py — 出「单文件 · 零外链 · 断网可开」的实体可旋转页
 
 一页之内：拖拽旋转 / 滚轮缩放 / 正·侧·俯·自由四机位 / 实体·线框·剖切三态 /
-分区显隐（身筒·盖钮·耳梁绳·流·印钉）/ 26 项比例表 / 自检面板。
+分区显隐（身筒·盖·口·耳梁绳·流·印钉；盖含钮与颈，可单独取掉看口）/ 26 项比例表 / 自检面板。
 
 零外链口径沿用本仓 third_party/zhiqi_core/page.py 的做法：three.js 直接文本内嵌，
 数据一律内联成 JSON，页面里没有任何 http(s) 资源引用。
@@ -181,7 +181,7 @@ MODES.forEach(([n, m], i) => {
   const b = document.createElement('button'); b.textContent = n; b.dataset.m = m; if (i === 0) b.classList.add('on');
   b.onclick = () => setMode(m); modesEl.appendChild(b);
 });
-const CATS = [['身筒', ['body']], ['盖钮', ['lid']], ['耳梁绳', ['bail']], ['流', ['spout']], ['印钉', ['seal']]];
+const CATS = [['身筒', ['body']], ['盖', ['lid']], ['口', ['neck']], ['耳梁绳', ['bail']], ['流', ['spout']], ['印钉', ['seal']]];
 const partsEl = document.getElementById('parts');
 const vis = {};
 DATA.groups.forEach(g => vis[g.cat] = true);
@@ -222,7 +222,7 @@ document.getElementById('qc').innerHTML =
 
 def main():
     model = json.load(open(os.path.join(HERE, "bore_model.json"), encoding="utf-8"))
-    cat = {"身筒": "body", "盖": "lid", "颈": "lid", "钮": "lid", "耳": "bail",
+    cat = {"身筒": "body", "盖": "lid", "钮": "lid", "颈": "lid", "口": "neck", "耳": "bail",
            "梁": "bail", "绳": "bail", "流": "spout", "印": "seal", "钉": "seal"}
     groups = []
     for g in model["groups"]:

@@ -224,6 +224,20 @@ def build_foot():
     return orient(V, F)
 
 
+def build_mouth():
+    """口腔：取掉盖之后，看见的是口沿 → 内壁 → 腔底，而不是一块平板。
+
+    身筒是实心壳（cap_top 封在盖座里），所以这里单独做一只「碗」坐在盖座口内：
+    口沿 2.095 与盖座外缘 2.100 几乎重合（缝 0.005，被盖压住，取盖后也看不出），
+    内壁下 0.30 收到底，腔底封心。剖面自外上向内下，法线朝上（凹腔的正确朝向）。
+    """
+    yp = P["y_platform"]
+    prof = [(2.095, yp + 0.046), (2.060, yp + 0.000), (2.020, yp - 0.160),
+            (1.960, yp - 0.360), (1.900, yp - 0.520), (1.500, yp - 0.550),
+            (0.001, yp - 0.550)]
+    return P3.lathe(prof, 96, close_bottom=False, close_top=True)
+
+
 def build_lid():
     """盖：**圆盘**（我们自己的参考俯视图证据：多道同心圆环，非圆角方）。
     v4.14 曾改成圆角方盘，是**分数陷阱**：方盖在四角多占剪影面积，正视 IoU 反而涨 0.0014，
@@ -818,6 +832,7 @@ def build():
     groups.append(("足", *build_foot(), "#c9c0b2"))
     groups.append(("身筒", *build_body(), "#cdc4b6"))
     groups.append(("盖", *build_lid(), "#d6cec1"))
+    groups.append(("口", *build_mouth(), "#7d7362"))
     for i, (V, F) in enumerate(build_neck_knob()):
         groups.append(("钮" if i else "颈", V, F, "#d2cabd"))
     for sx in (-1, 1):
