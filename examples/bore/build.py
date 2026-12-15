@@ -693,8 +693,8 @@ def build_spout():
     wall_x = P["W"] / 2
     root_x = wall_x - 0.030                      # 内埋 0.03，交界处天然连续
     root_y = tip_y - math.tan(ang) * (tip_x - wall_x)
-    hy, hz = 1.00, 0.60                        # 根部截面：竖 2.30 / 深 1.10（俯视量得参考根部仅 1.05U 深）
-    py, pz = 0.33, 0.39                        # 端口截面（俯视：参考端口是个圆垫，非窄椭圆）
+    hy, hz = 1.00, 0.62                        # 根部截面：竖 2.30 / 深 1.10（俯视量得参考根部仅 1.05U 深）
+    py, pz = 0.36, 0.30                        # 端口截面（俯视：参考端口是个圆垫，非窄椭圆）
     fy, fz = 1.240, 1.020                        # 根裙外扩（参考里嘴根是「长进肩壁」的喇叭）
     ux, uy = -math.sin(ang), math.cos(ang)
     # 根环：泪滴形，逐点落到体表 —— 上缘齐檐（与肩面相切），下缘拖出长裙（凹曲蹼）
@@ -719,7 +719,7 @@ def build_spout():
     A0 = root_ring(deep=True)
     ang_p = math.radians(P["sp_port"])
     px_, py_ = -math.sin(ang_p), math.cos(ang_p)
-    B = [(tip_x + px_ * y + P["sp_pull"], tip_y + py_ * y, z) for (y, z) in P3.rounded_sq_ring(py, pz, 44, 1.6)]
+    B = [(tip_x + px_ * y + P["sp_pull"], tip_y + py_ * y, z) for (y, z) in P3.rounded_sq_ring(py, pz, 44, 2.4)]
     V, F, rings = P3.ruled_loft(A1, B, 14, ease_first=0.40, ease_pow=1.0)  # 直边扇面，勿在根部聚段（那会鼓出"锥"）
     # 母线是直线，而壁面是凸的：根环贴壁、端口在外，直线中段会从壁里穿出去，
     # 240°/300° 就露出一片"贴在壁上的薄片"。把跑到壁外的环点压回壁内 0.02，
@@ -732,13 +732,13 @@ def build_spout():
     nrm = (py_, -px_)                      # 口面外法线（朝上-右）
     def ring(scale, off):
         return [((tip_x + px_ * y + P["sp_pull"]) + nrm[0] * off, (tip_y + py_ * y) + nrm[1] * off, z)
-                for (y, z) in P3.rounded_sq_ring(py * scale, pz * scale, 44, 1.6)]
+                for (y, z) in P3.rounded_sq_ring(py * scale, pz * scale, 44, 2.4)]
     # 参考的端口是「平切面 + 大半径倒圆」：外缘不倒薄唇、孔也小，所以看着是厚口不是刀口。
     # 旧版 1.160 薄唇 + 0.720 大孔，唇宽 0.44 而只抬 0.01 —— 一张纸片，正视必然成刀。
     B2 = ring(1.000, 0.000)             # 端口外缘：与扇面同尺寸，不外扩（不留唇边）
-    B2b = ring(0.945, 0.030)            # 倒圆第一环
-    B2c = ring(0.830, 0.085)            # 倒圆第二环（口面外沿）
-    B3 = ring(0.800, 0.090)             # 口面（平，微退，避免与外沿共面）
+    B2b = ring(0.910, 0.036)            # 倒圆第一环
+    B2c = ring(0.780, 0.098)            # 倒圆第二环（口面外沿）
+    B3 = ring(0.745, 0.104)             # 口面（平，微退，避免与外沿共面）
     b2 = len(V)
     for pt in B2: V.append(pt)
     r2 = list(range(b2, b2 + 44))
@@ -756,7 +756,7 @@ def build_spout():
     r3 = list(range(b3, b3 + 44))
     P3.quad_strip(V, F, r2c, r3)                           # 口面（平切面，窄环）
     # 流道：喉口 → 下潜 → 收口腔底
-    D = ring(0.520, -0.62)
+    D = ring(0.400, -0.58)
     b4 = len(V)
     for pt in D: V.append(pt)
     r4 = list(range(b4, b4 + 44))
