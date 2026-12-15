@@ -66,7 +66,7 @@
       "is_circle_by_chord": true,
       "arc_over_row": 0.645,
       "near_square": false,
-      "reason_for_extra_cols": "弦高兜底",
+      "reason_for_extra_cols": "SEG_MIN=48 单调下限钳位（B134 细化只增不减）",
       "rule": "seg* = ceil4( π / arccos(1 − CHORD_TOL/r_world) )"
     },
     {
@@ -414,6 +414,8 @@
     "max_actual_seg": 192,
     "max_extra_cols": 160,
     "parts_extra_for_near_square": 18,
+    "parts_extra_for_seg_min_floor": 1,
+    "parts_extra_for_chord": 0,
     "chord_max_actual": 0.099428
   },
   "insight": [

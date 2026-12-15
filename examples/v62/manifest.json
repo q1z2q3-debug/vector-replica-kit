@@ -18,13 +18,15 @@
       "max_actual_seg": 192,
       "max_extra_cols": 160,
       "parts_extra_for_near_square": 18,
+      "parts_extra_for_seg_min_floor": 1,
+      "parts_extra_for_chord": 0,
       "chord_max_actual": 0.099428
     }
   },
   "products": {
     "page": {
       "path": "docs/circle_limit.html",
-      "bytes": 26458,
+      "bytes": 26578,
       "offline": {
         "external_refs": 0,
         "real_external": 0,

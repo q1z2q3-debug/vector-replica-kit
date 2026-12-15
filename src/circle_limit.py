@@ -107,6 +107,7 @@ def build():
         r, seg = p["r_world"], p["seg"]
         s_star = seg_star(r)
         c_now = chord(r, seg)
+        tol_used = CHORD_TOL
         c_star = chord(r, s_star)
         # 加列的真实原因：近方网格 aspect 还是弦高
         near = abs(p["aspect_arc_over_row"] - 1.0) <= dl.SQUARE_TOL
@@ -121,10 +122,15 @@ def build():
             "is_circle_by_chord": c_now <= CHORD_TOL + 1e-9,
             "arc_over_row": p["aspect_arc_over_row"],
             "near_square": bool(p["near_square"]),
-            "reason_for_extra_cols": ("近方网格 arc/row≈1（线阵结构，与圆无关）"
-                                      if near and extra > 0 else
-                                      "弦高兜底" if extra > 0 else
-                                      "已达近方且圆化，无额外列"),
+            # B146：多出的列只有三种来源，不能把「下限钳位」误标成弦高兜底
+            "reason_for_extra_cols": (
+                "近方网格 arc/row≈1（线阵结构，与圆无关）"
+                if near and extra > 0 else
+                "弦高兜底（仅当 chord 曾 > 容差）"
+                if extra > 0 and c_star > tol_used + 1e-9 else
+                "SEG_MIN=48 单调下限钳位（B134 细化只增不减）"
+                if extra > 0 else
+                "已达近方且圆化，无额外列"),
             "rule": "seg* = ceil4( π / arccos(1 − CHORD_TOL/r_world) )",
         })
     # 阈值敏感度：先声明后跑，不新造标准，只报「若改阈值会怎样」
@@ -176,6 +182,10 @@ def build():
             "max_extra_cols": max(x["extra_cols"] for x in parts),
             "parts_extra_for_near_square": sum(
                 1 for x in parts if x["extra_cols"] > 0 and x["near_square"]),
+            "parts_extra_for_seg_min_floor": sum(
+                1 for x in parts if "单调下限" in x["reason_for_extra_cols"]),
+            "parts_extra_for_chord": sum(
+                1 for x in parts if "弦高兜底" in x["reason_for_extra_cols"]),
             "chord_max_actual": max(x["chord_at_seg"] for x in parts),
         },
         "insight": [{"title": a, "body": b} for a, b in INSIGHT],
@@ -353,11 +363,14 @@ def render(d: dict, svg: str) -> str:
            sm.esc(x["reason_for_extra_cols"]))
         for x in d["parts"])
     tot = ("全部 %d 件满足圆条件；seg* 范围 %d–%d，实际 seg 范围 %d–%d；"
-           "最大弦高 %.4f ≤ %.2f；%d 件多出的列是为近方网格而非「更圆」"
+           "最大弦高 %.4f ≤ %.2f；多出的列 %d 件为近方网格、%d 件为 "
+           "SEG_MIN=48 单调下限、%d 件为弦高兜底——没有一件是为「更圆」"
            % (d["part_count"], t["min_seg_star"], t["max_seg_star"],
               t["min_actual_seg"], t["max_actual_seg"],
               t["chord_max_actual"], CHORD_TOL,
-              t["parts_extra_for_near_square"]))
+              t["parts_extra_for_near_square"],
+              t["parts_extra_for_seg_min_floor"],
+              t["parts_extra_for_chord"]))
     sens = ('<table><tr><th>弦高容差</th><th>seg* 范围</th><th>是否全 ≤48</th></tr>'
             + "".join('<tr><td>%.2f</td><td>%d–%d</td><td>%s</td></tr>'
                       % (x["chord_tol"], x["seg_star_min"], x["seg_star_max"],
@@ -405,12 +418,14 @@ def main():
         json.dump(man, f, ensure_ascii=False, indent=2)
     t = d["totals"]
     print("圆即线极限：19 件全部满足圆条件；seg* %d–%d vs 实际 %d–%d；"
-          "最大弦高 %.4f ≤ %.2f；%d 件多余列为近方网格；"
+          "最大弦高 %.4f ≤ %.2f；%d 件多余列为近方网格 / %d 件下限 / %d 件弦高兜底；"
           "%d 档可视化；页 %.1f KB / SVG %.1f KB / 零外链 %s"
           % (t["min_seg_star"], t["max_seg_star"],
              t["min_actual_seg"], t["max_actual_seg"],
              t["chord_max_actual"], CHORD_TOL,
-             t["parts_extra_for_near_square"], len(SEG_STEPS),
+             t["parts_extra_for_near_square"],
+             t["parts_extra_for_seg_min_floor"], t["parts_extra_for_chord"],
+             len(SEG_STEPS),
              len(h.encode()) / 1024, len(svg.encode()) / 1024,
              man["products"]["page"]["offline"]["ok"]))
 

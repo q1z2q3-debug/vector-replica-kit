@@ -58,7 +58,7 @@ class TestCircleAsLineLimit(unittest.TestCase):
             self.assertTrue(x["is_circle_by_chord"])
 
     def test_extra_cols_are_for_near_square(self):
-        """关键结论：多出来的列不是为「更圆」，是为近方网格。"""
+        """关键结论：多出来的列三类来源分清，没有一件是为「更圆」。"""
         t = self.D["totals"]
         self.assertTrue(t["all_parts_circle"])
         self.assertEqual(t["min_seg_star"], 16)
@@ -68,9 +68,19 @@ class TestCircleAsLineLimit(unittest.TestCase):
         self.assertLess(t["chord_max_actual"], 0.60)
         self.assertGreaterEqual(t["parts_extra_for_near_square"], 18)
         self.assertGreaterEqual(t["near_square_parts"], 18)
+        # B146：多出的列三种来源必须分清，且没有一件是为「更圆」
+        self.assertEqual(t["parts_extra_for_near_square"], 18)
+        self.assertEqual(t["parts_extra_for_seg_min_floor"], 1)
+        self.assertEqual(t["parts_extra_for_chord"], 0)
+        self.assertEqual(t["parts_extra_for_near_square"]
+                         + t["parts_extra_for_seg_min_floor"]
+                         + t["parts_extra_for_chord"], 19)
         for x in self.D["parts"]:
             if x["extra_cols"] > 0 and x["near_square"]:
                 self.assertIn("近方网格", x["reason_for_extra_cols"])
+            # 下限钳位件不能被误标成弦高兜底
+            if x["chord_at_seg"] < 0.60:
+                self.assertNotIn("弦高兜底", x["reason_for_extra_cols"])
 
     def test_sensitivity_does_not_change_standard(self):
         sens = self.D["sensitivity"]
