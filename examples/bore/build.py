@@ -60,9 +60,9 @@ P = {
     "rope_k": 0.12, "rope_taper": 2.8,
     "collar_R": 0.385, "collar_r": 0.215, "collar_w": 0.340,
     # 壶流
-    "sp_ang": 32.0, "sp_root_y": 5.116, "sp_tip_x": 7.46, "sp_tip_y": 6.65,
+    "sp_ang": 53.0, "sp_root_y": 4.800, "sp_tip_x": 6.55, "sp_tip_y": 6.90,
     "sp_root_r": 0.860, "sp_mouth_r": 0.660, "sp_bore_r": 0.290,
-    "sp_lip_r": 0.085, "sp_port": 50.0, "sp_port_p": 2.0, "sp_root_p": 2.0, "sp_root_hy": 1.000, "sp_root_hz": 1.000, "sp_port_py": 0.345, "sp_port_pz": 0.395, "sp_pull": -0.12,
+    "sp_lip_r": 0.085, "sp_port": 50.0, "sp_port_p": 2.0, "sp_root_p": 2.0, "sp_root_hy": 1.380, "sp_root_hz": 0.960, "sp_port_py": 0.530, "sp_port_pz": 0.380, "sp_pull": -0.12,
     # 印
     "seal_x": -2.206, "seal_y": 3.761, "seal_w": 1.050, "seal_h": 3.067,
     # 铆钉
