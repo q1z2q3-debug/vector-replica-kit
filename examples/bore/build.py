@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import hashlib
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -1042,7 +1043,7 @@ def compute_ao_all(groups, r=0.22, gain=0.62, lo=0.26):
         if n == "口":                       # 口腔：射线遮蔽 + 深度衰减双管
             ii = np.arange(off[gi], off[gi] + len(v))
             ck = os.path.join(HERE, "ao_cache_%s.json" % n)
-            key = str(abs(hash(np.asarray(v, dtype=float).tobytes()))) + "_%d" % len(v)
+            key = hashlib.md5(np.asarray(v, dtype=float).tobytes()).hexdigest()[:16] + "_%d" % len(v)
             if os.path.exists(ck):
                 cc = json.load(open(ck, encoding="utf-8"))
                 if cc.get("key") == key:
