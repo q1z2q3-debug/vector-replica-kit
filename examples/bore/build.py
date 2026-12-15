@@ -975,7 +975,7 @@ def ray_ao(idx_pts, groups, Pv, N, nsamp=40, rmax=3.2):
     return out
 
 
-def compute_ao_all(groups, r=0.22, gain=0.62, lo=0.26):
+def compute_ao_all(groups, r=0.22, gain=1.00, lo=0.28):
     """全器一次算 AO（跨组），再按组切回。
 
     为什么不用「按组曲率」：组与组之间的遮蔽（嘴根贴壁、耳根压肩、盖压在台面上）
@@ -1002,26 +1002,33 @@ def compute_ao_all(groups, r=0.22, gain=0.62, lo=0.26):
     ln = np.linalg.norm(N, axis=1)
     ln[ln < 1e-12] = 1.0
     N = N / ln[:, None]
+    # 固定 k 近邻，不是固定半径。
+    # 半径法有个结构性毛病：顶点密的地方（`plan(blend→1)` 化圆处、绳圈、耳孔内壁）邻点上百，
+    # 稀的地方只有几个，同一个 r 在两种地方统计量完全不可比 —— 表现出来就是屋面一片低频云斑、
+    # 嘴根忽然跳白。kNN 的邻居数恒定，密度差被消掉，这是那一版云斑的真正源头。
     tree = cKDTree(Pv)
+    K = 14
+    dist, idx = tree.query(Pv, k=K + 1)
+    # 尺度用**全局**中位第 K 近邻距离，不是每个点自己的。
+    # 用各自的 dmax 时，稀疏处（铆钉、印面边）dmax 被放得很大，遮蔽权重衰减得极慢，
+    # 于是小件周围糊出一圈大暗晕 —— 台面那些"污点"就是这么来的。
+    dmax = float(np.percentile(dist[:, K], 92)) * 1.05
     ao = np.ones(len(Pv))
     for i in range(len(Pv)):
-        ids = tree.query_ball_point(Pv[i], r)
-        if len(ids) < 4:
-            continue
-        d = Pv[ids] - Pv[i]
-        dd = np.linalg.norm(d, axis=1)
+        dd = dist[i, 1:]
+        ids = idx[i, 1:]
         m = dd > 1e-6
         if not m.any():
             continue
-        d, dd = d[m], dd[m]
-        u = d / dd[:, None]
+        dd, ids = dd[m], ids[m]
+        u = (Pv[ids] - Pv[i]) / dd[:, None]
         cosv = u @ N[i]
         h = cosv > 0.12
         if not h.any():
             continue
-        w = (1.0 - dd[h] / r) * cosv[h]
-        # 软饱和：邻居多的密集处（绳圈、耳孔内壁）不会一路压到黑，稀疏处也不会忽然跳白
-        ao[i] = max(lo, 1.0 - gain * (1.0 - math.exp(-float(w.sum()) / 3.2)))
+        w = np.clip(1.0 - dd[h] / dmax, 0.0, None) * cosv[h]
+        # 软饱和：密集处不会一路压到黑，稀疏处也不会忽然跳白
+        ao[i] = min(1.0, max(lo, 1.0 - gain * (1.0 - math.exp(-float(w.sum()) / 2.7))))
     # 邻接平滑一次：AO 是逐顶点的、面是逐面着色的，高对比会在三角面内插出斑块
     adj = [[] for _ in range(len(Pv))]
     for gi, (n, v, f, c) in enumerate(groups):

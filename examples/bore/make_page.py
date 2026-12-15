@@ -84,7 +84,7 @@ renderer.localClippingEnabled = true;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xf6f5f2);
 const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 400);
-scene.add(new THREE.AmbientLight(0xffffff, 0.56));
+scene.add(new THREE.AmbientLight(0xffffff, 0.64));
 const k1 = new THREE.DirectionalLight(0xfff6ea, 0.62); k1.position.set(-8, 14, 9); scene.add(k1);
 const k2 = new THREE.DirectionalLight(0xdfe9f5, 0.26); k2.position.set(9, 5, -7); scene.add(k2);
 // 内腔专光：一盏点在**腔口内侧**（y=7.30，口沿 7.60 之下）的灯。
