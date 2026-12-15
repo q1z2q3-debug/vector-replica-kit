@@ -1074,6 +1074,22 @@
         "Makefile#design-upgrade",
         "docs/ITERATIONS.md"
       ]
+    },
+    {
+      "id": "G64",
+      "cue": "圆即线极限 / 弦高判据 / 近方网格 / 视觉命名 / 不新造曲面",
+      "principle": "圆不是几何实体，是线阵在密度、相位与闭合越过感知阈值后视觉层给出的命名。几何层只有 t=2π·i/seg 的等分列点与相邻线段；棱是线少的状态（facets 弧长补偿）、圆是线多的状态，共用 revolve_vertices；closure_ratio 证的是首尾列与邻列不可分辨，不是圆周存在。必须把被笼统称为「颗粒度」的三把尺拆开：弦高 r(1−cos(π/seg)) ≤ 0.60 才决定叫不叫圆；arc/row≈1 近方网格决定线阵格子方不方；接缝比≈1 决定相位连续。多加密度不加曲面、不加实体、不堆精度，升级只有标定并显式声明阈值、或优化线的结构两条路。校核只对线阵做（sha256/弦高/接缝/弧长），不问「曲面像不像」；渲染象层证象、线框形层证形没漂，两层分开存。阈值沿用既有 CHORD_TOL，敏感度只报「若改会怎样」，不新造标准",
+      "operator": "O3_判据有效性",
+      "status": "landed",
+      "landed": [
+        "src/circle_limit.py",
+        "examples/v62/circle_line_limit.json",
+        "docs/circle_limit.html",
+        "docs/circle_limit.svg",
+        "tests/test_circle_limit.py",
+        "Makefile#circle-limit",
+        "docs/ITERATIONS.md"
+      ]
     }
   ]
 }

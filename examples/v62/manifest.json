@@ -1,0 +1,45 @@
+{
+  "version": "6.2",
+  "kind": "circle_as_line_limit",
+  "track": "第 61 轮 · 采用「圆就是线的极致状态下的视觉效果」",
+  "claim": "圆是线阵越过弦高/相位/闭合阈值后的视觉命名，不是先验几何实体",
+  "reading": "圆不是几何实体，是线阵在密度、相位与闭合都越过感知阈值后，视觉层给出的一个名字。几何层只有 `t=2π·i/seg` 的等分列点与相邻列连成的线段；棱是线少的状态（`facets` 弧长补偿），圆是线多的状态，二者共用 `revolve_vertices`。`closure_ratio` 证的是「首末列与邻列不可分辨」，不是圆周存在。于是项目里一直被混叫「颗粒度」的两把尺必须拆开：弦高 ≤0.60 才决定「叫不叫圆」；`arc/row≈1` 近方网格决定的是线阵格子方不方，与圆无关——v58 把 seg 加到 192 是为后者，不是为「更圆」。",
+  "chord_tol": 0.6,
+  "seg_star_rule": "seg* = ceil4( π / arccos(1 − CHORD_TOL/r_world) )",
+  "data": {
+    "path": "examples/v62/circle_line_limit.json",
+    "parts": 19,
+    "totals": {
+      "all_parts_circle": true,
+      "near_square_parts": 18,
+      "min_seg_star": 16,
+      "max_seg_star": 44,
+      "min_actual_seg": 48,
+      "max_actual_seg": 192,
+      "max_extra_cols": 160,
+      "parts_extra_for_near_square": 18,
+      "chord_max_actual": 0.099428
+    }
+  },
+  "products": {
+    "page": {
+      "path": "docs/circle_limit.html",
+      "bytes": 26458,
+      "offline": {
+        "external_refs": 0,
+        "real_external": 0,
+        "ok": true,
+        "bad_examples": [],
+        "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+      }
+    },
+    "svg": {
+      "path": "docs/circle_limit.svg",
+      "bytes": 11829,
+      "steps": 8
+    }
+  },
+  "geometry_unchanged": true,
+  "registry_130_untouched": true,
+  "declaration": "只标定与命名，不改几何、不新增器型、不重跑全量；阈值沿用既有 CHORD_TOL，不新造标准；不并入 130 registry；既有成果逐字节未动；不宣称审美提升"
+}

@@ -1101,6 +1101,23 @@
       ],
       "landed_asset": "src/deer_upgrade.py",
       "verification": "tests/test_v61.py + make design-upgrade"
+    },
+    {
+      "id": "M37",
+      "name": "圆即线极限判据拆分",
+      "kind": "meta",
+      "trigger": "圆即线极限 / 弦高与近方网格混淆 / 该不该加曲面",
+      "solves": "circle_limit.py 逐件复算 seg*=ceil4(π/arccos(1−tol/r))，把弦高/近方/闭合三判据分开，8 档线阵可视化证「线变成圆」",
+      "tools": [
+        "src/circle_limit.py"
+      ],
+      "outputs": [
+        "examples/v62/circle_line_limit.json",
+        "docs/circle_limit.html",
+        "docs/circle_limit.svg"
+      ],
+      "landed_asset": "src/circle_limit.py",
+      "verification": "tests/test_circle_limit.py + make circle-limit"
     }
   ]
 }
