@@ -84,9 +84,15 @@ renderer.localClippingEnabled = true;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xf6f5f2);
 const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 400);
-scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+scene.add(new THREE.AmbientLight(0xffffff, 0.56));
 const k1 = new THREE.DirectionalLight(0xfff6ea, 0.62); k1.position.set(-8, 14, 9); scene.add(k1);
 const k2 = new THREE.DirectionalLight(0xdfe9f5, 0.26); k2.position.set(9, 5, -7); scene.add(k2);
+// 内腔专光：一盏点在**腔口内侧**（y=7.30，口沿 7.60 之下）的灯。
+// 放在腔内是唯一不漏光的位置——放外面必然连提梁上的绳一起照白；
+// distance=2.8 + decay=2 让它在腔壁之外自然熄掉。盖取下才点亮。
+const inLamp = new THREE.PointLight(0xfff2e0, 0.0, 3.6, 1.7);
+inLamp.position.set(0, 7.30, 0);
+scene.add(inLamp);
 const grp = new THREE.Group(); scene.add(grp);
 
 const CLIP = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.0);
@@ -94,12 +100,18 @@ let mode = 'solid';
 const meshes = [];
 DATA.groups.forEach((g, gi) => {
   const pos = [];
-  g.F.forEach(f => f.forEach(i => { const v = g.V[i]; pos.push(v[0], v[1], v[2]); }));
+  const colr = [];
+  g.F.forEach(f => f.forEach(i => {
+    const v = g.V[i]; pos.push(v[0], v[1], v[2]);
+    const a = g.AO ? g.AO[i] : 1.0; colr.push(a, a, a);
+  }));
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(colr, 3));
   geo.computeVertexNormals();
   const col = new THREE.Color(g.color);
-  const mat = new THREE.MeshStandardMaterial({color: col, roughness: 0.94, metalness: 0.0,
+  const mat = new THREE.MeshStandardMaterial({color: col, vertexColors: true,
+    roughness: 0.94, metalness: 0.0,
     side: THREE.DoubleSide, flatShading: false, clippingPlanes: [], clipShadows: false});
   const m = new THREE.Mesh(geo, mat); m.userData.gi = gi; m.userData.cat = g.cat;
   grp.add(m); meshes.push(m);
@@ -158,7 +170,7 @@ cv.addEventListener('wheel', e => { e.preventDefault(); dist *= (1 + Math.sign(e
 cv.addEventListener('dblclick', () => { yaw = 0.62; pitch = 0.18; dist = R0 * 1.06; apply(); });
 
 // ---- 控件 ----
-const CAMS = [['正视', 0, 0], ['侧视', Math.PI / 2, 0], ['俯视', 0, 1.5], ['自由', 0.62, 0.18]];
+const CAMS = [['正视', 0, 0], ['侧视', Math.PI / 2, 0], ['俯视', 0, 1.5], ['腔视', 0.30, 0.92], ['自由', 0.62, 0.18]];
 const camsEl = document.getElementById('cams');
 CAMS.forEach(([n, y, p], i) => {
   const b = document.createElement('button'); b.textContent = n; if (i === 3) b.classList.add('on');
@@ -191,6 +203,8 @@ CATS.forEach(([n, cs]) => {
     const on = !b.classList.contains('on'); b.classList.toggle('on', on);
     cs.forEach(c => vis[c] = on);
     meshes.forEach(o => o.visible = vis[o.userData.cat]);
+    const open = !vis['lid'];                     // 盖取下 → 点亮口腔
+    inLamp.intensity  = open ? 3.4 : 0.0;
   };
   partsEl.appendChild(b);
 });
@@ -230,6 +244,7 @@ def main():
             "name": g["name"], "cat": cat.get(g["name"], "body"), "color": g["color"],
             "V": [[round(c, 4) for c in v] for v in g["V"]],
             "F": [list(f) for f in g["F"]],
+            "AO": [round(x, 3) for x in g.get("AO", [])],
         })
     # 比例表一律从 params 现算，禁止硬编码 —— 几何一改，表必须跟着改
     P = model.get("params", {})

@@ -183,7 +183,8 @@ def build_body():
     # 起一圈圆口小台把盖坐进去（方口盖座已撤，盖是圆的）
     for ra, dy, bl in ((2.320, 0.010, 0.86), (2.170, 0.030, 0.96), (2.100, 0.048, 1.00)):
         secs.append((P["y_platform"] + dy, plan(ra, ra * dz, blend=bl)))
-    V, F = P3.loft_y(secs, cap_bottom=True, cap_top=True)
+    # 顶面不封：中心这一圈要留给「口」当孔。封了就是一块平板，取掉盖只能看见板。
+    V, F = P3.loft_y(secs, cap_bottom=True, cap_top=False)
     return V, F
 
 
@@ -225,17 +226,28 @@ def build_foot():
 
 
 def build_mouth():
-    """口腔：取掉盖之后，看见的是口沿 → 内壁 → 腔底，而不是一块平板。
+    """口腔：**真孔真腔**。
 
-    身筒是实心壳（cap_top 封在盖座里），所以这里单独做一只「碗」坐在盖座口内：
-    口沿 2.095 与盖座外缘 2.100 几乎重合（缝 0.005，被盖压住，取盖后也看不出），
-    内壁下 0.30 收到底，腔底封心。剖面自外上向内下，法线朝上（凹腔的正确朝向）。
+    v5.7 的「口」只是坐在顶板上的一只 0.55U 浅碗 —— 顶板没开孔，取掉盖看见的还是平板。
+    这里改成：身筒顶面 cap_top=False 留出 φ4.20 的孔，口件从孔沿（yp+0.048）一路做到
+    yp−2.40 的腔底（深 2.45U ≈ 29mm），腔心封底。口沿外径与身筒顶圈同形（超椭圆 blend=1），
+    略放大 0.004 咬住缝。
+
+    绕序：loft 按 y 递增由底到沿做，得到的是「腔的外表面」朝向，需整体翻面才朝腔内。
     """
     yp = P["y_platform"]
-    prof = [(2.095, yp + 0.046), (2.060, yp + 0.000), (2.020, yp - 0.160),
-            (1.960, yp - 0.360), (1.900, yp - 0.520), (1.500, yp - 0.550),
-            (0.001, yp - 0.550)]
-    return P3.lathe(prof, 96, close_bottom=False, close_top=True)
+    dz = P["ratio_dz"]
+    ra = 2.104
+    rows = [(yp + 0.048, ra, 1.00), (yp + 0.006, 2.082, 1.00), (yp - 0.150, 2.045, 0.94),
+            (yp - 0.470, 1.975, 0.62), (yp - 0.900, 1.880, 0.26), (yp - 1.400, 1.740, 0.06),
+            (yp - 1.900, 1.470, 0.0), (yp - 2.240, 1.020, 0.0), (yp - 2.400, 0.480, 0.0),
+            (yp - 2.440, 0.001, 0.0)]
+    secs = []
+    for (yy, r, bl) in rows:
+        secs.append((yy, plan(r, r * dz, blend=bl, sub=8)))
+    V, F = P3.loft_y(list(reversed(secs)), cap_bottom=True, cap_top=False)
+    F = [(a, c, b) for (a, b, c) in F]      # 翻面：法线朝腔内（朝上、朝中心）
+    return V, F
 
 
 def build_lid():
@@ -904,14 +916,162 @@ def write_obj(groups, path):
     return len(V), len(F)
 
 
+def ray_ao(idx_pts, groups, Pv, N, nsamp=40, rmax=3.2):
+    """对指定顶点做半球射线遮蔽（真遮挡，不是局部曲率）。
+
+    KD-tree 的邻居式遮蔽只在"贴得很近"时有效；口腔深 0.55U、底心离壁近 2U，
+    靠邻居永远算不出"底下是黑的"。所以对「口」这一件单独跑射线：
+    每顶点在法线半球内发 nsamp 条射线，命中任一面即记遮蔽，权重按最近命中距离衰减。
+    """
+    tris = []
+    for (n, v, f, c) in groups:
+        if n in ("盖", "钮", "颈"):
+            continue          # 盖是可摘件，遮蔽基准里不能有它，否则腔永远是黑的
+        for (a, b, cc) in f:
+            tris.append((v[a], v[b], v[cc]))
+    T = np.asarray(tris, dtype=float)
+    e1 = T[:, 1] - T[:, 0]
+    e2 = T[:, 2] - T[:, 0]
+    pv = np.cross(e1, e2)
+    out = np.ones(len(idx_pts))
+    # 半球方向（Fibonacci）
+    dirs = []
+    ga = np.pi * (3.0 - np.sqrt(5.0))
+    for k in range(nsamp):
+        z = 1.0 - (k + 0.5) / nsamp          # 只取上半球
+        rr = np.sqrt(max(0.0, 1.0 - z * z))
+        th = ga * k
+        dirs.append((rr * np.cos(th), z, rr * np.sin(th)))
+    dirs = np.asarray(dirs)
+    for m, i in enumerate(idx_pts):
+        p = Pv[i]
+        nrm = N[i]
+        # 该点若法线朝下（内腔底面朝上，法线向上）这里不需要额外处理
+        a = np.array([1.0, 0.0, 0.0])
+        if abs(nrm @ a) > 0.9:
+            a = np.array([0.0, 0.0, 1.0])
+        t1 = np.cross(nrm, a); t1 /= np.linalg.norm(t1)
+        t2 = np.cross(nrm, t1)
+        D = dirs[:, 0:1] * t1 + dirs[:, 1:2] * nrm + dirs[:, 2:3] * t2
+        occ = 0.0
+        for d in D:
+            h = np.cross(d, e2)
+            det = np.einsum("ij,ij->i", e1, h)
+            ok = np.abs(det) > 1e-9
+            if not ok.any():
+                continue
+            inv = np.where(ok, 1.0 / np.where(ok, det, 1.0), 0.0)
+            s0 = p - T[:, 0]
+            u = np.einsum("ij,ij->i", s0, h) * inv
+            q = np.cross(s0, e1)
+            vv = (q @ d) * inv
+            t = np.einsum("ij,ij->i", e2, q) * inv
+            hit = ok & (u >= 0) & (u <= 1) & (vv >= 0) & (u + vv <= 1) & (t > 1e-4) & (t < rmax)
+            if hit.any():
+                tt = t[hit].min()
+                occ += 1.0 - 0.55 * (tt / rmax)      # 近的挡得更狠
+        out[m] = max(0.20, 1.0 - 0.95 * occ / nsamp)
+    return out
+
+
+def compute_ao_all(groups, r=0.22, gain=0.62, lo=0.26):
+    """全器一次算 AO（跨组），再按组切回。
+
+    为什么不用「按组曲率」：组与组之间的遮蔽（嘴根贴壁、耳根压肩、盖压在台面上）
+    是本件最需要的那部分暗，按组独立算一律看不到。
+    做法：合并全部顶点建 KD-tree，在半径 r 内找邻点，凡落在自身法线半球内的都算遮蔽，
+    权重 = (1 − dist/r) · cos。gain 控制浓度（口径靠它调，不影响几何）。
+
+    「口」组另叠一条深度衰减：腔底是平底，遮蔽给不出"平但很深"的暗。
+    """
+    from scipy.spatial import cKDTree
+    Pv = []
+    off = []
+    for (n, v, f, c) in groups:
+        off.append(len(Pv))
+        Pv.extend(v)
+    Pv = np.asarray(Pv, dtype=float)
+    N = np.zeros_like(Pv)
+    for gi, (n, v, f, c) in enumerate(groups):
+        o = off[gi]
+        for (a, b, cc) in f:
+            pa, pb, pc = Pv[o + a], Pv[o + b], Pv[o + cc]
+            cr = np.cross(pb - pa, pc - pa)
+            N[o + a] += cr; N[o + b] += cr; N[o + cc] += cr
+    ln = np.linalg.norm(N, axis=1)
+    ln[ln < 1e-12] = 1.0
+    N = N / ln[:, None]
+    tree = cKDTree(Pv)
+    ao = np.ones(len(Pv))
+    for i in range(len(Pv)):
+        ids = tree.query_ball_point(Pv[i], r)
+        if len(ids) < 4:
+            continue
+        d = Pv[ids] - Pv[i]
+        dd = np.linalg.norm(d, axis=1)
+        m = dd > 1e-6
+        if not m.any():
+            continue
+        d, dd = d[m], dd[m]
+        u = d / dd[:, None]
+        cosv = u @ N[i]
+        h = cosv > 0.12
+        if not h.any():
+            continue
+        w = (1.0 - dd[h] / r) * cosv[h]
+        # 软饱和：邻居多的密集处（绳圈、耳孔内壁）不会一路压到黑，稀疏处也不会忽然跳白
+        ao[i] = max(lo, 1.0 - gain * (1.0 - math.exp(-float(w.sum()) / 3.2)))
+    # 邻接平滑一次：AO 是逐顶点的、面是逐面着色的，高对比会在三角面内插出斑块
+    adj = [[] for _ in range(len(Pv))]
+    for gi, (n, v, f, c) in enumerate(groups):
+        o = off[gi]
+        for (a, b, cc) in f:
+            adj[o + a].append(o + b); adj[o + b].append(o + a)
+            adj[o + b].append(o + cc); adj[o + cc].append(o + b)
+            adj[o + cc].append(o + a); adj[o + a].append(o + cc)
+    for _ in range(2):                       # 两次邻接平滑：顶点色是按面插值的，陡边会显斑
+        sm = ao.copy()
+        for i in range(len(Pv)):
+            if adj[i]:
+                sm[i] = 0.55 * ao[i] + 0.45 * float(np.mean(ao[adj[i]]))
+        ao = sm
+    yp = P["y_platform"]
+    out = []
+    for gi, (n, v, f, c) in enumerate(groups):
+        a = ao[off[gi]: off[gi] + len(v)].copy()
+        if n == "口":                       # 口腔：射线遮蔽 + 深度衰减双管
+            ii = np.arange(off[gi], off[gi] + len(v))
+            ck = os.path.join(HERE, "ao_cache_%s.json" % n)
+            key = str(abs(hash(np.asarray(v, dtype=float).tobytes()))) + "_%d" % len(v)
+            if os.path.exists(ck):
+                cc = json.load(open(ck, encoding="utf-8"))
+                if cc.get("key") == key:
+                    rr = np.asarray(cc["rr"], dtype=float)
+                else:
+                    rr = None
+            else:
+                rr = None
+            if rr is None:
+                rr = ray_ao(ii, groups, Pv, N)
+                json.dump({"key": key, "rr": [round(float(x), 4) for x in rr]},
+                          open(ck, "w", encoding="utf-8"))
+            ys = Pv[ii, 1]
+            t = np.clip((ys - (yp - 2.44)) / 2.50, 0.0, 1.0)
+            a = a * (0.34 + 0.66 * t ** 1.5)      # 射线遮蔽在凹壁上会把口腔糊成死黑，弃用；只留深度渐变
+        out.append([round(float(x), 3) for x in a])
+    return out
+
+
 def main():
     groups = build()
+    AOS = compute_ao_all(groups)
     data = {
         "case": "bore",
         "title": "般若自在燒壺 · 提梁方圓版",
         "unit": "U = 体宽/10",
         "params": P,
-        "groups": [{"name": n, "color": c, "V": v, "F": f} for (n, v, f, c) in groups],
+        "groups": [{"name": n, "color": c, "V": v, "F": f, "AO": ao}
+                   for (n, v, f, c), ao in zip(groups, AOS)],
         "geo": geo_of(groups),
     }
     out = os.path.join(HERE, "bore_model.json")
