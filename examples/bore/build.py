@@ -60,9 +60,9 @@ P = {
     "rope_k": 0.12, "rope_taper": 2.8,
     "collar_R": 0.385, "collar_r": 0.215, "collar_w": 0.340,
     # 壶流
-    "sp_ang": 36.0, "sp_root_y": 5.116, "sp_tip_x": 6.52, "sp_tip_y": 6.52,
+    "sp_ang": 32.0, "sp_root_y": 5.116, "sp_tip_x": 7.46, "sp_tip_y": 6.65,
     "sp_root_r": 0.860, "sp_mouth_r": 0.660, "sp_bore_r": 0.290,
-    "sp_lip_r": 0.085, "sp_port": 50.0, "sp_port_p": 2.0, "sp_root_p": 2.0, "sp_root_hy": 1.06, "sp_root_hz": 1.147, "sp_port_py": 0.400, "sp_port_pz": 0.426, "sp_pull": -0.12,
+    "sp_lip_r": 0.085, "sp_port": 50.0, "sp_port_p": 2.0, "sp_root_p": 2.0, "sp_root_hy": 1.000, "sp_root_hz": 1.000, "sp_port_py": 0.345, "sp_port_pz": 0.395, "sp_pull": -0.12,
     # 印
     "seal_x": -2.206, "seal_y": 3.761, "seal_w": 1.050, "seal_h": 3.067,
     # 铆钉
@@ -739,13 +739,16 @@ def build_spout():
         return pts
 
     A1 = root_ring()                        # 椭圆根环：贴壁
-    A1b = root_ring(1.14, out=0.105)        # 融接带外缘：同椭圆放大 14%、离壁 0.105
+    # 融接带外缘：只比根环大 2%、离壁 0.040。v5.10 曾用 1.12/0.100（沿用 v5.5 的口径），
+    # 但根宽从 2.29 收到 2.00 之后，那 12% 的放大在根部形成一圈**硬箍**（像套了个环又伸出锥），
+    # 与参考的平顺过渡不符。鼓出量改由主放样的缓动给，不再靠这一环撑。
     A0 = root_ring(deep=True)               # 埋深环（体内）
+    A1b = root_ring(1.10, out=0.000)
     B = [(tip_x + px_ * y + P["sp_pull"], tip_y + py_ * y, z)
          for (y, z) in P3.rounded_sq_ring(py, pz, 44, P["sp_port_p"])]
     # 三段：埋深短管 → 椭圆喇叭裙（贴壁→离壁外张）→ 主体锥 → 端口
-    V, F, rings = P3.ruled_loft(A1b, B, 16, ease_first=0.40, ease_pow=1.0)
-    Vd, Fd, _ = P3.ruled_loft(A1, A1b, 3, ease_first=0.0, ease_pow=1.0)
+    V, F, rings = P3.ruled_loft(A1b, B, 22, ease_first=0.10, ease_pow=1.0)
+    Vd, Fd, _ = P3.ruled_loft(A1, A1b, 4, ease_first=0.0, ease_pow=1.0)
     Vc, Fc, _ = P3.ruled_loft(A0, A1, 8, ease_first=0.0, ease_pow=1.0)
     P3.add_all(V, F, Vd, Fd)
     P3.add_all(V, F, Vc, Fc)
