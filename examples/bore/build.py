@@ -37,8 +37,8 @@ P = {
     "lid_r": 2.060, "y_lid_top": 7.615, "y_lid_face": 7.615, "y_lid_bot": 7.480,
     "lid_step_r": 1.420,
     # 短颈 + 球钮
-    "neck_r": 0.200, "y_neck_top": 7.660,
-    "knob_r": 0.440, "y_knob_c": 8.020,
+    "neck_r": 0.200, "y_neck_top": 7.930,
+    "knob_r": 0.440, "y_knob_c": 8.330,
     # 挂钩耳
     "ear_x": 3.980, "ear_w": 1.560, "ear_y0": 6.300, "ear_y1": 8.620,
     "ear_t": 0.760, "ear_top_r": 0.700, "ear_hole_w": 0.950, "ear_hole_h": 1.420, "ear_hole_y": 7.600,
@@ -47,9 +47,10 @@ P = {
     "eye_R": 0.360, "eye_r": 0.250,
     # 提梁
     "bail_leg_x": 3.980, "bail_head_cy": 9.350,
+    "foot_h": 0.160, "foot_w": 0.300, "sp_embed": 0.020, "skirt_z": 1.000,
     "bail_front_z": 0.500, "bail_dip_y0": 9.000, "bail_dip_y1": 8.720,
     "bail_bend_r": 0.380, "bail_bore_y": 8.120,
-    "bail_tip_drop": 0.840, "bail_tip_land": -0.520, "bail_tip_z": -0.960,
+    "bail_tip_drop": 0.840, "bail_tip_land": -0.520, "bail_tip_z": -0.780,
     "bail_R": 4.630, "bail_cy": 8.926, "bail_cx": 0.10, "bail_r": 0.300, "bail_r_end": 0.158,
     "bail_apex": 13.553,
     # 缠绳
@@ -144,9 +145,9 @@ def build_body():
     b = P["W"] * P["ratio_dz"] / 2
     a_eave, a0 = P["a_belly"], P["a_base"]
     secs = []
-    # 底：小倒角
-    secs.append((0.000, plan(a0 * 0.985, b * 0.985)))
-    secs.append((0.060, plan(a0, b)))
+    # 底：坐在圈足上（圈足另建，见 build_foot），此处只留一条极浅的内缩防拼缝
+    secs.append((P["foot_h"], plan(a0 * 0.998, b * 0.998)))
+    secs.append((P["foot_h"] + 0.120, plan(a0, b)))
     # 直壁微鼓
     for t, yy in [(0.18, 1.200), (0.42, 2.600), (0.66, 3.900), (0.86, 5.100)]:
         aa = a0 + (a_eave - a0) * (t ** 0.62)
@@ -184,6 +185,43 @@ def build_body():
         secs.append((P["y_platform"] + dy, plan(ra, ra * dz, blend=bl)))
     V, F = P3.loft_y(secs, cap_bottom=True, cap_top=True)
     return V, F
+
+
+def build_foot():
+    """圈足：外壁与身筒齐平，内壁内缩 foot_w，脚沿小圆角；底面抬到 foot_h。
+    仰视于是看到「一圈脚 + 内凹的底」，不再是一整块平板 —— 这是全视角里最扎眼的不成立。
+    典型铸铁壶底就是一圈脚圈着地、底心凹进去。"""
+    a0, b = P["a_base"], P["W"] * P["ratio_dz"] / 2
+    hf, wf = P["foot_h"], P["foot_w"]
+    lv = [(hf, 1.000), (hf * 0.30, 1.000), (0.000, 0.994)]
+    V, F = [], []
+    ringO, ringI = [], []
+    for (yy, s_) in lv:
+        O = plan(a0 * s_, b * s_)
+        I = plan((a0 - wf) * s_, (b - wf) * s_)
+        o0 = len(V); V.extend([(x, yy, z) for (x, z) in O])
+        ringO.append(list(range(o0, o0 + len(O))))
+        o1 = len(V); V.extend([(x, yy, z) for (x, z) in I])
+        ringI.append(list(range(o1, o1 + len(I))))
+    n = len(ringO[0])
+    for k in range(len(lv) - 1):
+        A, B = ringO[k], ringO[k + 1]
+        for i in range(n):
+            j = (i + 1) % n
+            F.append((A[i], A[j], B[j])); F.append((A[i], B[j], B[i]))
+        A, B = ringI[k], ringI[k + 1]
+        for i in range(n):
+            j = (i + 1) % n
+            F.append((A[i], B[j], A[j])); F.append((A[i], B[i], B[j]))
+    O1, I1 = ringO[-1], ringI[-1]
+    for i in range(n):                                  # 脚沿环面
+        j = (i + 1) % n
+        F.append((O1[i], I1[i], I1[j])); F.append((O1[i], I1[j], O1[j]))
+    O0, I0 = ringO[0], ringI[0]
+    for i in range(n):                                  # 顶面环（被身筒底盖住，仍闭合）
+        j = (i + 1) % n
+        F.append((O0[i], O0[j], I0[j])); F.append((O0[i], I0[j], I0[i]))
+    return orient(V, F)
 
 
 def build_lid():
@@ -291,7 +329,7 @@ def build_ear(side):
     x = side * P["ear_x"]
     w, y0, y1 = P["ear_w"], P["ear_y0"], P["ear_y1"]
     cy = (y0 + y1) / 2
-    outer = [(x + px, py) for (px, py) in cap_outline(w, y1 - y0, cy, P["ear_top_r"], 168)]
+    outer = [(x + px, py) for (px, py) in cap_outline(w, y1 - y0, cy, w / 2 * 0.985, 168)]
     hw, hh = P["ear_hole_w"] / 2, P["ear_hole_h"] / 2
     if P["ear_hole_w"] < 1e-6:                      # 无孔：实心棱柱并封盖
         V1, F1 = prism(outer, -P["ear_t"] / 2, P["ear_t"] / 2)
@@ -334,16 +372,15 @@ def ear_foot(x, w, y0):
     """柱础：柱截面 → 三段渐变外扩 → 压进肩面。
     单级台阶会在斜视里露出一圈硬坎（参考是「长出来」的连续肉），故用 3 环 loft。"""
     wf, tf, hf = P["ear_foot_w"], P["ear_foot_t"], P["ear_foot_h"]
-    n = 28
     rings = []
     for t, dy, s in ((0.00, 0.12, 1.00), (0.42, -0.02, 1.10), (0.72, -0.14, 1.24), (1.00, -hf, 1.00)):
         hw = (w / 2) * (1 + (wf / w - 1) * min(1.0, t * 1.15)) * (1 if t < 0.99 else wf / w / (1 + (wf / w - 1)))
         hd = (P["ear_t"] / 2) * (1 + (tf / P["ear_t"] - 1) * min(1.0, t * 1.15))
-        ring = []
-        for i in range(n):
-            a = 2 * math.pi * i / n
-            ring.append((x + hw * math.cos(a), y0 + dy, hd * math.sin(a)))
+        # 截面必须与板同形（圆角矩），用椭圆会让柱础在板脚下"缩成一个圆台"——
+        # 斜视就读作一块方牌贴在一块圆墩上，正是「方盒插肩」的来源
+        ring = [(x + px, y0 + dy, pz) for (px, pz) in plan(hw, hd, blend=0.30)]
         rings.append(ring)
+    n = len(rings[0])          # 环点数必须由 plan 决定，写死 28 会让扇面只封一半 → 漏面
     V, F = [], []
     for r in rings:
         o = len(V)
@@ -622,6 +659,30 @@ def body_x_at(y):
     return ae + (P["a_platform"] - ae) * t
 
 
+def body_a_at(y):
+    """该高度处平面半宽 a（直壁段与屋面段同一式子）。"""
+    a0, ae = P["a_base"], P["a_belly"]
+    if y <= P["y_eave"]:
+        t = min(1.0, max(0.0, y / P["y_eave"]))
+        return a0 + (ae - a0) * (t ** 0.62)
+    t = min(1.0, (y - P["y_eave"]) / (P["y_platform"] - P["y_eave"]))
+    return ae + (P["a_platform"] - ae) * t
+
+
+def body_x_at_z(y, z):
+    """给定 (y, z) 求壁面的 |x|。**必须带 z** —— 平面是圆角矩，
+    |z| 超出直边段后 x 会往里收。旧版只用 body_x_at(y)，根环在四角处就跑到壁外，
+    背后看是贴在壁上的一片薄片（240°/300° 那个「薄片」的真身就是壶嘴本身）。"""
+    a = body_a_at(y)
+    b = a * P["ratio_dz"]
+    Rr = P["fillet"] * a / 5.0
+    zz = abs(z)
+    if zz <= max(0.0, b - Rr):
+        return a
+    d = min(zz - (b - Rr), Rr)
+    return a - Rr + math.sqrt(max(0.0, Rr * Rr - d * d))
+
+
 def build_spout():
     """壶流：四边形直纹放样（root 方环在 +X 壁面内埋 0.03 → 端口斜切方环，母线严格直线）。
     依据：docs/02c_直纹壶嘴彻底复刻报告（上缘 dx/dy=+0.796、下缘 −0.806，皆为直线；
@@ -640,17 +701,19 @@ def build_spout():
     S_down, S_z = 1.30, 1.00
     def root_ring(deep=False):
         pts = []
-        for (dy, dz) in P3.rounded_sq_ring(hy, hz, 44, 1.6):
+        for (dy, dz) in P3.rounded_sq_ring(hy, hz, 44, 3.6):
             k = -dy / hy                      # 0=中 1=下缘
             yy = root_y + dy * (S_down if dy < 0 else 1.0)
-            zz = dz * (S_z if dy < 0 else 1.0)
-            # 根环整体埋进体内 0.45：嘴从壁面穿出来，交界自然成一条线，
-            # 不再有悬空的裙脚（竖直平面根环 + 贴壁收脚两版都留"贴片＋缝"）
-            xx = (body_x_at(root_y) - 0.45) if deep else (root_x + 0.02)
-            if deep:                      # 埋深环缩到 0.55：让"出壁"是一段外扩的肉，而不是一根等粗短管
-                yy = root_y + (yy - root_y) * 0.55
-                zz = zz * 0.55
-            pts.append((xx, yy, zz))
+            zz = dz * (S_z if dy < 0 else 1.0) * (P["skirt_z"] if dy < 0 else 1.0)
+            # 每个根环点**用它自己的 y 去取壁面**。旧版统一用 body_x_at(root_y)：
+            # 裙的下缘被 S_down 拉到更低处、那里壁面更靠内，整条裙就被推到壁外，
+            # 读作一片贴在壁上的薄片 —— 240°/300° 那个「薄片」就来自这里。
+            if deep:                      # 埋深环：缩到 0.42 并压进体内 0.62，让"出壁"是一段外扩的肉
+                yy = root_y + (yy - root_y) * 0.42
+                zz = zz * 0.42
+                pts.append((body_x_at_z(yy, zz) - 0.62, yy, zz))
+            else:
+                pts.append((body_x_at_z(yy, zz) - P["sp_embed"], yy, zz))
         return pts
     A1 = root_ring()
     A0 = root_ring(deep=True)
@@ -658,6 +721,10 @@ def build_spout():
     px_, py_ = -math.sin(ang_p), math.cos(ang_p)
     B = [(tip_x + px_ * y + P["sp_pull"], tip_y + py_ * y, z) for (y, z) in P3.rounded_sq_ring(py, pz, 44, 1.6)]
     V, F, rings = P3.ruled_loft(A1, B, 14, ease_first=0.40, ease_pow=1.0)  # 直边扇面，勿在根部聚段（那会鼓出"锥"）
+    # 母线是直线，而壁面是凸的：根环贴壁、端口在外，直线中段会从壁里穿出去，
+    # 240°/300° 就露出一片"贴在壁上的薄片"。把跑到壁外的环点压回壁内 0.02，
+    # 母线段段相随，裙脚才真正长在体表上。
+    # （clamp 撤除：母线从壁内出发本该穿壁而出，硬压会把整只嘴压平）
     # 埋深段：等截面短管，从体内 0.45 处接到壁面 —— 交界由体壁与嘴面相交自然成形，不留裙脚
     Vc, Fc, _ = P3.ruled_loft(A0, A1, 8, ease_first=0.0, ease_pow=1.0)
     P3.add_all(V, F, Vc, Fc)
@@ -740,7 +807,7 @@ def build_rivets():
     旧版用线性 z 公式近似，平面改成圆角矩（R≈3.16）后钉子跑出体外、悬在空中。"""
     out = []
     for sx in (-1, 1):
-        for az, dy in ((16.0, 0.26), (31.0, 0.44), (46.0, 0.22)):
+        for az, dy in ((23.0, 0.26), (38.0, 0.44), (53.0, 0.22)):
             y = P["y_eave"] + 0.30 + dy
             a = body_x_at(y)
             b = a * P["ratio_dz"]
@@ -754,6 +821,7 @@ def build_rivets():
 
 def build():
     groups = []
+    groups.append(("足", *build_foot(), "#c9c0b2"))
     groups.append(("身筒", *build_body(), "#cdc4b6"))
     groups.append(("盖", *build_lid(), "#d6cec1"))
     for i, (V, F) in enumerate(build_neck_knob()):
