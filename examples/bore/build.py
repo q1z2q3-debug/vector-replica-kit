@@ -59,9 +59,9 @@ P = {
     "rope_k": 0.12, "rope_taper": 2.8,
     "collar_R": 0.385, "collar_r": 0.215, "collar_w": 0.340,
     # 壶流
-    "sp_ang": 36.0, "sp_tip_x": 6.52, "sp_tip_y": 6.46,
+    "sp_ang": 36.0, "sp_root_y": 5.116, "sp_tip_x": 6.52, "sp_tip_y": 6.52,
     "sp_root_r": 0.860, "sp_mouth_r": 0.660, "sp_bore_r": 0.290,
-    "sp_lip_r": 0.085, "sp_port": 50.0, "sp_port_p": 2.0, "sp_root_p": 2.0, "sp_root_hy": 1.060, "sp_root_hz": 1.147, "sp_port_py": 0.400, "sp_port_pz": 0.426, "sp_pull": -0.12,
+    "sp_lip_r": 0.085, "sp_port": 50.0, "sp_port_p": 2.0, "sp_root_p": 2.0, "sp_root_hy": 1.06, "sp_root_hz": 1.147, "sp_port_py": 0.400, "sp_port_pz": 0.426, "sp_pull": -0.12,
     # 印
     "seal_x": -2.206, "seal_y": 3.761, "seal_w": 1.050, "seal_h": 3.067,
     # 铆钉
@@ -688,11 +688,12 @@ def build_spout():
     依据：docs/02c_直纹壶嘴彻底复刻报告（上缘 dx/dy=+0.796、下缘 −0.806，皆为直线；
     端口是斜切方口，非圆管）+ wanyou-lingzhu 壶型DNA spout_type=wedge_faceted_taper。
     """
-    ang = math.radians(P["sp_ang"])
     tip_x, tip_y = P["sp_tip_x"], P["sp_tip_y"]
     wall_x = P["W"] / 2
     root_x = wall_x - 0.030                      # 内埋 0.03，交界处天然连续
-    root_y = tip_y - math.tan(ang) * (tip_x - wall_x)
+    # 根心固定、尖端单独定高：两者解耦，才能"只降嘴尖、不动嘴根"
+    root_y = P["sp_root_y"]
+    ang = math.atan2(tip_y - root_y, tip_x - wall_x)
     hy, hz = P["sp_root_hy"], P["sp_root_hz"]        # 根**椭圆**：竖 2.00 / 深 1.48（p=2.0 真椭圆，不是方环）
     py, pz = P["sp_port_py"], P["sp_port_pz"]      # 端口椭圆
     ang_p = math.radians(P["sp_port"])
