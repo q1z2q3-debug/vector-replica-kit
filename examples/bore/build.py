@@ -61,7 +61,7 @@ P = {
     # 壶流
     "sp_ang": 36.0, "sp_tip_x": 6.52, "sp_tip_y": 6.46,
     "sp_root_r": 0.860, "sp_mouth_r": 0.660, "sp_bore_r": 0.290,
-    "sp_lip_r": 0.085, "sp_port": 50.0, "sp_pull": -0.12,
+    "sp_lip_r": 0.085, "sp_port": 50.0, "sp_port_p": 2.0, "sp_root_p": 2.0, "sp_root_hy": 1.060, "sp_root_hz": 1.147, "sp_port_py": 0.400, "sp_port_pz": 0.426, "sp_pull": -0.12,
     # 印
     "seal_x": -2.206, "seal_y": 3.761, "seal_w": 1.050, "seal_h": 3.067,
     # 铆钉
@@ -693,46 +693,39 @@ def build_spout():
     wall_x = P["W"] / 2
     root_x = wall_x - 0.030                      # 内埋 0.03，交界处天然连续
     root_y = tip_y - math.tan(ang) * (tip_x - wall_x)
-    hy, hz = 1.00, 0.62                        # 根部截面：竖 2.30 / 深 1.10（俯视量得参考根部仅 1.05U 深）
-    py, pz = 0.36, 0.30                        # 端口截面（俯视：参考端口是个圆垫，非窄椭圆）
-    fy, fz = 1.240, 1.020                        # 根裙外扩（参考里嘴根是「长进肩壁」的喇叭）
-    ux, uy = -math.sin(ang), math.cos(ang)
-    # 根环：泪滴形，逐点落到体表 —— 上缘齐檐（与肩面相切），下缘拖出长裙（凹曲蹼）
-    S_down, S_z = 1.30, 1.00
-    def root_ring(deep=False):
-        pts = []
-        for (dy, dz) in P3.rounded_sq_ring(hy, hz, 44, 3.6):
-            k = -dy / hy                      # 0=中 1=下缘
-            yy = root_y + dy * (S_down if dy < 0 else 1.0)
-            zz = dz * (S_z if dy < 0 else 1.0) * (P["skirt_z"] if dy < 0 else 1.0)
-            # 每个根环点**用它自己的 y 去取壁面**。旧版统一用 body_x_at(root_y)：
-            # 裙的下缘被 S_down 拉到更低处、那里壁面更靠内，整条裙就被推到壁外，
-            # 读作一片贴在壁上的薄片 —— 240°/300° 那个「薄片」就来自这里。
-            if deep:                      # 埋深环：缩到 0.42 并压进体内 0.62，让"出壁"是一段外扩的肉
-                yy = root_y + (yy - root_y) * 0.42
-                zz = zz * 0.42
-                pts.append((body_x_at_z(yy, zz) - 0.62, yy, zz))
-            else:
-                pts.append((body_x_at_z(yy, zz) - P["sp_embed"], yy, zz))
-        return pts
-    A1 = root_ring()
-    A0 = root_ring(deep=True)
+    hy, hz = P["sp_root_hy"], P["sp_root_hz"]        # 根**椭圆**：竖 2.00 / 深 1.48（p=2.0 真椭圆，不是方环）
+    py, pz = P["sp_port_py"], P["sp_port_pz"]      # 端口椭圆
     ang_p = math.radians(P["sp_port"])
     px_, py_ = -math.sin(ang_p), math.cos(ang_p)
-    B = [(tip_x + px_ * y + P["sp_pull"], tip_y + py_ * y, z) for (y, z) in P3.rounded_sq_ring(py, pz, 44, 2.4)]
-    V, F, rings = P3.ruled_loft(A1, B, 14, ease_first=0.40, ease_pow=1.0)  # 直边扇面，勿在根部聚段（那会鼓出"锥"）
-    # 母线是直线，而壁面是凸的：根环贴壁、端口在外，直线中段会从壁里穿出去，
-    # 240°/300° 就露出一片"贴在壁上的薄片"。把跑到壁外的环点压回壁内 0.02，
-    # 母线段段相随，裙脚才真正长在体表上。
-    # （clamp 撤除：母线从壁内出发本该穿壁而出，硬压会把整只嘴压平）
-    # 埋深段：等截面短管，从体内 0.45 处接到壁面 —— 交界由体壁与嘴面相交自然成形，不留裙脚
+
+    def root_ring(scale=1.0, out=0.0, deep=False):
+        """椭圆根环，逐点落到壁面。out>0 时离壁外张 —— 形成「椭圆喇叭」的裙脚。"""
+        pts = []
+        for (dy, dz) in P3.rounded_sq_ring(hy * scale, hz * scale, 44, P["sp_root_p"]):
+            if deep:                       # 埋深环：缩到 0.42 压进体内，出壁是一段肉
+                y2, z2 = root_y + dy * 0.42, dz * 0.42
+                pts.append((body_x_at_z(y2, z2) - 0.62, y2, z2))
+            else:
+                yy, zz = root_y + dy, dz
+                pts.append((body_x_at_z(yy, zz) - P["sp_embed"] + out, yy, zz))
+        return pts
+
+    A1 = root_ring()                        # 椭圆根环：贴壁
+    A1b = root_ring(1.14, out=0.105)        # 融接带外缘：同椭圆放大 14%、离壁 0.105
+    A0 = root_ring(deep=True)               # 埋深环（体内）
+    B = [(tip_x + px_ * y + P["sp_pull"], tip_y + py_ * y, z)
+         for (y, z) in P3.rounded_sq_ring(py, pz, 44, P["sp_port_p"])]
+    # 三段：埋深短管 → 椭圆喇叭裙（贴壁→离壁外张）→ 主体锥 → 端口
+    V, F, rings = P3.ruled_loft(A1b, B, 16, ease_first=0.40, ease_pow=1.0)
+    Vd, Fd, _ = P3.ruled_loft(A1, A1b, 3, ease_first=0.0, ease_pow=1.0)
     Vc, Fc, _ = P3.ruled_loft(A0, A1, 8, ease_first=0.0, ease_pow=1.0)
+    P3.add_all(V, F, Vd, Fd)
     P3.add_all(V, F, Vc, Fc)
     # 端口：双层圆角方口 —— 外唇沿抬起 → 斜口面 → 喉口内收 → 流道下潜 → 腔底
     nrm = (py_, -px_)                      # 口面外法线（朝上-右）
     def ring(scale, off):
         return [((tip_x + px_ * y + P["sp_pull"]) + nrm[0] * off, (tip_y + py_ * y) + nrm[1] * off, z)
-                for (y, z) in P3.rounded_sq_ring(py * scale, pz * scale, 44, 2.4)]
+                for (y, z) in P3.rounded_sq_ring(py * scale, pz * scale, 44, P["sp_port_p"])]
     # 参考的端口是「平切面 + 大半径倒圆」：外缘不倒薄唇、孔也小，所以看着是厚口不是刀口。
     # 旧版 1.160 薄唇 + 0.720 大孔，唇宽 0.44 而只抬 0.01 —— 一张纸片，正视必然成刀。
     B2 = ring(1.000, 0.000)             # 端口外缘：与扇面同尺寸，不外扩（不留唇边）
