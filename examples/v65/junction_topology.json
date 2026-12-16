@@ -1,0 +1,1330 @@
+{
+  "version": "6.5",
+  "kind": "junction_as_topology_wireframe",
+  "claim": "连接处 = 拓扑线框的边接法与锚点配对：degree 分布 / 边界边 / 环向闭合 / 跨集配对四项可复算，无焊接面",
+  "reading": "连接处不是两个实体缝合出来的面，是线框图里的一组边与配对规则。几何层只有等分列点与相邻线段，所以「接上」只能是边的接法：主体环向 i→(i+2)%S 自己闭合，莫比乌斯让 j↔rows−1−j 交叉配对，附件在锚点 (v,θ) 登记「首截面 ↔ 主体最近顶点」。连接处的机器定义是节点度数（内部 4 / 边界环 3 / 纵向链端点 1）、边界边与跨集配对，不是焊缝、不是曲面连续性。degree 1 的悬点正是「不焊接」的证据：纵向线阵到边界就停，配对只登记关系、不把它们连成面。配对不新增节点、不新增边、不回写主体 verts——接缝比 ≈1 与圆、单侧、附件接法都是同一线阵在不同配对规则下的拓扑读数。",
+  "understanding": [
+    {
+      "title": "几何层只有点与线段",
+      "body": "等分列点 + 相邻线段构成线框。连接不可能是面缝合，只能是边的接法：主体 i→(i+2)%S 自闭合、莫比乌斯 j↔rows−1−j 交叉、附件在锚点登记配对。"
+    },
+    {
+      "title": "连接处 = 度数 + 边界边 + 跨集配对",
+      "body": "实测四种角色：内部线阵点 degree 4（环向2+纵向2）；边界环点 degree 3（缺一条纵向）；纵向链端点 degree 1（B151：lat 只走偶数行、lon 走全部行，故奇数行末端成悬点）；锚点配对 degree 不变。degree 1/3 的边界边是开口，不是焊缝；接缝比 ≈1 是环向回环接法的读数。"
+    },
+    {
+      "title": "配对不写几何",
+      "body": "跨集配对只落 (v,θ)、最近顶点、距离/邻列中位差；合并边集后节点数、边数、主体 sha256 全不变，无共享边——这是「没有焊接面」的机器证据。"
+    },
+    {
+      "title": "同一线阵，不同配对规则",
+      "body": "圆、单侧、附件接法不是三种几何，是同一线阵在不同连接规则下的拓扑读数；判据家族因此闭合。"
+    }
+  ],
+  "criteria": {
+    "node_quantization": "坐标按 1e-3 量化（远小于邻列中位差 10² 量级）；degree_hist 键统一为字符串（JSON 口径，B152）",
+    "degree_condition": "相邻线段条数；实测 4 种角色：内部 4 / 边界环 3 / 纵向链端点 1 / 配对不变",
+    "anchor_condition": "附件首截面中心 → 主体最近顶点，距离 ≤ 邻列中位差 ×1.21（v64 既有口径）",
+    "ring_condition": "环向 i→(i+2)%S 回环边；角度跨 0/2π 且半径相近",
+    "note": "沿用 CHORD_TOL / 接缝比 / 邻列中位差 / v64 锚点口径，不新造阈值；不伪造焊接面与曲面连续"
+  },
+  "world": {
+    "H": 1000.0,
+    "rows": 30,
+    "seg": 48,
+    "eps": 0.001,
+    "anchor_tol": 1.21
+  },
+  "sources": {
+    "registry": "examples/v47/forms/registry_v47.json",
+    "appendage": "examples/v64/appendage_line.json",
+    "kernel": "src/wire3d.py#revolve_vertices",
+    "prior": [
+      "src/circle_limit.py",
+      "src/mobius_line.py",
+      "src/appendage_line.py"
+    ]
+  },
+  "featured": [
+    "dingshi",
+    "jingping",
+    "guishi",
+    "juebei",
+    "tiliang",
+    "chujigu"
+  ],
+  "items": [
+    {
+      "key": "dingshi",
+      "title": "鼎式炉",
+      "body_sha256_verts": "6ba1cbeb159c26822813586effa444cde942338224fc0cd97c8bd57168fb6293",
+      "col_median": 138.146,
+      "body": {
+        "nodes": 720,
+        "edges": 1056,
+        "unique_edges": 1056,
+        "degree_hist": {
+          "1": 24,
+          "2": 336,
+          "3": 24,
+          "4": 336
+        },
+        "degree_max": 4,
+        "boundary_edge_count": 1056,
+        "shared_edges": 0,
+        "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数"
+      },
+      "body_ring": {
+        "wrap_edges": 15,
+        "kind": "body",
+        "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+      },
+      "attachments": [
+        {
+          "nodes": 576,
+          "edges": 840,
+          "unique_edges": 840,
+          "degree_hist": {
+            "2": 288,
+            "3": 48,
+            "4": 240
+          },
+          "degree_max": 4,
+          "boundary_edge_count": 840,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "ear",
+          "index": 0,
+          "ring": {
+            "wrap_edges": 0,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        },
+        {
+          "nodes": 576,
+          "edges": 840,
+          "unique_edges": 840,
+          "degree_hist": {
+            "2": 288,
+            "3": 48,
+            "4": 240
+          },
+          "degree_max": 4,
+          "boundary_edge_count": 840,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "ear",
+          "index": 1,
+          "ring": {
+            "wrap_edges": 24,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        },
+        {
+          "nodes": 576,
+          "edges": 840,
+          "unique_edges": 840,
+          "degree_hist": {
+            "2": 288,
+            "3": 48,
+            "4": 240
+          },
+          "degree_max": 4,
+          "boundary_edge_count": 840,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "leg",
+          "index": 0,
+          "ring": {
+            "wrap_edges": 0,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        },
+        {
+          "nodes": 576,
+          "edges": 840,
+          "unique_edges": 840,
+          "degree_hist": {
+            "2": 288,
+            "3": 48,
+            "4": 240
+          },
+          "degree_max": 4,
+          "boundary_edge_count": 840,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "leg",
+          "index": 1,
+          "ring": {
+            "wrap_edges": 0,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        },
+        {
+          "nodes": 576,
+          "edges": 840,
+          "unique_edges": 840,
+          "degree_hist": {
+            "2": 288,
+            "3": 48,
+            "4": 240
+          },
+          "degree_max": 4,
+          "boundary_edge_count": 840,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "leg",
+          "index": 2,
+          "ring": {
+            "wrap_edges": 0,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "type": "ear",
+          "index": 0,
+          "attachment_first_node": [
+            -55.0,
+            400.0,
+            183.3233
+          ],
+          "body_nearest_vertex": [
+            -47.0792,
+            396.6,
+            175.7019
+          ],
+          "body_row": 3,
+          "body_col": 46,
+          "v": 0.103448,
+          "theta": 6.021386,
+          "distance": 11.506,
+          "col_median": 138.146,
+          "anchor_ratio": 0.0833,
+          "within_tol": true,
+          "theta_equiv": 0.0,
+          "source_text": "口上双耳"
+        },
+        {
+          "type": "ear",
+          "index": 1,
+          "attachment_first_node": [
+            55.0,
+            400.0,
+            -183.3233
+          ],
+          "body_nearest_vertex": [
+            47.0792,
+            396.6,
+            -175.7019
+          ],
+          "body_row": 3,
+          "body_col": 22,
+          "v": 0.103448,
+          "theta": 2.879793,
+          "distance": 11.506,
+          "col_median": 138.146,
+          "anchor_ratio": 0.0833,
+          "within_tol": true,
+          "theta_equiv": 3.141593,
+          "source_text": "口上双耳"
+        },
+        {
+          "type": "leg",
+          "index": 0,
+          "attachment_first_node": [
+            0.0,
+            -434.6063,
+            219.0102
+          ],
+          "body_nearest_vertex": [
+            0.0,
+            -396.6,
+            162.8
+          ],
+          "body_row": 26,
+          "body_col": 0,
+          "v": 0.896552,
+          "theta": 0.0,
+          "distance": 67.853,
+          "col_median": 138.146,
+          "anchor_ratio": 0.4912,
+          "within_tol": true,
+          "theta_equiv": 0.0,
+          "source_text": "底下三足"
+        },
+        {
+          "type": "leg",
+          "index": 1,
+          "attachment_first_node": [
+            124.8846,
+            -442.7021,
+            2.8491
+          ],
+          "body_nearest_vertex": [
+            134.3,
+            -465.5,
+            0.0
+          ],
+          "body_row": 28,
+          "body_col": 12,
+          "v": 0.965517,
+          "theta": 1.570796,
+          "distance": 24.83,
+          "col_median": 138.146,
+          "anchor_ratio": 0.1797,
+          "within_tol": true,
+          "theta_equiv": 2.094395,
+          "source_text": "底下三足"
+        },
+        {
+          "type": "leg",
+          "index": 2,
+          "attachment_first_node": [
+            -124.8846,
+            -442.7021,
+            2.8491
+          ],
+          "body_nearest_vertex": [
+            -134.3,
+            -465.5,
+            -0.0
+          ],
+          "body_row": 28,
+          "body_col": 36,
+          "v": 0.965517,
+          "theta": 4.712389,
+          "distance": 24.83,
+          "col_median": 138.146,
+          "anchor_ratio": 0.1797,
+          "within_tol": true,
+          "theta_equiv": 4.18879,
+          "source_text": "底下三足"
+        }
+      ],
+      "merged": {
+        "nodes": 3600,
+        "edges": 5256,
+        "unique_edges": 5256,
+        "degree_hist": {
+          "1": 24,
+          "2": 1776,
+          "3": 264,
+          "4": 1536
+        },
+        "degree_max": 4,
+        "boundary_edge_count": 5256,
+        "shared_edges": 0,
+        "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数"
+      },
+      "invariants": {
+        "pair_adds_no_node": true,
+        "pair_adds_no_edge": true,
+        "no_shared_edge": true,
+        "body_verts_unchanged": true,
+        "all_pairs_within_tol": true
+      }
+    },
+    {
+      "key": "jingping",
+      "title": "净瓶 / 军持",
+      "body_sha256_verts": "4f95fcd864685b3b49b2abca3c2ff7e27c2ffac615448ecb206879a045badcf5",
+      "col_median": 103.538,
+      "body": {
+        "nodes": 720,
+        "edges": 1056,
+        "unique_edges": 1056,
+        "degree_hist": {
+          "1": 24,
+          "2": 336,
+          "3": 24,
+          "4": 336
+        },
+        "degree_max": 4,
+        "boundary_edge_count": 1056,
+        "shared_edges": 0,
+        "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数"
+      },
+      "body_ring": {
+        "wrap_edges": 15,
+        "kind": "body",
+        "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+      },
+      "attachments": [
+        {
+          "nodes": 576,
+          "edges": 840,
+          "unique_edges": 840,
+          "degree_hist": {
+            "2": 288,
+            "3": 48,
+            "4": 240
+          },
+          "degree_max": 4,
+          "boundary_edge_count": 840,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "spout",
+          "index": 0,
+          "ring": {
+            "wrap_edges": 0,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "type": "spout",
+          "index": 0,
+          "attachment_first_node": [
+            -52.0,
+            200.0,
+            58.991
+          ],
+          "body_nearest_vertex": [
+            -42.0729,
+            189.7,
+            42.0729
+          ],
+          "body_row": 9,
+          "body_col": 42,
+          "v": 0.310345,
+          "theta": 5.497787,
+          "distance": 22.155,
+          "col_median": 103.538,
+          "anchor_ratio": 0.214,
+          "within_tol": true,
+          "theta_equiv": 0.0,
+          "source_text": "肩部侧流（军持口）"
+        }
+      ],
+      "merged": {
+        "nodes": 1296,
+        "edges": 1896,
+        "unique_edges": 1896,
+        "degree_hist": {
+          "1": 24,
+          "2": 624,
+          "3": 72,
+          "4": 576
+        },
+        "degree_max": 4,
+        "boundary_edge_count": 1896,
+        "shared_edges": 0,
+        "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数"
+      },
+      "invariants": {
+        "pair_adds_no_node": true,
+        "pair_adds_no_edge": true,
+        "no_shared_edge": true,
+        "body_verts_unchanged": true,
+        "all_pairs_within_tol": true
+      }
+    },
+    {
+      "key": "guishi",
+      "title": "簋式炉",
+      "body_sha256_verts": "268068691de3158aeacd55b74cf776ccc8403c7dbc3a1bedbe376aa99ecff6a7",
+      "col_median": 134.119,
+      "body": {
+        "nodes": 720,
+        "edges": 1056,
+        "unique_edges": 1056,
+        "degree_hist": {
+          "1": 24,
+          "2": 336,
+          "3": 24,
+          "4": 336
+        },
+        "degree_max": 4,
+        "boundary_edge_count": 1056,
+        "shared_edges": 0,
+        "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数"
+      },
+      "body_ring": {
+        "wrap_edges": 15,
+        "kind": "body",
+        "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+      },
+      "attachments": [
+        {
+          "nodes": 576,
+          "edges": 840,
+          "unique_edges": 840,
+          "degree_hist": {
+            "2": 288,
+            "3": 48,
+            "4": 240
+          },
+          "degree_max": 4,
+          "boundary_edge_count": 840,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "ear",
+          "index": 0,
+          "ring": {
+            "wrap_edges": 0,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        },
+        {
+          "nodes": 576,
+          "edges": 840,
+          "unique_edges": 840,
+          "degree_hist": {
+            "2": 288,
+            "3": 48,
+            "4": 240
+          },
+          "degree_max": 4,
+          "boundary_edge_count": 840,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "ear",
+          "index": 1,
+          "ring": {
+            "wrap_edges": 24,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "type": "ear",
+          "index": 0,
+          "attachment_first_node": [
+            -55.0,
+            400.0,
+            159.1616
+          ],
+          "body_nearest_vertex": [
+            -60.3109,
+            396.6,
+            145.6034
+          ],
+          "body_row": 3,
+          "body_col": 45,
+          "v": 0.103448,
+          "theta": 5.890486,
+          "distance": 14.953,
+          "col_median": 134.119,
+          "anchor_ratio": 0.1115,
+          "within_tol": true,
+          "theta_equiv": 0.0,
+          "source_text": "双耳（鱼耳 / 兽耳）"
+        },
+        {
+          "type": "ear",
+          "index": 1,
+          "attachment_first_node": [
+            55.0,
+            400.0,
+            -159.1616
+          ],
+          "body_nearest_vertex": [
+            60.3109,
+            396.6,
+            -145.6034
+          ],
+          "body_row": 3,
+          "body_col": 21,
+          "v": 0.103448,
+          "theta": 2.748894,
+          "distance": 14.953,
+          "col_median": 134.119,
+          "anchor_ratio": 0.1115,
+          "within_tol": true,
+          "theta_equiv": 3.141593,
+          "source_text": "双耳（鱼耳 / 兽耳）"
+        }
+      ],
+      "merged": {
+        "nodes": 1872,
+        "edges": 2736,
+        "unique_edges": 2736,
+        "degree_hist": {
+          "1": 24,
+          "2": 912,
+          "3": 120,
+          "4": 816
+        },
+        "degree_max": 4,
+        "boundary_edge_count": 2736,
+        "shared_edges": 0,
+        "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数"
+      },
+      "invariants": {
+        "pair_adds_no_node": true,
+        "pair_adds_no_edge": true,
+        "no_shared_edge": true,
+        "body_verts_unchanged": true,
+        "all_pairs_within_tol": true
+      }
+    },
+    {
+      "key": "juebei",
+      "title": "爵杯",
+      "body_sha256_verts": "fc8e075e655def6d66be5446e9fa022aa69ccab1488813364429a7b5bd19ce81",
+      "col_median": 113.768,
+      "body": {
+        "nodes": 720,
+        "edges": 1056,
+        "unique_edges": 1056,
+        "degree_hist": {
+          "1": 24,
+          "2": 336,
+          "3": 24,
+          "4": 336
+        },
+        "degree_max": 4,
+        "boundary_edge_count": 1056,
+        "shared_edges": 0,
+        "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数"
+      },
+      "body_ring": {
+        "wrap_edges": 15,
+        "kind": "body",
+        "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+      },
+      "attachments": [
+        {
+          "nodes": 576,
+          "edges": 840,
+          "unique_edges": 840,
+          "degree_hist": {
+            "2": 288,
+            "3": 48,
+            "4": 240
+          },
+          "degree_max": 4,
+          "boundary_edge_count": 840,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "spout",
+          "index": 0,
+          "ring": {
+            "wrap_edges": 0,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        },
+        {
+          "nodes": 576,
+          "edges": 840,
+          "unique_edges": 840,
+          "degree_hist": {
+            "2": 288,
+            "3": 48,
+            "4": 240
+          },
+          "degree_max": 4,
+          "boundary_edge_count": 840,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "ear",
+          "index": 0,
+          "ring": {
+            "wrap_edges": 0,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        },
+        {
+          "nodes": 576,
+          "edges": 840,
+          "unique_edges": 840,
+          "degree_hist": {
+            "2": 288,
+            "3": 48,
+            "4": 240
+          },
+          "degree_max": 4,
+          "boundary_edge_count": 840,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "ear",
+          "index": 1,
+          "ring": {
+            "wrap_edges": 24,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        },
+        {
+          "nodes": 576,
+          "edges": 840,
+          "unique_edges": 840,
+          "degree_hist": {
+            "2": 288,
+            "3": 48,
+            "4": 240
+          },
+          "degree_max": 4,
+          "boundary_edge_count": 840,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "leg",
+          "index": 0,
+          "ring": {
+            "wrap_edges": 0,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        },
+        {
+          "nodes": 576,
+          "edges": 840,
+          "unique_edges": 840,
+          "degree_hist": {
+            "2": 288,
+            "3": 48,
+            "4": 240
+          },
+          "degree_max": 4,
+          "boundary_edge_count": 840,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "leg",
+          "index": 1,
+          "ring": {
+            "wrap_edges": 4,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        },
+        {
+          "nodes": 576,
+          "edges": 840,
+          "unique_edges": 840,
+          "degree_hist": {
+            "2": 288,
+            "3": 48,
+            "4": 240
+          },
+          "degree_max": 4,
+          "boundary_edge_count": 840,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "leg",
+          "index": 2,
+          "ring": {
+            "wrap_edges": 4,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        },
+        {
+          "nodes": 24,
+          "edges": 22,
+          "unique_edges": 22,
+          "degree_hist": {
+            "1": 4,
+            "2": 20
+          },
+          "degree_max": 2,
+          "boundary_edge_count": 22,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "flange",
+          "index": 0,
+          "ring": {
+            "wrap_edges": 0,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "type": "spout",
+          "index": 0,
+          "attachment_first_node": [
+            -52.0,
+            200.0,
+            187.957
+          ],
+          "body_nearest_vertex": [
+            -48.2439,
+            189.7,
+            180.0486
+          ],
+          "body_row": 9,
+          "body_col": 46,
+          "v": 0.310345,
+          "theta": 6.021386,
+          "distance": 13.518,
+          "col_median": 113.768,
+          "anchor_ratio": 0.1188,
+          "within_tol": true,
+          "theta_equiv": 0.0,
+          "source_text": "流"
+        },
+        {
+          "type": "ear",
+          "index": 0,
+          "attachment_first_node": [
+            -55.0,
+            400.0,
+            215.7163
+          ],
+          "body_nearest_vertex": [
+            -55.7496,
+            396.6,
+            208.0604
+          ],
+          "body_row": 3,
+          "body_col": 46,
+          "v": 0.103448,
+          "theta": 6.021386,
+          "distance": 8.41,
+          "col_median": 113.768,
+          "anchor_ratio": 0.0739,
+          "within_tol": true,
+          "theta_equiv": 0.0,
+          "source_text": "双柱（按耳型线阵近似）"
+        },
+        {
+          "type": "ear",
+          "index": 1,
+          "attachment_first_node": [
+            55.0,
+            400.0,
+            -215.7163
+          ],
+          "body_nearest_vertex": [
+            55.7496,
+            396.6,
+            -208.0604
+          ],
+          "body_row": 3,
+          "body_col": 22,
+          "v": 0.103448,
+          "theta": 2.879793,
+          "distance": 8.41,
+          "col_median": 113.768,
+          "anchor_ratio": 0.0739,
+          "within_tol": true,
+          "theta_equiv": 3.141593,
+          "source_text": "双柱（按耳型线阵近似）"
+        },
+        {
+          "type": "leg",
+          "index": 0,
+          "attachment_first_node": [
+            0.0,
+            -436.8087,
+            160.1103
+          ],
+          "body_nearest_vertex": [
+            0.0,
+            -431.0,
+            85.7
+          ],
+          "body_row": 27,
+          "body_col": 0,
+          "v": 0.931034,
+          "theta": 0.0,
+          "distance": 74.637,
+          "col_median": 113.768,
+          "anchor_ratio": 0.656,
+          "within_tol": true,
+          "theta_equiv": 0.0,
+          "source_text": "三足"
+        },
+        {
+          "type": "leg",
+          "index": 1,
+          "attachment_first_node": [
+            73.7665,
+            -441.5967,
+            32.3939
+          ],
+          "body_nearest_vertex": [
+            79.1765,
+            -431.0,
+            32.796
+          ],
+          "body_row": 27,
+          "body_col": 9,
+          "v": 0.931034,
+          "theta": 1.178097,
+          "distance": 11.905,
+          "col_median": 113.768,
+          "anchor_ratio": 0.1046,
+          "within_tol": true,
+          "theta_equiv": 2.094395,
+          "source_text": "三足"
+        },
+        {
+          "type": "leg",
+          "index": 2,
+          "attachment_first_node": [
+            -73.7665,
+            -441.5967,
+            32.3939
+          ],
+          "body_nearest_vertex": [
+            -79.1765,
+            -431.0,
+            32.796
+          ],
+          "body_row": 27,
+          "body_col": 39,
+          "v": 0.931034,
+          "theta": 5.105088,
+          "distance": 11.905,
+          "col_median": 113.768,
+          "anchor_ratio": 0.1046,
+          "within_tol": true,
+          "theta_equiv": 4.18879,
+          "source_text": "三足"
+        },
+        {
+          "type": "flange",
+          "index": 0,
+          "attachment_first_node": [
+            0.0,
+            380.0,
+            240.1103
+          ],
+          "body_nearest_vertex": [
+            0.0,
+            396.6,
+            215.4
+          ],
+          "body_row": 3,
+          "body_col": 0,
+          "v": 0.103448,
+          "theta": 0.0,
+          "distance": 29.768,
+          "col_median": 113.768,
+          "anchor_ratio": 0.2617,
+          "within_tol": true,
+          "theta_equiv": 0.0,
+          "source_text": "尾（脊线近似）"
+        }
+      ],
+      "merged": {
+        "nodes": 4200,
+        "edges": 6118,
+        "unique_edges": 6118,
+        "degree_hist": {
+          "1": 28,
+          "2": 2084,
+          "3": 312,
+          "4": 1776
+        },
+        "degree_max": 4,
+        "boundary_edge_count": 6118,
+        "shared_edges": 0,
+        "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数"
+      },
+      "invariants": {
+        "pair_adds_no_node": true,
+        "pair_adds_no_edge": true,
+        "no_shared_edge": true,
+        "body_verts_unchanged": true,
+        "all_pairs_within_tol": true
+      }
+    },
+    {
+      "key": "tiliang",
+      "title": "提梁壶",
+      "body_sha256_verts": "f45505220ec0d60da1bcb1176175409f69336f5e6825f2ced32204bfc6f83bfe",
+      "col_median": 131.443,
+      "body": {
+        "nodes": 720,
+        "edges": 1056,
+        "unique_edges": 1056,
+        "degree_hist": {
+          "1": 24,
+          "2": 336,
+          "3": 24,
+          "4": 336
+        },
+        "degree_max": 4,
+        "boundary_edge_count": 1056,
+        "shared_edges": 0,
+        "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数"
+      },
+      "body_ring": {
+        "wrap_edges": 15,
+        "kind": "body",
+        "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+      },
+      "attachments": [
+        {
+          "nodes": 576,
+          "edges": 840,
+          "unique_edges": 840,
+          "degree_hist": {
+            "2": 288,
+            "3": 48,
+            "4": 240
+          },
+          "degree_max": 4,
+          "boundary_edge_count": 840,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "bail",
+          "index": 0,
+          "ring": {
+            "wrap_edges": 0,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        },
+        {
+          "nodes": 576,
+          "edges": 840,
+          "unique_edges": 840,
+          "degree_hist": {
+            "2": 288,
+            "3": 48,
+            "4": 240
+          },
+          "degree_max": 4,
+          "boundary_edge_count": 840,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "spout",
+          "index": 0,
+          "ring": {
+            "wrap_edges": 0,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "type": "bail",
+          "index": 0,
+          "attachment_first_node": [
+            115.76,
+            300.0,
+            48.0
+          ],
+          "body_nearest_vertex": [
+            108.4635,
+            293.1,
+            44.927
+          ],
+          "body_row": 6,
+          "body_col": 9,
+          "v": 0.206897,
+          "theta": 1.178097,
+          "distance": 10.502,
+          "col_median": 131.443,
+          "anchor_ratio": 0.0799,
+          "within_tol": true,
+          "theta_equiv": 1.570796,
+          "source_text": "提梁跨肩"
+        },
+        {
+          "type": "spout",
+          "index": 0,
+          "attachment_first_node": [
+            -52.0,
+            200.0,
+            150.9805
+          ],
+          "body_nearest_vertex": [
+            -59.8517,
+            189.7,
+            144.4948
+          ],
+          "body_row": 9,
+          "body_col": 45,
+          "v": 0.310345,
+          "theta": 5.890486,
+          "distance": 14.485,
+          "col_median": 131.443,
+          "anchor_ratio": 0.1102,
+          "within_tol": true,
+          "theta_equiv": 0.0,
+          "source_text": "弯流"
+        }
+      ],
+      "merged": {
+        "nodes": 1872,
+        "edges": 2736,
+        "unique_edges": 2736,
+        "degree_hist": {
+          "1": 24,
+          "2": 912,
+          "3": 120,
+          "4": 816
+        },
+        "degree_max": 4,
+        "boundary_edge_count": 2736,
+        "shared_edges": 0,
+        "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数"
+      },
+      "invariants": {
+        "pair_adds_no_node": true,
+        "pair_adds_no_edge": true,
+        "no_shared_edge": true,
+        "body_verts_unchanged": true,
+        "all_pairs_within_tol": true
+      }
+    },
+    {
+      "key": "chujigu",
+      "title": "出戟觚",
+      "body_sha256_verts": "347b3107a3273ae39af69fdbf0a0c0c5ee46b93488474d3b6a87d44e8555e70f",
+      "col_median": 123.153,
+      "body": {
+        "nodes": 720,
+        "edges": 1056,
+        "unique_edges": 1056,
+        "degree_hist": {
+          "1": 24,
+          "2": 336,
+          "3": 24,
+          "4": 336
+        },
+        "degree_max": 4,
+        "boundary_edge_count": 1056,
+        "shared_edges": 0,
+        "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数"
+      },
+      "body_ring": {
+        "wrap_edges": 15,
+        "kind": "body",
+        "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+      },
+      "attachments": [
+        {
+          "nodes": 24,
+          "edges": 22,
+          "unique_edges": 22,
+          "degree_hist": {
+            "1": 4,
+            "2": 20
+          },
+          "degree_max": 2,
+          "boundary_edge_count": 22,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "flange",
+          "index": 0,
+          "ring": {
+            "wrap_edges": 0,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        },
+        {
+          "nodes": 24,
+          "edges": 22,
+          "unique_edges": 22,
+          "degree_hist": {
+            "1": 4,
+            "2": 20
+          },
+          "degree_max": 2,
+          "boundary_edge_count": 22,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "flange",
+          "index": 1,
+          "ring": {
+            "wrap_edges": 0,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        },
+        {
+          "nodes": 24,
+          "edges": 22,
+          "unique_edges": 22,
+          "degree_hist": {
+            "1": 4,
+            "2": 20
+          },
+          "degree_max": 2,
+          "boundary_edge_count": 22,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "flange",
+          "index": 2,
+          "ring": {
+            "wrap_edges": 0,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        },
+        {
+          "nodes": 24,
+          "edges": 22,
+          "unique_edges": 22,
+          "degree_hist": {
+            "1": 4,
+            "2": 20
+          },
+          "degree_max": 2,
+          "boundary_edge_count": 22,
+          "shared_edges": 0,
+          "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数",
+          "type": "flange",
+          "index": 3,
+          "ring": {
+            "wrap_edges": 0,
+            "kind": "attachment",
+            "judge": "角度跨 0/2π 且半径相近的边条数（环向回环接法）"
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "type": "flange",
+          "index": 0,
+          "attachment_first_node": [
+            0.0,
+            380.0,
+            218.3938
+          ],
+          "body_nearest_vertex": [
+            0.0,
+            396.6,
+            202.2
+          ],
+          "body_row": 3,
+          "body_col": 0,
+          "v": 0.103448,
+          "theta": 0.0,
+          "distance": 23.19,
+          "col_median": 123.153,
+          "anchor_ratio": 0.1883,
+          "within_tol": true,
+          "theta_equiv": 0.0,
+          "source_text": "四道出戟（扉棱）"
+        },
+        {
+          "type": "flange",
+          "index": 1,
+          "attachment_first_node": [
+            218.3938,
+            380.0,
+            0.0
+          ],
+          "body_nearest_vertex": [
+            202.2,
+            396.6,
+            0.0
+          ],
+          "body_row": 3,
+          "body_col": 12,
+          "v": 0.103448,
+          "theta": 1.570796,
+          "distance": 23.19,
+          "col_median": 123.153,
+          "anchor_ratio": 0.1883,
+          "within_tol": true,
+          "theta_equiv": 1.570796,
+          "source_text": "四道出戟（扉棱）"
+        },
+        {
+          "type": "flange",
+          "index": 2,
+          "attachment_first_node": [
+            0.0,
+            380.0,
+            -218.3938
+          ],
+          "body_nearest_vertex": [
+            0.0,
+            396.6,
+            -202.2
+          ],
+          "body_row": 3,
+          "body_col": 24,
+          "v": 0.103448,
+          "theta": 3.141593,
+          "distance": 23.19,
+          "col_median": 123.153,
+          "anchor_ratio": 0.1883,
+          "within_tol": true,
+          "theta_equiv": 3.141593,
+          "source_text": "四道出戟（扉棱）"
+        },
+        {
+          "type": "flange",
+          "index": 3,
+          "attachment_first_node": [
+            -218.3938,
+            380.0,
+            -0.0
+          ],
+          "body_nearest_vertex": [
+            -202.2,
+            396.6,
+            -0.0
+          ],
+          "body_row": 3,
+          "body_col": 36,
+          "v": 0.103448,
+          "theta": 4.712389,
+          "distance": 23.19,
+          "col_median": 123.153,
+          "anchor_ratio": 0.1883,
+          "within_tol": true,
+          "theta_equiv": 4.712389,
+          "source_text": "四道出戟（扉棱）"
+        }
+      ],
+      "merged": {
+        "nodes": 816,
+        "edges": 1144,
+        "unique_edges": 1144,
+        "degree_hist": {
+          "1": 40,
+          "2": 416,
+          "3": 24,
+          "4": 336
+        },
+        "degree_max": 4,
+        "boundary_edge_count": 1144,
+        "shared_edges": 0,
+        "judge": "无向图：节点按 1e-3 量化；degree 为相邻线段条数"
+      },
+      "invariants": {
+        "pair_adds_no_node": true,
+        "pair_adds_no_edge": true,
+        "no_shared_edge": true,
+        "body_verts_unchanged": true,
+        "all_pairs_within_tol": true
+      }
+    }
+  ],
+  "totals": {
+    "body_degree_hist": {
+      "1": 144,
+      "2": 2016,
+      "3": 144,
+      "4": 2016
+    },
+    "attachment_degree_hist": {
+      "2": 4708,
+      "3": 768,
+      "4": 3840,
+      "1": 20
+    },
+    "pairs": 21,
+    "boundary_edges_body": 6336,
+    "boundary_edges_attachments": 13550,
+    "all_invariants": true,
+    "body_wrap_edges": 90
+  },
+  "declaration": "只做拓扑账与高亮表现层，不改既有几何、不新增器型、不并入 130 registry、不重跑全量；不伪造焊接面、不伪造曲面连续；沿用既有阈值不新造标准；不宣称 UV 已统一、不宣称审美提升"
+}

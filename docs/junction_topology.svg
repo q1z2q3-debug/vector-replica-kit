@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640">
+<rect width="1000" height="640" fill="#ffffff"/>
+<text x="14" y="24" font-size="14" fill="#22262c" font-family="sans-serif">连接处 = 拓扑线框 · 四种节点角色</text>
+<text x="14" y="42" font-size="10" fill="#6b7280" font-family="sans-serif">度数 = 相邻线段条数；边界边是开口，跨集锚点配对不新增节点与边</text>
+<rect x="14" y="58" width="238" height="188" fill="none" stroke="#e3e6e0"/>
+<text x="22" y="78" font-size="12" fill="#3b6ea8" font-family="sans-serif">内部线阵点 degree 4</text>
+<line x1="73" y1="122" x2="193" y2="122" stroke="#c9cec8" stroke-width="1"/>
+<line x1="73" y1="122" x2="73" y2="202" stroke="#c9cec8" stroke-width="1"/>
+<line x1="73" y1="162" x2="193" y2="162" stroke="#c9cec8" stroke-width="1"/>
+<line x1="133" y1="122" x2="133" y2="202" stroke="#c9cec8" stroke-width="1"/>
+<line x1="73" y1="202" x2="193" y2="202" stroke="#c9cec8" stroke-width="1"/>
+<line x1="193" y1="122" x2="193" y2="202" stroke="#c9cec8" stroke-width="1"/>
+<line x1="133" y1="162" x2="133" y2="122" stroke="#3b6ea8" stroke-width="2.4"/>
+<line x1="133" y1="162" x2="133" y2="202" stroke="#3b6ea8" stroke-width="2.4"/>
+<line x1="133" y1="162" x2="73" y2="162" stroke="#3b6ea8" stroke-width="2.4"/>
+<line x1="133" y1="162" x2="193" y2="162" stroke="#3b6ea8" stroke-width="2.4"/>
+<circle cx="133" cy="162" r="5" fill="#3b6ea8"/>
+<text x="22" y="236" font-size="10" fill="#6b7280" font-family="sans-serif">环向2 + 纵向2</text>
+<rect x="260" y="58" width="238" height="188" fill="none" stroke="#e3e6e0"/>
+<text x="268" y="78" font-size="12" fill="#b07a45" font-family="sans-serif">边界环点 degree 3</text>
+<line x1="319" y1="122" x2="439" y2="122" stroke="#c9cec8" stroke-width="1"/>
+<line x1="319" y1="122" x2="319" y2="202" stroke="#c9cec8" stroke-width="1"/>
+<line x1="319" y1="162" x2="439" y2="162" stroke="#c9cec8" stroke-width="1"/>
+<line x1="379" y1="122" x2="379" y2="202" stroke="#c9cec8" stroke-width="1"/>
+<line x1="319" y1="202" x2="439" y2="202" stroke="#c9cec8" stroke-width="1"/>
+<line x1="439" y1="122" x2="439" y2="202" stroke="#c9cec8" stroke-width="1"/>
+<line x1="379" y1="162" x2="379" y2="122" stroke="#b07a45" stroke-width="2.4"/>
+<line x1="379" y1="162" x2="379" y2="202" stroke="#b07a45" stroke-width="2.4"/>
+<line x1="379" y1="162" x2="319" y2="162" stroke="#b07a45" stroke-width="2.4"/>
+<circle cx="379" cy="162" r="5" fill="#b07a45"/>
+<text x="268" y="236" font-size="10" fill="#6b7280" font-family="sans-serif">缺一条纵向边 → 边界环</text>
+<rect x="506" y="58" width="238" height="188" fill="none" stroke="#e3e6e0"/>
+<text x="514" y="78" font-size="12" fill="#b23b3b" font-family="sans-serif">纵向链端点 degree 1</text>
+<line x1="565" y1="122" x2="685" y2="122" stroke="#c9cec8" stroke-width="1"/>
+<line x1="565" y1="122" x2="565" y2="202" stroke="#c9cec8" stroke-width="1"/>
+<line x1="565" y1="162" x2="685" y2="162" stroke="#c9cec8" stroke-width="1"/>
+<line x1="625" y1="122" x2="625" y2="202" stroke="#c9cec8" stroke-width="1"/>
+<line x1="565" y1="202" x2="685" y2="202" stroke="#c9cec8" stroke-width="1"/>
+<line x1="685" y1="122" x2="685" y2="202" stroke="#c9cec8" stroke-width="1"/>
+<line x1="625" y1="162" x2="625" y2="122" stroke="#b23b3b" stroke-width="2.4"/>
+<circle cx="625" cy="162" r="5" fill="#b23b3b"/>
+<text x="514" y="236" font-size="10" fill="#6b7280" font-family="sans-serif">纵向末端悬点 → 不焊接</text>
+<rect x="752" y="58" width="238" height="188" fill="none" stroke="#e3e6e0"/>
+<text x="760" y="78" font-size="12" fill="#2f8f5b" font-family="sans-serif">锚点配对 degree 不变</text>
+<line x1="811" y1="122" x2="931" y2="122" stroke="#c9cec8" stroke-width="1"/>
+<line x1="811" y1="122" x2="811" y2="202" stroke="#c9cec8" stroke-width="1"/>
+<line x1="811" y1="162" x2="931" y2="162" stroke="#c9cec8" stroke-width="1"/>
+<line x1="871" y1="122" x2="871" y2="202" stroke="#c9cec8" stroke-width="1"/>
+<line x1="811" y1="202" x2="931" y2="202" stroke="#c9cec8" stroke-width="1"/>
+<line x1="931" y1="122" x2="931" y2="202" stroke="#c9cec8" stroke-width="1"/>
+<line x1="871" y1="162" x2="871" y2="122" stroke="#2f8f5b" stroke-width="2.4"/>
+<line x1="871" y1="162" x2="871" y2="202" stroke="#2f8f5b" stroke-width="2.4"/>
+<circle cx="871" cy="162" r="5" fill="#2f8f5b"/>
+<line x1="871" y1="162" x2="941" y2="100" stroke="#2f8f5b" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="941" cy="100" r="3.5" fill="none" stroke="#2f8f5b"/>
+<text x="872" y="114" font-size="9" fill="#6b7280" font-family="sans-serif">配对声明（非边）</text>
+<text x="760" y="236" font-size="10" fill="#6b7280" font-family="sans-serif">只登记 (v,θ) 与最近顶点</text>
+<text x="14" y="264" font-size="12" fill="#22262c" font-family="sans-serif">6 件拓扑账（主体 / 附件 / 合并）</text>
+<text x="14" y="282" font-size="10" fill="#6b7280" font-family="sans-serif">器型 ｜ 主体节点·边 ｜ 附件节点·边 ｜ 配对数 ｜ 边界边 ｜ 回环边</text>
+<rect x="14" y="292" width="972" height="50" fill="none" stroke="#e3e6e0"/>
+<text x="22" y="311" font-size="11" fill="#2f8f5b" font-family="sans-serif">鼎式炉</text>
+<text x="22" y="330" font-size="10" fill="#22262c" font-family="sans-serif">主体 720·1056 ｜ 附件 2880·4200 ｜ 合并 3600·5256 ｜ 配对 5 ｜ 边界 1056+4200 ｜ 回环 15 ｜ 不变量 全过</text>
+<rect x="726" y="302" width="6.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="726" y="322" font-size="9" fill="#6b7280" font-family="sans-serif">d1</text>
+<rect x="752" y="302" width="120.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="752" y="322" font-size="9" fill="#6b7280" font-family="sans-serif">d2</text>
+<rect x="778" y="302" width="66.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="778" y="322" font-size="9" fill="#6b7280" font-family="sans-serif">d3</text>
+<rect x="804" y="302" width="120.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="804" y="322" font-size="9" fill="#6b7280" font-family="sans-serif">d4</text>
+<rect x="14" y="348" width="972" height="50" fill="none" stroke="#e3e6e0"/>
+<text x="22" y="367" font-size="11" fill="#2f8f5b" font-family="sans-serif">净瓶 / 军持</text>
+<text x="22" y="386" font-size="10" fill="#22262c" font-family="sans-serif">主体 720·1056 ｜ 附件 576·840 ｜ 合并 1296·1896 ｜ 配对 1 ｜ 边界 1056+840 ｜ 回环 15 ｜ 不变量 全过</text>
+<rect x="726" y="358" width="6.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="726" y="378" font-size="9" fill="#6b7280" font-family="sans-serif">d1</text>
+<rect x="752" y="358" width="120.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="752" y="378" font-size="9" fill="#6b7280" font-family="sans-serif">d2</text>
+<rect x="778" y="358" width="18.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="778" y="378" font-size="9" fill="#6b7280" font-family="sans-serif">d3</text>
+<rect x="804" y="358" width="120.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="804" y="378" font-size="9" fill="#6b7280" font-family="sans-serif">d4</text>
+<rect x="14" y="404" width="972" height="50" fill="none" stroke="#e3e6e0"/>
+<text x="22" y="423" font-size="11" fill="#2f8f5b" font-family="sans-serif">簋式炉</text>
+<text x="22" y="442" font-size="10" fill="#22262c" font-family="sans-serif">主体 720·1056 ｜ 附件 1152·1680 ｜ 合并 1872·2736 ｜ 配对 2 ｜ 边界 1056+1680 ｜ 回环 15 ｜ 不变量 全过</text>
+<rect x="726" y="414" width="6.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="726" y="434" font-size="9" fill="#6b7280" font-family="sans-serif">d1</text>
+<rect x="752" y="414" width="120.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="752" y="434" font-size="9" fill="#6b7280" font-family="sans-serif">d2</text>
+<rect x="778" y="414" width="30.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="778" y="434" font-size="9" fill="#6b7280" font-family="sans-serif">d3</text>
+<rect x="804" y="414" width="120.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="804" y="434" font-size="9" fill="#6b7280" font-family="sans-serif">d4</text>
+<rect x="14" y="460" width="972" height="50" fill="none" stroke="#e3e6e0"/>
+<text x="22" y="479" font-size="11" fill="#2f8f5b" font-family="sans-serif">爵杯</text>
+<text x="22" y="498" font-size="10" fill="#22262c" font-family="sans-serif">主体 720·1056 ｜ 附件 3480·5062 ｜ 合并 4200·6118 ｜ 配对 7 ｜ 边界 1056+5062 ｜ 回环 15 ｜ 不变量 全过</text>
+<rect x="726" y="470" width="7.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="726" y="490" font-size="9" fill="#6b7280" font-family="sans-serif">d1</text>
+<rect x="752" y="470" width="120.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="752" y="490" font-size="9" fill="#6b7280" font-family="sans-serif">d2</text>
+<rect x="778" y="470" width="78.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="778" y="490" font-size="9" fill="#6b7280" font-family="sans-serif">d3</text>
+<rect x="804" y="470" width="120.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="804" y="490" font-size="9" fill="#6b7280" font-family="sans-serif">d4</text>
+<rect x="14" y="516" width="972" height="50" fill="none" stroke="#e3e6e0"/>
+<text x="22" y="535" font-size="11" fill="#2f8f5b" font-family="sans-serif">提梁壶</text>
+<text x="22" y="554" font-size="10" fill="#22262c" font-family="sans-serif">主体 720·1056 ｜ 附件 1152·1680 ｜ 合并 1872·2736 ｜ 配对 2 ｜ 边界 1056+1680 ｜ 回环 15 ｜ 不变量 全过</text>
+<rect x="726" y="526" width="6.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="726" y="546" font-size="9" fill="#6b7280" font-family="sans-serif">d1</text>
+<rect x="752" y="526" width="120.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="752" y="546" font-size="9" fill="#6b7280" font-family="sans-serif">d2</text>
+<rect x="778" y="526" width="30.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="778" y="546" font-size="9" fill="#6b7280" font-family="sans-serif">d3</text>
+<rect x="804" y="526" width="120.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="804" y="546" font-size="9" fill="#6b7280" font-family="sans-serif">d4</text>
+<rect x="14" y="572" width="972" height="50" fill="none" stroke="#e3e6e0"/>
+<text x="22" y="591" font-size="11" fill="#2f8f5b" font-family="sans-serif">出戟觚</text>
+<text x="22" y="610" font-size="10" fill="#22262c" font-family="sans-serif">主体 720·1056 ｜ 附件 96·88 ｜ 合并 816·1144 ｜ 配对 4 ｜ 边界 1056+88 ｜ 回环 15 ｜ 不变量 全过</text>
+<rect x="726" y="582" width="10.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="726" y="602" font-size="9" fill="#6b7280" font-family="sans-serif">d1</text>
+<rect x="752" y="582" width="104.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="752" y="602" font-size="9" fill="#6b7280" font-family="sans-serif">d2</text>
+<rect x="778" y="582" width="6.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="778" y="602" font-size="9" fill="#6b7280" font-family="sans-serif">d3</text>
+<rect x="804" y="582" width="84.0" height="8" fill="#3b6ea8" opacity="0.7"/>
+<text x="804" y="602" font-size="9" fill="#6b7280" font-family="sans-serif">d4</text>
+<text x="14" y="620" font-size="10" fill="#6b7280" font-family="sans-serif">合计：跨集配对 21 ｜ 主体边界边 6336 ｜ 附件边界边 13550 ｜ 回环边 90 ｜ 不变量全过 True</text>
+</svg>

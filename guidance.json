@@ -1122,6 +1122,22 @@
         "Makefile#appendage",
         "docs/ITERATIONS.md"
       ]
+    },
+    {
+      "id": "G67",
+      "cue": "连接处 / 拓扑线框 / 度数 / 边界边 / 配对 / 焊接面 / 接缝",
+      "principle": "连接处不是两个实体缝合出来的面，是线框图里的一组边与配对规则。几何层只有等分列点与相邻线段，所以接上只能是边的接法：主体环向 i→(i+2)%S 自闭合、莫比乌斯 j↔rows−1−j 交叉、附件在锚点 (v,θ) 登记首截面↔主体最近顶点。连接处的机器定义是节点度数（实测四种角色：内部 4、边界环 3、纵向链端点 1、配对不变）+ 边界边 + 跨集配对，不是焊缝或曲面连续性。degree 1 悬点正是「不焊接」的证据，如实保留、不修数据凑预告（B151）。配对不新增节点、不新增边、不回写主体 verts，合并边集后无共享边；接缝比≈1 与圆、单侧、附件接法都是同一线阵在不同配对规则下的拓扑读数。沿用邻列中位差×1.21 锚点口径、接缝比区间、CHORD_TOL，不新造阈值；不伪造焊接面与曲面连续",
+      "operator": "O3_判据有效性",
+      "status": "landed",
+      "landed": [
+        "src/junction_topology.py",
+        "examples/v65/junction_topology.json",
+        "docs/junction_topology.html",
+        "docs/junction_topology.svg",
+        "tests/test_junction.py",
+        "Makefile#junction",
+        "docs/ITERATIONS.md"
+      ]
     }
   ]
 }

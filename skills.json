@@ -1152,6 +1152,23 @@
       ],
       "landed_asset": "src/appendage_line.py",
       "verification": "tests/test_appendage.py + make appendage"
+    },
+    {
+      "id": "M40",
+      "name": "连接处拓扑账与配对声明",
+      "kind": "meta",
+      "trigger": "连接处 / 拓扑线框 / 度数 / 边界边 / 锚点配对 / 焊接面",
+      "solves": "junction_topology.py 以无向图统计节点度数、边界边、环向回环接法，把连接处落盘为 (v,θ) 锚点配对声明；合并边集后节点/边/主体 sha 不变，机器证明无焊接面",
+      "tools": [
+        "src/junction_topology.py"
+      ],
+      "outputs": [
+        "examples/v65/junction_topology.json",
+        "docs/junction_topology.html",
+        "docs/junction_topology.svg"
+      ],
+      "landed_asset": "src/junction_topology.py",
+      "verification": "tests/test_junction.py + make junction"
     }
   ]
 }

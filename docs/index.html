@@ -82,6 +82,7 @@ code{background:#eef0ec;padding:1px 5px;border-radius:4px;font-size:11px}
 <a href="circle_limit.html"><b>圆即线极限 · 判据拆分</b></a>
 <a href="mobius_line.html"><b>莫比乌斯 · 线阵相位场</b></a>
 <a href="appendage_line.html"><b>附件即接法 · 鼎与军持</b></a>
+<a href="junction_topology.html"><b>连接处 · 拓扑线框</b></a>
 <a href="independent.html"><b>独立件轨 · INDEP-01</b></a>
 <a href="engineering_v51_print.html"><b>打印校核册 v5.2</b></a>
 <a href="forms_v47.html">130 器型谱</a>
@@ -118,6 +119,15 @@ code{background:#eef0ec;padding:1px 5px;border-radius:4px;font-size:11px}
 灰椭圆按草图补成 <b>逐点 z=sqrt(r(y)²−x²) 真贴曲面的贴附 patch（不是挖孔）</b>、
 双杯并置为同一份 verts 的两个实例；各自 sha256 可复算，
 外壳 verts 一字不动，八件器物其余槽位留空不虚构。</p>
+<p style="font-size:13px;margin:6px 0"><b>连接处是拓扑线框（第 64 轮）</b>：
+接住「连接处实际上是拓扑线框」——<a href="junction_topology.html">连接处不是焊缝，是边接法与锚点配对</a>。
+几何层只有等分列点与相邻线段，所以「接上」只能是边的接法：
+主体环向 <code>i→(i+2)%S</code> 自闭合、莫比乌斯 <code>j↔rows−1−j</code> 交叉、
+附件在锚点 (v,θ) 登记「首截面 ↔ 主体最近顶点」。
+机器定义为<b>节点度数 + 边界边 + 跨集配对</b>：实测四种角色
+内部 4 / 边界环 3 / 纵向链端点 1 / 配对不变；
+6 件 21 配对、主体边界边 6336、附件边界边 13550、回环边 90。
+配对不新增节点、不新增边、不回写主体 verts，<b>无共享边</b>。</p>
 <p style="font-size:13px;margin:6px 0"><b>附件即接法（第 63 轮）</b>：
 把「耳 / 手把 / 脚腿」从待做标签升级为<a href="appendage_line.html">锚定线阵层</a>。
 registry 130 件里 <b>45 条</b>明写「附加构件，本链只立回转主体」，

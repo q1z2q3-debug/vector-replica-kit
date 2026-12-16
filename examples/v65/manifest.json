@@ -1,0 +1,57 @@
+{
+  "version": "6.5",
+  "kind": "junction_as_topology_wireframe",
+  "track": "第 64 轮 · 连接处实际上是拓扑线框：理解与实现",
+  "claim": "连接处 = 拓扑线框的边接法与锚点配对：degree 分布 / 边界边 / 环向闭合 / 跨集配对四项可复算，无焊接面",
+  "reading": "连接处不是两个实体缝合出来的面，是线框图里的一组边与配对规则。几何层只有等分列点与相邻线段，所以「接上」只能是边的接法：主体环向 i→(i+2)%S 自己闭合，莫比乌斯让 j↔rows−1−j 交叉配对，附件在锚点 (v,θ) 登记「首截面 ↔ 主体最近顶点」。连接处的机器定义是节点度数（内部 4 / 边界环 3 / 纵向链端点 1）、边界边与跨集配对，不是焊缝、不是曲面连续性。degree 1 的悬点正是「不焊接」的证据：纵向线阵到边界就停，配对只登记关系、不把它们连成面。配对不新增节点、不新增边、不回写主体 verts——接缝比 ≈1 与圆、单侧、附件接法都是同一线阵在不同配对规则下的拓扑读数。",
+  "totals": {
+    "body_degree_hist": {
+      "1": 144,
+      "2": 2016,
+      "3": 144,
+      "4": 2016
+    },
+    "attachment_degree_hist": {
+      "2": 4708,
+      "3": 768,
+      "4": 3840,
+      "1": 20
+    },
+    "pairs": 21,
+    "boundary_edges_body": 6336,
+    "boundary_edges_attachments": 13550,
+    "all_invariants": true,
+    "body_wrap_edges": 90
+  },
+  "criteria": {
+    "node_quantization": "坐标按 1e-3 量化（远小于邻列中位差 10² 量级）；degree_hist 键统一为字符串（JSON 口径，B152）",
+    "degree_condition": "相邻线段条数；实测 4 种角色：内部 4 / 边界环 3 / 纵向链端点 1 / 配对不变",
+    "anchor_condition": "附件首截面中心 → 主体最近顶点，距离 ≤ 邻列中位差 ×1.21（v64 既有口径）",
+    "ring_condition": "环向 i→(i+2)%S 回环边；角度跨 0/2π 且半径相近",
+    "note": "沿用 CHORD_TOL / 接缝比 / 邻列中位差 / v64 锚点口径，不新造阈值；不伪造焊接面与曲面连续"
+  },
+  "products": {
+    "page": {
+      "path": "docs/junction_topology.html",
+      "bytes": 3041600,
+      "offline": {
+        "external_refs": 4,
+        "real_external": 0,
+        "ok": true,
+        "bad_examples": [],
+        "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+      }
+    },
+    "svg": {
+      "path": "docs/junction_topology.svg",
+      "bytes": 11520
+    },
+    "data": {
+      "path": "examples/v65/junction_topology.json",
+      "items": 6
+    }
+  },
+  "geometry_unchanged": true,
+  "registry_130_untouched": true,
+  "declaration": "只做拓扑账与高亮表现层，不改既有几何、不新增器型、不并入 130 registry、不重跑全量；不伪造焊接面、不伪造曲面连续；沿用既有阈值不新造标准；不宣称 UV 已统一、不宣称审美提升"
+}
