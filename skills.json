@@ -1135,6 +1135,23 @@
       ],
       "landed_asset": "src/mobius_line.py",
       "verification": "tests/test_mobius.py + make mobius"
+    },
+    {
+      "id": "M39",
+      "name": "附件锚定线阵与构件归型",
+      "kind": "meta",
+      "trigger": "有附件的器皿 / 耳把足腿流提梁 / 鼎 / 军持 / 构件台账",
+      "solves": "appendage_line.py 把 45 条构件 caveat 归型到 8 类，以 (v,θ) 锚点 + 环向等分截面生成附件线阵；弦高/接缝/锚点三判据沿用既有阈值，主体 verts 逐点不变",
+      "tools": [
+        "src/appendage_line.py"
+      ],
+      "outputs": [
+        "examples/v64/appendage_line.json",
+        "docs/appendage_line.html",
+        "docs/appendage_map.svg"
+      ],
+      "landed_asset": "src/appendage_line.py",
+      "verification": "tests/test_appendage.py + make appendage"
     }
   ]
 }

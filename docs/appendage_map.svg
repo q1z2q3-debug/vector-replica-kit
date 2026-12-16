@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="1000" height="660">
+<rect width="1000" height="660" fill="#ffffff"/>
+<text x="14" y="24" font-size="14" fill="#22262c" font-family="sans-serif">附件归型谱 · 45 条构件台账 → 8 类线阵接法</text>
+<text x="14" y="42" font-size="10" fill="#6b7280" font-family="sans-serif">主体 30×48 线阵逐点不变；附件 = 锚点 (v,θ) + 环向等分截面线段</text>
+<rect x="14" y="58" width="238" height="80" fill="none" stroke="#e3e6e0"/>
+<text x="22" y="76" font-size="12" fill="#3b6ea8" font-family="sans-serif">ear · 耳 / 系</text>
+<text x="22" y="94" font-size="10" fill="#6b7280" font-family="sans-serif">台账命中 15 条 ｜ 截面 seg_a=48</text>
+<line x1="24" y1="124" x2="42" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="28" y1="117" x2="28" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="48" y1="124" x2="66" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="52" y1="117" x2="52" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="72" y1="124" x2="90" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="76" y1="117" x2="76" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="96" y1="124" x2="114" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="100" y1="117" x2="100" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="120" y1="124" x2="138" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="124" y1="117" x2="124" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="144" y1="124" x2="162" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="148" y1="117" x2="148" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="168" y1="124" x2="186" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="172" y1="117" x2="172" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="192" y1="124" x2="210" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="196" y1="117" x2="196" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="216" y1="124" x2="234" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="220" y1="117" x2="220" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<rect x="260" y="58" width="238" height="80" fill="none" stroke="#e3e6e0"/>
+<text x="268" y="76" font-size="12" fill="#3b6ea8" font-family="sans-serif">handle · 鋬 / 柄</text>
+<text x="268" y="94" font-size="10" fill="#6b7280" font-family="sans-serif">台账命中 8 条 ｜ 截面 seg_a=48</text>
+<line x1="270" y1="124" x2="288" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="274" y1="117" x2="274" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="294" y1="124" x2="312" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="298" y1="117" x2="298" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="318" y1="124" x2="336" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="322" y1="117" x2="322" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="342" y1="124" x2="360" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="346" y1="117" x2="346" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="366" y1="124" x2="384" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="370" y1="117" x2="370" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="390" y1="124" x2="408" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="394" y1="117" x2="394" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="414" y1="124" x2="432" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="418" y1="117" x2="418" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="438" y1="124" x2="456" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="442" y1="117" x2="442" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="462" y1="124" x2="480" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="466" y1="117" x2="466" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<rect x="506" y="58" width="238" height="80" fill="none" stroke="#e3e6e0"/>
+<text x="514" y="76" font-size="12" fill="#3b6ea8" font-family="sans-serif">leg · 足 / 腿</text>
+<text x="514" y="94" font-size="10" fill="#6b7280" font-family="sans-serif">台账命中 25 条 ｜ 截面 seg_a=48</text>
+<line x1="516" y1="124" x2="534" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="520" y1="117" x2="520" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="540" y1="124" x2="558" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="544" y1="117" x2="544" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="564" y1="124" x2="582" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="568" y1="117" x2="568" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="588" y1="124" x2="606" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="592" y1="117" x2="592" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="612" y1="124" x2="630" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="616" y1="117" x2="616" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="636" y1="124" x2="654" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="640" y1="117" x2="640" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="660" y1="124" x2="678" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="664" y1="117" x2="664" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="684" y1="124" x2="702" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="688" y1="117" x2="688" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="708" y1="124" x2="726" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="712" y1="117" x2="712" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<rect x="752" y="58" width="238" height="80" fill="none" stroke="#e3e6e0"/>
+<text x="760" y="76" font-size="12" fill="#3b6ea8" font-family="sans-serif">spout · 流 / 军持口</text>
+<text x="760" y="94" font-size="10" fill="#6b7280" font-family="sans-serif">台账命中 11 条 ｜ 截面 seg_a=48</text>
+<line x1="762" y1="124" x2="780" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="766" y1="117" x2="766" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="786" y1="124" x2="804" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="790" y1="117" x2="790" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="810" y1="124" x2="828" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="814" y1="117" x2="814" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="834" y1="124" x2="852" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="838" y1="117" x2="838" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="858" y1="124" x2="876" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="862" y1="117" x2="862" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="882" y1="124" x2="900" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="886" y1="117" x2="886" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="906" y1="124" x2="924" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="910" y1="117" x2="910" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="930" y1="124" x2="948" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="934" y1="117" x2="934" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="954" y1="124" x2="972" y2="124" stroke="#b07a45" stroke-width="1"/>
+<line x1="958" y1="117" x2="958" y2="131" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<rect x="14" y="150" width="238" height="80" fill="none" stroke="#e3e6e0"/>
+<text x="22" y="168" font-size="12" fill="#3b6ea8" font-family="sans-serif">bail · 提梁</text>
+<text x="22" y="186" font-size="10" fill="#6b7280" font-family="sans-serif">台账命中 2 条 ｜ 截面 seg_a=48</text>
+<line x1="24" y1="216" x2="42" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="28" y1="209" x2="28" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="48" y1="216" x2="66" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="52" y1="209" x2="52" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="72" y1="216" x2="90" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="76" y1="209" x2="76" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="96" y1="216" x2="114" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="100" y1="209" x2="100" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="120" y1="216" x2="138" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="124" y1="209" x2="124" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="144" y1="216" x2="162" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="148" y1="209" x2="148" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="168" y1="216" x2="186" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="172" y1="209" x2="172" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="192" y1="216" x2="210" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="196" y1="209" x2="196" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="216" y1="216" x2="234" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="220" y1="209" x2="220" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<rect x="260" y="150" width="238" height="80" fill="none" stroke="#e3e6e0"/>
+<text x="268" y="168" font-size="12" fill="#3b6ea8" font-family="sans-serif">flange · 扉棱 / 脊线</text>
+<text x="268" y="186" font-size="10" fill="#6b7280" font-family="sans-serif">台账命中 6 条 ｜ 脊线（不造管）</text>
+<line x1="270" y1="216" x2="288" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="274" y1="209" x2="274" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="294" y1="216" x2="312" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="298" y1="209" x2="298" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="318" y1="216" x2="336" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="322" y1="209" x2="322" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="342" y1="216" x2="360" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="346" y1="209" x2="346" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="366" y1="216" x2="384" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="370" y1="209" x2="370" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="390" y1="216" x2="408" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="394" y1="209" x2="394" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="414" y1="216" x2="432" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="418" y1="209" x2="418" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="438" y1="216" x2="456" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="442" y1="209" x2="442" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="462" y1="216" x2="480" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="466" y1="209" x2="466" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<rect x="506" y="150" width="238" height="80" fill="none" stroke="#e3e6e0"/>
+<text x="514" y="168" font-size="12" fill="#3b6ea8" font-family="sans-serif">lid · 盖 / 钮</text>
+<text x="514" y="186" font-size="10" fill="#6b7280" font-family="sans-serif">台账命中 8 条 ｜ 截面 seg_a=48</text>
+<line x1="516" y1="216" x2="534" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="520" y1="209" x2="520" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="540" y1="216" x2="558" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="544" y1="209" x2="544" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="564" y1="216" x2="582" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="568" y1="209" x2="568" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="588" y1="216" x2="606" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="592" y1="209" x2="592" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="612" y1="216" x2="630" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="616" y1="209" x2="616" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="636" y1="216" x2="654" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="640" y1="209" x2="640" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="660" y1="216" x2="678" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="664" y1="209" x2="664" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="684" y1="216" x2="702" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="688" y1="209" x2="688" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="708" y1="216" x2="726" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="712" y1="209" x2="712" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<rect x="752" y="150" width="238" height="80" fill="none" stroke="#e3e6e0"/>
+<text x="760" y="168" font-size="12" fill="#3b6ea8" font-family="sans-serif">tube · 多管 / 柱</text>
+<text x="760" y="186" font-size="10" fill="#6b7280" font-family="sans-serif">台账命中 2 条 ｜ 截面 seg_a=48</text>
+<line x1="762" y1="216" x2="780" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="766" y1="209" x2="766" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="786" y1="216" x2="804" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="790" y1="209" x2="790" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="810" y1="216" x2="828" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="814" y1="209" x2="814" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="834" y1="216" x2="852" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="838" y1="209" x2="838" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="858" y1="216" x2="876" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="862" y1="209" x2="862" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="882" y1="216" x2="900" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="886" y1="209" x2="886" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="906" y1="216" x2="924" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="910" y1="209" x2="910" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="930" y1="216" x2="948" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="934" y1="209" x2="934" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<line x1="954" y1="216" x2="972" y2="216" stroke="#b07a45" stroke-width="1"/>
+<line x1="958" y1="209" x2="958" y2="223" stroke="#3b6ea8" stroke-width="1" opacity="0.7"/>
+<text x="14" y="270" font-size="12" fill="#22262c" font-family="sans-serif">本轮渲染 6 件：类型与数量来自 registry 台账</text>
+<rect x="14" y="282" width="322" height="108" fill="none" stroke="#e3e6e0"/>
+<text x="22" y="300" font-size="12" fill="#2f8f5b" font-family="sans-serif">鼎式炉</text>
+<text x="22" y="317" font-size="10" fill="#6b7280" font-family="sans-serif">附件 5 ｜ 耳 / 系、耳 / 系、足 / 腿、足 / 腿、足 / 腿</text>
+<circle cx="26" cy="344" r="3" fill="#b07a45"/>
+<line x1="26" y1="344" x2="46" y2="330" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="22" y="368" font-size="9" fill="#6b7280" font-family="sans-serif">ear</text>
+<circle cx="64" cy="344" r="3" fill="#b07a45"/>
+<line x1="64" y1="344" x2="84" y2="330" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="60" y="368" font-size="9" fill="#6b7280" font-family="sans-serif">ear</text>
+<circle cx="102" cy="344" r="3" fill="#b07a45"/>
+<line x1="102" y1="344" x2="122" y2="330" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="98" y="368" font-size="9" fill="#6b7280" font-family="sans-serif">leg</text>
+<circle cx="140" cy="344" r="3" fill="#b07a45"/>
+<line x1="140" y1="344" x2="160" y2="330" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="136" y="368" font-size="9" fill="#6b7280" font-family="sans-serif">leg</text>
+<circle cx="178" cy="344" r="3" fill="#b07a45"/>
+<line x1="178" y1="344" x2="198" y2="330" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="174" y="368" font-size="9" fill="#6b7280" font-family="sans-serif">leg</text>
+<text x="22" y="384" font-size="9" fill="#6b7280" font-family="sans-serif">主体 sha 6ba1cbeb15…</text>
+<rect x="344" y="282" width="322" height="108" fill="none" stroke="#e3e6e0"/>
+<text x="352" y="300" font-size="12" fill="#2f8f5b" font-family="sans-serif">净瓶 / 军持</text>
+<text x="352" y="317" font-size="10" fill="#6b7280" font-family="sans-serif">附件 1 ｜ 流 / 军持口</text>
+<circle cx="356" cy="344" r="3" fill="#b07a45"/>
+<line x1="356" y1="344" x2="376" y2="330" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="352" y="368" font-size="9" fill="#6b7280" font-family="sans-serif">spou</text>
+<text x="352" y="384" font-size="9" fill="#6b7280" font-family="sans-serif">主体 sha 4f95fcd864…</text>
+<rect x="674" y="282" width="322" height="108" fill="none" stroke="#e3e6e0"/>
+<text x="682" y="300" font-size="12" fill="#2f8f5b" font-family="sans-serif">簋式炉</text>
+<text x="682" y="317" font-size="10" fill="#6b7280" font-family="sans-serif">附件 2 ｜ 耳 / 系、耳 / 系</text>
+<circle cx="686" cy="344" r="3" fill="#b07a45"/>
+<line x1="686" y1="344" x2="706" y2="330" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="682" y="368" font-size="9" fill="#6b7280" font-family="sans-serif">ear</text>
+<circle cx="724" cy="344" r="3" fill="#b07a45"/>
+<line x1="724" y1="344" x2="744" y2="330" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="720" y="368" font-size="9" fill="#6b7280" font-family="sans-serif">ear</text>
+<text x="682" y="384" font-size="9" fill="#6b7280" font-family="sans-serif">主体 sha 268068691d…</text>
+<rect x="14" y="402" width="322" height="108" fill="none" stroke="#e3e6e0"/>
+<text x="22" y="420" font-size="12" fill="#2f8f5b" font-family="sans-serif">爵杯</text>
+<text x="22" y="437" font-size="10" fill="#6b7280" font-family="sans-serif">附件 7 ｜ 流 / 军持口、耳 / 系、耳 / 系、足 / 腿、足 / 腿、足 / 腿、扉棱 / 脊线</text>
+<circle cx="26" cy="464" r="3" fill="#b07a45"/>
+<line x1="26" y1="464" x2="46" y2="450" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="22" y="488" font-size="9" fill="#6b7280" font-family="sans-serif">spou</text>
+<circle cx="64" cy="464" r="3" fill="#b07a45"/>
+<line x1="64" y1="464" x2="84" y2="450" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="60" y="488" font-size="9" fill="#6b7280" font-family="sans-serif">ear</text>
+<circle cx="102" cy="464" r="3" fill="#b07a45"/>
+<line x1="102" y1="464" x2="122" y2="450" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="98" y="488" font-size="9" fill="#6b7280" font-family="sans-serif">ear</text>
+<circle cx="140" cy="464" r="3" fill="#b07a45"/>
+<line x1="140" y1="464" x2="160" y2="450" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="136" y="488" font-size="9" fill="#6b7280" font-family="sans-serif">leg</text>
+<circle cx="178" cy="464" r="3" fill="#b07a45"/>
+<line x1="178" y1="464" x2="198" y2="450" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="174" y="488" font-size="9" fill="#6b7280" font-family="sans-serif">leg</text>
+<circle cx="216" cy="464" r="3" fill="#b07a45"/>
+<line x1="216" y1="464" x2="236" y2="450" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="212" y="488" font-size="9" fill="#6b7280" font-family="sans-serif">leg</text>
+<circle cx="254" cy="464" r="3" fill="#b07a45"/>
+<line x1="254" y1="464" x2="274" y2="450" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="250" y="488" font-size="9" fill="#6b7280" font-family="sans-serif">flan</text>
+<text x="22" y="504" font-size="9" fill="#6b7280" font-family="sans-serif">主体 sha fc8e075e65…</text>
+<rect x="344" y="402" width="322" height="108" fill="none" stroke="#e3e6e0"/>
+<text x="352" y="420" font-size="12" fill="#2f8f5b" font-family="sans-serif">提梁壶</text>
+<text x="352" y="437" font-size="10" fill="#6b7280" font-family="sans-serif">附件 2 ｜ 提梁、流 / 军持口</text>
+<circle cx="356" cy="464" r="3" fill="#b07a45"/>
+<line x1="356" y1="464" x2="376" y2="450" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="352" y="488" font-size="9" fill="#6b7280" font-family="sans-serif">bail</text>
+<circle cx="394" cy="464" r="3" fill="#b07a45"/>
+<line x1="394" y1="464" x2="414" y2="450" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="390" y="488" font-size="9" fill="#6b7280" font-family="sans-serif">spou</text>
+<text x="352" y="504" font-size="9" fill="#6b7280" font-family="sans-serif">主体 sha f45505220e…</text>
+<rect x="674" y="402" width="322" height="108" fill="none" stroke="#e3e6e0"/>
+<text x="682" y="420" font-size="12" fill="#2f8f5b" font-family="sans-serif">出戟觚</text>
+<text x="682" y="437" font-size="10" fill="#6b7280" font-family="sans-serif">附件 4 ｜ 扉棱 / 脊线、扉棱 / 脊线、扉棱 / 脊线、扉棱 / 脊线</text>
+<circle cx="686" cy="464" r="3" fill="#b07a45"/>
+<line x1="686" y1="464" x2="706" y2="450" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="682" y="488" font-size="9" fill="#6b7280" font-family="sans-serif">flan</text>
+<circle cx="724" cy="464" r="3" fill="#b07a45"/>
+<line x1="724" y1="464" x2="744" y2="450" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="720" y="488" font-size="9" fill="#6b7280" font-family="sans-serif">flan</text>
+<circle cx="762" cy="464" r="3" fill="#b07a45"/>
+<line x1="762" y1="464" x2="782" y2="450" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="758" y="488" font-size="9" fill="#6b7280" font-family="sans-serif">flan</text>
+<circle cx="800" cy="464" r="3" fill="#b07a45"/>
+<line x1="800" y1="464" x2="820" y2="450" stroke="#3b6ea8" stroke-width="1.2"/>
+<text x="796" y="488" font-size="9" fill="#6b7280" font-family="sans-serif">flan</text>
+<text x="682" y="504" font-size="9" fill="#6b7280" font-family="sans-serif">主体 sha 347b3107a3…</text>
+</svg>

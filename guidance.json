@@ -1106,6 +1106,22 @@
         "Makefile#mobius",
         "docs/ITERATIONS.md"
       ]
+    },
+    {
+      "id": "G66",
+      "cue": "附件 / 耳把足腿流提梁 / 鼎 / 军持 / 锚定线阵 / 接法",
+      "principle": "带附件的器皿不是「回转主体 + 粘上去的实体」，而是同一套线阵在锚点 (v,θ) 上的不同接法。主体 t=2π·i/seg 等分列一点不改；附件只是骨架路径上再挂同样 t=2π·i/seg_a 的环向等分截面，截面间与环内相邻列连成线段。耳/鋬/足/流/提梁/扉棱的差别是路径与相位，不是几何实体种类；与「圆即线极限」「莫比乌斯相位场」同族，没有曲面、没有焊接面。构件类型与数量必须来自 registry 构件台账逐条归型，不拍脑袋；锚点贴附与纹饰谱上器 (v_arc,θ) 同源，但贴的是线阵骨架不是纹饰线段，锚点距离用主体邻列中位差归一。seg_a 仍由弦高最小列数与 SEG_MIN 下限给出；扉棱类不造管只给脊线。升级不加实体、不伪造兽首饰/扁率/焊接面；台账未渲染的条目如实留台账，不假装全部完成",
+      "operator": "O3_判据有效性",
+      "status": "landed",
+      "landed": [
+        "src/appendage_line.py",
+        "examples/v64/appendage_line.json",
+        "docs/appendage_line.html",
+        "docs/appendage_map.svg",
+        "tests/test_appendage.py",
+        "Makefile#appendage",
+        "docs/ITERATIONS.md"
+      ]
     }
   ]
 }

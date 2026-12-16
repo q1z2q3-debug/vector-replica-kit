@@ -1,0 +1,63 @@
+{
+  "version": "6.4",
+  "kind": "appendage_as_anchored_line_array",
+  "track": "第 63 轮 · 有附件的器皿（耳/手把/脚腿），例如鼎、军持",
+  "claim": "附件 = 线阵的锚定接法：主体 verts 不变，附件由 (v,θ) 锚点与环向等分截面线阵给出，8 类归型来自 registry 构件台账",
+  "reading": "带附件的器皿不是「回转主体 + 粘上去的实体」，而是同一套线阵在锚点 (v,θ) 上的不同接法。主体的 `t=2π·i/seg` 等分列一点不改；附件只是骨架路径上再挂同样 `t=2π·i/seg_a` 的环向等分截面，截面间与环内相邻列连成线段。耳、鋬、足、流、提梁、扉棱的差别是路径与相位，不是几何实体种类——沿用「圆即线极限」与「莫比乌斯相位场」的同一族口径，没有曲面、没有焊接面。",
+  "evidence": {
+    "registry": "examples/v47/forms/registry_v47.json",
+    "registry_cases": 130,
+    "ledger_entries": 45,
+    "type_counts": {
+      "ear": 15,
+      "handle": 8,
+      "leg": 25,
+      "spout": 11,
+      "tube": 2,
+      "flange": 6,
+      "bail": 2,
+      "lid": 8
+    },
+    "declared": "45 条台账逐条归型；本轮只渲染 6 件代表，其余只落台账未渲染，不假装全部完成"
+  },
+  "totals": {
+    "featured_items": 6,
+    "attachments": 21,
+    "types_used": [
+      "bail",
+      "ear",
+      "flange",
+      "leg",
+      "spout"
+    ],
+    "all_chord_ok": true,
+    "all_seam_ok": true,
+    "all_anchor_ok": true,
+    "body_sha_unique": 6
+  },
+  "products": {
+    "page": {
+      "path": "docs/appendage_line.html",
+      "bytes": 3041164,
+      "offline": {
+        "external_refs": 4,
+        "real_external": 0,
+        "ok": true,
+        "bad_examples": [],
+        "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+      }
+    },
+    "svg": {
+      "path": "docs/appendage_map.svg",
+      "bytes": 22339
+    },
+    "data": {
+      "path": "examples/v64/appendage_line.json",
+      "ledger": 45,
+      "items": 6
+    }
+  },
+  "geometry_unchanged": true,
+  "registry_130_untouched": true,
+  "declaration": "只新增锚定线阵层，不改既有几何、不新增器型、不并入 130 registry（主体逐字节未动）、不重跑全量；沿用既有阈值不新造标准；附件是线阵骨架近似，不伪造兽首饰/扁率/扉棱细节/实体焊接；不宣称 UV 已统一、不宣称审美提升"
+}
