@@ -1,0 +1,76 @@
+{
+  "version": "6.6",
+  "kind": "blueprint_vs_line_array_comparison",
+  "track": "第 65 轮 · 拿用户蓝图比对程序线阵",
+  "claim": "图的拓扑语言与程序线阵同构（等分列点+相邻线段、约 30 纬线、不等距粗细、流为锚定接线）；但器型粗细与相位对不上 jingping，二维对齐后更接近盘口/凤首壶族。连接处证的是接法，不是配对声明细节",
+  "reading": "把这张蓝图和程序复算的线框叠在同一坐标系，得到的不是『像不像』的审美判断，是逐项可复算的口径对账：环数、间距谱、展开比、半宽 MAE、流轴角度与截面粗细、连接处度数。图只证象不立规，所以一致的判据我们收下，不一致的如实登记为『图的粗细/相位』，不去改 registry 凑图。",
+  "frozen_image": {
+    "path": "examples/v66/source_blueprint.png",
+    "sha256": "0aaa19ef2e21f221f86f11dba36c75463d781e57580628ff2d2d239347cc4308",
+    "bytes": 131105,
+    "role": "象层基准，只证象不立规"
+  },
+  "totals": {
+    "verdicts": 6,
+    "support": 2,
+    "partial": 2,
+    "unsupported": 1,
+    "rings_vs_rows": "30 / 30（数量对上，间距不等）",
+    "geometry_unchanged": true
+  },
+  "verdicts": [
+    {
+      "id": "V1",
+      "title": "拓扑语言同构",
+      "status": "支持"
+    },
+    {
+      "id": "V2",
+      "title": "粗细是密度，不是笔触",
+      "status": "支持（口径不同）"
+    },
+    {
+      "id": "V3",
+      "title": "器型对不上 jingping",
+      "status": "不支持"
+    },
+    {
+      "id": "V4",
+      "title": "侧流方向对上、锚点与粗细对不上",
+      "status": "部分支持"
+    },
+    {
+      "id": "V5",
+      "title": "连接处证的是接法，不是配对声明细节",
+      "status": "部分支持"
+    },
+    {
+      "id": "V6",
+      "title": "标注不是几何",
+      "status": "口径说明"
+    }
+  ],
+  "products": {
+    "page": {
+      "path": "docs/topology_compare.html",
+      "bytes": 495630,
+      "offline": {
+        "external_refs": 1,
+        "real_external": 0,
+        "ok": true,
+        "bad_examples": [],
+        "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+      }
+    },
+    "overlay": {
+      "path": "docs/topology_compare_overlay.svg",
+      "bytes": 309025
+    },
+    "data": {
+      "path": "examples/v66/comparison.json"
+    }
+  },
+  "geometry_unchanged": true,
+  "registry_130_untouched": true,
+  "declaration": "只做比对与叠加表现层，不改既有几何、不新增器型、不并入或改写 130 registry、不重跑全量；冻结图保留平台标记作证，只证象不立规；沿用既有阈值不新造标准；不伪造实测复原、不宣称 UV 已统一、不宣称审美提升"
+}

@@ -38,10 +38,10 @@ padding:9px 18px;font-size:13px;margin-top:10px}
 ul{padding-left:19px;font-size:13px}
 </style></head><body>
 <h1>自指导推进 · 方案与成果汇报</h1>
-<div class="sub">v4.7 · 生成于 2026-12-16 09:02 · 先出方案与成果，再由你选择 · 无外部依赖</div>
+<div class="sub">v4.7 · 生成于 2026-12-16 09:20 · 先出方案与成果，再由你选择 · 无外部依赖</div>
 <div class="kpis"><div class="kpi"><b>自指导满意度</b><span>1.0000 · 阈值 0.95 · 11 维</span></div>
 <div class="kpi"><b>首次演进</b><span>0.90 → 1.00 · 42 次运行记录</span></div>
-<div class="kpi"><b>引擎校核动作</b><span>48 项 · 全量单测另见 CHANGELOG</span></div>
+<div class="kpi"><b>引擎校核动作</b><span>49 项 · 全量单测另见 CHANGELOG</span></div>
 <div class="kpi"><b>插件自检</b><span>通过 · 2 个独立案例</span></div></div>
 
 <div class="note">
@@ -949,6 +949,32 @@ JSON 键类型不一致致单测假失败，统一字符串键；高亮在少配
 <br><b>如实边界</b>：只做拓扑账与表现层，不改既有几何、不新增器型、
 不并入 130 registry、不重跑全量；沿用既有阈值，不伪造焊接面，
 不宣称 UV 已统一、不宣称审美提升。
+</div>
+
+<h2>第 65 轮 · 拿蓝图比对程序线阵</h2>
+<div class="note">
+冻结蓝底青色拓扑线框蓝图（sha <code>0aaa19ef…</code>），
+与 <code>wire3d.revolve_vertices</code> 复算线框叠在同一坐标系，
+做<b>逐项可复算的口径对账</b>而非审美判断。
+<br><b>图 30 条纬线恰对内核 rows=30</b>，但间距 11–79 px 不等距
+（口颈足密、腹疏）→ 指向曲率加权密度；
+图 r/H=0.2866 / 2πr/H=1.8008，jingping 0.225 / 1.4137，
+半宽 MAE <b>72.17 px</b>（第 55/128）。
+<br><b>最值钱结论</b>：未缩放最优 danliu 35.55；
+(k,dv) 对齐后最优 <b>pankou 13.08（k=1.28, dv=0.03）</b>、
+次优 fengshou 15.0，jingping 对齐到 25.30 —— 
+<b>差在粗细与相位，不是形制种类，不去改 registry 凑图</b>。
+侧流倾竖 31.36°、rise 0.238H、9 环；与 v64 规格方向吻合但
+锚点高 0.12v、截面粗约 1.7×。肩部证的是 T 型接法，
+<b>不能据此宣称「无共享节点」被证实</b>。
+<br>6 项判据 <b>2 支持 / 2 部分支持 / 1 不支持 / 1 口径说明</b>；
+<a href="topology_compare.html">可切层叠加比对页</a>、
+<a href="topology_compare_overlay.svg">叠加 SVG</a>。
+<br><b>自查 B155–B158</b>：gitignore 放行链、渲染字典键误用、
+内联 SVG 的 XML 声明、裸 open 警告。
+<br><b>如实边界</b>：图只证象不立规、2D 图纸非 3D 网格数据；
+只做比对与表现层，不改几何、不改 registry、不重跑全量；
+沿用既有阈值，不宣称 UV 已统一、不宣称审美提升。
 </div>
 
 <h2>待你决定：下一步走哪条</h2>

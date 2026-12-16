@@ -1169,6 +1169,23 @@
       ],
       "landed_asset": "src/junction_topology.py",
       "verification": "tests/test_junction.py + make junction"
+    },
+    {
+      "id": "M41",
+      "name": "蓝图与程序线阵口径对账",
+      "kind": "meta",
+      "trigger": "比对用户图纸 / 蓝图 / 线框截图 / 半宽 MAE / 环间距谱",
+      "solves": "topology_compare.py 冻结基准图、量取环数与不等距间距谱、与 128 个 profile 逐 v 半宽 MAE 及 (k,dv) 二维对齐，输出可切层叠加 SVG 与单文件比对页，不改几何",
+      "tools": [
+        "src/topology_compare.py"
+      ],
+      "outputs": [
+        "examples/v66/comparison.json",
+        "docs/topology_compare.html",
+        "docs/topology_compare_overlay.svg"
+      ],
+      "landed_asset": "src/topology_compare.py",
+      "verification": "tests/test_compare.py + make compare"
     }
   ]
 }

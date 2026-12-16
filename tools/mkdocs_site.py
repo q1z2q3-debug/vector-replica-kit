@@ -143,6 +143,7 @@ def index_html(n: int, families: int) -> str:
 <a href="mobius_line.html"><b>莫比乌斯 · 线阵相位场</b></a>
 <a href="appendage_line.html"><b>附件即接法 · 鼎与军持</b></a>
 <a href="junction_topology.html"><b>连接处 · 拓扑线框</b></a>
+<a href="topology_compare.html"><b>蓝图比对 · 图 vs 程序线阵</b></a>
 <a href="independent.html"><b>独立件轨 · INDEP-01</b></a>
 <a href="engineering_v51_print.html"><b>打印校核册 v5.2</b></a>
 <a href="forms_v47.html">130 器型谱</a>
@@ -179,6 +180,14 @@ def index_html(n: int, families: int) -> str:
 灰椭圆按草图补成 <b>逐点 z=sqrt(r(y)²−x²) 真贴曲面的贴附 patch（不是挖孔）</b>、
 双杯并置为同一份 verts 的两个实例；各自 sha256 可复算，
 外壳 verts 一字不动，八件器物其余槽位留空不虚构。</p>
+<p style="font-size:13px;margin:6px 0"><b>蓝图与程序线阵比对（第 65 轮）</b>：
+拿一张蓝底青色拓扑线框图与程序复算线框叠在同一坐标系，
+<a href="topology_compare.html">逐项对账环数、间距谱、展开比、半宽 MAE、流轴与连接处</a>。
+图<b>30 条纬线</b>恰对内核 rows=30，但间距 11–79 px 不等距（曲率加权密度）；
+图 r/H=0.2866 / 2πr/H=1.8008，jingping 0.225 / 1.4137，
+半宽 MAE 72.17 px（第 55/128）；(k,dv) 对齐后 pankou 13.08。
+结论：<b>拓扑语言同构，差在粗细与相位，不改 registry 凑图</b>；
+6 项判据 2 支持 / 2 部分支持 / 1 不支持。</p>
 <p style="font-size:13px;margin:6px 0"><b>连接处是拓扑线框（第 64 轮）</b>：
 接住「连接处实际上是拓扑线框」——<a href="junction_topology.html">连接处不是焊缝，是边接法与锚点配对</a>。
 几何层只有等分列点与相邻线段，所以「接上」只能是边的接法：

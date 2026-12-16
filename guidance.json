@@ -1138,6 +1138,23 @@
         "Makefile#junction",
         "docs/ITERATIONS.md"
       ]
+    },
+    {
+      "id": "G68",
+      "cue": "蓝图比对 / 图纸 vs 程序线阵 / 半宽MAE / 环间距谱 / 径向缩放与相位 / 不去改registry凑图",
+      "principle": "用户图只证象不立规，比对必须是逐项可复算的口径对账，不是『像不像』的审美判断。冻结基准图留平台标记作证，在同一坐标系叠加程序复算线框（不改一个点）；量环数、间距谱、r/H、2πr/H、流轴角度与截面粗细，再与 registry 逐 v 半宽 MAE 及 (径向缩放 k, 相位 dv) 二维对齐基线比较。k 对应粗细、dv 对应相位：若对齐后 MAE 大幅下降，说明差在粗细与相位而非形制种类，不去改 registry 凑图。纬线数与 rows 相等只证数量口径，间距不等则指向曲率加权密度；图纸标注（高度数字、中心虚线、节点圆点）是象层不是几何读数。连接处图里视觉连续衔接不能拿来宣称『无共享节点』被证实，只登记同构的接法读数。沿用既有阈值，不伪造实测复原",
+      "operator": "O3_判据有效性",
+      "status": "landed",
+      "landed": [
+        "src/topology_compare.py",
+        "examples/v66/comparison.json",
+        "examples/v66/source_blueprint.png",
+        "docs/topology_compare.html",
+        "docs/topology_compare_overlay.svg",
+        "tests/test_compare.py",
+        "Makefile#compare",
+        "docs/ITERATIONS.md"
+      ]
     }
   ]
 }

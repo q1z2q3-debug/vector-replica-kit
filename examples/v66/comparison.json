@@ -1,0 +1,361 @@
+{
+  "version": "6.6",
+  "kind": "blueprint_vs_line_array_comparison",
+  "track": "第 65 轮 · 拿用户蓝图比对程序线阵",
+  "claim": "图的拓扑语言与程序线阵同构（等分列点+相邻线段、约 30 纬线、不等距粗细、流为锚定接线）；但器型粗细与相位对不上 jingping，二维对齐后更接近盘口/凤首壶族。连接处证的是接法，不是配对声明细节",
+  "reading": "把这张蓝图和程序复算的线框叠在同一坐标系，得到的不是『像不像』的审美判断，是逐项可复算的口径对账：环数、间距谱、展开比、半宽 MAE、流轴角度与截面粗细、连接处度数。图只证象不立规，所以一致的判据我们收下，不一致的如实登记为『图的粗细/相位』，不去改 registry 凑图。",
+  "method": {
+    "mask": "(G>110)&(R<200)，蓝底青线",
+    "frame": "cx=690 / y0=259 / y1=1543 / Hpx=1284（口沿至足底）",
+    "contour": "逐 4px 取右半轮廓、中值平滑、排除标注水平线",
+    "rings": "横向笔画自适应阈值 max(18, 0.10×2r)",
+    "spout": "局部重心最小二乘拟合轴 + 沿轴垂直扫描",
+    "match": "128 个 profile 逐 v 半宽 MAE + (k,dv) 二维对齐基线",
+    "sources": [
+      "/data/workspace/vector-replica-kit/examples/v47/forms/registry_v47.json",
+      "/data/workspace/vector-replica-kit/examples/v64/appendage_line.json",
+      "/data/workspace/vector-replica-kit/examples/v65/junction_topology.json"
+    ]
+  },
+  "readings": {
+    "image": {
+      "w": 1328,
+      "h": 1776,
+      "sha256": "0aaa19ef2e21f221f86f11dba36c75463d781e57580628ff2d2d239347cc4308",
+      "bytes": 131105,
+      "mark": "元宝 AI生成（右下角）",
+      "annotation": {
+        "right_height": "20",
+        "bottom": "0",
+        "center_axis_x": 690
+      },
+      "role": "象层图纸，只证象不立规；非 3D 网格数据"
+    },
+    "frame": {
+      "cx": 690,
+      "y0": 259,
+      "y1": 1543,
+      "height_px": 1284,
+      "scale_px_per_world": 1.284
+    },
+    "body": {
+      "max_half_width_px": 368,
+      "r_over_H": 0.2866,
+      "unroll_ratio_2pir_over_H": 1.8008,
+      "contour_samples": 320
+    },
+    "rings": {
+      "count": 30,
+      "y": [
+        277,
+        340,
+        390,
+        419,
+        459,
+        508,
+        559,
+        600,
+        615,
+        648,
+        670,
+        717,
+        728,
+        748,
+        771,
+        811,
+        866,
+        931,
+        1007,
+        1086,
+        1162,
+        1228,
+        1285,
+        1336,
+        1381,
+        1419,
+        1439,
+        1464,
+        1485,
+        1526
+      ],
+      "gap_min": 11,
+      "gap_median": 41,
+      "gap_max": 79,
+      "neck_gaps": [
+        63,
+        50,
+        29,
+        40,
+        49,
+        51,
+        41,
+        15,
+        33,
+        22,
+        47
+      ],
+      "belly_gaps": [
+        11,
+        20,
+        23,
+        40,
+        55,
+        65,
+        76,
+        79,
+        76,
+        66,
+        57,
+        51,
+        45,
+        38
+      ],
+      "judge": "横向笔画自适应检测；间距不等 → 曲率加权密度"
+    },
+    "meridians_visible": 20,
+    "spout": {
+      "axis_slope_dx_dy": 0.6095,
+      "tilt_deg_from_vertical": 31.36,
+      "tip_px": [
+        226.0,
+        545
+      ],
+      "tip_radius_over_H": 0.0319,
+      "rise_over_H": 0.2375,
+      "out_over_H": 0.3614,
+      "anchor_v_approx": 0.4213,
+      "cross_rings": 9,
+      "cross_ring_positions_px": [
+        5.0,
+        34.0,
+        70.0,
+        116.0,
+        167.0,
+        219.0,
+        271.0,
+        296.0,
+        307.0
+      ],
+      "cross_ring_gap_px": {
+        "min": 11.0,
+        "median": 41.0,
+        "max": 52.0
+      },
+      "visible_longitudinal_lines": 5,
+      "judge": "局部重心拟合轴 + 沿轴垂直扫描；象层读数非实测"
+    }
+  },
+  "registry": {
+    "profiled_cases": 128,
+    "unscaled_top": [
+      {
+        "mae_px": 35.55,
+        "key": "danliu",
+        "title": "六棱胆瓶",
+        "unroll_ratio": null,
+        "rmax": 0.2738
+      },
+      {
+        "mae_px": 36.13,
+        "key": "zhuanxin",
+        "title": "转心瓶",
+        "unroll_ratio": 1.508,
+        "rmax": 0.2393
+      },
+      {
+        "mae_px": 36.26,
+        "key": "tiliang",
+        "title": "提梁壶",
+        "unroll_ratio": 1.5394,
+        "rmax": 0.2439
+      },
+      {
+        "mae_px": 36.93,
+        "key": "ganlan",
+        "title": "橄榄瓶",
+        "unroll_ratio": null,
+        "rmax": 0.2852
+      },
+      {
+        "mae_px": 36.99,
+        "key": "pingguo",
+        "title": "苹果尊",
+        "unroll_ratio": 1.7467,
+        "rmax": 0.2773
+      },
+      {
+        "mae_px": 37.62,
+        "key": "xigua",
+        "title": "西瓜罐",
+        "unroll_ratio": 1.7279,
+        "rmax": 0.2737
+      },
+      {
+        "mae_px": 37.77,
+        "key": "baofu",
+        "title": "包袱瓶",
+        "unroll_ratio": 1.4954,
+        "rmax": 0.2378
+      },
+      {
+        "mae_px": 38.28,
+        "key": "juban",
+        "title": "菊瓣瓶",
+        "unroll_ratio": 1.4954,
+        "rmax": 0.2376
+      }
+    ],
+    "jingping_rank": 55,
+    "jingping_mae_px": 72.17,
+    "aligned_top": [
+      {
+        "mae_px": 13.08,
+        "key": "pankou",
+        "title": "盘口瓶",
+        "radial_k": 1.28,
+        "v_shift": 0.03
+      },
+      {
+        "mae_px": 15.0,
+        "key": "fengshou",
+        "title": "凤首壶",
+        "radial_k": 1.28,
+        "v_shift": 0.04
+      },
+      {
+        "mae_px": 16.87,
+        "key": "guanyin_c",
+        "title": "观音瓶 / 观音尊",
+        "radial_k": 1.2,
+        "v_shift": -0.09
+      },
+      {
+        "mae_px": 17.24,
+        "key": "xianwen",
+        "title": "弦纹瓶",
+        "radial_k": 1.28,
+        "v_shift": 0.06
+      },
+      {
+        "mae_px": 18.5,
+        "key": "baofu",
+        "title": "包袱瓶",
+        "radial_k": 1.2,
+        "v_shift": 0.0
+      },
+      {
+        "mae_px": 19.07,
+        "key": "longshou",
+        "title": "龙首壶",
+        "radial_k": 1.24,
+        "v_shift": 0.03
+      }
+    ],
+    "jingping_aligned": {
+      "mae_px": 24.4,
+      "radial_k": 1.32,
+      "v_shift": 0.08
+    },
+    "judge": "半宽 MAE 与 (径向缩放 k, 相位 dv) 二维对齐；k 对应『粗细』、dv 对应『相位』，不改任何 registry 数据"
+  },
+  "program": {
+    "kernel": {
+      "H": 1000.0,
+      "rows": 30,
+      "seg": 48,
+      "profile_points": 30,
+      "body_sha256_verts": "4f95fcd864685b3b49b2abca3c2ff7e27c2ffac615448ecb206879a045badcf5"
+    },
+    "jingping": {
+      "unroll_ratio": 1.4137,
+      "rmax": 0.225,
+      "source_note": "唐至宋佛教净瓶 · 军持 ｜ 形制第三批补谱 · 展开比 1.4137 · 画幅 1449 ｜ 肩部侧流（军持口）为附加构件，本链只立回转主体"
+    },
+    "spout_spec": {
+      "v0": 0.3,
+      "out": 0.42,
+      "rise": 0.2,
+      "r_a": 0.052,
+      "shape": "up",
+      "ridge": false
+    },
+    "attachment": {
+      "path_points": 12,
+      "seg_a": 48,
+      "chord": 0.111336,
+      "seam_ratio": 1.0,
+      "anchor_ratio": 0.0996,
+      "r_a": 0.052
+    },
+    "junction": {
+      "pairs": 1,
+      "body_boundary_edges": 1056,
+      "degree_hist": {
+        "1": 24,
+        "2": 336,
+        "3": 24,
+        "4": 336
+      },
+      "paired_adds_no_edge": true
+    },
+    "criteria": {
+      "CHORD_TOL": 0.6,
+      "SEG_MIN": 48,
+      "anchor_tol": 1.21,
+      "seam_band": "0.68–1.21"
+    }
+  },
+  "verdicts": [
+    {
+      "id": "V1",
+      "title": "拓扑语言同构",
+      "status": "支持",
+      "evidence": "四边经纬网 + 节点圆点 = 等分列点与相邻线段；纬线 30 条 ≈ 内核 rows=30；口沿/足部环向闭合可见，无面、无着色。",
+      "reading": "与门户『几何交给程序（等分、闭合、相位）』同族"
+    },
+    {
+      "id": "V2",
+      "title": "粗细是密度，不是笔触",
+      "status": "支持（口径不同）",
+      "evidence": "纬线间距 11–79 px（中位 41），口颈足密、腹疏；流上 9 环间距 11.0–52.0 px。",
+      "reading": "对应 v59 曲率加权 v 行密度，而非 registry 等距 30 行；我们的『四层解耦粗细』同构，但主链器型仍用 uniform 30"
+    },
+    {
+      "id": "V3",
+      "title": "器型对不上 jingping",
+      "status": "不支持",
+      "evidence": "图 r/H=0.2866、2πr/H=1.8008；jingping rmax=0.2250、展开比 1.4137；半宽 MAE 72.17 px（排名 55/128）。未缩放最优 danliu 35.55 px；(k,dv) 对齐后最优 pankou 13.08 px，jingping 对齐到 24.40 px。",
+      "reading": "差在粗细 k≈1.28 与相位 dv≈0.03，不是形制种类；图更接近盘口/凤首壶族，不是军持口径。不去改 registry 凑图"
+    },
+    {
+      "id": "V4",
+      "title": "侧流方向对上、锚点与粗细对不上",
+      "status": "部分支持",
+      "evidence": "图：倾竖 31.36°、rise 0.237H、out 0.361H、锚点 v≈0.421、口半径 0.0319H、9 环 / 5 可见经线；程序：v0=0.30、rise=0.20、out=0.42、r_a=0.052、K_PATH=12、seg_a=48。",
+      "reading": "rise 与 out 量级吻合；锚点高约 0.12v、截面粗约 1.7×，图是同族低分辨率象层"
+    },
+    {
+      "id": "V5",
+      "title": "连接处证的是接法，不是配对声明细节",
+      "status": "部分支持",
+      "evidence": "肩部流的经线终止在主体纬线上，呈 T 型接法/度数变化，没有布尔并集面；程序侧 1 配对、主体边界边 1056、度数分布 {'1': 24, '2': 336, '3': 24, '4': 336}、配对不新增边=True。",
+      "reading": "与上一轮『连接处=度数+边界边+配对』同构；但图里网格视觉连续衔接，不能据此宣称我们的『无共享节点』被证实，如实登记"
+    },
+    {
+      "id": "V6",
+      "title": "标注不是几何",
+      "status": "口径说明",
+      "evidence": "右侧高度标注 20、底部 0、中心虚线 x=690 均为图纸尺寸层；程序用 H=1000 统一器高、展开比 2πr/H。",
+      "reading": "同构但非同一单位，不拿标注当剖面读数"
+    }
+  ],
+  "totals": {
+    "verdicts": 6,
+    "support": 2,
+    "partial": 2,
+    "unsupported": 1,
+    "rings_vs_rows": "30 / 30（数量对上，间距不等）",
+    "geometry_unchanged": true
+  },
+  "declaration": "只做比对与叠加表现层，不改既有几何、不新增器型、不并入或改写 130 registry、不重跑全量；冻结图保留平台标记作证，只证象不立规；沿用既有阈值不新造标准；不伪造实测复原、不宣称 UV 已统一、不宣称审美提升"
+}
