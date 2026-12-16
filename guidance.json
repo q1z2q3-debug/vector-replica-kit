@@ -1090,6 +1090,22 @@
         "Makefile#circle-limit",
         "docs/ITERATIONS.md"
       ]
+    },
+    {
+      "id": "G65",
+      "cue": "不规则器皿 / 莫比乌斯 / 相位场 / 单侧单边 / 参数连续拓扑跃迁",
+      "principle": "不规则不是另一类几何，是线的相位场在变。圆是线阵密度过阈后的视觉命名；莫比乌斯是让 φ(t)=twist·t/2 随环向漂移，走完一圈累积 π，第 j 行接上第 rows−1−j 行。同一个线阵函数、同一份顶点，只改相位场系数就从双侧双边界跃迁到单侧单边界——不产生新实体，只是接法变了。连续谱里参数连续、拓扑只在 φ 累积 π 的整数倍时跃迁，中间档是相图不是成品。接缝比 ≈1 是线的相位连续：半扭转下配对必须换成 j↔rows−1−j，这是同一判据在相位场下的正确配对，不是放宽阈值；接缝质量随 seg 增大趋近 1。密度仍由既有弦高最小列数与近方网格目标共同决定，不由「形状特别」拍脑袋。单侧曲面不可单值零畸变展开，标「不适用 / 双覆盖」不伪造画幅。升级不加曲面、不加实体、不堆精度，只改相位场与线的接法",
+      "operator": "O3_判据有效性",
+      "status": "landed",
+      "landed": [
+        "src/mobius_line.py",
+        "examples/v63/mobius_line.json",
+        "docs/mobius_line.html",
+        "docs/mobius_phase.svg",
+        "tests/test_mobius.py",
+        "Makefile#mobius",
+        "docs/ITERATIONS.md"
+      ]
     }
   ]
 }

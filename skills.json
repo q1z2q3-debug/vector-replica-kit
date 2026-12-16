@@ -1118,6 +1118,23 @@
       ],
       "landed_asset": "src/circle_limit.py",
       "verification": "tests/test_circle_limit.py + make circle-limit"
+    },
+    {
+      "id": "M38",
+      "name": "线阵相位场与单侧器判定",
+      "kind": "meta",
+      "trigger": "不规则器皿 / 莫比乌斯 / 单侧单边 / 接缝配对",
+      "solves": "mobius_line.py 以 φ(t)=twist·t/2 半扭转生成线阵，用边界图连通分量、法向点积、扭转配对接缝比机器判定单侧单边；5 档相位谱证参数连续与拓扑跃迁",
+      "tools": [
+        "src/mobius_line.py"
+      ],
+      "outputs": [
+        "examples/v63/mobius_line.json",
+        "docs/mobius_line.html",
+        "docs/mobius_phase.svg"
+      ],
+      "landed_asset": "src/mobius_line.py",
+      "verification": "tests/test_mobius.py + make mobius"
     }
   ]
 }

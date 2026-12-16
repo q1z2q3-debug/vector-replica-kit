@@ -1,0 +1,73 @@
+{
+  "version": "6.3",
+  "kind": "mobius_as_line_phase_field",
+  "track": "第 62 轮 · 不规则器皿同样是线的多样变化，设计莫比乌斯环",
+  "claim": "不规则器皿同样是线的多样变化：莫比乌斯 = 线阵相位场半扭转，单侧单边由接法给出，非曲面实体",
+  "reading": "不规则不是另一类几何，是线的相位场在变。圆是线阵密度过阈后的视觉命名；莫比乌斯是让 `φ(t)=twist·t/2` 随环向漂移，走完一圈累积 π，于是第 j 行接上第 rows−1−j 行。同一个 `revolve_vertices` 式线阵函数、同一份顶点，只改相位场系数就从双侧双边界跃迁到单侧单边界——没有产生新实体，只是线的接法变了。连续谱里参数连续、拓扑却只在 φ 累积 π 时跃迁，这是「线的多样变化」最硬的一证。",
+  "seg_decision": {
+    "seg": 184,
+    "seg_star_circle": 64,
+    "seg_near_square": 184,
+    "extra_cols": 120,
+    "chord": 0.069962,
+    "chord_tol": 0.6,
+    "r_eff": 480.0,
+    "row_pitch": 11.0345,
+    "arc_pitch": 10.9273,
+    "aspect_arc_over_row": 0.9903,
+    "near_square": true,
+    "rule": "seg = max( seg_star(弦高), seg_近方 )；两者均沿用既有判据",
+    "note": "多出的列是为近方网格，不是为「更圆」；与第 61 轮 19 件逐件复算结论同源"
+  },
+  "compare": {
+    "ordinary_loop": {
+      "twist": 0.0,
+      "boundary_loops": 2,
+      "seam_ratio": 1.0,
+      "normal_dot": 1.0
+    },
+    "mobius": {
+      "twist": 1.0,
+      "boundary_loops": 1,
+      "seam_ratio": 1.021,
+      "normal_dot": -0.9999
+    },
+    "single_variable_ok": true
+  },
+  "upvessel": {
+    "unwrap_ratio": null,
+    "zero_distortion_canvas": null,
+    "status": "不适用",
+    "reason": "单侧曲面不可单值零畸变展开；与 2 件实测轨同纪律，标注不适用而不伪造画幅",
+    "double_cover_canvas": {
+      "length_px": 4096,
+      "height_px": 326,
+      "note": "仅作双覆盖读数（走两圈回原侧），不是单值 UV、不进接缝/画幅判据"
+    }
+  },
+  "products": {
+    "page": {
+      "path": "docs/mobius_line.html",
+      "bytes": 3887031,
+      "offline": {
+        "external_refs": 4,
+        "real_external": 0,
+        "ok": true,
+        "bad_examples": [],
+        "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+      }
+    },
+    "svg": {
+      "path": "docs/mobius_phase.svg",
+      "bytes": 16316,
+      "steps": 5
+    },
+    "data": {
+      "path": "examples/v63/mobius_line.json",
+      "steps": 5
+    }
+  },
+  "geometry_unchanged": true,
+  "registry_130_untouched": true,
+  "declaration": "只新增一个相位场样例，不改既有几何、不新增器型、不并入 130 registry、不重跑全量；沿用既有阈值不新造标准；单侧不可单值展开如实标不适用；不宣称审美提升"
+}

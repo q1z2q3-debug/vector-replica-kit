@@ -140,6 +140,7 @@ def index_html(n: int, families: int) -> str:
 <a href="deer_upgrade.html"><b>设计升级 · 一型六相</b></a>
 <a href="progress.html"><b>目前进度 · 状态快照</b></a>
 <a href="circle_limit.html"><b>圆即线极限 · 判据拆分</b></a>
+<a href="mobius_line.html"><b>莫比乌斯 · 线阵相位场</b></a>
 <a href="independent.html"><b>独立件轨 · INDEP-01</b></a>
 <a href="engineering_v51_print.html"><b>打印校核册 v5.2</b></a>
 <a href="forms_v47.html">130 器型谱</a>
@@ -176,6 +177,13 @@ def index_html(n: int, families: int) -> str:
 灰椭圆按草图补成 <b>逐点 z=sqrt(r(y)²−x²) 真贴曲面的贴附 patch（不是挖孔）</b>、
 双杯并置为同一份 verts 的两个实例；各自 sha256 可复算，
 外壳 verts 一字不动，八件器物其余槽位留空不虚构。</p>
+<p style="font-size:13px;margin:6px 0"><b>莫比乌斯线阵（第 62 轮）</b>：
+接住「不规则器皿同样也是线的多样变化」——<a href="mobius_line.html">莫比乌斯环</a>
+不是扭过的曲面实体，而是线阵的<b>相位场</b> <code>φ(t)=twist·t/2</code>：
+同一份 30×184 顶点、只改 twist，就从双侧双边界跃迁为单侧单边界
+（边界环 2→1、法向 +1.00→−1.00、接缝比 1.000→1.021）。
+seg 仍由上一轮拆开的弦高与近方网格两把尺给出，多出的 120 列
+仍是为近方、不是为「更扭」。单侧曲面不可单值展开，如实标「不适用」。</p>
 <p style="font-size:13px;margin:6px 0"><b>圆即线极限（第 61 轮）</b>：
 采用「圆就是线的极致状态下的视觉效果」——几何层只有等分列点与线段，
 圆是线阵越过弦高阈值后的视觉命名；把一直被混叫「颗粒度」的

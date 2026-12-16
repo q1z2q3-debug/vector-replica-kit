@@ -1,0 +1,278 @@
+{
+  "version": "6.3",
+  "kind": "mobius_as_line_phase_field",
+  "claim": "不规则器皿同样是线的多样变化：莫比乌斯 = 线阵相位场半扭转，单侧单边由接法给出，非曲面实体",
+  "reading": "不规则不是另一类几何，是线的相位场在变。圆是线阵密度过阈后的视觉命名；莫比乌斯是让 `φ(t)=twist·t/2` 随环向漂移，走完一圈累积 π，于是第 j 行接上第 rows−1−j 行。同一个 `revolve_vertices` 式线阵函数、同一份顶点，只改相位场系数就从双侧双边界跃迁到单侧单边界——没有产生新实体，只是线的接法变了。连续谱里参数连续、拓扑却只在 φ 累积 π 时跃迁，这是「线的多样变化」最硬的一证。",
+  "geometry_layer": {
+    "source": "src/mobius_line.py#line_array",
+    "only": "t=2π·i/seg 的等分列点 + u=j/(rows−1)−0.5 的行 + φ(t)=twist·t/2 相位场；相邻列/行连成线段",
+    "formula": "rr=R+u·W·cosφ；V=[rr·sin t, u·W·sinφ, rr·cos t]",
+    "no_surface_entity": true,
+    "no_new_vertex_type": true,
+    "single_variable": "只改 twist（相位场系数），其余逐点同源"
+  },
+  "world": {
+    "R": 320.0,
+    "W": 320.0,
+    "rows": 30,
+    "r_eff": 480.0,
+    "H": 1000,
+    "seg": 184
+  },
+  "criteria": {
+    "circle_condition": "r_eff(1−cos(π/seg)) ≤ 0.60（circle_limit）",
+    "line_structure": "arc_pitch/row_pitch ≈ 1（deer_lod 近方网格）",
+    "closure_condition": "首末列差 ÷ 邻列中位差 ≈ 1；twist=1 时配对换为 j↔rows−1−j",
+    "topology": "边界图连通分量数（单边）/ 法向点积（单侧）/ 相位累积（半扭转）",
+    "note": "沿用既有 CHORD_TOL / SEG_MIN / SEG_MAX / SQUARE_TOL / 接缝比区间；不新造阈值"
+  },
+  "seg_decision": {
+    "seg": 184,
+    "seg_star_circle": 64,
+    "seg_near_square": 184,
+    "extra_cols": 120,
+    "chord": 0.069962,
+    "chord_tol": 0.6,
+    "r_eff": 480.0,
+    "row_pitch": 11.0345,
+    "arc_pitch": 10.9273,
+    "aspect_arc_over_row": 0.9903,
+    "near_square": true,
+    "rule": "seg = max( seg_star(弦高), seg_近方 )；两者均沿用既有判据",
+    "note": "多出的列是为近方网格，不是为「更圆」；与第 61 轮 19 件逐件复算结论同源"
+  },
+  "twist_steps": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "steps": [
+    {
+      "twist": 0.0,
+      "phase_accum": 0.0,
+      "phase_accum_label": "0（无扭转）",
+      "closed_line_array": true,
+      "seam": {
+        "pairing": "j↔j（普通同侧）",
+        "first_last_col_diff": 62.4571,
+        "median_neighbor_col_diff": 62.4571,
+        "seam_ratio": 1.0,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）",
+        "twist": 0.0
+      },
+      "boundary": {
+        "boundary_loops": 2,
+        "boundary_edge_nodes": 368,
+        "nodes_per_loop": 184,
+        "single_boundary": false,
+        "odd_half_twist": false,
+        "judge": "边界图 (edge_id,i) 的连通分量数；半扭转交叉接缝"
+      },
+      "normal": {
+        "normal_dot_start_end": 1.0,
+        "end_pair_row": 15,
+        "orientation_reversing": false,
+        "one_sided": false,
+        "judge": "∂X/∂t × ∂X/∂u 在中线走一圈后的点积；<−0.5 判翻转"
+      },
+      "lat_edges": 2760,
+      "lon_edges": 2668,
+      "vertices": 5520,
+      "sha256_verts": "6260691cdda0f18442db94f7d2aa0b77d89e7aef31275f69136bee419ce863f8",
+      "chord": 0.069962,
+      "aspect": 0.9903
+    },
+    {
+      "twist": 0.25,
+      "phase_accum": 0.785398,
+      "phase_accum_label": "0.12·π",
+      "closed_line_array": false,
+      "seam": {
+        "pairing": "j↔j（普通同侧）",
+        "first_last_col_diff": 403.0676,
+        "median_neighbor_col_diff": 62.1259,
+        "seam_ratio": 6.4879,
+        "closed": false,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）",
+        "twist": 0.25
+      },
+      "boundary": {
+        "boundary_loops": 2,
+        "boundary_edge_nodes": 368,
+        "nodes_per_loop": 184,
+        "single_boundary": false,
+        "odd_half_twist": false,
+        "judge": "边界图 (edge_id,i) 的连通分量数；半扭转交叉接缝"
+      },
+      "normal": {
+        "normal_dot_start_end": 0.7101,
+        "end_pair_row": 15,
+        "orientation_reversing": false,
+        "one_sided": false,
+        "judge": "∂X/∂t × ∂X/∂u 在中线走一圈后的点积；<−0.5 判翻转"
+      },
+      "lat_edges": 2760,
+      "lon_edges": 2668,
+      "vertices": 5520,
+      "sha256_verts": "163e9aa753056759e7d517bd7c11062ba185452b9e2ee47d69c9ff068c5ce8fe",
+      "chord": 0.069962,
+      "aspect": 0.9903
+    },
+    {
+      "twist": 0.5,
+      "phase_accum": 1.570796,
+      "phase_accum_label": "π/2（半程）",
+      "closed_line_array": false,
+      "seam": {
+        "pairing": "j↔j（普通同侧）",
+        "first_last_col_diff": 739.0687,
+        "median_neighbor_col_diff": 61.3404,
+        "seam_ratio": 12.0486,
+        "closed": false,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）",
+        "twist": 0.5
+      },
+      "boundary": {
+        "boundary_loops": 2,
+        "boundary_edge_nodes": 368,
+        "nodes_per_loop": 184,
+        "single_boundary": false,
+        "odd_half_twist": false,
+        "judge": "边界图 (edge_id,i) 的连通分量数；半扭转交叉接缝"
+      },
+      "normal": {
+        "normal_dot_start_end": 0.0084,
+        "end_pair_row": 15,
+        "orientation_reversing": false,
+        "one_sided": false,
+        "judge": "∂X/∂t × ∂X/∂u 在中线走一圈后的点积；<−0.5 判翻转"
+      },
+      "lat_edges": 2760,
+      "lon_edges": 2668,
+      "vertices": 5520,
+      "sha256_verts": "bd650dcb11f6459e6bf5999fa5d7e691cd3bd9f609356bb3bcb0a24cfa3ce23f",
+      "chord": 0.069962,
+      "aspect": 0.9903
+    },
+    {
+      "twist": 0.75,
+      "phase_accum": 2.356194,
+      "phase_accum_label": "0.38·π",
+      "closed_line_array": false,
+      "seam": {
+        "pairing": "j↔j（普通同侧）",
+        "first_last_col_diff": 965.7582,
+        "median_neighbor_col_diff": 61.0289,
+        "seam_ratio": 15.8246,
+        "closed": false,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）",
+        "twist": 0.75
+      },
+      "boundary": {
+        "boundary_loops": 2,
+        "boundary_edge_nodes": 368,
+        "nodes_per_loop": 184,
+        "single_boundary": false,
+        "odd_half_twist": false,
+        "judge": "边界图 (edge_id,i) 的连通分量数；半扭转交叉接缝"
+      },
+      "normal": {
+        "normal_dot_start_end": -0.6981,
+        "end_pair_row": 15,
+        "orientation_reversing": true,
+        "one_sided": true,
+        "judge": "∂X/∂t × ∂X/∂u 在中线走一圈后的点积；<−0.5 判翻转"
+      },
+      "lat_edges": 2760,
+      "lon_edges": 2668,
+      "vertices": 5520,
+      "sha256_verts": "027cbd435b964e939871b0112a09a5f500cfef9fd82150d072ef4162586cdf48",
+      "chord": 0.069962,
+      "aspect": 0.9903
+    },
+    {
+      "twist": 1.0,
+      "phase_accum": 3.141593,
+      "phase_accum_label": "π（半扭转）",
+      "closed_line_array": true,
+      "seam": {
+        "pairing": "j↔rows−1−j（半扭转交叉）",
+        "first_last_col_diff": 63.0921,
+        "median_neighbor_col_diff": 61.793,
+        "seam_ratio": 1.021,
+        "closed": true,
+        "judge": "首末列差 ÷ 邻列中位差（仓库口径；1 附近即与普通相邻列无异）",
+        "twist": 1.0
+      },
+      "boundary": {
+        "boundary_loops": 1,
+        "boundary_edge_nodes": 368,
+        "nodes_per_loop": 368,
+        "single_boundary": true,
+        "odd_half_twist": true,
+        "judge": "边界图 (edge_id,i) 的连通分量数；半扭转交叉接缝"
+      },
+      "normal": {
+        "normal_dot_start_end": -0.9999,
+        "end_pair_row": 14,
+        "orientation_reversing": true,
+        "one_sided": true,
+        "judge": "∂X/∂t × ∂X/∂u 在中线走一圈后的点积；<−0.5 判翻转"
+      },
+      "lat_edges": 2760,
+      "lon_edges": 2668,
+      "vertices": 5520,
+      "sha256_verts": "ace312357f9bdd86367c5237a0c1e67bcb55bde652094cb29479296ec72ec6d7",
+      "chord": 0.069962,
+      "aspect": 0.9903
+    }
+  ],
+  "compare": {
+    "ordinary_loop": {
+      "twist": 0.0,
+      "boundary_loops": 2,
+      "seam_ratio": 1.0,
+      "normal_dot": 1.0
+    },
+    "mobius": {
+      "twist": 1.0,
+      "boundary_loops": 1,
+      "seam_ratio": 1.021,
+      "normal_dot": -0.9999
+    },
+    "single_variable_ok": true
+  },
+  "upvessel": {
+    "unwrap_ratio": null,
+    "zero_distortion_canvas": null,
+    "status": "不适用",
+    "reason": "单侧曲面不可单值零畸变展开；与 2 件实测轨同纪律，标注不适用而不伪造画幅",
+    "double_cover_canvas": {
+      "length_px": 4096,
+      "height_px": 326,
+      "note": "仅作双覆盖读数（走两圈回原侧），不是单值 UV、不进接缝/画幅判据"
+    }
+  },
+  "insight": [
+    {
+      "title": "不规则是相位场，不是新实体",
+      "body": "同一个线阵函数、同一份顶点，只把 φ(t) 从 0 漂到 π，就从双侧双边界变成单侧单边界。升级不该去加曲面/加实体，与第 61 轮「极致状态不产生新东西」同源。"
+    },
+    {
+      "title": "参数连续、拓扑跃迁",
+      "body": "twist 0→1 连续变化，但只有 φ 累积恰为 π 的整数倍时接缝才闭合；中间 3 档是相图不是成品，如实标注。连续谱正好展示「线的多样变化」与离散拓扑的分界。"
+    },
+    {
+      "title": "接缝比是线的接法",
+      "body": "半扭转下首末列必须按 j↔rows−1−j 配对，同一判据在相位场下的正确配对，不是放宽阈值。接缝质量随 seg 增大趋近 1，又是线阵密度在起作用。"
+    },
+    {
+      "title": "密度仍由既有两把尺决定",
+      "body": "seg 由弦高最小列数与近方网格目标共同给出，不由「莫比乌斯很特别」拍脑袋；多出的列仍是为近方，不是为「更圆」或「更扭」。"
+    }
+  ],
+  "declaration": "只新增一个相位场样例，不改既有几何、不新增器型、不并入 130 registry、不重跑全量；沿用既有阈值不新造标准；单侧不可单值展开如实标不适用；不宣称审美提升"
+}
