@@ -62,7 +62,7 @@ P = {
     # 壶流
     "sp_ang": 53.0, "sp_root_y": 4.800, "sp_tip_x": 6.55, "sp_tip_y": 6.90,
     "sp_root_r": 0.860, "sp_mouth_r": 0.660, "sp_bore_r": 0.290,
-    "sp_lip_r": 0.085, "sp_port": 50.0, "sp_port_p": 2.0, "sp_root_p": 2.0, "sp_root_hy": 1.380, "sp_root_hz": 0.960, "sp_port_py": 0.530, "sp_port_pz": 0.380, "sp_pull": -0.12,
+    "sp_lip_r": 0.085, "sp_port": 50.0, "sp_port_p": 2.0, "sp_root_p": 2.0, "sp_root_hy": 1.380, "sp_root_hz": 1.080, "sp_port_py": 0.530, "sp_port_pz": 0.430, "sp_pull": -0.12,
     # 印
     "seal_x": -2.206, "seal_y": 3.761, "seal_w": 1.050, "seal_h": 3.067,
     # 铆钉
