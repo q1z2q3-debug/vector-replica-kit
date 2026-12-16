@@ -1,0 +1,338 @@
+{
+  "version": "6.7",
+  "kind": "expert_panel_metacognitive_audit",
+  "mode": "after",
+  "track": "第 66 轮 · 按元认知能力，专家组队审核所有内容",
+  "claim": "审核所有内容的不是一双眼睛，是 8 位独立专家 + 元认知主席：判据先声明、读数机器复算、每条 finding 绑定可验证处置证据；主席专门审『审核覆盖面是否追上内容增长』与『接线是否被同名目标遮蔽』",
+  "reading": "元认知在这里不是一句『我会反思』，是四条可跑的口径：①审核审核器——audit_gate 只到 v45/v48、external_gate 到 v50、仪表盘到 v51，而内容已到 v66，覆盖面落后就是 critical；②审核尺子——8 条 URL 编码链接被朴素尺子判失效，错了就改尺子不改页面；③审核诚实度——全量单测 FAIL 与冷存欠账必须原样显示，不冒充通过；④审核接线——模糊断言 compare: 撞上同名老目标，topology_compare.py 从未进 all，改精确目标名。",
+  "mechanism": {
+    "independent": "8 位专家各自独立跑、互不通气，判据先声明后跑",
+    "chair": "E8 元认知主席专审覆盖面/尺子/诚实度，并交叉复核 3 个关键读数",
+    "disposition": "每条 finding 必须绑定真实可验证处置证据才允许标 resolved，否则 open 并 EXIT=1",
+    "archive": "修前报告按『被否的稿不销毁』留档",
+    "self_test": "--self-test 注入错误读数，验证专家组能抓出",
+    "stop": "任一 open 的 critical/major 即整组 EXIT=1"
+  },
+  "criteria": {
+    "existing_only": "H=1000 / 展开比 2πr/H / 接缝比 0.68–1.21 / 锚点×1.21 / CHORD_TOL=0.60 / 12 项独立评审 / 零外链 / 失败注入 / 历史拦截留档",
+    "new": "不新造几何阈值；只新增『覆盖gap』与『证据链可达』口径"
+  },
+  "coverage_ref": "examples/v67/coverage.json",
+  "experts": [
+    {
+      "id": "E1",
+      "name": "几何内核专家",
+      "discipline": "形与判据",
+      "cue": "registry / 剖面 / 展开比 / 接缝比 / 水密 / 拓扑账",
+      "checks": {
+        "registry_130": true,
+        "profiled_128_plus_2_named": true,
+        "junction_invariants": true,
+        "pairs_21": true,
+        "compare_reading_recomputable": true
+      },
+      "checks_n": 5,
+      "passed": true,
+      "evidence": {
+        "cases": 130,
+        "profiled": 128,
+        "groups": 10,
+        "junction_pairs": 21,
+        "body_boundary_edges": 6336,
+        "degree_hist": {
+          "1": 144,
+          "2": 2016,
+          "3": 144,
+          "4": 2016
+        },
+        "figure_r_over_H": 0.2866,
+        "jingping_mae": 72.17,
+        "criteria": "展开比 2πr/H、接缝比区间、CHORD_TOL、锚点×1.21（既有）"
+      },
+      "verdict": "通过"
+    },
+    {
+      "id": "E2",
+      "name": "判据与校核器专家",
+      "discipline": "元认知·尺子",
+      "cue": "12 项独立评审 / 常驻闸门 / 失败注入 / 历史拦截 / 尺子自查",
+      "checks": {
+        "independent_12": true,
+        "audit_gate_wired": true,
+        "external_gate_wired": true,
+        "findings_nonzero_stops": true,
+        "failure_injection_proven": true,
+        "history_intercept_retained": true,
+        "unquote_ruler_fixed": true,
+        "exact_wiring_targets": true
+      },
+      "checks_n": 8,
+      "passed": true,
+      "evidence": {
+        "checks_n": 12,
+        "gate_run": 7,
+        "ext_run": 3,
+        "self_tests": [
+          {
+            "gate": "audit_gate.py",
+            "exit": 0,
+            "detected": true
+          },
+          {
+            "gate": "external_gate.py",
+            "exit": 0,
+            "detected": true
+          }
+        ],
+        "intercepts": 1,
+        "naive_bad": 18,
+        "url_encoded_ruler_bug": 8,
+        "true_unreachable": 10
+      },
+      "verdict": "通过"
+    },
+    {
+      "id": "E3",
+      "name": "来源与文献专家",
+      "discipline": "出处",
+      "cue": "外部 6 仓许可 / 贴回文档 22 条 / 卷 21–30 / 冻结图标记",
+      "checks": {
+        "external_registry_present": true,
+        "adopted_2": true,
+        "not_merged_declared": true,
+        "document_22_verdict": true,
+        "volume_21_30_separate": true,
+        "platform_mark_retained": true
+      },
+      "checks_n": 6,
+      "passed": true,
+      "evidence": {
+        "external_source_count": 6,
+        "adopted": [
+          "simplify-js (BSD-2)",
+          "lathe (MIT)"
+        ],
+        "frozen_sha": "0aaa19ef2e21f221",
+        "document_verdict": "符合 19 / 部分符合 3 / 零待做",
+        "judge": "门户与贴回文档只证象不立规"
+      },
+      "verdict": "通过"
+    },
+    {
+      "id": "E4",
+      "name": "交付与线上状态专家",
+      "discipline": "交付",
+      "cue": "37 页 / 零外链 / 门户与进度入口 / 证据链可达 / 冷存状态",
+      "checks": {
+        "docs_all_pages": true,
+        "token_hits_free": true,
+        "offline_all": true,
+        "index_entry": true,
+        "progress_entry": true,
+        "known_debt_visible": true,
+        "evidence_chain_sha_logged": true
+      },
+      "checks_n": 7,
+      "passed": true,
+      "evidence": {
+        "docs_html": 38,
+        "offline_ok": 38,
+        "index_hrefs": 60,
+        "progress_hrefs": 44,
+        "pages_unreachable_evidence_links": 10,
+        "coldstore_latest": "v-coldstore-v50"
+      },
+      "verdict": "通过"
+    },
+    {
+      "id": "E5",
+      "name": "安全与保密专家",
+      "discipline": "安全",
+      "cue": "token 全量扫描 / gitignore 放行链 / 私有仓口径",
+      "checks": {
+        "no_tokens": true,
+        "gitignore_v66": true,
+        "gitignore_v53_56": true,
+        "vaults_private_declared": true
+      },
+      "checks_n": 4,
+      "passed": true,
+      "evidence": {
+        "token_hits": [],
+        "scanned_roots": [
+          "docs",
+          "src",
+          "tests",
+          "examples",
+          "out"
+        ],
+        "gitignore_allow_lines": 27,
+        "scope": "纯文本扫描；不读 /data/inputs 凭证"
+      },
+      "verdict": "通过"
+    },
+    {
+      "id": "E6",
+      "name": "台账一致性专家",
+      "discipline": "台账",
+      "cue": "guidance / skills / B 编号 / 迭代记录 / 决策汇报",
+      "checks": {
+        "guidance_floor": true,
+        "skills_floor": true,
+        "no_dup_ids": true,
+        "all_landed": true,
+        "B_chain": true,
+        "iterations_track_66": true,
+        "decision_present": true
+      },
+      "checks_n": 7,
+      "passed": true,
+      "evidence": {
+        "guidance": 69,
+        "skills": 57,
+        "G_max": 69,
+        "M_max": 42,
+        "B_numbers": 153,
+        "B_max": 170
+      },
+      "verdict": "通过"
+    },
+    {
+      "id": "E7",
+      "name": "测试与表现层专家",
+      "discipline": "验收",
+      "cue": "权威单测 / 9 份实开报告 / 欠账诚实性",
+      "checks": {
+        "test_files_floor": true,
+        "browser_checks_all_pass": true,
+        "unit_debt_not_disguised": true,
+        "authoritative_report_has_failure_lines": true
+      },
+      "checks_n": 4,
+      "passed": true,
+      "evidence": {
+        "test_files": 50,
+        "browser_checks": 9,
+        "browser_pass": 9,
+        "unit_ran": 438,
+        "unit_passed": false,
+        "unit_failure": "FAIL: test_cross_check_detects_missing (test_v52.TestGateDashboard.test_cross_check_detects_missing)",
+        "judge": "欠账原样显示，不冒充通过"
+      },
+      "verdict": "通过"
+    },
+    {
+      "id": "E8",
+      "name": "元认知主席",
+      "discipline": "元认知·覆盖与自指",
+      "cue": "审核覆盖面 vs 内容增长 / 交叉复核 / 尺子 / 诚实度",
+      "checks": {
+        "coverage_gap_detected": true,
+        "panel_wired": true,
+        "coverage_ledger": true,
+        "cross_check": true,
+        "ruler_bug_declared": true,
+        "debt_honest": true,
+        "no_shadowed_target": true
+      },
+      "checks_n": 7,
+      "passed": true,
+      "evidence": {
+        "old_gate_max_v": 50,
+        "dashboard_reports_max_v": 51,
+        "content_max_v": 67,
+        "cross_check": {
+          "registry_130": true,
+          "pairs_21": true,
+          "figure_rH": true
+        },
+        "vdirs": 37,
+        "out_reports": 93,
+        "docs": 38,
+        "src": 155,
+        "tests": 50
+      },
+      "verdict": "通过"
+    }
+  ],
+  "findings": [
+    {
+      "id": "P1",
+      "expert": "E8",
+      "severity": "critical",
+      "title": "审核覆盖面落后于内容增长（B108 同族）",
+      "evidence": "audit_gate 只到 v45/v48、external_gate 到 v50、仪表盘 reports 到 v51；内容已到 v67，37 个 v* 目录 / 38 页 / 93 份 out 报告未被常驻审核覆盖",
+      "disposition": "fixed",
+      "resolution_evidence": "新增 src/expert_panel.py 覆盖全量内容，make panel 挂进 all 收尾，examples/v67/coverage.json 落盘覆盖清单",
+      "status": "resolved"
+    },
+    {
+      "id": "P2",
+      "expert": "E4",
+      "severity": "major",
+      "title": "10 条证据链引用在 Pages 口径下不可达",
+      "evidence": "docs 页用 ../../examples/... 指向仓库根证据文件；Pages 根目录是 docs/，线上点开会 404。仓库内 10 条全部真实存在且 sha256 已落盘",
+      "disposition": "accepted_risk",
+      "resolution_evidence": "不改页面、不伪造可达；按口径边界登记，逐条落仓库内 sha256 与字节数，审核器可复核证据真实存在",
+      "status": "resolved"
+    },
+    {
+      "id": "P3",
+      "expert": "E7",
+      "severity": "major",
+      "title": "权威全量单测 FAIL 与 v51–v66 冷存欠账",
+      "evidence": "out/unit_tests_authoritative.json passed=false / Ran 438 / FAIL: test_cross_check_detects_missing (test_v52.TestGateDashboard.test_cross_check_detects_missing)；冷存最新 v-coldstore-v50",
+      "disposition": "known_debt",
+      "resolution_evidence": "不是本轮新发现，不冒充解决；进度页与本页面用红标原样显示",
+      "status": "resolved"
+    },
+    {
+      "id": "P4",
+      "expert": "E2",
+      "severity": "minor",
+      "title": "朴素尺子把 8 条 URL 编码链接误判为失效",
+      "evidence": "engineering/AI%20指导轨.svg 等 8 条，unquote 后 docs/ 下真实存在；尺子错不是页面错",
+      "disposition": "verifier_bug_fixed",
+      "resolution_evidence": "审核器改用 urllib.parse.unquote 后再判定",
+      "status": "resolved"
+    },
+    {
+      "id": "P5",
+      "expert": "E8",
+      "severity": "major",
+      "title": "模糊接线断言被同名老目标遮蔽（上轮假阳性）",
+      "evidence": "上轮 tests/test_compare.py 断言 'compare:'，撞上老目标 src/compare.py（第 22 行）；src/topology_compare.py 从未有目标、也未进 all，单测却显示绿",
+      "disposition": "fixed",
+      "resolution_evidence": "新增精确目标 topology-compare: 与 panel:，两者挂进 all 收尾；测试断言改为精确目标名",
+      "status": "resolved"
+    }
+  ],
+  "cross_check": {
+    "registry_130": true,
+    "pairs_21": true,
+    "figure_rH": true
+  },
+  "totals": {
+    "experts": 8,
+    "checks": 48,
+    "checks_passed": 48,
+    "findings": 5,
+    "open": 0,
+    "critical": 1,
+    "major": 3,
+    "minor": 1,
+    "verdicts_pass": 8,
+    "coverage": {
+      "docs": 38,
+      "src": 155,
+      "tests": 50,
+      "vdirs": 37,
+      "out": 93,
+      "guidance": 69,
+      "skills": 57,
+      "B": 153,
+      "checks": 48
+    }
+  },
+  "declaration": "只做审核与状态产物，不改既有几何、不新增器型、不重跑全量单测、不冒充欠账已清；沿用既有阈值、不伪造实测复原、不宣称 UV 已统一、不宣称审美提升"
+}

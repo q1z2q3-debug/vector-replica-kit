@@ -1186,6 +1186,24 @@
       ],
       "landed_asset": "src/topology_compare.py",
       "verification": "tests/test_compare.py + make compare"
+    },
+    {
+      "id": "M42",
+      "name": "专家组队元认知审核",
+      "kind": "meta",
+      "trigger": "元认知 / 专家组队 / 审核所有内容 / 审核审核器 / 覆盖面 gap",
+      "solves": "expert_panel.py 以 8 位独立专家 + 元认知主席对全量内容做只读扫描，判据先声明后跑、交叉复核、失败注入自检，findings 绑定处置证据；修前留档、修后未决即 EXIT=1",
+      "tools": [
+        "src/expert_panel.py"
+      ],
+      "outputs": [
+        "examples/v67/panel_audit.json",
+        "examples/v67/coverage.json",
+        "docs/expert_panel.html",
+        "docs/expert_panel.svg"
+      ],
+      "landed_asset": "src/expert_panel.py",
+      "verification": "tests/test_panel.py + make panel + --self-test"
     }
   ]
 }

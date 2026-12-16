@@ -138,7 +138,7 @@ class TestBlueprintCompare(unittest.TestCase):
         self.assertTrue(self.M["products"]["page"]["offline"]["ok"])
         self.assertTrue(self.M["registry_130_untouched"])
         with open(os.path.join(ROOT, "Makefile"), encoding="utf-8") as f:
-            self.assertIn("compare:", f.read())
+            self.assertIn("topology-compare:", f.read())
         with open(os.path.join(ROOT, "docs/index.html"),
                   encoding="utf-8") as f:
             self.assertIn("topology_compare.html", f.read())

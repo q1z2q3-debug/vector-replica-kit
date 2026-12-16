@@ -144,6 +144,7 @@ def index_html(n: int, families: int) -> str:
 <a href="appendage_line.html"><b>附件即接法 · 鼎与军持</b></a>
 <a href="junction_topology.html"><b>连接处 · 拓扑线框</b></a>
 <a href="topology_compare.html"><b>蓝图比对 · 图 vs 程序线阵</b></a>
+<a href="expert_panel.html"><b>专家组队 · 元认知审核所有内容</b></a>
 <a href="independent.html"><b>独立件轨 · INDEP-01</b></a>
 <a href="engineering_v51_print.html"><b>打印校核册 v5.2</b></a>
 <a href="forms_v47.html">130 器型谱</a>
@@ -180,6 +181,17 @@ def index_html(n: int, families: int) -> str:
 灰椭圆按草图补成 <b>逐点 z=sqrt(r(y)²−x²) 真贴曲面的贴附 patch（不是挖孔）</b>、
 双杯并置为同一份 verts 的两个实例；各自 sha256 可复算，
 外壳 verts 一字不动，八件器物其余槽位留空不虚构。</p>
+<p style="font-size:13px;margin:6px 0"><b>专家组队审核所有内容（第 66 轮）</b>：
+按元认知能力组队：<a href="expert_panel.html">8 位独立专家 + 元认知主席</a>，
+判据先声明后跑、互不通气；主席专审「审核覆盖面是否追上内容增长」、
+尺子会不会自己错、欠账有没有被冒充成完成、接线有没有被同名目标遮蔽。
+抓出 <b>P1 critical：旧闸门只到 v51 而内容已到 v66</b>，
+以 <code>make panel</code> 挂进收尾 + 全量覆盖清单修掉；
+<b>P5 major</b>：模糊断言 <code>compare:</code> 撞上同名老目标，
+<code>topology_compare.py</code> 从未进 all，改精确目标名。
+P2 十条证据链按口径边界登记 sha、P3 单测 FAIL 与冷存欠账原样显示、
+P4 八条 URL 编码链接是尺子错改 unquote。
+每条 finding 必须绑定真实处置证据才标 resolved。</p>
 <p style="font-size:13px;margin:6px 0"><b>蓝图与程序线阵比对（第 65 轮）</b>：
 拿一张蓝底青色拓扑线框图与程序复算线框叠在同一坐标系，
 <a href="topology_compare.html">逐项对账环数、间距谱、展开比、半宽 MAE、流轴与连接处</a>。

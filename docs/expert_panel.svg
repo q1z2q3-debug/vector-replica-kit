@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="1000" height="660">
+<rect width="1000" height="660" fill="#ffffff"/>
+<text x="14" y="24" font-size="14" fill="#22262c" font-family="sans-serif">专家组队 · 覆盖矩阵与元认知轴</text>
+<text x="14" y="42" font-size="10" fill="#6b7280" font-family="sans-serif">8 位专家各自独立 / 判据先声明后跑 / 每条 finding 绑定可验证处置证据</text>
+<rect x="14" y="58" width="238" height="126" fill="none" stroke="#e3e6e0"/>
+<rect x="14" y="58" width="238" height="4" fill="#2f8f5b"/>
+<text x="22" y="82" font-size="12" fill="#2f8f5b" font-family="sans-serif">E1 几何内核专家</text>
+<text x="22" y="98" font-size="9" fill="#6b7280" font-family="sans-serif">形与判据</text>
+<text x="22" y="118" font-size="11" fill="#22262c" font-family="sans-serif">判据 5/5 绿 ｜ 通过</text>
+<rect x="22" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="49" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="76" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="103" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="130" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<text x="22" y="174" font-size="9" fill="#6b7280" font-family="sans-serif">registry / 剖面 / 展开比 / 接缝比 </text>
+<rect x="260" y="58" width="238" height="126" fill="none" stroke="#e3e6e0"/>
+<rect x="260" y="58" width="238" height="4" fill="#2f8f5b"/>
+<text x="268" y="82" font-size="12" fill="#2f8f5b" font-family="sans-serif">E2 判据与校核器专家</text>
+<text x="268" y="98" font-size="9" fill="#6b7280" font-family="sans-serif">元认知·尺子</text>
+<text x="268" y="118" font-size="11" fill="#22262c" font-family="sans-serif">判据 8/8 绿 ｜ 通过</text>
+<rect x="268" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="295" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="322" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="349" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="376" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="403" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="430" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="457" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<text x="268" y="174" font-size="9" fill="#6b7280" font-family="sans-serif">12 项独立评审 / 常驻闸门 / 失败注入 / 历</text>
+<rect x="506" y="58" width="238" height="126" fill="none" stroke="#e3e6e0"/>
+<rect x="506" y="58" width="238" height="4" fill="#2f8f5b"/>
+<text x="514" y="82" font-size="12" fill="#2f8f5b" font-family="sans-serif">E3 来源与文献专家</text>
+<text x="514" y="98" font-size="9" fill="#6b7280" font-family="sans-serif">出处</text>
+<text x="514" y="118" font-size="11" fill="#22262c" font-family="sans-serif">判据 6/6 绿 ｜ 通过</text>
+<rect x="514" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="541" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="568" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="595" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="622" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="649" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<text x="514" y="174" font-size="9" fill="#6b7280" font-family="sans-serif">外部 6 仓许可 / 贴回文档 22 条 / 卷 2</text>
+<rect x="752" y="58" width="238" height="126" fill="none" stroke="#e3e6e0"/>
+<rect x="752" y="58" width="238" height="4" fill="#2f8f5b"/>
+<text x="760" y="82" font-size="12" fill="#2f8f5b" font-family="sans-serif">E4 交付与线上状态专家</text>
+<text x="760" y="98" font-size="9" fill="#6b7280" font-family="sans-serif">交付</text>
+<text x="760" y="118" font-size="11" fill="#22262c" font-family="sans-serif">判据 7/7 绿 ｜ 通过</text>
+<rect x="760" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="787" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="814" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="841" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="868" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="895" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="922" y="130" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<text x="760" y="174" font-size="9" fill="#6b7280" font-family="sans-serif">37 页 / 零外链 / 门户与进度入口 / 证据链</text>
+<rect x="14" y="196" width="238" height="126" fill="none" stroke="#e3e6e0"/>
+<rect x="14" y="196" width="238" height="4" fill="#2f8f5b"/>
+<text x="22" y="220" font-size="12" fill="#2f8f5b" font-family="sans-serif">E5 安全与保密专家</text>
+<text x="22" y="236" font-size="9" fill="#6b7280" font-family="sans-serif">安全</text>
+<text x="22" y="256" font-size="11" fill="#22262c" font-family="sans-serif">判据 4/4 绿 ｜ 通过</text>
+<rect x="22" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="49" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="76" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="103" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<text x="22" y="312" font-size="9" fill="#6b7280" font-family="sans-serif">token 全量扫描 / gitignore 放行链</text>
+<rect x="260" y="196" width="238" height="126" fill="none" stroke="#e3e6e0"/>
+<rect x="260" y="196" width="238" height="4" fill="#2f8f5b"/>
+<text x="268" y="220" font-size="12" fill="#2f8f5b" font-family="sans-serif">E6 台账一致性专家</text>
+<text x="268" y="236" font-size="9" fill="#6b7280" font-family="sans-serif">台账</text>
+<text x="268" y="256" font-size="11" fill="#22262c" font-family="sans-serif">判据 7/7 绿 ｜ 通过</text>
+<rect x="268" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="295" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="322" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="349" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="376" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="403" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="430" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<text x="268" y="312" font-size="9" fill="#6b7280" font-family="sans-serif">guidance / skills / B 编号 /</text>
+<rect x="506" y="196" width="238" height="126" fill="none" stroke="#e3e6e0"/>
+<rect x="506" y="196" width="238" height="4" fill="#2f8f5b"/>
+<text x="514" y="220" font-size="12" fill="#2f8f5b" font-family="sans-serif">E7 测试与表现层专家</text>
+<text x="514" y="236" font-size="9" fill="#6b7280" font-family="sans-serif">验收</text>
+<text x="514" y="256" font-size="11" fill="#22262c" font-family="sans-serif">判据 4/4 绿 ｜ 通过</text>
+<rect x="514" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="541" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="568" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="595" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<text x="514" y="312" font-size="9" fill="#6b7280" font-family="sans-serif">权威单测 / 9 份实开报告 / 欠账诚实性</text>
+<rect x="752" y="196" width="238" height="126" fill="none" stroke="#e3e6e0"/>
+<rect x="752" y="196" width="238" height="4" fill="#2f8f5b"/>
+<text x="760" y="220" font-size="12" fill="#2f8f5b" font-family="sans-serif">E8 元认知主席</text>
+<text x="760" y="236" font-size="9" fill="#6b7280" font-family="sans-serif">元认知·覆盖与自指</text>
+<text x="760" y="256" font-size="11" fill="#22262c" font-family="sans-serif">判据 7/7 绿 ｜ 通过</text>
+<rect x="760" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="787" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="814" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="841" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="868" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="895" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<rect x="922" y="268" width="22" height="10" fill="#2f8f5b" opacity="0.8"/>
+<text x="760" y="312" font-size="9" fill="#6b7280" font-family="sans-serif">审核覆盖面 vs 内容增长 / 交叉复核 / 尺子 </text>
+<text x="14" y="340" font-size="12" fill="#22262c" font-family="sans-serif">元认知四轴：审审核器 / 审尺子 / 审诚实度 / 审接线</text>
+<rect x="14" y="354" width="972" height="42" fill="none" stroke="#e3e6e0"/>
+<text x="24" y="376" font-size="12" fill="#3b6ea8" font-family="sans-serif">审审核器</text>
+<text x="150" y="376" font-size="11" fill="#22262c" font-family="sans-serif">旧闸门 max v51 → 内容 v66</text>
+<text x="150" y="388" font-size="10" fill="#6b7280" font-family="sans-serif">P1 critical → panel 挂 all 收尾</text>
+<rect x="14" y="402" width="972" height="42" fill="none" stroke="#e3e6e0"/>
+<text x="24" y="424" font-size="12" fill="#3b6ea8" font-family="sans-serif">审尺子</text>
+<text x="150" y="424" font-size="11" fill="#22262c" font-family="sans-serif">朴素尺子 18 失效 → unquote 后 10</text>
+<text x="150" y="436" font-size="10" fill="#6b7280" font-family="sans-serif">P4 minor → 改尺子不改页面</text>
+<rect x="14" y="450" width="972" height="42" fill="none" stroke="#e3e6e0"/>
+<text x="24" y="472" font-size="12" fill="#3b6ea8" font-family="sans-serif">审诚实度</text>
+<text x="150" y="472" font-size="11" fill="#22262c" font-family="sans-serif">单测 FAIL / 冷存欠账原样显示</text>
+<text x="150" y="484" font-size="10" fill="#6b7280" font-family="sans-serif">P3 known_debt → 不冒充通过</text>
+<rect x="14" y="498" width="972" height="42" fill="none" stroke="#e3e6e0"/>
+<text x="24" y="520" font-size="12" fill="#3b6ea8" font-family="sans-serif">审接线</text>
+<text x="150" y="520" font-size="11" fill="#22262c" font-family="sans-serif">模糊断言 compare: 撞同名老目标</text>
+<text x="150" y="532" font-size="10" fill="#6b7280" font-family="sans-serif">P5 major → 精确目标名挂 all</text>
+<text x="14" y="640" font-size="10" fill="#6b7280" font-family="sans-serif">合计 8 专家 / 48 判据 / 5 findings（critical 1 · major 3 · minor 1）/ 未决 0</text>
+</svg>

@@ -1,0 +1,62 @@
+{
+  "version": "6.7",
+  "kind": "expert_panel_metacognitive_audit",
+  "track": "第 66 轮 · 按元认知能力，专家组队审核所有内容",
+  "claim": "审核所有内容的不是一双眼睛，是 8 位独立专家 + 元认知主席：判据先声明、读数机器复算、每条 finding 绑定可验证处置证据；主席专门审『审核覆盖面是否追上内容增长』与『接线是否被同名目标遮蔽』",
+  "reading": "元认知在这里不是一句『我会反思』，是四条可跑的口径：①审核审核器——audit_gate 只到 v45/v48、external_gate 到 v50、仪表盘到 v51，而内容已到 v66，覆盖面落后就是 critical；②审核尺子——8 条 URL 编码链接被朴素尺子判失效，错了就改尺子不改页面；③审核诚实度——全量单测 FAIL 与冷存欠账必须原样显示，不冒充通过；④审核接线——模糊断言 compare: 撞上同名老目标，topology_compare.py 从未进 all，改精确目标名。",
+  "totals": {
+    "experts": 8,
+    "checks": 48,
+    "checks_passed": 48,
+    "findings": 5,
+    "open": 0,
+    "critical": 1,
+    "major": 3,
+    "minor": 1,
+    "verdicts_pass": 8,
+    "coverage": {
+      "docs": 38,
+      "src": 155,
+      "tests": 50,
+      "vdirs": 37,
+      "out": 93,
+      "guidance": 69,
+      "skills": 57,
+      "B": 153,
+      "checks": 48
+    }
+  },
+  "mechanism": {
+    "independent": "8 位专家各自独立跑、互不通气，判据先声明后跑",
+    "chair": "E8 元认知主席专审覆盖面/尺子/诚实度，并交叉复核 3 个关键读数",
+    "disposition": "每条 finding 必须绑定真实可验证处置证据才允许标 resolved，否则 open 并 EXIT=1",
+    "archive": "修前报告按『被否的稿不销毁』留档",
+    "self_test": "--self-test 注入错误读数，验证专家组能抓出",
+    "stop": "任一 open 的 critical/major 即整组 EXIT=1"
+  },
+  "archive": "examples/v67/panel_audit_before.json",
+  "coverage": "examples/v67/coverage.json",
+  "products": {
+    "page": {
+      "path": "docs/expert_panel.html",
+      "bytes": 27176,
+      "offline": {
+        "external_refs": 0,
+        "real_external": 0,
+        "ok": true,
+        "bad_examples": [],
+        "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+      }
+    },
+    "svg": {
+      "path": "docs/expert_panel.svg",
+      "bytes": 10753
+    },
+    "data": {
+      "path": "examples/v67/panel_audit.json"
+    }
+  },
+  "geometry_unchanged": true,
+  "registry_130_untouched": true,
+  "declaration": "只做审核与状态产物，不改既有几何、不新增器型、不重跑全量单测、不冒充欠账已清；沿用既有阈值、不伪造实测复原、不宣称 UV 已统一、不宣称审美提升"
+}

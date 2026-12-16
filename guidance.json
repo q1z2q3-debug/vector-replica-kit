@@ -1155,6 +1155,24 @@
         "Makefile#compare",
         "docs/ITERATIONS.md"
       ]
+    },
+    {
+      "id": "G69",
+      "cue": "元认知 / 专家组队 / 审核审核器 / 覆盖面 gap / 交叉复核 / 处置证据 / 同名目标遮蔽",
+      "principle": "元认知不是一句「我会反思」，是四条可跑口径：审审核器（常驻闸门只到 v45/v48/v50/v51 而内容到 v66，覆盖面落后即 critical，以 panel 挂 all 收尾 + 覆盖清单修）、审尺子（URL 编码链接被朴素尺子误判，改 unquote 判定不改页面）、审诚实度（全量单测 FAIL 与冷存欠账原样显示，不冒充通过）、审接线（模糊断言 \"compare:\" 撞上同名老目标 src/compare.py，导致 topology_compare.py 从未进 all，改用精确目标名）。组队机制：8 位专家各自独立、判据先声明后跑、互不通气；主席交叉复核关键读数；修前报告按被否稿不销毁留档；失败注入自检；每条 finding 必须绑定真实可验证处置证据才允许标 resolved，否则 open 并 EXIT=1。10 条证据链在 Pages 口径不可达，不伪造可达、逐条落仓库内 sha256；审核只做只读扫描与状态产物，不改几何、不重跑全量单测",
+      "operator": "O1_元认知监测",
+      "status": "landed",
+      "landed": [
+        "src/expert_panel.py",
+        "examples/v67/panel_audit.json",
+        "examples/v67/coverage.json",
+        "docs/expert_panel.html",
+        "docs/expert_panel.svg",
+        "tests/test_panel.py",
+        "Makefile#panel",
+        "Makefile#topology-compare",
+        "docs/ITERATIONS.md"
+      ]
     }
   ]
 }
