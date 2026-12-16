@@ -42,16 +42,17 @@ P = {
     "knob_r": 0.440, "y_knob_c": 8.330,
     # 挂钩耳
     "ear_x": 3.980, "ear_w": 1.560, "ear_y0": 6.300, "ear_y1": 8.620,
-    "ear_t": 0.760, "ear_top_r": 0.700, "ear_hole_w": 0.950, "ear_hole_h": 1.420, "ear_hole_y": 7.600,
+    "ear_t": 0.760, "ear_top_r": 0.700, "ear_hole_w": 0.950, "ear_hole_h": 0.840, "ear_hole_y": 7.600,
     "ear_foot_w": 1.640, "ear_foot_t": 0.620, "ear_foot_h": 0.300,
     "hook_R": 0.780, "hook_r": 0.0, "hook_rz": 0.295, "hook_sq": 0.920, "hook_cusp": 0.220, "hook_rise": 0.10, "hook_cusp_pow": 3.0,
     "eye_R": 0.360, "eye_r": 0.250,
     # 提梁
     "bail_leg_x": 3.980, "bail_head_cy": 9.350,
     "foot_h": 0.160, "foot_w": 0.300, "sp_embed": 0.020, "skirt_z": 1.000,
-    "bail_front_z": 0.500, "bail_dip_y0": 9.000, "bail_dip_y1": 8.720,
-    "bail_bend_r": 0.380, "bail_bore_y": 8.120,
-    "bail_tip_drop": 0.840, "bail_tip_land": -0.520, "bail_tip_z": -0.780,
+    "bail_front_z": 0.700, "bail_dip_y0": 9.000, "bail_dip_y1": 8.300,
+    "bail_bend_r": 0.420, "bail_bore_y": 8.020,
+    "bail_tip_drop": 0.560, "bail_tip_land": -0.420, "bail_tip_z": -0.420,
+    "pin_r": 0.300, "pin_z0": 1.000, "pin_z1": -0.500,
     "bail_R": 4.630, "bail_cy": 8.926, "bail_cx": 0.10, "bail_r": 0.300, "bail_r_end": 0.158,
     "bail_apex": 13.553,
     # 缠绳
@@ -462,17 +463,12 @@ def bail_curve(n=1000):
     m2 = 20
     for i in range(1, m2 + 1):
         pts.append((ya + (yc - ya) * i / m2, zb))
-    ytip = yc - P["bail_tip_drop"]
-    corner = _round_corner((yc + 0.30, zb), (yc, zb), (ytip, zt), P["bail_bend_r"], 18)
-    pts += corner
-    tail = corner[-1]
-    m3 = 22
-    for i in range(1, m3 + 1):        # 斜穿段
-        t = i / m3
-        pts.append((tail[0] + (ytip - tail[0]) * t, tail[1] + (P["bail_tip_land"] - tail[1]) * t))
-    m4 = 14
-    for i in range(1, m4 + 1):        # 板后沿孔轴直行，端面才是正切口不是斜切
-        pts.append((ytip, P["bail_tip_land"] + (zt - P["bail_tip_land"]) * i / m4))
+    # v5.13：不再斜切。竖直腿在板前 z=zb 下到孔上，**90° 圆角**弯成水平，
+    # 沿 z 从孔里直穿过去（孔沿 x 贯穿但板厚只有 0.76，z 向是全通的），
+    # 前后各露一段，端头补半球 —— 这才是「一根圆棒穿过耳洞」。
+    yflat = yc - P["bail_tip_drop"]
+    for i in range(1, m2 + 1):        # 竖直落到底，不做折弯：穿孔交给横销
+        pts.append((ya + (yflat - ya) * i / m2, zb))
     right = [(lx, y, z) for (y, z) in pts]
     head = []
     for i in range(1, 181):
@@ -535,7 +531,9 @@ def build_bail():
         prev = Pq
         s_end = min(ds * i if False else 0, 0)      # 占位，下面按弧长算
     # 端点渐细：按**弧长**（旧版按角度，腿伸直后角度法会失效）
-    taper = 0.0         # 全程满径：穿孔段要承力，也才看得出是"穿"过去的
+    # 末端（落进横销那一头）收成圆头，接口才不露方切面
+    taper_tip = 0.55
+    r_tip = 0.16
     radii, prev, acc = [], None, 0.0
     accs = []
     for Pq in pts:
@@ -544,16 +542,24 @@ def build_bail():
         accs.append(acc); prev = Pq
     Lent = accs[-1]
     for k, acc_s in enumerate(accs):
-        d = 1.0 if taper <= 1e-9 else min(acc_s, Lent - acc_s) / taper
-        t = 1.0 if d >= 1 else (0.0 if d <= 0 else d * d * (3 - 2 * d))
-        radii.append(P["bail_r_end"] + (P["bail_r"] - P["bail_r_end"]) * t)
+        d = min(1.0, max(0.0, (Lent - acc_s) / taper_tip))
+        t = d * d * (3 - 2 * d)
+        radii.append(r_tip + (P["bail_r"] - r_tip) * t)
     Vb, Fb = P3.sweep(pts, P["bail_r"], 16, cap=True, radii=radii)
     out.append((Vb, [(a, c, b) for (a, b, c) in Fb]))
-    if abs(P["bail_tip_z"] - P["bail_tip_land"]) > 1e-6:      # 板后端头做圆，读作「穿出来的杆头」
-        for sx in (-1, 1):
-            out.append(P3.sphere(P["bail_r"] * 1.02,
-                                 (sx * P["bail_leg_x"], P["bail_bore_y"] - P["bail_tip_drop"],
-                                  P["bail_tip_z"]), 20, 12))
+    # v5.13：壶耳处改「圆销穿孔」。竖直腿落到孔心高度，接一枚**沿 z 的圆柱销**
+    # 横穿耳孔（孔沿 x 贯穿但板厚仅 0.76，z 向是全通的），销前端藏进腿里、
+    # 后端穿出板面留一段圆头 —— 侧面能直接读出一根圆棒穿过耳洞。
+    yflat = P["bail_bore_y"] - P["bail_tip_drop"]
+    zp0, zp1 = P["pin_z0"], P["pin_z1"]
+    for sx in (-1, 1):
+        ax = sx * P["bail_leg_x"]
+        npin = 14
+        path = [(ax, yflat, zp0 + (zp1 - zp0) * i / npin) for i in range(npin + 1)]
+        Vp, Fp = P3.sweep(path, P["pin_r"], 18, cap=True)
+        out.append((Vp, Fp))
+        Vs, Fs = P3.sphere(P["pin_r"] * 0.999, (ax, yflat, zp1), 20, 12)   # 只留穿出那端
+        out.append((Vs, Fs))
     for sx in (-1, 1) if P.get("hook_r", 0) > 1e-6 else ():
         ax = sx * P["ear_x"]
         yr = P["ear_hole_y"]
