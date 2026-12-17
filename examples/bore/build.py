@@ -67,7 +67,7 @@ P = {
     # 印
     "seal_x": -2.206, "seal_y": 3.761, "seal_w": 1.050, "seal_h": 3.067,
     # 铆钉
-    "rivet_r": 0.085,
+    "rivet_r": 0.085, "vent_r": 0.160,
 }
 P["D"] = P["W"] * P["ratio_dz"]
 SEG = 64          # 环向分段（外廓）
@@ -832,10 +832,16 @@ def build_seal():
     return orient(V, F)
 
 
-def build_rivets():
-    """铆钉：必须落在**当前平面**的边界上。
-    旧版用线性 z 公式近似，平面改成圆角矩（R≈3.16）后钉子跑出体外、悬在空中。"""
+def build_vents(bodyV):
+    """出气孔（v5.14）：六枚**凸起的亮铆钉** → 肩面上**贴面的暗孔**。
+    走过的两条弯路（都否）：
+      ① 沉孔漏斗：屋面是穹面，法向与表面高度都只能近似，偏十几度就有一侧翘出尖刺；
+      ② 压入暗球：几何上不突出，但侧看仍是个"黑球"，读不成孔。
+    定版用**局部顶点云拟合真法向**：在孔位附近取身筒 60 个顶点做 SVD，最小方差方向
+    即局部法向、质心即局部表面；再沿法向贴一枚厚 0.008 的暗色薄盘。
+    正看是暗圆、侧看是一条几乎不可见的细线，几何轮廓上绝不凸起。"""
     out = []
+    BV = np.array(bodyV, dtype=float)
     for sx in (-1, 1):
         for az, dy in ((23.0, 0.26), (38.0, 0.44), (53.0, 0.22)):
             y = P["y_eave"] + 0.30 + dy
@@ -844,7 +850,23 @@ def build_rivets():
             pts = rrect(a, b, P["fillet"] * a / 5.0, n=240)
             th = math.radians(az)
             px, pz = min(pts, key=lambda q: abs(math.atan2(q[1], q[0]) - th))
-            V, F = P3.sphere(P["rivet_r"], (sx * px * 0.994, y, pz * 0.994), 12, 8)
+            base = np.array([sx * px * 0.994, y, pz * 0.994])
+            d2 = ((BV - base) ** 2).sum(1)
+            idx = np.argsort(d2)[:60]
+            Q = BV[idx]
+            c = Q.mean(0)
+            _, _, vt = np.linalg.svd(Q - c)
+            n = vt[2]
+            if float(n @ (base - c)) < 0:
+                n = -n
+            vr = P["vent_r"]
+            # 盘面高度取邻域顶点在法向上的 95 分位 —— 用质心会被表面对齐进实体里，看不见
+            h = float(np.percentile((Q - c) @ n, 95))
+            face = c + n * h
+            p0 = face + n * 0.003
+            p1 = face - n * 0.013
+            V, F = P3.sweep([tuple(p0), tuple(p1)], vr, 26, cap=True,
+                            radii=[vr, vr * 0.98])
             out.append((V, F))
     return out
 
@@ -864,8 +886,8 @@ def build():
     groups.append(("绳箍", *build_collar(), "#7d6748"))
     groups.append(("流", *build_spout(), "#cdc4b6"))
     groups.append(("印", *build_seal(), "#b6ab98"))
-    for V, F in build_rivets():
-        groups.append(("钉", V, F, "#c8bfb0"))
+    for V, F in build_vents(groups[1][1]):
+        groups.append(("气孔", V, F, "#4c453b"))
     return [(n, *orient(v, f), c) for (n, v, f, c) in groups]
 
 
