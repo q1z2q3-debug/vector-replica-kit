@@ -1258,6 +1258,24 @@
       ],
       "landed_asset": "src/facet_proportion.py",
       "verification": "tests/test_facet_proportion.py + make facet-proportion + chromium 实开"
+    },
+    {
+      "id": "M46",
+      "name": "主页面口径升级与留档",
+      "kind": "meta",
+      "trigger": "升级主交付物 / 剖面口径变更 / supersedes / 双态单变量",
+      "solves": "把新口径接进原生成器并重算全部档位，页内双态对照 + 口径变更条，旧页旧 kernel 旧生成器留档；单测从页面内联 verts 反解析复算防止文案升级",
+      "tools": [
+        "src/facet_pitcher.py"
+      ],
+      "outputs": [
+        "examples/v72/kernel.json",
+        "examples/v72/case.json",
+        "docs/facet_pitcher.html",
+        "docs/facet_pitcher_v70.html"
+      ],
+      "landed_asset": "src/facet_pitcher.py",
+      "verification": "tests/test_facet_pitcher_upgrade.py + make facet-pitcher + chromium 实开"
     }
   ]
 }

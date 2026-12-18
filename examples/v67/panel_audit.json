@@ -70,8 +70,8 @@
       "passed": true,
       "evidence": {
         "checks_n": 12,
-        "gate_run": 7,
-        "ext_run": 3,
+        "gate_run": 10,
+        "ext_run": 7,
         "self_tests": [
           {
             "gate": "audit_gate.py",
@@ -135,10 +135,10 @@
       "checks_n": 7,
       "passed": true,
       "evidence": {
-        "docs_html": 41,
-        "offline_ok": 41,
-        "index_hrefs": 69,
-        "progress_hrefs": 47,
+        "docs_html": 42,
+        "offline_ok": 42,
+        "index_hrefs": 73,
+        "progress_hrefs": 48,
         "pages_unreachable_evidence_links": 10,
         "coldstore_latest": "v-coldstore-v50"
       },
@@ -166,7 +166,7 @@
           "examples",
           "out"
         ],
-        "gitignore_allow_lines": 32,
+        "gitignore_allow_lines": 34,
         "scope": "纯文本扫描；不读 /data/inputs 凭证"
       },
       "verdict": "通过"
@@ -188,12 +188,12 @@
       "checks_n": 7,
       "passed": true,
       "evidence": {
-        "guidance": 72,
-        "skills": 60,
-        "G_max": 72,
-        "M_max": 45,
-        "B_numbers": 163,
-        "B_max": 185
+        "guidance": 73,
+        "skills": 61,
+        "G_max": 73,
+        "M_max": 46,
+        "B_numbers": 170,
+        "B_max": 192
       },
       "verdict": "通过"
     },
@@ -211,9 +211,9 @@
       "checks_n": 4,
       "passed": true,
       "evidence": {
-        "test_files": 53,
-        "browser_checks": 12,
-        "browser_pass": 12,
+        "test_files": 55,
+        "browser_checks": 13,
+        "browser_pass": 13,
         "unit_ran": 438,
         "unit_passed": false,
         "unit_failure": "FAIL: test_cross_check_detects_missing (test_v52.TestGateDashboard.test_cross_check_detects_missing)",
@@ -240,17 +240,17 @@
       "evidence": {
         "old_gate_max_v": 50,
         "dashboard_reports_max_v": 51,
-        "content_max_v": 71,
+        "content_max_v": 72,
         "cross_check": {
           "registry_130": true,
           "pairs_21": true,
           "figure_rH": true
         },
-        "vdirs": 41,
+        "vdirs": 42,
         "out_reports": 94,
-        "docs": 41,
-        "src": 159,
-        "tests": 53
+        "docs": 42,
+        "src": 160,
+        "tests": 55
       },
       "verdict": "通过"
     }
@@ -261,7 +261,7 @@
       "expert": "E8",
       "severity": "critical",
       "title": "审核覆盖面落后于内容增长（B108 同族）",
-      "evidence": "audit_gate 只到 v45/v48、external_gate 到 v50、仪表盘 reports 到 v51；内容已到 v71，41 个 v* 目录 / 41 页 / 94 份 out 报告未被常驻审核覆盖",
+      "evidence": "audit_gate 只到 v45/v48、external_gate 到 v50、仪表盘 reports 到 v51；内容已到 v72，42 个 v* 目录 / 42 页 / 94 份 out 报告未被常驻审核覆盖",
       "disposition": "fixed",
       "resolution_evidence": "新增 src/expert_panel.py 覆盖全量内容，make panel 挂进 all 收尾，examples/v67/coverage.json 落盘覆盖清单",
       "status": "resolved"
@@ -323,14 +323,14 @@
     "minor": 1,
     "verdicts_pass": 8,
     "coverage": {
-      "docs": 41,
-      "src": 159,
-      "tests": 53,
-      "vdirs": 41,
+      "docs": 42,
+      "src": 160,
+      "tests": 55,
+      "vdirs": 42,
       "out": 94,
-      "guidance": 72,
-      "skills": 60,
-      "B": 163,
+      "guidance": 73,
+      "skills": 61,
+      "B": 170,
       "checks": 48
     },
     "debt_cleared": false

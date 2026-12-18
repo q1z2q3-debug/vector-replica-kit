@@ -64,3 +64,5 @@ snapshot.part*
 !examples/v70/frozen/*
 !docs/facet_pitcher_overlay.svg
 !docs/facet_proportion.svg
+!docs/facet_pitcher_v70.html
+!docs/facet_pitcher_overlay_v70.svg

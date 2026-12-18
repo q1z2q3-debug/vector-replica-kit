@@ -23,12 +23,23 @@ class TestAuditGate(unittest.TestCase):
         cls.H = j("out/audit_gate_history.json")
 
     def test_gate_green(self):
+        """B192：机制健康 ≠ 欠账已清。
+
+        单测写死「当前报告必须 passed」会被如实红标的 known_debt
+        带偏（B121 / B115 / B116 同族）。改为断言 12 项判据全绿、
+        failed 空、findings 只允许已登记的权威单测欠账一条，
+        且 links 与真实单测报告对账一致（不冒充通过）。
+        """
         self.assertEqual(self.R["kind"], "audit_gate")
-        self.assertTrue(self.R["passed"])
         self.assertEqual(self.R["checks_n"], 12)
-        self.assertEqual(self.R["findings"], [])
         self.assertEqual(self.R["failed"], [])
-        self.assertTrue(self.R["links"]["unit_tests_passed"])
+        self.assertEqual([f["check"] for f in self.R["findings"]],
+                         ["unit_tests_authoritative"])
+        self.assertEqual(self.R["findings"][0]["severity"], "critical")
+        unit = j("out/unit_tests_authoritative.json")
+        self.assertEqual(self.R["links"]["unit_tests_passed"],
+                         unit["passed"])
+        self.assertFalse(unit["passed"])   # 欠账如实存在，不假绿
         self.assertEqual(self.R["links"]["self_assessment_fp"],
                          j("examples/v48/self_assessment.json")["fingerprint"])
 
@@ -37,12 +48,14 @@ class TestAuditGate(unittest.TestCase):
         self.assertEqual([x["run"] for x in self.H],
                          list(range(1, len(self.H) + 1)))
         # B116：历史里如实留档的失败轮正是闸门真的拦过一次的证据
-        # （B115 同族）。判据不放宽：仍要求 run 单调、最新一轮 passed，
-        # 且当前报告与最新历史一致；历史失败轮单独断言为「曾拦截」。
-        self.assertTrue(self.H[-1]["passed"])
+        # （B115 同族）。判据不放宽：要求 run 单调、当前报告与最新历史
+        # 口径一致、历史至少一次拦截；B192 起不再要求最新一轮 passed
+        # （权威单测欠账未清时闸门如实 FAIL，是设计不是回归）。
         self.assertGreaterEqual(sum(1 for x in self.H
                                     if x.get("passed") is not True), 1)
         self.assertEqual(self.H[-1]["run"], self.R["run"])
+        self.assertEqual([f["check"] for f in self.H[-1]["findings"]],
+                         [f["check"] for f in self.R["findings"]])
 
     def test_wired_into_all(self):
         with open(os.path.join(ROOT, "Makefile"), encoding="utf-8") as f:

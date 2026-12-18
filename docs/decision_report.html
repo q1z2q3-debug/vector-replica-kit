@@ -38,10 +38,10 @@ padding:9px 18px;font-size:13px;margin-top:10px}
 ul{padding-left:19px;font-size:13px}
 </style></head><body>
 <h1>自指导推进 · 方案与成果汇报</h1>
-<div class="sub">v4.7 · 生成于 2026-12-18 11:48 · 先出方案与成果，再由你选择 · 无外部依赖</div>
+<div class="sub">v4.7 · 生成于 2026-12-18 13:09 · 先出方案与成果，再由你选择 · 无外部依赖</div>
 <div class="kpis"><div class="kpi"><b>自指导满意度</b><span>1.0000 · 阈值 0.95 · 11 维</span></div>
 <div class="kpi"><b>首次演进</b><span>0.90 → 1.00 · 42 次运行记录</span></div>
-<div class="kpi"><b>引擎校核动作</b><span>53 项 · 全量单测另见 CHANGELOG</span></div>
+<div class="kpi"><b>引擎校核动作</b><span>55 项 · 全量单测另见 CHANGELOG</span></div>
 <div class="kpi"><b>插件自检</b><span>通过 · 2 个独立案例</span></div></div>
 
 <div class="note">
@@ -975,6 +975,17 @@ JSON 键类型不一致致单测假失败，统一字符串键；高亮在少配
 <br><b>如实边界</b>：图只证象不立规、2D 图纸非 3D 网格数据；
 只做比对与表现层，不改几何、不改 registry、不重跑全量；
 沿用既有阈值，不宣称 UV 已统一、不宣称审美提升。
+</div>
+
+<h2>第 71 轮 · 五棱流口杯升级（三档重算）</h2>
+<div class="note">
+确认不等于升级：把 <a href="facet_proportion.html">等比确认剖面</a>
+接回原生成器，<a href="facet_pitcher.html">三档全部重算</a>
+（素五棱／带流口／流口+内壁），页内 <b>0/1 双态</b> 做单变量对照、
+q/w/e 切档；两态×三档共 6 组 1800 顶点，单测从页面内联 verts 反解析
+逐点复算，证明改动落在几何不是文案。流口扰动与内壁层规则一个数没动、
+判据不放宽；<a href="facet_pitcher_v70.html">旧页留档</a>、
+旧 kernel 与旧生成器不销毁，页顶有口径变更条。
 </div>
 
 <h2>第 70 轮 · 下窄上宽，高度等比例确认</h2>

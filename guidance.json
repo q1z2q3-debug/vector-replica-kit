@@ -1223,6 +1223,23 @@
         "tests/test_facet_proportion.py",
         "Makefile#facet-proportion"
       ]
+    },
+    {
+      "id": "G73",
+      "cue": "升级主页面 / 剖面口径变更 / supersedes 条 / 双态单变量",
+      "principle": "新口径确认后必须真正推进主交付物，不能只停在旁边的新页：把新剖面接进原生成器，三档全部按新读数重算，页内给 0/1 双态做单变量对照，顶部加 supersedes 口径变更条，旧页／旧 kernel／旧生成器留档不销毁。双态共用同一相位场结构，派生规则（流口扰动、内壁层）一个数不动；单测要从页面内联 verts 反解析复算，证明不是文案升级。键位不能双绑定：新增 0/1 后相位档改 q/w/e；单变量断言不要用被 clamp 的比值（除零噪声会放大成假失败），直接断言 inner = plain × k。相位半径断言要随归一化基准变更同步改（v7.1 基准是 r_top）",
+      "operator": "O3_判据有效性",
+      "status": "landed",
+      "landed": [
+        "src/facet_pitcher.py",
+        "examples/v72/kernel.json",
+        "examples/v72/case.json",
+        "examples/v72/manifest.json",
+        "docs/facet_pitcher.html",
+        "docs/facet_pitcher_v70.html",
+        "src/facet_pitcher_v70.py",
+        "tests/test_facet_pitcher_upgrade.py"
+      ]
     }
   ]
 }

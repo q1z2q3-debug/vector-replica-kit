@@ -1,0 +1,26 @@
+{
+  "kind": "browser_check",
+  "version": "7.1",
+  "page": "docs/facet_pitcher.html",
+  "viewport": "390x844",
+  "passed": true,
+  "checks": {
+    "title": "五棱流口杯 · 相位场与连接处对账",
+    "four_images_decoded": true,
+    "overlay_svg_decoded": true,
+    "scrollWidth": 390,
+    "cards": 5,
+    "supersedes_notice": true,
+    "upgrade_numbers": true,
+    "profile_switch_pixel_diff": 49582,
+    "profile_restore_pixel_diff": 49582,
+    "spout_pixel_diff": 1392,
+    "full_pixel_diff": 37180,
+    "key_w_switches_mode": true,
+    "key_0_switches_profile": true,
+    "drag_pixel_diff": 50793,
+    "console_errors": []
+  },
+  "pixel_diff_method": "PIL 解码后逐像素阈值>12 计数",
+  "declaration": "浏览器实开：0/1 剖面双态、q/w/e 三档、supersedes 条、拖拽逐项验"
+}

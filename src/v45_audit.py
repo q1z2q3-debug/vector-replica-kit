@@ -14,6 +14,7 @@ v45_audit.py — 独立评审轨：「大佬审核」的可判定化（v4.5 / �
 from __future__ import annotations
 
 import glob
+import hashlib
 import json
 import os
 import re
@@ -153,7 +154,22 @@ def audit() -> dict:
                                       "hits": hits[:5]}
 
     # 8) 站点本地链接可达
-    bad = []
+    # B190：专家组 P2 已把 docs 页 ../../examples/... 这类
+    # 「Pages 口径不可达、仓库口径可达」的证据链按 accepted_risk
+    # 逐条落 sha256 与字节数（examples/v67/coverage.json）。
+    # 常驻闸门此前没读这份登记，把已按口径边界登记且仓库内可复核的
+    # 项反复判 broken（B115/B116 同族：历史留档被误判成当前未通过）。
+    # 修法不是放宽判据：只有命中登记 **且** 仓库内文件真实存在、
+    # sha256 与字节数逐条对上，才标 known_boundary；未登记、
+    # sha 漂移或文件缺失一律仍 broken 拦截。
+    boundary = {}
+    cov = os.path.join(ROOT, "examples/v67/coverage.json")
+    if os.path.exists(cov):
+        with open(cov, encoding="utf-8") as _f:
+            _c = json.load(_f)
+        for e in _c.get("unreachable_evidence", []):
+            boundary[(e["page"].split("/")[-1], e["href"])] = e
+    bad, known = [], []
     for f in glob.glob(os.path.join(DOCS, "*.html")):
         with open(f, encoding="utf-8") as _f:
             t = _f.read()
@@ -162,10 +178,27 @@ def audit() -> dict:
                 continue
             p = os.path.join(DOCS, u.replace("%20", " ")
                              .replace("%C2%B7", "·"))
-            if not os.path.exists(p):
-                bad.append((os.path.basename(f), u))
+            if os.path.exists(p):
+                continue
+            key = (os.path.basename(f), u)
+            e = boundary.get(key)
+            ok = False
+            if e and "../../" in u:
+                rp = os.path.join(ROOT, u.split("../../")[-1])
+                if os.path.isfile(rp):
+                    with open(rp, "rb") as _g:
+                        h = hashlib.sha256(_g.read()).hexdigest()[:16]
+                    ok = (h == e["sha256"] and
+                          os.path.getsize(rp) == e["bytes"])
+            if ok:
+                known.append(key)
+            else:
+                bad.append(key)
     checks["site_links_local"] = not bad
-    evidence["site_links_local"] = {"broken": bad[:8]}
+    evidence["site_links_local"] = {"broken": bad[:8],
+                                    "known_boundary": known[:12],
+                                    "boundary_ref":
+                                    "examples/v67/coverage.json"}
 
     # 9) 校核器 manifest 回退（主干按冷存口径不含 out/）
     # B72：只有「确实读 out/ 下 manifest」的校核器才必须有回退；

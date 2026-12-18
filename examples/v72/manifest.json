@@ -1,0 +1,81 @@
+{
+  "version": "7.1",
+  "kind": "facet_pitcher_reading",
+  "track": "第 71 轮升级 · 五棱流口杯按等比例剖面重算（原第 69 轮读图）",
+  "claim": "四张图是同一件五棱流口杯的四层表述：成器象层 / 三视象层 / 三视线稿 / 俯视单独线稿。俯视双轮廓各 5 顶点、R/a=1.2365 对上内核 facets=5 弧长补偿 1/cos(π/5)=1.236068，证明棱器就是既有相位场、不是新拓扑；流口是局部相位扰动，虚线内壁是同一相位场的第二层线阵，连接处只配对不焊接面。第 71 轮按图纸 H/口宽 1.0912 与底/口 0.7893 等比确认，剖面由 r_top/H 0.4818 → r_bot/H 0.3802 反推重算，三档与 0/1 双态共用同一相位场结构",
+  "reading": {
+    "facets": "俯视双轮廓各 5 顶点，R/a 对上 1/cos(π/5)，是既有 facets=5 相位场不是新拓扑",
+    "spout": "eps=0.01 多出点落在底边中段 = 流口凹口，局部相位扰动不新增顶点类型",
+    "junction": "虚线内壁是同一相位场缩一档的第二层线阵，口沿环处配对、不焊接面、不新增共享边",
+    "judge": "图只证象不立规；粗量测非实测复原"
+  },
+  "kernel": {
+    "facets": 5,
+    "seg": 60,
+    "closure": 0.8736,
+    "unwrap_ratio": 3.0272,
+    "formula_R_over_a": 1.236068,
+    "outer_rel_err": 0.00035,
+    "r_top_over_H": 0.481775,
+    "r_bot_over_H": 0.380248,
+    "H_over_wtop": 1.091181,
+    "w_ratio": 0.789124
+  },
+  "upgrade": {
+    "round": 71,
+    "supersedes": "docs/facet_pitcher_v70.html",
+    "old_kernel_preserved": "examples/v70/kernel.json",
+    "three_modes_recomputed": true,
+    "profile_double_state": true
+  },
+  "sources": [
+    {
+      "key": "vessel",
+      "caption": "成器象层 · 斜俯五棱流口杯",
+      "frozen": "examples/v70/frozen/vessel.png",
+      "bytes": 45134,
+      "sha256": "89daf9f41bb1981c63e660668113127536463324602f268696b491e82e5dba7e",
+      "source": "CMP_20261218110013008_d8bbe290.png"
+    },
+    {
+      "key": "triview",
+      "caption": "三视象层 · 两正视 + 俯视",
+      "frozen": "examples/v70/frozen/triview.png",
+      "bytes": 54506,
+      "sha256": "6b48f25355d19fa552bb91309768dec301534e5d0d58b84453c813b50c1b265f",
+      "source": "CMP_20261218110013686_7b24a1e9.png"
+    },
+    {
+      "key": "linework",
+      "caption": "三视线稿 · 虚线为内壁底面",
+      "frozen": "examples/v70/frozen/linework.png",
+      "bytes": 62817,
+      "sha256": "0d18f520f74f69893497957d296d8f48a500acf18a52c16e21179efe654c9a86",
+      "source": "CMP_20261211223113524_d177c8c2.png"
+    },
+    {
+      "key": "top",
+      "caption": "俯视线稿 · 双轮廓与流口",
+      "frozen": "examples/v70/frozen/top.jpeg",
+      "bytes": 26016,
+      "sha256": "4783301e5fb4bf4c333b694740fe5ad188c77d39894d23d8e764408c07c743dd",
+      "source": "CMP_20261211215450341_101d2240.jpeg"
+    }
+  ],
+  "products": {
+    "path": "docs/facet_pitcher.html",
+    "bytes": 1094990,
+    "offline": {
+      "external_refs": 4,
+      "real_external": 0,
+      "ok": true,
+      "bad_examples": [],
+      "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+    }
+  },
+  "overlay": {
+    "path": "docs/facet_pitcher_overlay.svg",
+    "bytes": 2064
+  },
+  "declaration": "第 71 轮按图纸读数反推剖面重算三档，不新增器型、不并入 130 registry；沿用既有阈值且不放宽、旧页与旧 kernel 留档不销毁、按该件自身器高归一、不跨件等比、不宣称 UV 已统一、不宣称审美提升"
+}

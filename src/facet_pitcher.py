@@ -26,6 +26,12 @@ facet_pitcher.py — 第 69 轮：四张无字图 → 五棱直筒流口杯的�
 纪律（沿用第 62/65/68 轮）：
   - 图只证象不立规；粗量测阈值读数非逐点实测复原。
   - 只改相位场与局部形变，不改既有几何、不并入 130 registry。
+  - **第 71 轮升级**：剖面由 `examples/v71/kernel.json` 的图纸读数
+    反推（r_top/H 0.4818 → r_bot/H 0.3802，H/口宽 1.0912 等比确认），
+    不再用 v7.0 的 R0=0.235 / TAPER=0.055 拍脑袋估值（偏瘦近 2 倍）。
+    三档（素五棱 / 带流口 / 流口+内壁）全部按新剖面重算，
+    页内 0/1 键切「旧估值 / 等比例」两态做单变量对照；
+    v7.0 页、旧 kernel 与旧生成器留档不销毁。
   - 冻结图保留平台标记作证，URL / sha256 只在 manifest。
   - 单文件零外链、断网可开；不宣称 UV 已统一、不宣称审美提升。
 """
@@ -48,7 +54,7 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 import wire3d          # noqa: E402
 import shouchi_matte as sm  # noqa: E402
 
-EX = os.path.join(ROOT, "examples/v70")
+EX = os.path.join(ROOT, "examples/v72")
 FROZEN = os.path.join(EX, "frozen")
 KERNEL = os.path.join(EX, "kernel.json")
 CASE = os.path.join(EX, "case.json")
@@ -72,19 +78,23 @@ IMG = [
 FACETS = 5
 ROWS_N = 30
 SEG = 60                 # 5 的倍数，扇区列对齐
-R0 = 0.235               # 外接半径 / H（直筒，微收）
-TAPER = 0.055            # 口沿略宽、底略收（图纸读数）
-INNER_K = 0.92           # 内壁第二线阵半径系数
+OLD_R0 = 0.235           # v7.0 拍脑袋估值（留档作单变量对照态）
+OLD_TAPER = 0.055        # v7.0 收分（偏瘦近 2 倍）
+PROFILE_REF = os.path.join(ROOT, "examples/v71/kernel.json")
+INNER_K = 0.92           # 内壁第二线阵半径系数（口径不变）
 SPOUT_THETA0 = 1.87      # 流口中心相位（rad），对齐俯视图底边偏右
 SPOUT_A = 0.46           # 相位窗半宽
 SPOUT_D = 0.085          # 口沿下凹深度 / H
 SPOUT_V = 0.24           # 作用到 v<0.24 的口沿行
 
-CLAIM = ("四张图是同一件五棱直筒流口杯的四层表述：成器象层 / 三视象层 / "
+CLAIM = ("四张图是同一件五棱流口杯的四层表述：成器象层 / 三视象层 / "
          "三视线稿 / 俯视单独线稿。俯视双轮廓各 5 顶点、R/a=1.2365 "
          "对上内核 facets=5 弧长补偿 1/cos(π/5)=1.236068，"
          "证明棱器就是既有相位场、不是新拓扑；流口是局部相位扰动，"
-         "虚线内壁是同一相位场的第二层线阵，连接处只配对不焊接面")
+         "虚线内壁是同一相位场的第二层线阵，连接处只配对不焊接面。"
+         "第 71 轮按图纸 H/口宽 1.0912 与底/口 0.7893 等比确认，"
+         "剖面由 r_top/H 0.4818 → r_bot/H 0.3802 反推重算，"
+         "三档与 0/1 双态共用同一相位场结构")
 
 
 def sha(b: bytes) -> str:
@@ -155,21 +165,40 @@ def measure():
 
 
 def kernel(m: dict) -> dict:
-    rows = [(k / (ROWS_N - 1),
-             R0 * (1 + TAPER * (0.5 - k / (ROWS_N - 1))))
-            for k in range(ROWS_N)]
+    """剖面由 v7.1 图纸读数反推；v7.0 口径只留作对照态。"""
+    with open(PROFILE_REF, encoding="utf-8") as f:
+        ref = json.load(f)
+    assert ref["kind"] == "facet_proportion_kernel"
+    assert ref["facets"] == FACETS and ref["rows_n"] == ROWS_N
+    assert ref["seg"] == SEG
+    rows = [(float(v), float(r)) for v, r in ref["rows"]]
+    # 对照态：v7.0 拍脑袋估值（先量化再复算，B183/B185 口径）
+    rows_old = [(round(k / (ROWS_N - 1), 4),
+                 round(OLD_R0 * (1 + OLD_TAPER *
+                                 (0.5 - k / (ROWS_N - 1))), 4))
+                for k in range(ROWS_N)]
     V = wire3d.revolve_vertices(rows, SEG, facets=FACETS)
     cl = wire3d.closure_ratio(V)
-    # 相位场半径范围（弧长补偿）
-    rr = np.linalg.norm(V[:, :, [0, 2]], axis=2) / (R0 * 1000)
-    # 展开比按正五棱周长 / 器高（与 2πr/H 同一口径的多棱版）
-    perim = 2 * FACETS * R0 * math.sin(math.pi / FACETS)
+    rr = np.linalg.norm(V[:, :, [0, 2]], axis=2) / (ref["r_top_over_H"] * 1000)
+    perim = 2 * FACETS * ref["r_top_over_H"] * math.sin(math.pi / FACETS)
     return {
-        "kind": "facet_pitcher_kernel", "version": "7.0",
+        "kind": "facet_pitcher_kernel", "version": "7.1",
         "facets": FACETS, "rows_n": ROWS_N, "seg": SEG, "H": 1000,
-        "r0_over_H": R0, "taper": TAPER, "inner_k": INNER_K,
+        "profile_ref": "examples/v71/kernel.json",
+        "r_top_over_H": ref["r_top_over_H"],
+        "r_bot_over_H": ref["r_bot_over_H"],
+        "taper_full": ref["taper_full"],
+        "H_over_wtop": ref["program_H_over_wtop"],
+        "w_ratio": ref["program_w_ratio"],
+        "inner_k": INNER_K,
         "rows": [[round(float(v), 4), round(float(r), 4)]
                  for v, r in rows],
+        "profile_old": {"kind": "v7.0 估值留档（偏瘦近 2 倍）",
+                        "r0_over_H": OLD_R0, "taper": OLD_TAPER,
+                        "rows": [[v, r] for v, r in rows_old],
+                        "H_over_wtop": round(1000 / float(
+                            np.ptp(wire3d.revolve_vertices(
+                                rows_old, SEG, facets=FACETS)[0, :, 0])), 4)},
         "closure": cl,
         "unwrap_ratio": round(2 * math.pi * max(r for _, r in rows), 4),
         "facet_perimeter_ratio": round(perim, 4),
@@ -180,15 +209,20 @@ def kernel(m: dict) -> dict:
                   "depth_over_H": SPOUT_D, "v_max": SPOUT_V,
                   "kind": "局部相位扰动（只改既有顶点的 y / 半径读数）"},
         "criteria": ("沿用 facets 弧长补偿 / 接缝比 0.68–1.21 / "
-                     "展开比 2πr/H；不新造几何阈值"),
+                     "展开比 2πr/H；不新造几何阈值、不放宽"),
         "declaration": ("图纸阈值读数是粗量测非逐点实测复原；"
-                        "图只证象不立规；棱器与圆器同一线阵两个相位"),
+                        "图只证象不立规；棱器与圆器同一线阵两个相位；"
+                        "按该件自身器高归一、不跨件等比"),
     }
 
 
-def build_verts(k: dict):
-    """同一相位场派生：素五棱 / 带流口 / 内壁第二层。顶点数不变。"""
-    rows = [(float(v), float(r)) for v, r in k["rows"]]
+def build_verts(k: dict, rows=None):
+    """同一相位场派生：素五棱 / 带流口 / 内壁第二层。顶点数不变。
+
+    rows 可传对照态剖面；流口扰动与内壁层规则完全不变（单变量）。
+    """
+    if rows is None:
+        rows = [(float(v), float(r)) for v, r in k["rows"]]
     V = wire3d.revolve_vertices(rows, k["seg"], facets=FACETS)
     V0 = V.copy()
     # 流口：口沿行的局部相位窗内做 U 形下凹 + 轻微外扩（倒水唇）
@@ -352,19 +386,29 @@ TPL = """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <a href="rough_pot.html">上一轮 · 粗陶罐</a>
 <a href="facet_pitcher_overlay.svg">同轴对账 SVG</a></nav>
 <div class="stats">__STATS__</div>
+<div class="reading" style="background:#fdf7f0;border-left-color:var(--clay)">
+<b>口径变更（第 71 轮升级）</b>：v7.0 的 R0=0.235 / TAPER=0.055 是拍脑袋估值，
+H/口宽约 2.07 <b>偏瘦近 2 倍</b>；本页已按图纸
+<a href="facet_proportion.html">H/口宽 1.0912、底/口 0.7893</a> 等比确认的
+剖面（r_top/H 0.4818 → r_bot/H 0.3802）把<b>三档全部重算</b>。
+旧页 <a href="facet_pitcher_v70.html">facet_pitcher_v70.html</a>、
+旧 kernel 与旧生成器留档不销毁；0/1 键切两态做单变量对照。</div>
 <div class="reading"><b>读法</b>：__READING__</div></header>
 
 <div class="card"><h2>① 四张象层（冻结原图，保留平台标记作证）</h2>
 <div class="grid2">__IMGS__</div>
 <div class="sub">展示层不对图做任何重绘；URL / sha256 只在 manifest。</div></div>
 
-<div class="card"><h2>② 三维立体模型（拖拽旋转 · 1/2/3 切相位档）</h2>
-<div class="bar"><button id="m1">1 素五棱</button>
+<div class="card"><h2>② 三维立体模型（0/1 切剖面态 · 按钮或 q/w/e 切相位档）</h2>
+<div class="bar"><button id="p0">0 旧估值（瘦高）</button>
+<button id="p1">1 等比例（v7.1）</button>
+<button id="m1">1 素五棱</button>
 <button id="m2">2 带流口</button><button id="m3">3 流口+内壁</button>
 <button id="red">红线</button><button id="spin">自转</button></div>
 <div id="stage"><canvas id="gl"></canvas></div>
-<div class="sub">三档共用<b>同一份顶点集</b>：facets=5 弧长补偿是既有内核，
-流口只做局部相位扰动、内壁是同一相位场缩一档的第二层线阵。
+<div class="sub">两态 × 三档共用<b>同一相位场结构</b>（facets=5 / 30 行 /
+seg 60 / 1800 顶点），只换逐行半径读数；流口只做局部相位扰动、
+内壁是同一相位场缩一档的第二层线阵，规则两态完全一致。
 <b>不新增顶点类型、不焊接面</b>；棱器与圆器是同一线阵两个相位。</div></div>
 
 <div class="card"><h2>③ 图纸双轮廓与程序相位场同轴对账</h2>
@@ -384,14 +428,17 @@ R/a 图纸 <b>1.2365</b> 对上内核 <b>1/cos(π/5)=1.236068</b>；
 是局部相位扰动，不是第 6 个棱；虚线内壁是第二层线阵</li>
 <li>沿用 facets 弧长补偿 / 接缝比 0.68–1.21 / 展开比 2πr/H，
 不新造几何阈值；连接处只登记配对、不新增共享边</li>
-<li>不改既有几何、不并入 130 registry、不宣称 UV 已统一、
+<li><b>第 71 轮升级</b>：剖面按图纸读数反推（H/口宽 1.0912 等比确认、
+不跨件等比），三档全部重算；0/1 双态单变量对照，
+流口扰动与内壁层规则一个数没动、判据不放宽</li>
+<li>不改既有几何资产、不并入 130 registry、不宣称 UV 已统一、
 不宣称审美提升</li>
 </ul></div>
 <footer>vector-replica-kit · MIT · 第 69 轮 · 五棱相位场对账</footer></div>
 <script>__THREE__</script>
 <script>
 const M=__MODEL__;
-const S={yaw:.62,pitch:.12,radius:1500,red:false,spin:false,mode:'plain'};
+const S={yaw:.62,pitch:.12,radius:1700,red:false,spin:false,profile:'new',mode:'plain'};
 let renderer,scene,camera,gridObj,boneObj,extraObj;
 const COL={grid:0x6b7a8c,bone:0xd8c0a4,red:0xd12f2a,inner:0xb07a45};
 function V(j,i,arr){const sg=M.seg;i=(i+sg)%sg;const k=3*(j*sg+i);
@@ -414,15 +461,19 @@ function lineObj(ps,col,op){const g=new THREE.BufferGeometry();
 function clear3d(){[gridObj,boneObj,extraObj].forEach(function(o){
  if(o){scene.remove(o);o.geometry.dispose();o.material.dispose();}})}
 function draw(){clear3d();
- const arr=M.verts[S.mode==='full'?'spout':S.mode];const p=pairs(arr,2);
+ const set=M.verts[S.profile];
+ const arr=set[S.mode==='full'?'spout':S.mode];const p=pairs(arr,2);
  gridObj=lineObj(p.grid,COL.grid,.42);
  boneObj=lineObj(p.bone,S.red?COL.red:COL.bone,.92);
  scene.add(gridObj);scene.add(boneObj);
  if(S.mode==='full'){
-  const q=pairs(M.verts.inner,3);
+  const q=pairs(set.inner,3);
   extraObj=lineObj(q.grid,COL.inner,.55);scene.add(extraObj);}}
 function setMode(m){S.mode=m;['plain','spout','full'].forEach(function(x,i){
  document.getElementById('m'+(i+1)).classList.toggle('on',x===m);});draw();}
+function setProfile(p){S.profile=p;
+ document.getElementById('p0').classList.toggle('on',p==='old');
+ document.getElementById('p1').classList.toggle('on',p==='new');draw();}
 function init(){const cv=document.getElementById('gl');
  renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -430,7 +481,8 @@ function init(){const cv=document.getElementById('gl');
  const st=document.getElementById('stage');
  function rz(){renderer.setSize(st.clientWidth,st.clientHeight,false);
   camera.aspect=st.clientWidth/st.clientHeight;camera.updateProjectionMatrix();}
- rz();addEventListener('resize',rz);draw();
+ rz();addEventListener('resize',rz);
+ setProfile('new');setMode('plain');
  let drag=false,lx=0,ly=0;
  cv.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;
   cv.setPointerCapture(e.pointerId);});
@@ -442,9 +494,13 @@ function init(){const cv=document.getElementById('gl');
   S.radius=Math.max(700,Math.min(4200,S.radius+e.deltaY*.9));},{passive:false});
  [['m1','plain'],['m2','spout'],['m3','full']].forEach(function(x){
   document.getElementById(x[0]).onclick=function(){setMode(x[1]);};});
+ document.getElementById('p0').onclick=function(){setProfile('old');};
+ document.getElementById('p1').onclick=function(){setProfile('new');};
  addEventListener('keydown',function(e){
-  if(e.key==='1')setMode('plain');if(e.key==='2')setMode('spout');
-  if(e.key==='3')setMode('full');});
+  // B186：0/1 已是剖面态，相位档改用 q/w/e，避免数字键双绑定冲突
+  if(e.key==='0')setProfile('old');if(e.key==='1')setProfile('new');
+  if(e.key==='q')setMode('plain');if(e.key==='w')setMode('spout');
+  if(e.key==='e')setMode('full');});
  document.getElementById('red').onclick=function(){S.red=!S.red;
   this.classList.toggle('on',S.red);draw();};
  document.getElementById('spin').onclick=function(){S.spin=!S.spin;
@@ -462,10 +518,23 @@ def main():
     os.makedirs(FROZEN, exist_ok=True)
     m = measure()
     k = kernel(m)
-    vs = build_verts(k)
-    verts = {name: flat2(V) for name, V in vs.items()}
-    n = [len(v) for v in verts.values()]
-    assert len(set(n)) == 1, "三档顶点数必须一致"
+    rows_old = [(float(v), float(r))
+                for v, r in k["profile_old"]["rows"]]
+    vs = {"old": build_verts(k, rows_old), "new": build_verts(k)}
+    verts = {p: {name: flat2(V) for name, V in d.items()}
+             for p, d in vs.items()}
+    n = [len(v) for d in verts.values() for v in d.values()]
+    assert len(set(n)) == 1, "两态×三档顶点数必须一致"
+    assert vs["new"]["spout"].shape == vs["old"]["spout"].shape
+    # B187：不用 inner/plain 比值（x≈0 处被 clamp 到 1e-9 会把
+    # 1e-13 浮点噪声放大成假失败，B129/B185 同族）；直接断言两态
+    # 都满足 inner = plain × INNER_K，才是「规则不变」的准确表达。
+    for st in ("old", "new"):
+        assert np.allclose(vs[st]["inner"], vs[st]["plain"] * INNER_K,
+                           atol=1e-9)
+    V_ref = wire3d.revolve_vertices(
+        [(float(v), float(r)) for v, r in k["rows"]], SEG, facets=FACETS)
+    assert np.allclose(V_ref, vs["new"]["plain"], atol=0.01)
     assert k["closure"]["closed"], k["closure"]
     assert abs(m["outer_rel_err"]) < 0.005
     assert m["facet_stability"] == [5, 5, 5, 5]
@@ -490,9 +559,12 @@ def main():
     stats = [("5", "俯视双轮廓顶点"),
              ("%.4f" % m["outer_R_over_a"], "图纸 R/a"),
              ("%.6f" % m["formula_R_over_a"], "1/cos(π/5)"),
+             ("%.4f" % k["H_over_wtop"], "H/口宽（等比例）"),
+             ("%.4f" % k["w_ratio"], "底/口宽"),
+             ("%.4f" % k["r_top_over_H"], "r_top/H → r_bot/H"),
              ("%.4f" % k["closure"]["seam_ratio"], "接缝比"),
              ("%.4f" % k["unwrap_ratio"], "展开比"),
-             ("%d" % (n[0] // 3), "共用顶点/档")]
+             ("%d" % (n[0] // 3), "共用顶点/态·档")]
     sh = "".join('<div class="stat"><b>%s</b><span>%s</span></div>'
                  % (a, sm.esc(b)) for a, b in stats)
     table = (
@@ -510,15 +582,25 @@ def main():
         '<tr><td>流口</td><td>%d 个特征点</td>'
         '<td>eps=0.01 多出的点，局部相位扰动不新增顶点</td></tr>'
         '<tr><td>三档顶点数</td><td>%d</td>'
-        '<td>素五棱 / 带流口 / 内壁层完全一致</td></tr></table>'
+        '<td>素五棱 / 带流口 / 内壁层完全一致（两态皆然）</td></tr>'
+        '<tr><td>等比例确认</td><td>H/口宽 %.4f ｜ 底/口 %.4f</td>'
+        '<td>图纸读数等比归一，误差 ≤0.01；不跨件等比</td></tr>'
+        '<tr><td>剖面 v7.1</td><td>%.4f → %.4f</td>'
+        '<td>r_top/H → r_bot/H，收分 %.2f%%</td></tr>'
+        '<tr><td>0/1 双态</td><td>2 态 × 3 档</td>'
+        '<td>只换逐行半径读数；流口与内壁规则不变</td></tr></table>'
         % ("/".join(str(x) for x in m["facet_stability"]),
            m["outer_R_over_a"], m["inner_R_over_a"],
            m["formula_R_over_a"], m["outer_rel_err"] * 100,
            k["closure"]["seam_ratio"], k["unwrap_ratio"],
            k["phase_radius_min"], k["phase_radius_max"],
-           len(m["spout_extra_vertex"]), n[0] // 3))
+           len(m["spout_extra_vertex"]), n[0] // 3,
+           k["H_over_wtop"], k["w_ratio"],
+           k["r_top_over_H"], k["r_bot_over_H"],
+           k["taper_full"] * 100))
     model = {"rows": k["rows_n"], "seg": k["seg"], "facets": FACETS,
-             "verts": verts}
+             "verts": verts, "profiles": ["old", "new"],
+             "modes": ["plain", "spout", "full"]}
     three = open(THREE, encoding="utf-8").read()
     h = (TPL.replace("__CSS__", CSS).replace("__STATS__", sh)
          .replace("__READING__", sm.esc(CLAIM))
@@ -531,22 +613,32 @@ def main():
     assert off["ok"], off
     with open(PAGE, "w", encoding="utf-8") as f:
         f.write(h)
-    case = {"kind": "facet_pitcher_case", "version": "7.0",
-            "measure": m, "kernel_ref": "examples/v70/kernel.json",
-            "verts_sha256": {s: sha(json.dumps(v).encode())
-                             for s, v in verts.items()},
+    case = {"kind": "facet_pitcher_case", "version": "7.1",
+            "measure": m, "kernel_ref": "examples/v72/kernel.json",
+            "profile_ref": "examples/v71/kernel.json",
+            "verts_sha256": {p: {s: sha(json.dumps(v).encode())
+                                 for s, v in d.items()}
+                             for p, d in verts.items()},
             "verts_n_per_mode": n[0] // 3,
+            "profiles": ["old", "new"],
             "modes": ["plain", "spout", "full"],
+            "upgrade": {"round": 71,
+                        "supersedes": "docs/facet_pitcher_v70.html",
+                        "old_kernel": "examples/v70/kernel.json",
+                        "old_generator": "src/facet_pitcher_v70.py",
+                        "old_overlay": "docs/facet_pitcher_overlay_v70.svg",
+                        "single_variable": "只换逐行半径读数；流口扰动与内壁层规则不变"},
             "page": {"path": "docs/facet_pitcher.html",
                      "bytes": len(h.encode()), "offline": off},
             "overlay": {"path": "docs/facet_pitcher_overlay.svg",
                         "bytes": len(svg.encode())},
             "geometry_unchanged": True, "registry_130_untouched": True,
-            "no_new_vertices": True, "no_shared_edges": True}
+            "no_new_vertices": True, "no_shared_edges": True,
+            "criteria_not_relaxed": True}
     with open(CASE, "w", encoding="utf-8") as f:
         json.dump(case, f, ensure_ascii=False, indent=2)
-    man = {"version": "7.0", "kind": "facet_pitcher_reading",
-           "track": "第 69 轮 · 四张无字图 → 五棱相位场与连接处对账",
+    man = {"version": "7.1", "kind": "facet_pitcher_reading",
+           "track": "第 71 轮升级 · 五棱流口杯按等比例剖面重算（原第 69 轮读图）",
            "claim": CLAIM,
            "reading": {
                "facets": "俯视双轮廓各 5 顶点，R/a 对上 1/cos(π/5)，"
@@ -560,20 +652,34 @@ def main():
                       "closure": k["closure"]["seam_ratio"],
                       "unwrap_ratio": k["unwrap_ratio"],
                       "formula_R_over_a": m["formula_R_over_a"],
-                      "outer_rel_err": m["outer_rel_err"]},
+                      "outer_rel_err": m["outer_rel_err"],
+                      "r_top_over_H": k["r_top_over_H"],
+                      "r_bot_over_H": k["r_bot_over_H"],
+                      "H_over_wtop": k["H_over_wtop"],
+                      "w_ratio": k["w_ratio"]},
+           "upgrade": {"round": 71,
+                       "supersedes": "docs/facet_pitcher_v70.html",
+                       "old_kernel_preserved": "examples/v70/kernel.json",
+                       "three_modes_recomputed": True,
+                       "profile_double_state": True},
            "sources": meta, "products": case["page"],
            "overlay": case["overlay"],
-           "declaration": ("只做读图与状态产物，不改既有几何、不新增器型、"
-                           "不并入 130 registry；沿用既有阈值、"
+           "declaration": ("第 71 轮按图纸读数反推剖面重算三档，"
+                           "不新增器型、不并入 130 registry；"
+                           "沿用既有阈值且不放宽、旧页与旧 kernel 留档不销毁、"
+                           "按该件自身器高归一、不跨件等比、"
                            "不宣称 UV 已统一、不宣称审美提升")}
     with open(MAN, "w", encoding="utf-8") as f:
         json.dump(man, f, ensure_ascii=False, indent=2)
-    print("五棱流口杯：5 顶点稳定 / R,a %.4f vs %.6f（误差 %.4f%%）/ "
-          "接缝 %.4f / 顶点 %d / 页 %.2f MB / SVG %.1f KB / 零外链 %s"
+    print("五棱流口杯 v7.1：5 顶点稳定 / R,a %.4f vs %.6f（误差 %.4f%%）/ "
+          "H/口宽 %.4f / 底/口 %.4f / 剖面 %.4f→%.4f / 接缝 %.4f / "
+          "2态×3档共 %d 顶点 / 页 %.2f MB / SVG %.1f KB / 零外链 %s"
           % (m["outer_R_over_a"], m["formula_R_over_a"],
-             m["outer_rel_err"] * 100, k["closure"]["seam_ratio"],
-             n[0] // 3, len(h.encode()) / 1048576,
-             len(svg.encode()) / 1024, off["ok"]))
+             m["outer_rel_err"] * 100, k["H_over_wtop"], k["w_ratio"],
+             k["r_top_over_H"], k["r_bot_over_H"],
+             k["closure"]["seam_ratio"], n[0] // 3,
+             len(h.encode()) / 1048576, len(svg.encode()) / 1024,
+             off["ok"]))
     return 0
 
 

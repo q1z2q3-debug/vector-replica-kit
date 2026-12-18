@@ -15,6 +15,6 @@
 <circle cx="780.8" cy="411.3" r="2.5" fill="#b07a45"/>
 <text x="600" y="500" font-size="10" fill="#6b7280" font-family="sans-serif">赭点 = 面中点（内切半径 0.809R）</text>
 <text x="14" y="540" font-size="11" fill="#22262c" font-family="sans-serif">5 顶点稳定(eps .01–.05) ｜ 图纸 R/a 1.2365 / 内壁 1.2366 ｜ 内核 1/cos(π/5) 1.236068 ｜ 相对误差 0.0350%</text>
-<text x="14" y="562" font-size="11" fill="#22262c" font-family="sans-serif">接缝比 0.8736 ｜ 展开比 2πr/H 1.5172 ｜ 相位半径 0.787–1.028 ｜ 流口 = 局部相位扰动，不新增顶点</text>
+<text x="14" y="562" font-size="11" fill="#22262c" font-family="sans-serif">接缝比 0.8736 ｜ 展开比 2πr/H 3.0272 ｜ 相位半径 0.638–1.000 ｜ 流口 = 局部相位扰动，不新增顶点</text>
 <text x="14" y="600" font-size="10" fill="#6b7280" font-family="sans-serif">图纸是 2D 线稿／象层，只证象不立规；不构成 3D 网格实测数据</text>
 </svg>
