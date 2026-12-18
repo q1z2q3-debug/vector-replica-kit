@@ -88,6 +88,7 @@ code{background:#eef0ec;padding:1px 5px;border-radius:4px;font-size:11px}
 <a href="progress.html"><b>决策 A · 两项欠账已清</b></a>
 <a href="rough_pot.html"><b>粗陶鼓腹罐 · 四图线阵对账</b></a>
 <a href="facet_pitcher.html"><b>五棱流口杯 · 相位场对账</b></a>
+<a href="facet_proportion.html"><b>下窄上宽 · 高度等比例确认</b></a>
 <a href="independent.html"><b>独立件轨 · INDEP-01</b></a>
 <a href="engineering_v51_print.html"><b>打印校核册 v5.2</b></a>
 <a href="forms_v47.html">130 器型谱</a>
@@ -124,6 +125,13 @@ code{background:#eef0ec;padding:1px 5px;border-radius:4px;font-size:11px}
 灰椭圆按草图补成 <b>逐点 z=sqrt(r(y)²−x²) 真贴曲面的贴附 patch（不是挖孔）</b>、
 双杯并置为同一份 verts 的两个实例；各自 sha256 可复算，
 外壳 verts 一字不动，八件器物其余槽位留空不虚构。</p>
+<p style="font-size:13px;margin:6px 0"><b>下窄上宽 · 高度等比例确认（第 70 轮）</b>：
+按裁决从三视线稿 Hough 拟合最外侧壁，机器确认外壁线性收分
+（<a href="facet_proportion.html">底/口投影宽 0.7893</a>）、
+图纸 H/口宽 <b>1.0912</b> 按 H=1000 等比归一后程序精确对上
+（两项误差 ≤0.01）；旧 v7.0 估值 H/口宽约 2.07 偏瘦近 2 倍，
+剖面修正为 r_top/H 0.4818 → r_bot/H 0.3802（收分 21.07%），
+旧页与 kernel 不销毁、只登记口径变更。</p>
 <p style="font-size:13px;margin:6px 0"><b>五棱流口杯 · 相位场与连接处对账（第 69 轮）</b>：
 四张无字图分象层与形层，俯视<a href="facet_pitcher.html">双轮廓各 5 顶点</a>
 （eps 0.01–0.05 稳定），外接/内切半径比 <b>1.2365</b> 对上内核

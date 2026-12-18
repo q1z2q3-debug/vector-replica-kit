@@ -1240,6 +1240,24 @@
       ],
       "landed_asset": "src/facet_pitcher.py",
       "verification": "tests/test_facet_pitcher.py + make facet-pitcher + chromium 实开"
+    },
+    {
+      "id": "M45",
+      "name": "收分与高度等比例确认",
+      "kind": "meta",
+      "trigger": "下窄上宽 / 高度等比例 / 剖面按读数反推 / 不跨件等比",
+      "solves": "facet_proportion.py 用 Hough 最外侧壁拟合量口底宽与器高，按 H=1000 归一反推 r_top/r_bot，两项比例判据先声明后跑并给可旋转双态对照",
+      "tools": [
+        "src/facet_proportion.py"
+      ],
+      "outputs": [
+        "examples/v71/measure.json",
+        "examples/v71/kernel.json",
+        "docs/facet_proportion.html",
+        "docs/facet_proportion.svg"
+      ],
+      "landed_asset": "src/facet_proportion.py",
+      "verification": "tests/test_facet_proportion.py + make facet-proportion + chromium 实开"
     }
   ]
 }

@@ -1,0 +1,47 @@
+{
+  "version": "7.1",
+  "kind": "facet_proportion_confirm",
+  "track": "第 70 轮 · 用户裁决「下窄上宽，高度等比例要确认」",
+  "claim": "用户裁决「下窄上宽，高度等比例要确认」：从三视线稿拟合最外侧壁，机器确认外壁线性收分（底/口投影宽 0.7893）、并按 H=1000 等比归一反推剖面；v7.0 的拍脑袋估值偏瘦近 2 倍，本轮修正且不销毁旧页",
+  "reading": {
+    "narrow_bottom": "Hough 拟合最外侧壁，底/口投影宽 0.7893，外壁线性收分，非等宽直筒",
+    "height_ratio": "图纸 H/口宽 1.0912，按 H=1000 等比归一后程序精确对上；旧 v7.0 为 2.1769 偏瘦近 2 倍",
+    "judge": "图只证象不立规；粗量测非逐点实测复原"
+  },
+  "kernel": {
+    "r_top_over_H": 0.481775,
+    "r_bot_over_H": 0.380248,
+    "taper_full": 0.210736,
+    "closure": 0.8736,
+    "unwrap_ratio": 3.0272
+  },
+  "criteria": {
+    "P1_下窄上宽": {
+      "err": 0.00015,
+      "tol": 0.01,
+      "pass": true
+    },
+    "P2_高度等比例": {
+      "err": 6.6e-05,
+      "tol": 0.01,
+      "pass": true
+    },
+    "both": true
+  },
+  "products": {
+    "path": "docs/facet_proportion.html",
+    "bytes": 691949,
+    "offline": {
+      "external_refs": 4,
+      "real_external": 0,
+      "ok": true,
+      "bad_examples": [],
+      "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+    }
+  },
+  "overlay": {
+    "path": "docs/facet_proportion.svg",
+    "bytes": 3194
+  },
+  "declaration": "只做比例确认与剖面修正，不新增器型、不并入 130 registry；沿用既有阈值、v7.0 页与 kernel 不销毁、不跨件等比、不宣称 UV 已统一或审美提升"
+}

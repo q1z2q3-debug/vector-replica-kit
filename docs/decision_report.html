@@ -38,10 +38,10 @@ padding:9px 18px;font-size:13px;margin-top:10px}
 ul{padding-left:19px;font-size:13px}
 </style></head><body>
 <h1>自指导推进 · 方案与成果汇报</h1>
-<div class="sub">v4.7 · 生成于 2026-12-18 11:06 · 先出方案与成果，再由你选择 · 无外部依赖</div>
+<div class="sub">v4.7 · 生成于 2026-12-18 11:48 · 先出方案与成果，再由你选择 · 无外部依赖</div>
 <div class="kpis"><div class="kpi"><b>自指导满意度</b><span>1.0000 · 阈值 0.95 · 11 维</span></div>
 <div class="kpi"><b>首次演进</b><span>0.90 → 1.00 · 42 次运行记录</span></div>
-<div class="kpi"><b>引擎校核动作</b><span>52 项 · 全量单测另见 CHANGELOG</span></div>
+<div class="kpi"><b>引擎校核动作</b><span>53 项 · 全量单测另见 CHANGELOG</span></div>
 <div class="kpi"><b>插件自检</b><span>通过 · 2 个独立案例</span></div></div>
 
 <div class="note">
@@ -975,6 +975,16 @@ JSON 键类型不一致致单测假失败，统一字符串键；高亮在少配
 <br><b>如实边界</b>：图只证象不立规、2D 图纸非 3D 网格数据；
 只做比对与表现层，不改几何、不改 registry、不重跑全量；
 沿用既有阈值，不宣称 UV 已统一、不宣称审美提升。
+</div>
+
+<h2>第 70 轮 · 下窄上宽，高度等比例确认</h2>
+<div class="note">
+按裁决从三视线稿 Hough 拟合最外侧壁，机器确认外壁线性收分
+（<a href="facet_proportion.html">底/口投影宽 0.7893</a>，每侧收分/H 0.0966），
+图纸 <b>H/口宽 1.0912</b> 按 H=1000 等比归一后程序精确对上
+（两项误差 ≤0.01%）。剖面修正为 <b>r_top/H 0.4818 → r_bot/H 0.3802</b>
+（收分 21.07%）；旧 v7.0 估值 H/口宽约 2.07 偏瘦近 2 倍。
+旧页与 kernel 不销毁、只登记口径变更，按该件自身器高归一、不跨件等比。
 </div>
 
 <h2>第 69 轮 · 五棱流口杯：一套相位场，四张图</h2>

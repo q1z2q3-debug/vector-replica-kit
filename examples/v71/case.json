@@ -1,0 +1,51 @@
+{
+  "kind": "facet_proportion_case",
+  "version": "7.1",
+  "measure_ref": "examples/v71/measure.json",
+  "kernel_ref": "examples/v71/kernel.json",
+  "criteria": {
+    "P1_下窄上宽": {
+      "err": 0.00015,
+      "tol": 0.01,
+      "pass": true
+    },
+    "P2_高度等比例": {
+      "err": 6.6e-05,
+      "tol": 0.01,
+      "pass": true
+    },
+    "both": true
+  },
+  "old_v70": {
+    "rows_n": 30,
+    "seg": 60,
+    "w_top": 459.3602973705591,
+    "w_bot": 434.6328279468852,
+    "H_over_wtop": 2.1769404228535554,
+    "w_ratio": 0.9461697722567289
+  },
+  "verts_sha256": {
+    "old": "0cf3e111d528326a4e70929daa5924ed9ffdee36e7a1136c8c441784cf8784f8",
+    "new": "8862cf6480aa91c4e9b007d095fa33ede5e08eb1d459b8dd663309166826796f"
+  },
+  "verts_n_per_mode": 1800,
+  "page": {
+    "path": "docs/facet_proportion.html",
+    "bytes": 691949,
+    "offline": {
+      "external_refs": 4,
+      "real_external": 0,
+      "ok": true,
+      "bad_examples": [],
+      "judge": "core/page.py external_refs + HOUSE_HOSTS（w3 为 XML 命名空间）"
+    }
+  },
+  "overlay": {
+    "path": "docs/facet_proportion.svg",
+    "bytes": 3194
+  },
+  "no_new_vertices": true,
+  "no_shared_edges": true,
+  "v70_page_preserved": true,
+  "registry_130_untouched": true
+}

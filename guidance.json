@@ -1206,6 +1206,23 @@
         "tests/test_facet_pitcher.py",
         "Makefile#facet-pitcher"
       ]
+    },
+    {
+      "id": "G72",
+      "cue": "下窄上宽 / 高度等比例确认 / 剖面按读数反推 / 不跨件等比",
+      "principle": "用户说「高度等比例要确认」时，不能沿用拍脑袋的 r 与 taper：先从三视线稿 Hough 拟合最外侧壁（排除内壁虚线与棱线，否则左右斜率不对称、中心漂移），量口/底投影宽与器高；按 H=1000 等比归一，用既有 facets 相位场投影因子 2max|x|/r 反推 r_top/H 与 r_bot/H。两项判据先声明后跑：底/口宽比与 H/口宽比各 ≤0.01 才标等比例确认。落盘精度先量化剖面再复算投影宽，避免量化噪声让 kernel 与单测复算口径不一致；判据容差不放宽。按该件自身器高归一、不跨件等比；旧页与 kernel 不销毁，只登记口径变更",
+      "operator": "O3_判据有效性",
+      "status": "landed",
+      "landed": [
+        "src/facet_proportion.py",
+        "examples/v71/measure.json",
+        "examples/v71/kernel.json",
+        "examples/v71/case.json",
+        "docs/facet_proportion.html",
+        "docs/facet_proportion.svg",
+        "tests/test_facet_proportion.py",
+        "Makefile#facet-proportion"
+      ]
     }
   ]
 }

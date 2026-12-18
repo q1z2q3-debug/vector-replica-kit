@@ -1,0 +1,31 @@
+{
+  "source": "CMP_20261211223113524_d177c8c2.png",
+  "method": "亮度<140 + HoughLinesP + 最外侧壁最小二乘拟合",
+  "y_top": 180,
+  "y_bottom": 748,
+  "H_px": 568,
+  "proj_w_top_px": 520.51,
+  "proj_w_bottom_px": 410.82,
+  "w_ratio": 0.789274,
+  "H_over_wtop": 1.091247,
+  "taper_per_side_over_H": 0.096553,
+  "center_top": 423.2,
+  "center_bottom": 425.4,
+  "center_drift": 2.2,
+  "fit_left": [
+    0.10041051836572293,
+    144.90853480269934,
+    8
+  ],
+  "fit_right": [
+    -0.0926954790060749,
+    700.1730217155388,
+    8
+  ],
+  "outer_segments": {
+    "left": 4,
+    "right": 4
+  },
+  "horizontal_lines": 9,
+  "judge": "B182 只取最外侧壁段（左 x<250 / 右 x>600）；内壁虚线与棱线不混入，否则左右斜率不对称、中心漂移"
+}

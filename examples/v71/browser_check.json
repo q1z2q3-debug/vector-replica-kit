@@ -1,0 +1,19 @@
+{
+  "kind": "browser_check",
+  "version": "7.1",
+  "page": "docs/facet_proportion.html",
+  "viewport": "390x844",
+  "passed": true,
+  "checks": {
+    "title": "下窄上宽 · 高度等比例确认",
+    "overlay_svg_decoded": true,
+    "scrollWidth": 390,
+    "cards": 5,
+    "conclusion_present": true,
+    "mode_switch_pixel_diff": 49582,
+    "drag_pixel_diff": 35298,
+    "console_errors": []
+  },
+  "pixel_diff_method": "PIL 解码后逐像素阈值>12 计数",
+  "declaration": "浏览器实开，不冒充静态断言；比例图解码与两态切换实跑"
+}

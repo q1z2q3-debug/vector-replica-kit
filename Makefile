@@ -141,6 +141,9 @@ rough-pot:
 facet-pitcher:
 	python3 src/facet_pitcher.py
 
+facet-proportion:
+	python3 src/facet_proportion.py
+
 independent:
 	python3 src/independent_track.py
 	python3 src/verify_v54_browser.py
@@ -369,4 +372,4 @@ fourier:
 	    --config examples/teapot/fourier_config.json --out out/fourier_v17 --rounds 14
 	python3 src/verify.py --out out/fourier_FINAL/fourier_synth --config examples/teapot/fourier_final_config.json
 
-all: demo clean verify teapot trace audit refine redraw fourier structure wire3d ab ai creative fusion v30 v31 v32 v33 v34 v35 v36 v37 v38 v39 v40 v41 v42 v43 v44 v45 v46 v47 unit-authoritative self-assessment audit-gate external-audit external-gate engineering-v51 gates-dashboard print-atlas zhenyan shouchi topology deer-parts skeleton lod refine-design pattern-vessel design-upgrade progress circle-limit mobius appendage junction topology-compare panel debt-clear rough-pot facet-pitcher independent self-direct workflow-plugins test decision
+all: demo clean verify teapot trace audit refine redraw fourier structure wire3d ab ai creative fusion v30 v31 v32 v33 v34 v35 v36 v37 v38 v39 v40 v41 v42 v43 v44 v45 v46 v47 unit-authoritative self-assessment audit-gate external-audit external-gate engineering-v51 gates-dashboard print-atlas zhenyan shouchi topology deer-parts skeleton lod refine-design pattern-vessel design-upgrade progress circle-limit mobius appendage junction topology-compare panel debt-clear rough-pot facet-pitcher facet-proportion independent self-direct workflow-plugins test decision
