@@ -1190,6 +1190,22 @@
         "tests/test_rough_pot.py",
         "Makefile#rough-pot"
       ]
+    },
+    {
+      "id": "G71",
+      "cue": "五棱器皿 / 流口 / 相位场 / R÷a 对账 / 内壁第二层",
+      "principle": "多棱器不是新拓扑：俯视 approxPolyDP 顶点数稳定即 facets 数，外接半径/内切半径比 R÷a 与内核 1/cos(π/n) 对账，误差<0.5% 即判同一相位场（棱器与圆器是同一线阵两个相位）。eps 小档多出的特征点若落在边中段，是流口等局部相位扰动，不是多一条棱；扰动只改既有顶点的 y/半径读数，不新增顶点类型。虚线内轮廓若为同样 n 顶点，是同一相位场缩一档的第二层线阵，按连接处口径在口沿环配对、不焊接面、不新增共享边。三档共用顶点集做单变量对照，页内可切；图只证象不立规",
+      "operator": "O3_判据有效性",
+      "status": "landed",
+      "landed": [
+        "src/facet_pitcher.py",
+        "examples/v70/kernel.json",
+        "examples/v70/case.json",
+        "docs/facet_pitcher.html",
+        "docs/facet_pitcher_overlay.svg",
+        "tests/test_facet_pitcher.py",
+        "Makefile#facet-pitcher"
+      ]
     }
   ]
 }

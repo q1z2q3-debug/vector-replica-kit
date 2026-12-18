@@ -147,6 +147,7 @@ def index_html(n: int, families: int) -> str:
 <a href="expert_panel.html"><b>专家组队 · 元认知审核所有内容</b></a>
 <a href="progress.html"><b>决策 A · 两项欠账已清</b></a>
 <a href="rough_pot.html"><b>粗陶鼓腹罐 · 四图线阵对账</b></a>
+<a href="facet_pitcher.html"><b>五棱流口杯 · 相位场对账</b></a>
 <a href="independent.html"><b>独立件轨 · INDEP-01</b></a>
 <a href="engineering_v51_print.html"><b>打印校核册 v5.2</b></a>
 <a href="forms_v47.html">130 器型谱</a>
@@ -183,6 +184,13 @@ def index_html(n: int, families: int) -> str:
 灰椭圆按草图补成 <b>逐点 z=sqrt(r(y)²−x²) 真贴曲面的贴附 patch（不是挖孔）</b>、
 双杯并置为同一份 verts 的两个实例；各自 sha256 可复算，
 外壳 verts 一字不动，八件器物其余槽位留空不虚构。</p>
+<p style="font-size:13px;margin:6px 0"><b>五棱流口杯 · 相位场与连接处对账（第 69 轮）</b>：
+四张无字图分象层与形层，俯视<a href="facet_pitcher.html">双轮廓各 5 顶点</a>
+（eps 0.01–0.05 稳定），外接/内切半径比 <b>1.2365</b> 对上内核
+facets=5 弧长补偿 <b>1/cos(π/5)=1.236068</b>（误差 0.035%）——
+<b>棱器就是既有相位场，不是新拓扑</b>。
+流口是局部相位扰动（不新增顶点）、虚线内壁是同一相位场缩一档的第二层线阵，
+连接处只配对不焊接面。接缝比 0.8736、三档共用 1800 顶点，1/2/3 可切。</p>
 <p style="font-size:13px;margin:6px 0"><b>粗陶鼓腹罐 · 四图读法与线阵对账（第 68 轮）</b>：
 四张无字图是同一件器的<a href="rough_pot.html">象层 / 三视轮廓 / 线阵拓扑 / 俯视口径</a>。
 正侧同形是回转体图纸证据、俯视三重同心圆是腹径/口外径/口内径三层读数；

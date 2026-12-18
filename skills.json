@@ -1222,6 +1222,24 @@
       ],
       "landed_asset": "src/rough_pot.py",
       "verification": "tests/test_rough_pot.py + make rough-pot + chromium 实开"
+    },
+    {
+      "id": "M44",
+      "name": "多棱相位场与流口读图",
+      "kind": "meta",
+      "trigger": "五棱/多棱器皿 / 流口 / 俯视双轮廓 / 虚线内壁",
+      "solves": "facet_pitcher.py 用 approxPolyDP 顶点稳定性定 facets，R÷a 与 1/cos(π/n) 对账判不是新拓扑，派生流口相位扰动与内壁第二层线阵，三档共用顶点集",
+      "tools": [
+        "src/facet_pitcher.py"
+      ],
+      "outputs": [
+        "examples/v70/kernel.json",
+        "examples/v70/case.json",
+        "docs/facet_pitcher.html",
+        "docs/facet_pitcher_overlay.svg"
+      ],
+      "landed_asset": "src/facet_pitcher.py",
+      "verification": "tests/test_facet_pitcher.py + make facet-pitcher + chromium 实开"
     }
   ]
 }

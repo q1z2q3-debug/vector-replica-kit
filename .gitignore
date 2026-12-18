@@ -61,3 +61,5 @@ snapshot.part*
 !examples/v66/*.png
 !examples/v69/frozen/*.png
 !docs/rough_pot_overlay.svg
+!examples/v70/frozen/*
+!docs/facet_pitcher_overlay.svg
