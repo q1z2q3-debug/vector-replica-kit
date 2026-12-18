@@ -38,10 +38,10 @@ padding:9px 18px;font-size:13px;margin-top:10px}
 ul{padding-left:19px;font-size:13px}
 </style></head><body>
 <h1>自指导推进 · 方案与成果汇报</h1>
-<div class="sub">v4.7 · 生成于 2026-12-16 21:22 · 先出方案与成果，再由你选择 · 无外部依赖</div>
+<div class="sub">v4.7 · 生成于 2026-12-18 08:43 · 先出方案与成果，再由你选择 · 无外部依赖</div>
 <div class="kpis"><div class="kpi"><b>自指导满意度</b><span>1.0000 · 阈值 0.95 · 11 维</span></div>
 <div class="kpi"><b>首次演进</b><span>0.90 → 1.00 · 42 次运行记录</span></div>
-<div class="kpi"><b>引擎校核动作</b><span>50 项 · 全量单测另见 CHANGELOG</span></div>
+<div class="kpi"><b>引擎校核动作</b><span>51 项 · 全量单测另见 CHANGELOG</span></div>
 <div class="kpi"><b>插件自检</b><span>通过 · 2 个独立案例</span></div></div>
 
 <div class="note">
@@ -975,6 +975,20 @@ JSON 键类型不一致致单测假失败，统一字符串键；高亮在少配
 <br><b>如实边界</b>：图只证象不立规、2D 图纸非 3D 网格数据；
 只做比对与表现层，不改几何、不改 registry、不重跑全量；
 沿用既有阈值，不宣称 UV 已统一、不宣称审美提升。
+</div>
+
+<h2>第 68 轮 · 粗陶鼓腹罐：四张图，一套线阵</h2>
+<div class="note">
+四张无字图分象层与形层：成器渲染／俯视只证象，
+三视线稿给逐行半宽、线阵三视给密度谱。
+量得 <b>r/H 0.5497、展开比 3.4539、接缝比 1.0000</b>；
+线阵图 16 纬 / 12 经恰等于内核 30×48 抽稀 stride=2 三视投影，
+<b>不是新拓扑</b>。弦高 seg48 超 0.60、seg*=68 达标，两档可切。
+<a href="rough_pot.html">专题页</a> 1.00 MB 零外链，
+9 项单测 + chromium 实开 0 错误。
+<br>冷存 <b>v-coldstore-v66</b> 已发布（447.24 MB / 5 片，
+sha bd7f1062…），包内含至专家组产物、<b>不含本轮粗陶罐产物</b>；
+权威全量单测因并发 IO 超时中断，提高 TIMEOUT 后正在重跑，不冒充通过。
 </div>
 
 <h2>第 66 轮 · 按元认知能力，专家组队审核所有内容</h2>

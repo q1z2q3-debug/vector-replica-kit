@@ -1,0 +1,22 @@
+{
+  "kind": "browser_check",
+  "version": "6.9",
+  "page": "docs/rough_pot.html",
+  "viewport": "390x844",
+  "passed": true,
+  "checks": {
+    "title": "粗陶鼓腹罐 · 四图读法与线阵对账",
+    "four_images_decoded": true,
+    "overlay_svg_decoded": true,
+    "scrollWidth": 390,
+    "cards": 5,
+    "claim_present": true,
+    "readings_present": true,
+    "seg_switch_pixel_diff": 24408,
+    "drag_pixel_diff": 50934,
+    "red_toggle": true,
+    "console_errors": [],
+    "pixel_diff_method": "PIL 解码后逐像素阈值>12 计数，非 PNG 字节差"
+  },
+  "declaration": "浏览器实开，不冒充静态断言；象层图与SVG逐张解码"
+}

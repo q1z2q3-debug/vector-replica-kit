@@ -15,16 +15,17 @@
     "minor": 1,
     "verdicts_pass": 8,
     "coverage": {
-      "docs": 38,
-      "src": 155,
-      "tests": 50,
-      "vdirs": 37,
-      "out": 93,
-      "guidance": 69,
-      "skills": 57,
-      "B": 153,
+      "docs": 39,
+      "src": 157,
+      "tests": 51,
+      "vdirs": 39,
+      "out": 94,
+      "guidance": 70,
+      "skills": 58,
+      "B": 156,
       "checks": 48
-    }
+    },
+    "debt_cleared": false
   },
   "mechanism": {
     "independent": "8 位专家各自独立跑、互不通气，判据先声明后跑",
@@ -39,7 +40,7 @@
   "products": {
     "page": {
       "path": "docs/expert_panel.html",
-      "bytes": 27176,
+      "bytes": 27278,
       "offline": {
         "external_refs": 0,
         "real_external": 0,

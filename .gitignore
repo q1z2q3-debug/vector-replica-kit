@@ -59,3 +59,5 @@ snapshot.part*
 # 第 59 轮设计升级：材质谱与校正版三视 SVG 随主干进仓
 !docs/deer_upgrade/*.svg
 !examples/v66/*.png
+!examples/v69/frozen/*.png
+!docs/rough_pot_overlay.svg

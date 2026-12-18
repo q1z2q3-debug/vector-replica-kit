@@ -1204,6 +1204,24 @@
       ],
       "landed_asset": "src/expert_panel.py",
       "verification": "tests/test_panel.py + make panel + --self-test"
+    },
+    {
+      "id": "M43",
+      "name": "多图读法与线阵密度对账",
+      "kind": "meta",
+      "trigger": "无字多图 / 成器象层 / 三视线稿 / 线阵拓扑 / 图纸读数",
+      "solves": "rough_pot.py 把成器渲染、三视线稿、线阵三视、俯视象层分象层与形层，逐行半宽量出 30 点剖面，与内核展开比/接缝比/弦高及抽稀投影密度对账，给出可切颗粒档",
+      "tools": [
+        "src/rough_pot.py"
+      ],
+      "outputs": [
+        "examples/v69/kernel.json",
+        "examples/v69/case.json",
+        "docs/rough_pot.html",
+        "docs/rough_pot_overlay.svg"
+      ],
+      "landed_asset": "src/rough_pot.py",
+      "verification": "tests/test_rough_pot.py + make rough-pot + chromium 实开"
     }
   ]
 }

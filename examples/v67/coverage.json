@@ -28,6 +28,7 @@
     "docs/junction_topology.html",
     "docs/mobius_line.html",
     "docs/progress.html",
+    "docs/rough_pot.html",
     "docs/self_assessment.html",
     "docs/shouchi_matte.html",
     "docs/shouchi_topology.html",
@@ -72,6 +73,7 @@
     "src/classical_gate.py",
     "src/compare.py",
     "src/creative_loop.py",
+    "src/debt_clear.py",
     "src/decision_html.py",
     "src/deer_lod.py",
     "src/deer_parts.py",
@@ -108,6 +110,7 @@
     "src/redraw.py",
     "src/refine.py",
     "src/report.py",
+    "src/rough_pot.py",
     "src/self_direct.py",
     "src/shouchi_matte.py",
     "src/shouchi_topology.py",
@@ -212,6 +215,7 @@
     "tests/test_portrait_case.py",
     "tests/test_progress.py",
     "tests/test_proposals.py",
+    "tests/test_rough_pot.py",
     "tests/test_self_direct.py",
     "tests/test_spec.py",
     "tests/test_v30.py",
@@ -287,7 +291,9 @@
     "examples/v64",
     "examples/v65",
     "examples/v66",
-    "examples/v67"
+    "examples/v67",
+    "examples/v68",
+    "examples/v69"
   ],
   "out_reports": [
     "out/audit_gate.json",
@@ -382,6 +388,7 @@
     "out/tr_0.7_5_2.4.manifest.json",
     "out/tr_1.0_4_2.4.manifest.json",
     "out/unit_tests_authoritative.json",
+    "out/unit_tests_authoritative_before.json",
     "out/wf_test_structure.manifest.json"
   ],
   "browser_checks": [
@@ -393,17 +400,18 @@
     "examples/v58/browser_check.json",
     "examples/v59/browser_check.json",
     "examples/v60/browser_check.json",
-    "examples/v61/browser_check.json"
+    "examples/v61/browser_check.json",
+    "examples/v69/browser_check.json"
   ],
   "counts": {
-    "docs": 38,
-    "src": 155,
-    "tests": 50,
-    "vdirs": 37,
-    "out": 93,
-    "guidance": 69,
-    "skills": 57,
-    "B": 153,
+    "docs": 39,
+    "src": 157,
+    "tests": 51,
+    "vdirs": 39,
+    "out": 94,
+    "guidance": 70,
+    "skills": 58,
+    "B": 156,
     "checks": 48
   },
   "unreachable_evidence": [

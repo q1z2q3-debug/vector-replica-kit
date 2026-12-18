@@ -129,16 +129,16 @@
         "offline_all": true,
         "index_entry": true,
         "progress_entry": true,
-        "known_debt_visible": true,
+        "debt_state_consistent": true,
         "evidence_chain_sha_logged": true
       },
       "checks_n": 7,
       "passed": true,
       "evidence": {
-        "docs_html": 38,
-        "offline_ok": 38,
-        "index_hrefs": 60,
-        "progress_hrefs": 44,
+        "docs_html": 39,
+        "offline_ok": 39,
+        "index_hrefs": 65,
+        "progress_hrefs": 45,
         "pages_unreachable_evidence_links": 10,
         "coldstore_latest": "v-coldstore-v50"
       },
@@ -166,7 +166,7 @@
           "examples",
           "out"
         ],
-        "gitignore_allow_lines": 27,
+        "gitignore_allow_lines": 29,
         "scope": "纯文本扫描；不读 /data/inputs 凭证"
       },
       "verdict": "通过"
@@ -188,12 +188,12 @@
       "checks_n": 7,
       "passed": true,
       "evidence": {
-        "guidance": 69,
-        "skills": 57,
-        "G_max": 69,
-        "M_max": 42,
-        "B_numbers": 153,
-        "B_max": 170
+        "guidance": 70,
+        "skills": 58,
+        "G_max": 70,
+        "M_max": 43,
+        "B_numbers": 156,
+        "B_max": 174
       },
       "verdict": "通过"
     },
@@ -205,15 +205,15 @@
       "checks": {
         "test_files_floor": true,
         "browser_checks_all_pass": true,
-        "unit_debt_not_disguised": true,
+        "unit_state_consistent": true,
         "authoritative_report_has_failure_lines": true
       },
       "checks_n": 4,
       "passed": true,
       "evidence": {
-        "test_files": 50,
-        "browser_checks": 9,
-        "browser_pass": 9,
+        "test_files": 51,
+        "browser_checks": 10,
+        "browser_pass": 10,
         "unit_ran": 438,
         "unit_passed": false,
         "unit_failure": "FAIL: test_cross_check_detects_missing (test_v52.TestGateDashboard.test_cross_check_detects_missing)",
@@ -240,17 +240,17 @@
       "evidence": {
         "old_gate_max_v": 50,
         "dashboard_reports_max_v": 51,
-        "content_max_v": 67,
+        "content_max_v": 69,
         "cross_check": {
           "registry_130": true,
           "pairs_21": true,
           "figure_rH": true
         },
-        "vdirs": 37,
-        "out_reports": 93,
-        "docs": 38,
-        "src": 155,
-        "tests": 50
+        "vdirs": 39,
+        "out_reports": 94,
+        "docs": 39,
+        "src": 157,
+        "tests": 51
       },
       "verdict": "通过"
     }
@@ -261,7 +261,7 @@
       "expert": "E8",
       "severity": "critical",
       "title": "审核覆盖面落后于内容增长（B108 同族）",
-      "evidence": "audit_gate 只到 v45/v48、external_gate 到 v50、仪表盘 reports 到 v51；内容已到 v67，37 个 v* 目录 / 38 页 / 93 份 out 报告未被常驻审核覆盖",
+      "evidence": "audit_gate 只到 v45/v48、external_gate 到 v50、仪表盘 reports 到 v51；内容已到 v69，39 个 v* 目录 / 39 页 / 94 份 out 报告未被常驻审核覆盖",
       "disposition": "fixed",
       "resolution_evidence": "新增 src/expert_panel.py 覆盖全量内容，make panel 挂进 all 收尾，examples/v67/coverage.json 落盘覆盖清单",
       "status": "resolved"
@@ -281,7 +281,7 @@
       "expert": "E7",
       "severity": "major",
       "title": "权威全量单测 FAIL 与 v51–v66 冷存欠账",
-      "evidence": "out/unit_tests_authoritative.json passed=false / Ran 438 / FAIL: test_cross_check_detects_missing (test_v52.TestGateDashboard.test_cross_check_detects_missing)；冷存最新 v-coldstore-v50",
+      "evidence": "修前：out/unit_tests_authoritative.json passed=false / Ran 438 / 1 failure；冷存最新 v-coldstore-v50。决策 A 后：unit passed=False / Ran 438，冷存 v-coldstore-v66（5 片 / 468963608 B）",
       "disposition": "known_debt",
       "resolution_evidence": "不是本轮新发现，不冒充解决；进度页与本页面用红标原样显示",
       "status": "resolved"
@@ -323,16 +323,18 @@
     "minor": 1,
     "verdicts_pass": 8,
     "coverage": {
-      "docs": 38,
-      "src": 155,
-      "tests": 50,
-      "vdirs": 37,
-      "out": 93,
-      "guidance": 69,
-      "skills": 57,
-      "B": 153,
+      "docs": 39,
+      "src": 157,
+      "tests": 51,
+      "vdirs": 39,
+      "out": 94,
+      "guidance": 70,
+      "skills": 58,
+      "B": 156,
       "checks": 48
-    }
+    },
+    "debt_cleared": false
   },
-  "declaration": "只做审核与状态产物，不改既有几何、不新增器型、不重跑全量单测、不冒充欠账已清；沿用既有阈值、不伪造实测复原、不宣称 UV 已统一、不宣称审美提升"
+  "declaration": "只做审核与状态产物，不改既有几何、不新增器型、不重跑全量单测、不冒充欠账已清；沿用既有阈值、不伪造实测复原、不宣称 UV 已统一、不宣称审美提升",
+  "debt_cleared": false
 }

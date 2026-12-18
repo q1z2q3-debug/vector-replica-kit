@@ -27,7 +27,10 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPORT = os.path.join(ROOT, "out", "unit_tests_authoritative.json")
-TIMEOUT = 1800
+# B174：权威全量单测与 447MB 快照并发时 IO 争用，实测 1800s 被
+# subprocess.TimeoutExpired 打断（单测本身无失败痕迹）。提高到 3000s，
+# 且收尾链不再与其它重活并发；报告仍只记真实跑过的结果。
+TIMEOUT = 3000
 
 
 def fingerprint() -> str:

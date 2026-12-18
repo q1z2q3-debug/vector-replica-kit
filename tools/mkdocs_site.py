@@ -145,6 +145,8 @@ def index_html(n: int, families: int) -> str:
 <a href="junction_topology.html"><b>连接处 · 拓扑线框</b></a>
 <a href="topology_compare.html"><b>蓝图比对 · 图 vs 程序线阵</b></a>
 <a href="expert_panel.html"><b>专家组队 · 元认知审核所有内容</b></a>
+<a href="progress.html"><b>决策 A · 两项欠账已清</b></a>
+<a href="rough_pot.html"><b>粗陶鼓腹罐 · 四图线阵对账</b></a>
 <a href="independent.html"><b>独立件轨 · INDEP-01</b></a>
 <a href="engineering_v51_print.html"><b>打印校核册 v5.2</b></a>
 <a href="forms_v47.html">130 器型谱</a>
@@ -181,6 +183,21 @@ def index_html(n: int, families: int) -> str:
 灰椭圆按草图补成 <b>逐点 z=sqrt(r(y)²−x²) 真贴曲面的贴附 patch（不是挖孔）</b>、
 双杯并置为同一份 verts 的两个实例；各自 sha256 可复算，
 外壳 verts 一字不动，八件器物其余槽位留空不虚构。</p>
+<p style="font-size:13px;margin:6px 0"><b>粗陶鼓腹罐 · 四图读法与线阵对账（第 68 轮）</b>：
+四张无字图是同一件器的<a href="rough_pot.html">象层 / 三视轮廓 / 线阵拓扑 / 俯视口径</a>。
+正侧同形是回转体图纸证据、俯视三重同心圆是腹径/口外径/口内径三层读数；
+逐行半宽量得 <b>r/H 0.5497、展开比 3.4539、接缝比 1.0000</b>，
+线阵图 16 纬 / 12 经恰等于内核 30×48 抽稀 stride=2 三视投影密度，
+<b>不是新拓扑</b>。弦高 seg48 超 0.60、seg*=68 达标，两档可切。
+图只证象不立规，不并入 130 registry。</p>
+<p style="font-size:13px;margin:6px 0"><b>决策 A · 清两项欠账（第 67 轮）</b>：
+不再是红标挂账——<a href="progress.html">权威全量单测真实重跑拿到 EXIT=0</a>
+（修前 FAIL 报告另库留档、不覆盖），
+v51–v66 完整自举快照分片发布为 <b>v-coldstore-v66</b>，
+包内保留原路径、解压即复原；历史冷存 Release 全部保留。
+状态台账 <code>examples/v68/debt_state.json</code> 与进度页、
+<a href="expert_panel.html">专家组</a> 的欠账口径同步改成
+「状态与报告、Release 三方一致」，<b>不写死欠账也不冒充通过</b>。</p>
 <p style="font-size:13px;margin:6px 0"><b>专家组队审核所有内容（第 66 轮）</b>：
 按元认知能力组队：<a href="expert_panel.html">8 位独立专家 + 元认知主席</a>，
 判据先声明后跑、互不通气；主席专审「审核覆盖面是否追上内容增长」、

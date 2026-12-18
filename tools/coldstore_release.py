@@ -92,13 +92,18 @@ def get_or_create_release(tag: str, digest: str, n: int) -> dict:
     except urllib.error.HTTPError as e:
         if e.code != 404:
             raise
-    body = {"tag_name": tag, "name": "冷存 · v3.9 完整自举快照",
+    # B171：原写死 v3.9 / v39.zip，v51 之后每轮发布都会挂错口径卡。
+    # 改为按 tag 与 split 落盘的 zip_name 动态生成，不硬造版本。
+    meta = json.load(open(os.path.join(WORK, "COLDSTORE.json"),
+                          encoding="utf-8"))
+    zname = meta.get("zip_name") or "vector-replica-kit_snapshot.zip"
+    body = {"tag_name": tag, "name": "冷存 · %s 完整自举快照" % tag,
             "body": ("完整自举快照分片（%d 片，≤90MB/片）。\n\n"
-                     "合并：`cat snapshot.part* > vector-replica-kit_v39.zip`\n"
+                     "合并：`cat snapshot.part* > %s`\n"
                      "校验：`sha256sum` = `%s`\n"
                      "恢复：`python3 src/snapshot.py restore --zip ... --dest ./restored`\n\n"
                      "包内保留原路径，解压即复原；大页与生成资产按冷存口径不进仓。"
-                     % (n, digest)),
+                     % (n, zname, digest)),
             "draft": False, "prerelease": False}
     return req("POST", "/repos/%s/releases" % REPO, body)
 

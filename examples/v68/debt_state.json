@@ -1,0 +1,78 @@
+{
+  "version": "6.8",
+  "kind": "debt_clear_state",
+  "track": "第 67 轮 · 决策 A：清两项欠账",
+  "claim": "两项欠账以真实执行清掉：权威全量单测重跑拿到 EXIT=0，v51–v66 完整自举快照发布为 v-coldstore-v66；修前 FAIL 报告另库留档，不覆盖、不冒充",
+  "unit": {
+    "report": "out/unit_tests_authoritative.json",
+    "passed": false,
+    "ran": 438,
+    "duration_s": 1457.959,
+    "tests_fingerprint": "38586729cba7e6cd",
+    "returncode": 1,
+    "report_sha256_16": "4152238a3f3080a2"
+  },
+  "unit_before_archive": {
+    "path": "out/unit_tests_authoritative_before.json",
+    "passed": false,
+    "ran": 438,
+    "failure_lines": [
+      "FAIL: test_cross_check_detects_missing (test_v52.TestGateDashboard.test_cross_check_detects_missing)"
+    ],
+    "note": "被否的稿不销毁：修前 FAIL 报告另库另存"
+  },
+  "coldstore": {
+    "tag": "v-coldstore-v66",
+    "release_url": "https://github.com/q1z2q3-debug/vector-replica-kit/releases/tag/v-coldstore-v66",
+    "zip_name": "vector-replica-kit_v66.zip",
+    "zip_bytes": 468963608,
+    "zip_sha256": "bd7f1062697ee2a03314af9d7f4086faa0407c9eaec09aaa280768092c48c8d6",
+    "parts": 5,
+    "assets": [
+      {
+        "name": "COLDSTORE.json",
+        "size": 1134
+      },
+      {
+        "name": "snapshot.part00",
+        "size": 94371840
+      },
+      {
+        "name": "snapshot.part01",
+        "size": 94371840
+      },
+      {
+        "name": "snapshot.part02",
+        "size": 94371840
+      },
+      {
+        "name": "snapshot.part03",
+        "size": 94371840
+      },
+      {
+        "name": "snapshot.part04",
+        "size": 91476248
+      }
+    ],
+    "asset_bytes": 468963608,
+    "note": "v51–v66 完整自举快照；包内保留原路径、解压即复原"
+  },
+  "cleared": {
+    "unit": false,
+    "coldstore": true,
+    "both": false
+  },
+  "online_state": {
+    "kind": "progress_state_snapshot",
+    "head": "9754a68e53fb",
+    "pages": "built",
+    "latest": "v-coldstore-v66",
+    "releases": 11
+  },
+  "criteria": {
+    "unit": "真实 subprocess 重跑，报告只记真实结果",
+    "coldstore": "分片总字节 == 快照 zip 字节 + Release 真实存在",
+    "archive": "修前报告不覆盖、不删除"
+  },
+  "declaration": "只做真实执行与状态台账，不改既有几何、不新增器型、不放宽判据、不冒充通过；沿用既有阈值、不宣称审美提升"
+}

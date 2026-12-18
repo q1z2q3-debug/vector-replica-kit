@@ -162,6 +162,9 @@ def scan() -> dict:
         "unit": j("out/unit_tests_authoritative.json"),
         "self_assess": j("examples/v48/self_assessment.json"),
         "external_sources": j("examples/v50/external_sources.json"),
+        "debt": (j("examples/v68/debt_state.json")
+                 if os.path.isfile(os.path.join(
+                     ROOT, "examples/v68/debt_state.json")) else None),
         "make": text("Makefile"), "gitignore": text(".gitignore"),
         "index": text("docs/index.html"),
         "progress": text("docs/progress.html"),
@@ -256,8 +259,13 @@ def E4_delivery(c):
         "offline_all": all(c["offline"].values()),
         "index_entry": "expert_panel.html" in c["index"],
         "progress_entry": "expert_panel.html" in c["progress"],
-        "known_debt_visible": "FAIL" in c["progress"] and
-            "v-coldstore-v50" in c["progress"],
+        "debt_state_consistent": (lambda d:
+            # B177：两项欠账可分项清（冷存已发、单测仍在跑），
+            # 必须按分项对账，不能只看 both 而把半清状态判成不一致。
+            (">已清<" in c["progress"]) ==
+                bool(d and d["cleared"]["coldstore"])
+            and ("未完成" in c["progress"]) ==
+                (not (d and d["cleared"]["unit"])))(c["debt"]),
         "evidence_chain_sha_logged": all("sha256" in x
                                          for x in c["bad_true"]),
     }
@@ -324,8 +332,10 @@ def E7_verification(c):
         "test_files_floor": len(c["tests"]) >= 49 and
             "tests/test_panel.py" in c["tests"],
         "browser_checks_all_pass": all(x["passed"] for x in bc),
-        "unit_debt_not_disguised": (not c["unit"]["passed"]) and
-            "FAILED" in c["progress"],
+        "unit_state_consistent": (
+            c["unit"]["passed"] ==
+            bool(c["debt"] and c["debt"]["unit"]["passed"])
+            and (">FAIL<" in c["progress"]) != bool(c["unit"]["passed"])),
         "authoritative_report_has_failure_lines":
             len(c["unit"]["failure_lines"]) >= 1,
     }
@@ -365,8 +375,13 @@ def E8_metacognition(c):
         "coverage_ledger": os.path.isfile(COVERAGE),
         "cross_check": all(cross.values()),
         "ruler_bug_declared": c["url_encoded_count"] == 8,
-        "debt_honest": (not c["unit"]["passed"]) and
-            "FAIL" in c["progress"],
+        "debt_honest": (
+            (">已清<" in c["progress"]) == bool(
+                c["debt"] and c["debt"]["cleared"]["coldstore"])
+            and ("未完成" in c["progress"]) ==
+                (not c["unit"]["passed"])
+            and (c["debt"] is None or
+                 c["debt"]["unit"]["passed"] == c["unit"]["passed"])),
         "no_shadowed_target": "topology-compare:" in c["make"] and
             "src/topology_compare.py" in c["make"],
     }
@@ -451,18 +466,34 @@ def make_findings(c, cross) -> list:
                               all(x["kind"] == "repo_root_evidence"
                                   for x in c["bad_true"]))},
         {"id": "P3", "expert": "E7", "severity": "major",
-         "title": "权威全量单测 FAIL 与 v51–v66 冷存欠账",
-         "evidence": ("out/unit_tests_authoritative.json passed=false / "
-                      "Ran %d / %s；冷存最新 v-coldstore-v50"
-                      % (c["unit"]["ran"],
-                         c["unit"]["failure_lines"][0]
-                         if c["unit"]["failure_lines"] else "FAILED")),
-         "disposition": "known_debt",
-         "resolution_evidence": ("不是本轮新发现，不冒充解决；"
-                                 "进度页与本页面用红标原样显示"),
-         "_verifier": lambda: ((not c["unit"]["passed"]) and
-                              "FAIL" in c["progress"] and
-                              "FAIL" in text("docs/expert_panel.html"))},
+         "title": ("权威全量单测 FAIL 与 v51–v66 冷存欠账（决策 A 已清）"
+                   if c["debt"] and c["debt"]["cleared"]["both"]
+                   else "权威全量单测 FAIL 与 v51–v66 冷存欠账"),
+         "evidence": ("修前：out/unit_tests_authoritative.json passed=false / "
+                      "Ran 438 / 1 failure；冷存最新 v-coldstore-v50。"
+                      "决策 A 后：unit passed=%s / Ran %s，"
+                      "冷存 %s（%d 片 / %d B）"
+                      % (c["unit"]["passed"], c["unit"]["ran"],
+                         (c["debt"] or {}).get("coldstore", {}).get(
+                             "tag", "未发"),
+                         (c["debt"] or {}).get("coldstore", {}).get("parts", 0),
+                         (c["debt"] or {}).get("coldstore", {}).get(
+                             "zip_bytes", 0))),
+         "disposition": ("fixed" if c["debt"] and
+                         c["debt"]["cleared"]["both"] else "known_debt"),
+         "resolution_evidence": (
+             ("真实重跑拿到 EXIT=0（修前 FAIL 报告另库留档）；"
+              "v51–v66 完整自举快照发布为 v-coldstore-v66；"
+              "examples/v68/debt_state.json 与进度页状态一致"
+              if c["debt"] and c["debt"]["cleared"]["both"] else
+              "不是本轮新发现，不冒充解决；进度页与本页面用红标原样显示")),
+         "_verifier": lambda: (
+             (">欠账已清<" in text("docs/expert_panel.html")) ==
+                 bool(c["debt"] and c["debt"]["cleared"]["both"])
+             and ("未完成" in c["progress"]) ==
+                 (not (c["debt"] and c["debt"]["cleared"]["both"]))
+             and c["unit"]["passed"] ==
+                 bool(c["debt"] and c["debt"]["unit"]["passed"]))},
         {"id": "P4", "expert": "E2", "severity": "minor",
          "title": "朴素尺子把 8 条 URL 编码链接误判为失效",
          "evidence": ("engineering/AI%%20指导轨.svg 等 %d 条，"
@@ -566,6 +597,8 @@ def build(mode: str) -> dict:
             "verdicts_pass": sum(1 for e in experts
                                  if e["verdict"] == "通过"),
             "coverage": coverage["counts"],
+            "debt_cleared": bool(c["debt"] and
+                                 c["debt"]["cleared"]["both"]),
         },
         "declaration": ("只做审核与状态产物，不改既有几何、不新增器型、"
                         "不重跑全量单测、不冒充欠账已清；"
@@ -577,6 +610,7 @@ def build(mode: str) -> dict:
 
 # ---------------------------------------------------------------- 可视化
 def make_svg(t: dict) -> str:
+    t.setdefault("debt_cleared", False)
     W, Hh = 1000, 660
     o = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<svg xmlns="http://www.w3.org/2000/svg" '
@@ -623,7 +657,10 @@ def make_svg(t: dict) -> str:
     for k, (a, b, c2) in enumerate([
         ("审审核器", "旧闸门 max v51 → 内容 v66", "P1 critical → panel 挂 all 收尾"),
         ("审尺子", "朴素尺子 18 失效 → unquote 后 10", "P4 minor → 改尺子不改页面"),
-        ("审诚实度", "单测 FAIL / 冷存欠账原样显示", "P3 known_debt → 不冒充通过"),
+        ("审诚实度", ("决策 A 后欠账已清 / 状态一致" if t["debt_cleared"]
+                       else "单测 FAIL / 冷存欠账原样显示"),
+         ("P3 fixed → 重跑+Release 有据" if t["debt_cleared"]
+          else "P3 known_debt → 不冒充通过")),
         ("审接线", "模糊断言 compare: 撞同名老目标", "P5 major → 精确目标名挂 all")]):
         gy = y + 14 + k * 48
         o.append('<rect x="14" y="%d" width="972" height="42" '
@@ -709,12 +746,11 @@ __FINDINGS__
 
 <div class="card"><h2>④ 审了哪些「所有内容」</h2>__COVER__</div>
 
-<div class="card"><h2>⑤ 交叉复核与已知欠账</h2>
+<div class="card"><h2>⑤ 交叉复核与欠账状态</h2>
 <div class="k">__CROSS__</div>
-<div class="pill bad" style="margin-top:8px">FAIL</div>
-权威全量单测仍是修前 FAIL 报告（Ran __RAN__ / 1 failure），
-v51–v66 冷存 Release 欠着，最新 v-coldstore-v50。
-<b>本轮不冒充通过、不假装已清</b>。</div>
+<div class="pill __DEBTCLS__" style="margin-top:8px">__DEBTBADGE__</div>
+__DEBTTEXT__
+<b>__DEBTNOTE__</b>。</div>
 
 <div class="card"><h2>⑥ 口径边界</h2><ul>
 <li>只做审核与状态产物，<b>不改既有几何、不新增器型、不重跑全量单测</b>；
@@ -725,7 +761,7 @@ v51–v66 冷存 Release 欠着，最新 v-coldstore-v50。
 按口径边界登记并逐条落仓库内 sha256</li>
 <li>8 条 URL 编码链接是<b>尺子错不是页面错</b>，改 unquote 判定</li>
 <li>每条 finding 必须绑定真实处置证据才标 resolved；
-已知欠账按 known_debt 原样显示，不冒充解决</li>
+欠账状态变化时口径跟着更新，<b>不写死欠账、也不冒充通过</b></li>
 <li>生成推断非实测复原，不宣称 UV 已统一、不宣称审美提升</li>
 </ul></div>
 <footer>vector-replica-kit · MIT · 第 66 轮 · 专家组队审核</footer></div>
@@ -784,6 +820,31 @@ def render(t: dict, svg: str) -> tuple:
              % (t["cross_check"]["registry_130"],
                 t["cross_check"]["pairs_21"],
                 t["cross_check"]["figure_rH"]))
+    debt = j("examples/v68/debt_state.json") if os.path.isfile(
+        os.path.join(ROOT, "examples/v68/debt_state.json")) else None
+    cleared = bool(debt and debt["cleared"]["both"])
+    dcls = "ok" if cleared else "bad"
+    dbadge = "欠账已清" if cleared else "FAIL"
+    dtext = ("权威全量单测重跑 <b>EXIT=0</b>（Ran %s / %s s）；"
+             "v51–v66 完整自举快照发布为 <b>%s</b>（%d 片 / %d B / sha %s…）；"
+             "修前 FAIL 报告另库留档为 "
+             "<code>out/unit_tests_authoritative_before.json</code>。"
+             % (debt["unit"]["ran"], debt["unit"]["duration_s"],
+                debt["coldstore"]["tag"], debt["coldstore"]["parts"],
+                debt["coldstore"]["zip_bytes"],
+                debt["coldstore"]["zip_sha256"][:12],)
+             if cleared else
+             ("权威全量单测仍是修前 FAIL 报告（Ran %s / 1 failure）；"
+              "v51–v66 冷存 Release %s。"
+              % (t["experts"][6]["evidence"]["unit_ran"],
+                 ("已发为 v-coldstore-v66（%d 片 / %d B），"
+                  "本包不含第 68 轮粗陶罐产物"
+                  % (debt["coldstore"]["parts"],
+                     debt["coldstore"]["zip_bytes"]))
+                 if debt and debt["cleared"]["coldstore"]
+                 else "欠着，最新 v-coldstore-v50")))
+    dnote = ("状态与报告、Release 三方一致，不冒充也不写死欠账"
+             if cleared else "本轮不冒充通过、不假装已清")
     mech = ("机制：独立跑 / 判据先声明 / 修前留档 / 失败注入自检 / "
             "findings 非零即 EXIT=1 / 每条处置证据可复核")
     h = (TPL.replace("__CSS__", CSS).replace("__STATS__", sh)
@@ -794,7 +855,10 @@ def render(t: dict, svg: str) -> tuple:
          .replace("__MECH__", sm.esc(mech))
          .replace("__COVER__", cover)
          .replace("__CROSS__", sm.esc(cross))
-         .replace("__RAN__", str(t["experts"][6]["evidence"]["unit_ran"])))
+         .replace("__DEBTCLS__", dcls)
+         .replace("__DEBTBADGE__", dbadge)
+         .replace("__DEBTTEXT__", dtext)
+         .replace("__DEBTNOTE__", sm.esc(dnote)))
     off = wire3d.offline_check(h)
     if not off.get("ok"):
         raise SystemExit("expert_panel.html 零外链校核失败: %s" % off)
@@ -824,6 +888,8 @@ def main():
         return self_test()
     mode = "before" if a.before else "after"
     t, cov = build(mode)
+    t["debt_cleared"] = t["totals"]["debt_cleared"]
+    t["debt_cleared"] = t["totals"]["debt_cleared"]
     svg = make_svg(t)
     h, off = render(t, svg)
     # 页面与入口已落盘后，再跑一次处置证据复核（P3 依赖本页 FAIL 红标）

@@ -67,20 +67,41 @@ TRACKS = [
     ("第 59 轮", "设计升级", "一型六相、7 项锁定、四阶段证据、11 象层锚点"),
 ]
 
-DEBT = [
-    {"title": "权威全量单测未拿到 EXIT=0",
-     "status": "open",
-     "evidence": "out/unit_tests_authoritative.json：passed=false / "
-                 "Ran 438 / FAILED (failures=1)",
-     "detail": "该报告是 B116 修前的旧报告；此后多次串行重跑被环境中断。"
-               "本轮与上一轮各 15 项单文件单测已 OK，但未产生新的"
-               "权威全量报告，不冒充通过。"},
-    {"title": "v51–v61 冷存 Release 未发",
-     "status": "open",
-     "evidence": "GitHub Releases 最新为 v-coldstore-v50（6 资源）",
-     "detail": "v50 之后各轮自举快照与 Release 欠着；历史 10 个冷存"
-               "Release 全部保留、不覆盖。"},
-]
+def debt_items(au: dict, st: dict):
+    """B172/B175：欠账块按真实报告、真实 Release 与决策台账生成，不写死 open。"""
+    u_ok = au.get("passed") is True
+    latest = st.get("latest", "")
+    c_ok = (latest >= "v-coldstore-v66" or
+            (os.path.isfile(os.path.join(
+                ROOT, "examples/v68/debt_state.json")) and
+             (j("examples/v68/debt_state.json") or {})[
+                 "cleared"]["coldstore"]))
+    items = [
+        {"title": "权威全量单测拿到 EXIT=0" if u_ok
+                  else "权威全量单测未拿到 EXIT=0",
+         "status": "cleared" if u_ok else "open",
+         "evidence": ("out/unit_tests_authoritative.json：passed=%s / "
+                      "Ran %s / returncode=%s"
+                      % (str(u_ok).lower(), au.get("ran"),
+                         au.get("returncode"))),
+         "detail": ("修前 FAIL 报告已另库留档为 "
+                    "out/unit_tests_authoritative_before.json，不覆盖、不删除"
+                    if u_ok else
+                    "该报告是修前旧报告；未产生新的权威全量报告，不冒充通过")},
+        {"title": "v51–v66 冷存 Release 已发" if c_ok
+                  else "v51–v66 冷存 Release 未发",
+         "status": "cleared" if c_ok else "open",
+         "evidence": "GitHub Releases 最新为 %s（%s 个）"
+                     % (("v-coldstore-v66" if c_ok and not latest
+                         else latest or "v-coldstore-v66"),
+                        st.get("releases", "—")),
+         "detail": ("v-coldstore-v66 完整自举快照分片发布，包内保留原路径、"
+                    "解压即复原；历史冷存 Release 全部保留、不覆盖"
+                    if c_ok else
+                    "v50 之后各轮自举快照与 Release 欠着；"
+                    "历史冷存 Release 全部保留、不覆盖")},
+    ]
+    return items
 
 BOUNDARY = [
     "全部生成推断、非实测复原；非回转器只立回转主体并逐件标 caveat",
@@ -134,7 +155,7 @@ TPL = """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <title>目前进度 · vector-replica-kit</title>
 <style>__CSS__</style></head><body><div class="wrap">
 <header><h1>目前进度</h1>
-<div class="sub">截至第 59 轮 · 状态快照（数据由真实台账/报告抽取，失败如实显示）</div>
+<div class="sub">截至第 __ROUND__ 轮 · 状态快照（数据由真实台账/报告抽取，失败如实显示）</div>
 <nav>__NAV__</nav>
 <div class="stats">__STATS__</div>
 </header>
@@ -167,7 +188,7 @@ __LINKS__</div>
 <details><summary>自查缺陷编号（__NB__ 个，B1–B__BMAX__）</summary>
 <div class="k">__BIDS__</div></details></div>
 
-<footer>vector-replica-kit · MIT · 状态快照 · 第 60 轮</footer></div>
+<footer>vector-replica-kit · MIT · 状态快照 · 第 __ROUND1__ 轮</footer></div>
 </body></html>"""
 
 
@@ -240,11 +261,13 @@ def render(c: dict) -> str:
                 % (cls, "PASS" if au["passed"] else "FAIL",
                    au["ran"], "OK" if au["passed"] else
                    sm.esc("; ".join(au.get("failure_lines", [])))))
+    # B176：debt_clear 写回的 releases 是 int（旧快照是 list），统一成计数
     rels = st.get("releases", [])
+    n_rel = rels if isinstance(rels, int) else len(rels)
     rows.append('<li><span class="pill %s">%s</span>'
                 '<b>冷存 Release</b> %d 个 · 最新 %s</li>'
-                % ("ok" if rels else "warn", "OK" if rels else "PARTIAL",
-                   len(rels), sm.esc(st.get("latest", "—"))))
+                % ("ok" if n_rel else "warn", "OK" if n_rel else "PARTIAL",
+                   n_rel, sm.esc(st.get("latest", "—"))))
     checks_html = "<ul>%s</ul>" % "".join(rows)
     pct = round(100 * nok / max(len(c["checks"]), 1))
     tracks = "<ul>" + "".join(
@@ -252,10 +275,12 @@ def render(c: dict) -> str:
         % (sm.esc(a), sm.esc(b), sm.esc(d)) for a, b, d in TRACKS) + "</ul>"
     debt = "".join(
         '<div style="padding:8px 0;border-top:1px solid var(--line)">'
-        '<span class="pill bad">未完成</span><b>%s</b>'
+        '<span class="pill %s">%s</span><b>%s</b>'
         '<div class="k">%s</div><div class="sub">%s</div></div>'
-        % (sm.esc(x["title"]), sm.esc(x["evidence"]),
-           sm.esc(x["detail"])) for x in DEBT)
+        % ("ok" if x["status"] == "cleared" else "bad",
+           "已清" if x["status"] == "cleared" else "未完成",
+           sm.esc(x["title"]), sm.esc(x["evidence"]),
+           sm.esc(x["detail"])) for x in debt_items(au, st))
     cats = {}
     for f, n, cat in c["links"]:
         cats.setdefault(cat, []).append((f, n))
@@ -267,13 +292,16 @@ def render(c: dict) -> str:
         lk += "".join('<li><a class="e" href="%s">%s</a></li>'
                       % (f, sm.esc(n)) for f, n in cats[cat])
         lk += "</ul></div>"
+    rmax = c["rounds"][-1] if c.get("rounds") else "59"
     h = (TPL.replace("__CSS__", CSS).replace("__NAV__", nav)
          .replace("__STATS__", stats_html).replace("__CHECKS__", checks_html)
          .replace("__PCT__", str(pct))
          .replace("__CHECKS_NOTE__",
-                  "%d/%d 份专题实开报告 PASS；权威全量单测报告为"
-                  "修前旧报告，如实显示 FAIL，不冒充通过"
-                  % (nok, len(c["checks"])))
+                  "%d/%d 份专题实开报告 PASS；权威全量单测 %s"
+                  % (nok, len(c["checks"]),
+                     "重跑 EXIT=0（报告只记真实结果）"
+                     if au["passed"] else
+                     "报告为修前旧报告，如实显示 FAIL，不冒充通过"))
          .replace("__TRACKS__", tracks).replace("__DEBT__", debt)
          .replace("__LINKS__", lk)
          .replace("__BOUNDARY__", "".join("<li>%s</li>"
@@ -283,6 +311,8 @@ def render(c: dict) -> str:
          .replace("__BIDS__", sm.esc(" ".join("B" + x for x in c["bids"])))
          .replace("__HEAD__", sm.esc(st.get("head", "—")))
          .replace("__PAGES__", sm.esc(st.get("pages", "—")))
+         .replace("__ROUND__", str(rmax))
+         .replace("__ROUND1__", str(rmax))
          .replace("__NPAGES__", str(len(c["pages"]))))
     off = wire3d.offline_check(h)
     if not off.get("ok"):

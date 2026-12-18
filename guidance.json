@@ -1173,6 +1173,23 @@
         "Makefile#topology-compare",
         "docs/ITERATIONS.md"
       ]
+    },
+    {
+      "id": "G70",
+      "cue": "四图读法 / 粗陶鼓腹罐 / 线阵密度对账 / 弦高档可切",
+      "principle": "无字多图先分象层与形层：成器渲染/俯视只证象，三视线稿给逐行半宽读数、线阵三视给密度谱。正侧同形是回转体图纸证据，俯视三重同心圆是三层半径读数非三种器型；线阵图 16纬/12经 ≈ 内核 30×48 抽稀 stride=2 三视投影，据此判「不是新拓扑」，避免把低分辨率象层升格成新几何。弦高判据先声明后跑：seg48 基线超 CHORD_TOL、seg*=68 达标，两档可切且不改剖面读数与接缝比口径。底边横线是封口线不是剖面行，量测时排除（尺子自查）；粗量测读数非逐点实测复原，图只证象不立规",
+      "operator": "O3_判据有效性",
+      "status": "landed",
+      "landed": [
+        "src/rough_pot.py",
+        "examples/v69/kernel.json",
+        "examples/v69/case.json",
+        "examples/v69/browser_check.json",
+        "docs/rough_pot.html",
+        "docs/rough_pot_overlay.svg",
+        "tests/test_rough_pot.py",
+        "Makefile#rough-pot"
+      ]
     }
   ]
 }
